@@ -1,23 +1,30 @@
-# Gramonia RPG
+@canon/CLAUDE.md
 
-RPG de caminata para Android, ambientado en Gramonia (los Cuentos de Gramonia, de Iván y su hija Regi). Se avanza caminando en la vida real. Gratis, sin fines comerciales. Es la primera app Android de Iván: explicá los pasos en español simple.
+# Caminando por Gramonia (gramonia-steps)
 
-El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de reglas del juego, ese archivo manda.
+Juego de caminata para Android: se avanza caminando en la vida real. Pasa en la **Línea de la tormenta** (ver `canon/universo/lineas-temporales.md`). Es la primera app Android de Iván: explicá los pasos en español simple.
+
+El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de reglas del juego, ese archivo manda. Sobre el universo (personajes, lugares, Mututu, estilo de textos y dibujos) manda el canon.
+
+## Canon de Gramonia
+
+- Está en `canon/`, como submódulo del repo `gramonia-canon`, que comparten todos los juegos (hay otro juego que ya lo usa). Sus skills se enlazan en `.claude/skills/` con `bash canon/tool/enlazar-skills.sh` (el devcontainer lo hace solo).
+- Los cambios al canon se hacen dentro de `canon/` y van en commits del repo del canon, nunca mezclados con commits de este juego. No borrar ni renombrar archivos del canon sin revisar que el otro juego no los use.
+- Traer lo nuevo del canon: `git submodule update --remote canon`, y commit del submódulo en este repo.
 
 ## Stack y entorno
 
-- Flutter (Dart) + Android SDK de línea de comandos + JDK 17, dentro del devcontainer de `.devcontainer/`. Sin Android Studio.
-- Solo Android por ahora. Sin servidor: todo se guarda en el celular.
-- Distribución: APK compartido por link. Google Play queda para más adelante.
+- El stack común está en el canon (`canon/juegos.md`, sección Stack). Lo propio de este juego:
+- Distribución: APK compartido por link (releases de GitHub). Google Play queda para más adelante.
 
 ## Reglas
 
-- Textos del juego en español, con el estilo de los cuentos (`arte/cuentos/`): frases cortas, para primaria. Quien juega elige chico, chica o "prefiero no decir": todo texto con género lleva sus tres variantes `{chico|chica|neutro}` (la neutra, como si no hubiera respondido). Código, nombres de variables y comentarios técnicos pueden ir en inglés. **Todos** los textos visibles van en `lib/data/textos.dart` (pantallas e historia), nunca sueltos en los widgets ni en `chapter1.dart`.
+- Textos: como dice el canon (`canon/estilo/escritura.md`, skill `gramonia-textos`). Los cuentos también están en `arte/cuentos/`. Código, nombres de variables y comentarios técnicos pueden ir en inglés. **Todos** los textos visibles van en `lib/data/textos.dart` (pantallas e historia), nunca sueltos en los widgets ni en `chapter1.dart`.
 - Las cifras del juego (pasos por etapa, objetos y sus umbrales, recompensas) y los `id` van en un solo archivo de datos: `lib/data/chapter1.dart`. Nunca se repiten en la lógica. Así se ajustan cambiando un número.
 - Trabajar en partes chicas que se puedan probar en el celular. Antes de terminar una tarea: `flutter analyze` y `flutter test` sin errores.
 - La lógica del juego (pasos → avance de etapa, objetos, recompensas) va en Dart puro, sin Flutter, con tests unitarios.
 - Mantener siempre un botón de debug "+1.000 pasos" (solo en builds de debug) para probar sin caminar.
-- Nunca subir al repo la keystore ni `key.properties`. Sin ella no se pueden publicar actualizaciones de la misma app.
+- Nunca subir al repo la keystore, `key.properties` ni `docs/keys`. Sin la keystore no se pueden publicar actualizaciones de la misma app.
 
 ## Pasos: trampas conocidas
 
@@ -28,7 +35,7 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 
 ## Resumen de reglas del juego
 
-- Sin combate ni enemigos. Cada etapa se completa juntando los objetos que pide.
+- Cada etapa se completa juntando los objetos que pide (sin combate, como en todo Gramonia).
 - Mecánicas genéricas para todos los objetos: aparición al azar (cada K pasos, 1 en N), garantía de mala suerte (sale seguro a los 3×N×K pasos), objetos fijos (uno cada M pasos), canje (X comunes → 1 objeto de la etapa) y tramo de "llegar" sin objetos al inicio de algunas etapas.
 - El azar usa un `Random` con semilla inyectable para los tests.
 - Al completar una etapa se entrega la recompensa y los pasos que sobran pasan a la siguiente (un salto grande puede completar varias).

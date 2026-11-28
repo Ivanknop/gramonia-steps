@@ -23,6 +23,10 @@ Si tenías instalada una versión de prueba anterior a la 1.1.0, primero hay que
 
 **Privacidad:** la app no recopila ni envía datos. Los pasos y la partida quedan solo en tu celular.
 
+## Para desarrollar
+
+El universo de Gramonia (personajes, lugares, estilo) está en [gramonia-canon](https://github.com/Ivanknop/gramonia-canon), incluido como submódulo en `canon/`. Para clonar con él: `git clone --recursive`, o después del clone, `git submodule update --init`. El devcontainer lo hace solo.
+
 ## Créditos
 
 - Historia y personajes: Ivan y Regina Knopoff, [Cuentos de Gramonia](https://cuentosdegramonia.substack.com/).

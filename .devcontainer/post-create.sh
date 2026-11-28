@@ -6,6 +6,10 @@ set -euo pipefail
 sudo chown -R vscode:vscode \
   /home/vscode/.gradle /home/vscode/.pub-cache /home/vscode/.claude /home/vscode/.android
 
+# Canon de Gramonia (submódulo en canon/) y sus skills para Claude Code.
+git submodule update --init --recursive
+bash canon/tool/enlazar-skills.sh
+
 # Clave de debug: la app instalada en el celular está firmada con ella.
 # Si el volumen está vacío (primera vez), se restaura la copia del proyecto
 # para que el celular acepte las actualizaciones sin desinstalar la app.

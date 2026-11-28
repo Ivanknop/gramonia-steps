@@ -15,3 +15,5 @@ android/key.properties
 # docs/ va a git, menos la salida de keytool (puede tener contraseñas).
 docs/keys
 arte/
+# Enlaces a las skills del canon: los crea canon/tool/enlazar-skills.sh.
+.claude/skills/
