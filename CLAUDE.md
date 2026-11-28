@@ -61,7 +61,7 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 - Correr en el celular: `flutter run`
 - Simular el balance del capítulo (1.000 partidas): `dart run tool/simulate.dart`
 - Convertir dibujos de `arte/` a WebP: `python3 tool/convert_art.py` (el nombre del archivo es el `id`). Los GIF de `arte/personajes/` pasan a WebP animado; los de `arte/lugares/<id de etapa>.gif`, a pantallas de llegada. Se puede pasar solo algunos `id` para no convertir todo (los animados tardan).
-- Si un dibujo trae el fondo de cuadritos pintado (falsa transparencia): `python3 tool/clean_checker.py entrada.jpeg arte/objetos/<id>.png` y después `convert_art.py`. Revisarlo a ojo.
+- Si un dibujo trae el fondo de cuadritos pintado (falsa transparencia): `python3 -I canon/tool/clean_checker.py entrada.jpeg arte/objetos/<id>.png` (la herramienta es del canon) y después `convert_art.py`. Revisarlo a ojo.
 - Ver qué dibujos faltan o sobran: `dart run tool/check_art.dart`
 - Recortar los loops de música de `arte/musica/` a `assets/music/*.ogg`: `python3 tool/make_loops.py` (dónde empieza cada loop y qué archivo usa, en `TRACKS`).
 - APK de release: `flutter build apk --release --split-per-abi` (sale en `build/app/outputs/flutter-apk/`). Al release se sube `app-arm64-v8a-release.apk` (celulares de hoy). **Siempre con `--split-per-abi`:** le suma 2000 al código de versión del de arm64 (código 4 → 2004). Sin eso el código queda más chico que el de la versión instalada y Android no deja actualizar ("paquete no válido").
