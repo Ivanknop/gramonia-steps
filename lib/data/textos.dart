@@ -28,13 +28,16 @@ abstract final class Strings {
 
   /// Nombre corto debajo del ícono, en el celular (el largo se corta). Si se
   /// cambia, cambiar también appLabel en android/app/build.gradle.kts.
-  static const launcherName = 'Gramonia';
+  static const launcherName = 'Gramonia Steps';
 
   // Portada.
   static const titleLogo = 'Caminando por Gramonia';
   static const titleSubtitle = 'Basado en los Cuentos de Gramonia';
   static const startButton = 'Empezar';
   static const resumeButton = 'Seguir caminando';
+
+  /// Abajo de la portada: "v1.2.1".
+  static String versionLabel(String version) => 'v$version';
 
   // Diálogos.
   static const tapForMore = 'Tocá para seguir';
@@ -225,10 +228,69 @@ abstract final class Strings {
 }
 
 // ════════════════════════════════════════════════════════════════════════
+// REVISAR CON REGI (versión 1.2.1)
+//
+// Todos los textos que cambiaron en la 1.2.1, juntos. Más abajo, cada etapa
+// los usa por su nombre (por ejemplo, `revisarFloresHada`).
+// ════════════════════════════════════════════════════════════════════════
+
+// ── Etapa 2: ahora son 10 flores lilas (antes, 15) ──────────────────────
+
+/// Lo último que dice Sofía en el diálogo del Hada Madrina.
+const revisarFloresHada =
+    '{nombre}, juntemos 10 flores lilas. ¡Con ellas la abuelita tiñe la '
+    'caperuza!';
+
+/// Tarjeta de la etapa "La caperuza lila".
+const revisarFloresTarjeta =
+    'Juntá 10 flores lilas. Con ellas, la abuelita tiñe la caperuza de Sofía.';
+
+// ── Etapa 5: el Muelle ──────────────────────────────────────────────────
+// Sofía está preocupada (dibujo nuevo: sofia_preocupada). Hay una línea
+// nueva que insinúa al viejo marinero, sin decir quién es.
+
+const _sofiaPreocupada = 'sofia_preocupada';
+
+/// Diálogo al llegar al Muelle, frente a la tormenta.
+const dialogoTormenta = [
+  Linea(_sofiaPreocupada, '¡Qué viento! El mar está negro y ruge.'),
+  Linea(_jugador, 'Con esta tormenta no sale ningún barco.'),
+  Linea(
+    _sofiaPreocupada,
+    'Alguien en el Muelle tiene que saber cómo calmarla.',
+  ),
+  // Nueva: la pista la tiene el viejo marinero.
+  Linea(
+    _sofiaPreocupada,
+    'Alguien que conozca el mar desde hace muchos, muchos años. Alguien con '
+    'olor a sal y botas mojadas.',
+  ),
+  Linea(_jugador, 'Busquemos una pista entre redes, cajones y gaviotas.'),
+];
+
+/// Cuando aparece la pista (opción "a"): insinúa a los dragones sin
+/// nombrarlos.
+const revisarPistaMensaje =
+    'Un viejo marinero mira la montaña y susurra: «Arriba de todo viven unos '
+    'que tienen alas enormes y aman las cosas que brillan. Ellos pueden '
+    'calmar el mar».';
+
+// ── Créditos (una sola pantalla) ────────────────────────────────────────
+
+/// Lo central de los créditos, en grande.
+const creditosHistoriaTitulo = 'Historia y personajes';
+const creditosHistoria = 'Iván y Regina Knopoff';
+
+/// Abajo, en chiquito.
+const creditosIA =
+    'Ilustraciones y música hechas con IA (Google Gemini), a partir de los '
+    'cuentos.';
+
+// ════════════════════════════════════════════════════════════════════════
 // HISTORIA: presentación, introducción y diálogos.
 //
 // Cada línea es Linea(quién habla, 'qué dice'). Quién habla:
-// _sofia, _sofiaSinCaperuza, _hada, _rocanon, _dragones, _papa,
+// _sofia, _sofiaSinCaperuza, _sofiaPreocupada, _hada, _rocanon, _dragones, _papa,
 // _jugador (quien juega) o _narracion (sin personaje).
 // Sofía habla desde la izquierda; los demás, desde la derecha.
 // {nombre} se reemplaza por el nombre de quien juega.
@@ -356,11 +418,8 @@ const dialogoHada = [
     _hada,
     'Para un viaje así, necesitás una caperuza. Pedile una a tu abuelita.',
   ),
-  Linea(
-    _sofiaSinCaperuza,
-    '{nombre}, juntemos 15 flores lilas. ¡Con ellas la abuelita tiñe la '
-    'caperuza!',
-  ),
+  // Texto en "REVISAR CON REGI (1.2.1)", arriba.
+  Linea(_sofiaSinCaperuza, revisarFloresHada),
 ];
 
 /// Etapa 3: en el Árbol Mágico, el Rocanón.
@@ -404,13 +463,8 @@ const dialogoLaberinto = [
   ),
 ];
 
-/// Etapa 5: en el Muelle, frente a la tormenta.
-const dialogoTormenta = [
-  Linea(_sofia, '¡Qué viento! El mar está negro y ruge.'),
-  Linea(_jugador, 'Con esta tormenta no sale ningún barco.'),
-  Linea(_sofia, 'Alguien en el Muelle tiene que saber cómo calmarla.'),
-  Linea(_jugador, 'Busquemos una pista entre redes, cajones y gaviotas.'),
-];
+// Etapa 5 (en el Muelle, frente a la tormenta): `dialogoTormenta` está en
+// "REVISAR CON REGI (1.2.1)", arriba.
 
 /// Etapa 6: en la Montaña Dragón.
 const dialogoDragones = [
@@ -526,20 +580,9 @@ const continuara = 'Continuará...';
 const creditosTitulo = 'Caminando por Gramonia';
 const creditosSubtitulo = 'Basado en los Cuentos de Gramonia';
 
-/// Cada renglón: qué se hizo y quiénes.
-const creditos = [
-  ('Historia y personajes', 'Iván y Regina Knopoff'),
-  (
-    'Ilustraciones y música',
-    'Generadas con Google Gemini a partir de los cuentos',
-  ),
-  (
-    'Tipografías',
-    'Luckiest Guy, de Astigmatic (licencia Apache 2.0)\n'
-        'Nunito, de The Nunito Project Authors (licencia SIL Open Font '
-        'License 1.1)',
-  ),
-];
+// Lo central (historia y personajes) y lo de la IA están en "REVISAR CON
+// REGI (1.2.1)", arriba. Las licencias de las tipografías siguen en "Ver las
+// licencias" (las licencias piden que viajen con la app).
 const creditosLicencias = 'Ver las licencias';
 const creditosBlog = 'https://cuentosdegramonia.substack.com/';
 const creditosBlogBoton = 'Leer los cuentos';
@@ -592,9 +635,8 @@ const caperuza = TextoEtapa(
   nombre: 'La caperuza lila',
   lugar: 'Campo de Caperucitas',
   articulo: 'el',
-  tarjeta:
-      'Juntá 15 flores lilas. Con ellas, la abuelita tiñe la caperuza de '
-      'Sofía.',
+  // Texto en "REVISAR CON REGI (1.2.1)", arriba.
+  tarjeta: revisarFloresTarjeta,
   alTerminar:
       'La abuelita teje toda la noche. A la mañana, ¡Sofía tiene su caperuza '
       'lila de aprendiz! Ahora, al Árbol Mágico.',
@@ -712,9 +754,8 @@ const recompensaPuerto = 'Pista: "los dragones pueden calmarla"';
 const pista = TextoObjeto(
   nombre: 'Pista del viejo marinero',
   conArticulo: 'la pista del viejo marinero',
-  mensaje:
-      'Un viejo marinero cuenta un secreto: «Solo los dragones de la montaña '
-      'pueden calmar esta tormenta».',
+  // Texto en "REVISAR CON REGI (1.2.1)", arriba.
+  mensaje: revisarPistaMensaje,
 );
 
 // ── Etapa 6: La Montaña Dragón ──────────────────────────────────────────

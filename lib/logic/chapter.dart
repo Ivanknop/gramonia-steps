@@ -200,6 +200,29 @@ class Exchange {
   final String message;
 }
 
+/// Un punto del mapa de las caminatas, como fracción del dibujo: [x] de 0
+/// (borde izquierdo) a 1 (derecho), [y] de 0 (arriba) a 1 (abajo).
+class MapPoint {
+  const MapPoint(this.x, this.y);
+
+  final double x;
+  final double y;
+
+  /// El punto que está a [t] (de 0 a 1) del camino entre este y [other].
+  MapPoint lerp(MapPoint other, double t) =>
+      MapPoint(x + (other.x - x) * t, y + (other.y - y) * t);
+
+  @override
+  bool operator ==(Object other) =>
+      other is MapPoint && other.x == x && other.y == y;
+
+  @override
+  int get hashCode => Object.hash(x, y);
+
+  @override
+  String toString() => 'MapPoint($x, $y)';
+}
+
 /// Un objeto que pide la etapa, y cuántos.
 class Requirement {
   const Requirement(this.item, [this.count = 1]);
@@ -223,6 +246,7 @@ class Stage {
     required this.background,
     required this.introCharacter,
     required this.completeCharacter,
+    this.mapPoint,
   });
 
   /// Se guarda en el celular: no cambiarlo sin migrar la partida.
@@ -277,6 +301,10 @@ class Stage {
   final String completeCharacter;
 
   bool get hasTravel => travelSteps > 0;
+
+  /// Dónde queda [place] en el mapa de las caminatas (para la cruz que
+  /// muestra por dónde va Sofía). Sin punto, no hay cruz.
+  final MapPoint? mapPoint;
 
   bool isRequired(String itemId) => requirements.any((r) => r.item == itemId);
 

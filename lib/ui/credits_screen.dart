@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/textos.dart' as t;
 import '../data/textos.dart' show Strings;
+import '../data/version.dart';
 import 'music_controller.dart';
 import 'title_screen.dart';
 
@@ -61,63 +62,74 @@ class CreditsScreen extends StatelessWidget {
         children: [
           Image.asset(background, fit: BoxFit.cover),
           const ColoredBox(color: Colors.black54),
+          // Todo en una sola pantalla, sin desplazar.
           SafeArea(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
-              children: [
-                const GameLogo(text: t.creditosTitulo),
-                const SizedBox(height: 8),
-                Text(
-                  t.creditosSubtitulo,
-                  textAlign: TextAlign.center,
-                  style: text.titleMedium?.copyWith(
-                    color: Colors.white,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
-                const SizedBox(height: 32),
-                for (final (what, who) in t.creditos) ...[
-                  Text(
-                    what,
-                    textAlign: TextAlign.center,
-                    style: text.labelLarge?.copyWith(
-                      color: colors.primaryContainer,
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const GameLogo(text: t.creditosTitulo, small: true),
+                    const SizedBox(height: 4),
+                    Text(
+                      t.creditosSubtitulo,
+                      textAlign: TextAlign.center,
+                      style: text.bodyMedium?.copyWith(
+                        color: Colors.white,
+                        fontStyle: FontStyle.italic,
+                      ),
                     ),
-                  ),
-                  Text(
-                    who,
-                    textAlign: TextAlign.center,
-                    style: text.titleLarge?.copyWith(color: Colors.white),
-                  ),
-                  const SizedBox(height: 20),
-                ],
-                const SizedBox(height: 12),
-                // El link escrito, por si no se puede abrir el navegador.
-                SelectableText(
-                  t.creditosBlog,
-                  textAlign: TextAlign.center,
-                  style: text.bodyLarge?.copyWith(color: Colors.white),
-                ),
-                const SizedBox(height: 12),
-                Center(
-                  child: FilledButton.icon(
-                    onPressed: () => openLink(link),
-                    icon: const Icon(Icons.menu_book),
-                    label: const Text(t.creditosBlogBoton),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Center(
-                  child: TextButton(
-                    style: TextButton.styleFrom(foregroundColor: Colors.white),
-                    onPressed: () => showLicensePage(
-                      context: context,
-                      applicationName: t.creditosTitulo,
+                    const SizedBox(height: 28),
+                    // Lo central: quién inventó la historia.
+                    Text(
+                      t.creditosHistoriaTitulo,
+                      textAlign: TextAlign.center,
+                      style: text.labelLarge?.copyWith(
+                        color: colors.primaryContainer,
+                      ),
                     ),
-                    child: const Text(t.creditosLicencias),
-                  ),
+                    Text(
+                      t.creditosHistoria,
+                      textAlign: TextAlign.center,
+                      style: text.titleLarge?.copyWith(color: Colors.white),
+                    ),
+                    const SizedBox(height: 20),
+                    FilledButton.icon(
+                      onPressed: () => openLink(link),
+                      icon: const Icon(Icons.menu_book),
+                      label: const Text(t.creditosBlogBoton),
+                    ),
+                    const SizedBox(height: 4),
+                    // El link escrito, por si no se puede abrir el navegador.
+                    SelectableText(
+                      t.creditosBlog,
+                      textAlign: TextAlign.center,
+                      style: text.bodySmall?.copyWith(color: Colors.white70),
+                    ),
+                    const SizedBox(height: 28),
+                    // En chiquito: lo de la IA y las licencias.
+                    Text(
+                      t.creditosIA,
+                      textAlign: TextAlign.center,
+                      style: text.bodySmall?.copyWith(color: Colors.white70),
+                    ),
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white70,
+                        textStyle: text.bodySmall,
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      onPressed: () => showLicensePage(
+                        context: context,
+                        applicationName: t.creditosTitulo,
+                        applicationVersion: Strings.versionLabel(appVersion),
+                      ),
+                      child: const Text(t.creditosLicencias),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ],

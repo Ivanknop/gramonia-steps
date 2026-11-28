@@ -171,8 +171,11 @@ class _NotificationsChoiceState extends State<NotificationsChoice> {
   Future<void> _answer(bool yes) async {
     if (_waiting) return;
     setState(() => _waiting = true);
-    await widget.onAnswer(yes);
-    if (mounted) setState(() => _waiting = false);
+    try {
+      await widget.onAnswer(yes);
+    } finally {
+      if (mounted) setState(() => _waiting = false);
+    }
   }
 
   @override

@@ -176,8 +176,12 @@ class _Bubble extends StatelessWidget {
 
   static const portrait = 72.0;
 
-  /// Sofía (con o sin caperuza) habla desde la izquierda.
-  bool get _isSofia => line.quien.startsWith('caperucita');
+  /// Sofía (con o sin caperuza, preocupada…) habla desde la izquierda. Se
+  /// la reconoce por el nombre: es la que camina.
+  bool get _isSofia {
+    final sofia = chapter.character(chapter.walkingCharacter).name;
+    return chapter.characters.any((c) => c.id == line.quien && c.name == sofia);
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -37,22 +37,33 @@ class LocalSystemNotifier implements SystemNotifier {
   static const _id = 1;
   static const _channelId = 'objetos_y_etapas';
 
-  Future<void> _init() => _ready ??= _plugin.initialize(
-    settings: const InitializationSettings(
-      // android/app/src/main/res/drawable/ic_notification.xml
-      android: AndroidInitializationSettings('ic_notification'),
-    ),
-  );
+  /// Si falla (por ejemplo, porque falta el ícono), se vuelve a probar la
+  /// próxima vez en vez de quedar fallando para siempre.
+  Future<void> _init() => _ready ??= _plugin
+      .initialize(
+        settings: const InitializationSettings(
+          // android/app/src/main/res/drawable/ic_notification.xml. Lo guarda
+          // android/app/src/main/res/raw/keep.xml: sin eso, el build de
+          // release lo borra y las notificaciones no arrancan.
+          android: AndroidInitializationSettings('ic_notification'),
+        ),
+      )
+      .catchError((Object error) {
+        _ready = null;
+        throw error;
+      });
 
-  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
-      .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-      >();
-
+  /// El permiso se pide con permission_handler: no depende de que el
+  /// plugin de notificaciones haya arrancado (si le faltara el ícono, por
+  /// ejemplo, igual se puede responder). En Android 12 o anterior no hay
+  /// pedido: dice si las notificaciones de la app están activadas.
   @override
   Future<bool> requestPermission() async {
+    final status = await Permission.notification.request();
+    if (!status.isGranted) return false;
+    // Arranca el plugin ahora, para que un problema se vea al activar.
     await _init();
-    return await _android?.requestNotificationsPermission() ?? true;
+    return true;
   }
 
   @override

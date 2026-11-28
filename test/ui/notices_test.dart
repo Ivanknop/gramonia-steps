@@ -63,7 +63,7 @@ void main() {
   });
 
   test('terminar las flores lilas: cartel, fin de etapa y caminata', () {
-    final p = at(1, 700, {'flor_lila': 14});
+    final p = at(1, 450, {'flor_lila': 9});
     expect(describe(moments(p, 50)), ['flor_lila×1', 'fin:casa_abuelita']);
   });
 

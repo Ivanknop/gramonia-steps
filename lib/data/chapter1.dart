@@ -54,9 +54,9 @@ const welcomeBonus = WelcomeBonus(coins: 20, everySteps: 500);
 
 /// Precios de la Tienda del Lobo, según cuántos de ese objeto pide la etapa.
 const shopPrices = ShopPrices([
-  // Más de 10 (por ejemplo, las 15 flores lilas).
-  PriceTier(moreThan: 10, price: 300),
-  // De 6 a 10.
+  // 10 o más (las flores: 15 amarillas, 10 lilas).
+  PriceTier(moreThan: 9, price: 300),
+  // De 6 a 9.
   PriceTier(moreThan: 5, price: 600),
   // Menos de 6 (piezas del acertijo, ofrendas, bienes del barco).
   PriceTier(moreThan: 0, price: 1200),
@@ -69,6 +69,21 @@ const goodsPrice = 20;
 /// Quién atiende la tienda y dónde.
 const shopkeeper = 'lobo';
 const shopBackground = 'assets/backgrounds/tienda.webp';
+
+// ── Mapa de las caminatas ───────────────────────────────────────────────
+// Dónde queda cada lugar en assets/backgrounds/walking.webp, como fracción
+// del dibujo (x: 0 izquierda, 1 derecha; y: 0 arriba, 1 abajo). Mientras se
+// camina, una cruz va de un lugar al otro según los pasos del tramo.
+
+/// Ancho / alto del dibujo del mapa (768 × 1376), para ubicar la cruz.
+const mapAspectRatio = 768 / 1376;
+
+const _campoCaperucitas = MapPoint(0.85, 0.53); // Las casitas lilas.
+const _arbolMagico = MapPoint(0.51, 0.47); // Las raíces del Árbol.
+const _bosqueMagico = MapPoint(0.25, 0.53); // El laberinto de agua.
+const _muelle = MapPoint(0.62, 0.83); // Los barcos.
+const _montanaDragon = MapPoint(0.72, 0.18); // La cumbre nevada.
+const _ciudad = MapPoint(0.53, 0.75); // El pueblo amurallado.
 
 const _ofrendas = ['piedra_fuego', 'agua_cascada', 'escama', 'flor_nubes'];
 const _bienes = ['madera', 'clavos', 'cuerdas', 'bandera', 'ancla'];
@@ -84,6 +99,8 @@ const chapter1 = Chapter(
     Character(id: 'caperucita_sin_caperuza', name: t.sofia),
     // Sofía saluda en los diálogos.
     Character(id: 'caperucita', name: t.sofia, animation: 'caperucita_animada'),
+    // Sofía preocupada, frente a la tormenta en el Muelle.
+    Character(id: 'sofia_preocupada', name: t.sofia),
     // Sofía caminando, en los tramos de caminata.
     Character(
       id: 'caperucita_espalda',
@@ -141,6 +158,7 @@ const chapter1 = Chapter(
   stages: [
     Stage(
       id: 'jardin_abuelita',
+      mapPoint: _campoCaperucitas,
       texto: t.jardin,
       introCharacter: 'caperucita_sin_caperuza',
       completeCharacter: 'hada_madrina',
@@ -153,12 +171,13 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'casa_abuelita',
+      mapPoint: _campoCaperucitas,
       texto: t.caperuza,
       dialogue: t.dialogoHada,
       introCharacter: 'caperucita_sin_caperuza',
       completeCharacter: 'caperucita',
       background: 'assets/backgrounds/stage_1.webp',
-      requirements: [Requirement('flor_lila', 15)],
+      requirements: [Requirement('flor_lila', 10)],
       spawns: [
         RandomSpawn(items: ['flor_lila'], every: 50, oneIn: 10),
       ],
@@ -167,6 +186,7 @@ const chapter1 = Chapter(
     Stage(
       // El id conserva la grafía vieja: se guarda en el celular.
       id: 'nido_rocanron',
+      mapPoint: _arbolMagico,
       texto: t.nido,
       dialogue: t.dialogoRocanon,
       introCharacter: 'rocanon',
@@ -194,6 +214,7 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'laberinto_hormigas',
+      mapPoint: _bosqueMagico,
       texto: t.laberinto,
       dialogue: t.dialogoLaberinto,
       introCharacter: 'hormigas',
@@ -225,10 +246,11 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'puerto',
+      mapPoint: _muelle,
       texto: t.puerto,
       dialogue: t.dialogoTormenta,
       music: MusicTrack.tension,
-      introCharacter: 'caperucita',
+      introCharacter: 'sofia_preocupada',
       completeCharacter: 'caperucita',
       background: 'assets/backgrounds/stage_4.webp',
       travelSteps: 10000,
@@ -245,6 +267,7 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'montana_dragon',
+      mapPoint: _montanaDragon,
       texto: t.montana,
       dialogue: t.dialogoDragones,
       music: MusicTrack.tension,
@@ -274,6 +297,7 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'casa_papa',
+      mapPoint: _ciudad,
       texto: t.casaPapa,
       dialogue: t.dialogoPapa,
       introCharacter: 'papa',
@@ -296,6 +320,7 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'barco',
+      mapPoint: _muelle,
       texto: t.barco,
       dialogue: t.dialogoBarco,
       introCharacter: 'caperucita',

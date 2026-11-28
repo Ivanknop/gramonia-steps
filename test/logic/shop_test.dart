@@ -114,9 +114,9 @@ void main() {
 
   group('precios', () {
     test('según cuántos pide la etapa', () {
-      expect(shopPrices.priceFor(15), 300); // flores
-      expect(shopPrices.priceFor(11), 300);
-      expect(shopPrices.priceFor(10), 600);
+      expect(shopPrices.priceFor(15), 300); // flores amarillas
+      expect(shopPrices.priceFor(10), 300); // flores lilas
+      expect(shopPrices.priceFor(9), 600);
       expect(shopPrices.priceFor(6), 600);
       expect(shopPrices.priceFor(5), 1200);
       expect(shopPrices.priceFor(3), 1200); // semillas de fuego
@@ -142,7 +142,7 @@ void main() {
       final offer = shop.offers(at('casa_abuelita', {'flor_lila': 4})).single;
       expect(offer.item.id, 'flor_lila');
       expect(offer.price, 300);
-      expect(offer.missing, 11);
+      expect(offer.missing, 6);
     });
 
     test('los objetos comunes no se venden', () {
@@ -213,7 +213,7 @@ void main() {
     });
 
     test('con el último que faltaba, la etapa se completa', () {
-      final p = at('casa_abuelita', {'flor_lila': 14});
+      final p = at('casa_abuelita', {'flor_lila': 9});
       final buy = shop.buy(p, 300, 'flor_lila', Random(1))!;
       expect(
         buy.events.whereType<StageCompleted>().single.stage.id,

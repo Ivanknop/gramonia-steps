@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide StepState;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rpg/app.dart';
+import 'package:rpg/data/version.dart';
 import 'package:rpg/data/textos.dart';
 import 'package:rpg/logic/step_state.dart';
 import 'package:rpg/logic/story.dart';
@@ -29,6 +30,8 @@ void main() {
     await tester.pumpWidget(GramoniaApp(controller: controller));
     await tester.pump();
     expect(find.byType(TitleScreen), findsOneWidget);
+    // En la portada, la versión actual (la de pubspec.yaml).
+    expect(find.text(Strings.versionLabel(appVersion)), findsOneWidget);
     expect(find.text(Strings.titleLogo), findsWidgets);
     expect(find.text(Strings.titleSubtitle), findsOneWidget);
     expect(find.text(Strings.startButton), findsOneWidget);
@@ -307,6 +310,27 @@ void main() {
         find.text(t.respuestaAvisosSinPermiso.single.texto),
         findsOneWidget,
       );
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('si el celular da un error, no se traba: Sofía avisa y sigue', (
+      tester,
+    ) async {
+      await open(tester);
+      notifier.fail = true;
+      await tester.tap(find.byType(DialogueView));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(Strings.notificationsYes));
+      await tester.pumpAndSettle();
+      expect(notifications.enabled, isFalse);
+      expect(controller.notificationsAsked, isTrue);
+      expect(
+        find.text(t.respuestaAvisosSinPermiso.single.texto),
+        findsOneWidget,
+      );
+      await tester.tap(find.text(Strings.dialogueNext));
+      await tester.pumpAndSettle();
+      expect(find.text(Strings.todayLabel), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
 

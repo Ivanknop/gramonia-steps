@@ -54,7 +54,7 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         // Nombre debajo del ícono (AndroidManifest.xml usa ${appLabel}).
-        manifestPlaceholders["appLabel"] = "Gramonia"
+        manifestPlaceholders["appLabel"] = "Gramonia Steps"
     }
 
     signingConfigs {
@@ -69,11 +69,11 @@ android {
     }
 
     buildTypes {
-        // La de debug es otra app (ar.gramonia.rpg.debug, "Gramonia DEV"): se
+        // La de debug es otra app (ar.gramonia.rpg.debug, "Gramonia Steps DEV"): se
         // instala al lado de la de release sin pisarla, con su propia partida.
         debug {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["appLabel"] = "Gramonia DEV"
+            manifestPlaceholders["appLabel"] = "Gramonia Steps DEV"
         }
         release {
             // Solo con la clave de release. Si falta, el release falla

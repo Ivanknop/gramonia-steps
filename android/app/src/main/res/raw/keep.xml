@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recursos que se usan solo desde Dart (por su nombre), así que el build
+     de release no los ve y los borraría al achicar la app. Sin el ícono, las
+     notificaciones no arrancan: flutter_local_notifications lo busca por
+     nombre en LocalSystemNotifier (lib/services/system_notifier.dart). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_notification" />

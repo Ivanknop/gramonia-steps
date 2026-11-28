@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/textos.dart';
+import '../data/version.dart';
 import 'theme.dart';
 
 /// Portada: el mapa de la isla, el título y el botón para empezar.
@@ -78,6 +79,15 @@ class TitleScreen extends StatelessWidget {
                       child: const Text(Strings.creditsButton),
                     ),
                   ],
+                  const SizedBox(height: 4),
+                  Text(
+                    Strings.versionLabel(appVersion),
+                    key: const ValueKey('app-version'),
+                    style: text.bodySmall?.copyWith(
+                      color: Colors.white70,
+                      shadows: GameLogo.shadows,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -90,19 +100,23 @@ class TitleScreen extends StatelessWidget {
 
 /// El título como logo: Luckiest Guy grande, con contorno y sombra.
 class GameLogo extends StatelessWidget {
-  const GameLogo({super.key, required this.text});
+  const GameLogo({super.key, required this.text, this.small = false});
 
   final String text;
+
+  /// Más chico (por ejemplo, en los créditos).
+  final bool small;
 
   /// Sombra para los textos chicos sobre el mapa.
   static const shadows = OutlinedText.shadows;
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
     return OutlinedText(
       text,
-      strokeWidth: 8,
-      style: Theme.of(context).textTheme.displayMedium!
+      strokeWidth: small ? 6 : 8,
+      style: (small ? textTheme.headlineMedium! : textTheme.displayMedium!)
           .copyWith(color: const Color(0xFFFFE08A), height: 1.1),
     );
   }

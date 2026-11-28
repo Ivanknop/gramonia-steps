@@ -77,6 +77,22 @@ class ChapterEngine {
     return stage != null && p.stepsInStage < stage.travelSteps;
   }
 
+  /// Por dónde va Sofía en el mapa. En un tramo de caminata, avanza en línea
+  /// recta desde el lugar de la etapa anterior hasta el de esta, según los
+  /// pasos del tramo; en la etapa, está en su lugar; después del final, en
+  /// el último. Null si falta algún punto.
+  MapPoint? mapPosition(ChapterProgress p) {
+    final stage = currentStage(p);
+    if (stage == null) return chapter.stages.last.mapPoint;
+    final to = stage.mapPoint;
+    if (to == null || !isTraveling(p)) return to;
+    final from = p.stageIndex == 0
+        ? null
+        : chapter.stages[p.stageIndex - 1].mapPoint;
+    if (from == null) return to;
+    return from.lerp(to, p.stepsInStage / stage.travelSteps);
+  }
+
   /// Terminó el tramo de "llegar" (si hay) y todavía no se entró a la
   /// etapa: falta la pantalla de llegada y/o el diálogo. Los pasos y los
   /// objetos siguen sumando igual.

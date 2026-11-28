@@ -136,13 +136,13 @@ void main() {
     final received = <List<ChapterEvent>>[];
     c.events.listen(received.add);
     await c.start();
-    // 2.000 pasos dan 15 flores amarillas (una cada 100, a los 1.500) y
-    // pasan a la etapa 2 con 500 pasos.
-    await c.addDebugSteps(2000);
+    // 1.600 pasos dan 15 flores amarillas (una cada 100, a los 1.500) y
+    // pasan a la etapa 2 con 100 pasos.
+    await c.addDebugSteps(1600);
     await settle();
     expect(c.game.chapter.count('flor_amarilla'), 15);
     expect(c.game.chapter.stageIndex, 1);
-    expect(c.game.chapter.stepsInStage, 500);
+    expect(c.game.chapter.stepsInStage, 100);
     expect(received, hasLength(1));
     expect(received.single.whereType<StageCompleted>(), hasLength(1));
     expect(storage.saved.chapter, c.game.chapter);

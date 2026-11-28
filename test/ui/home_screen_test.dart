@@ -287,9 +287,9 @@ void main() {
     await tapText(tester, Strings.debugAdd(debugStepBonus));
     await tester.pump(); // Llega el evento.
 
-    // Primero, el cartel de las 15 flores.
+    // Primero, el cartel de las 10 flores.
     expect(find.byType(FoundItemOverlay), findsOneWidget);
-    expect(find.text(Strings.foundMany('Flor lila', 15)), findsOneWidget);
+    expect(find.text(Strings.foundMany('Flor lila', 10)), findsOneWidget);
     await letItemFly(tester);
 
     // Después, la ventana de fin de etapa con el personaje y la recompensa.
@@ -308,6 +308,8 @@ void main() {
     expect(find.byType(StageDoneOverlay), findsNothing);
     expect(find.text(Strings.walkingTo('Árbol Mágico', 'el')), findsOneWidget);
     expect(background(chapter1.walkingBackground), findsOneWidget);
+    // Con la cruz que marca por dónde va Sofía.
+    expect(find.byKey(const ValueKey('map-marker')), findsOneWidget);
   });
 
   testWidgets('los carteles se cierran antes tocándolos', (tester) async {
@@ -390,7 +392,7 @@ void main() {
     await tester.pump(); // Llega el evento y aparece el cartel.
     expect(find.text('1.678'), findsOneWidget);
     expect(find.text(Strings.stageOf(3, 8)), findsOneWidget);
-    expect(find.text(Strings.foundMany('Flor lila', 15)), findsOneWidget);
+    expect(find.text(Strings.foundMany('Flor lila', 10)), findsOneWidget);
     await closeEverything(tester);
   });
 
@@ -539,7 +541,7 @@ void main() {
     storage.saved = saveAt(1, 0, {'flor_lila': 7});
     await show(tester);
     expect(isDimmed(tester, 'assets/items/flor_lila.webp'), isFalse);
-    expect(find.text(Strings.countOf(7, 15)), findsOneWidget);
+    expect(find.text(Strings.countOf(7, 10)), findsOneWidget);
     // El personaje de la intro: Caperucita, todavía sin caperuza.
     expect(
       gameImage('assets/characters/caperucita_sin_caperuza.webp'),

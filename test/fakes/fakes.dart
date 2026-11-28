@@ -104,6 +104,10 @@ class FakeMusicPrefs implements MusicPrefs {
 
 class FakeNotifier implements SystemNotifier {
   bool grant = true;
+
+  /// Como en el release de la 1.2.0: el celular da un error al pedir el
+  /// permiso (faltaba el ícono de la notificación).
+  bool fail = false;
   int permissionRequests = 0;
   int cancels = 0;
   int settings = 0;
@@ -112,6 +116,7 @@ class FakeNotifier implements SystemNotifier {
   @override
   Future<bool> requestPermission() async {
     permissionRequests++;
+    if (fail) throw StateError('invalid_icon');
     return grant;
   }
 

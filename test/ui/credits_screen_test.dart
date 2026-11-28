@@ -22,12 +22,26 @@ void main() {
     );
     expect(find.text(t.creditosTitulo), findsWidgets);
     expect(find.text(t.creditosSubtitulo), findsOneWidget);
-    for (final (what, who) in t.creditos) {
-      await tester.scrollUntilVisible(find.text(who), 100);
-      expect(find.text(what), findsOneWidget);
+    // Todo entra en una sola pantalla: no hay nada para desplazar.
+    expect(find.byType(ListView), findsNothing);
+    expect(find.byType(SingleChildScrollView), findsNothing);
+    for (final texto in [
+      t.creditosHistoriaTitulo,
+      t.creditosHistoria,
+      t.creditosIA,
+      t.creditosBlog,
+      t.creditosLicencias,
+    ]) {
+      expect(find.text(texto), findsOneWidget, reason: texto);
+      final box = tester.getRect(find.text(texto));
+      expect(
+        tester.view.physicalSize / tester.view.devicePixelRatio,
+        isA<Size>().having((s) => s.height >= box.bottom, 'entra', isTrue),
+        reason: texto,
+      );
     }
-    await tester.scrollUntilVisible(find.text(t.creditosLicencias), 100);
-    expect(find.text(t.creditosBlog), findsOneWidget);
+    // Las tipografías ya no están en los créditos (siguen en las licencias).
+    expect(find.textContaining('Nunito'), findsNothing);
 
     await tester.tap(find.text(t.creditosBlogBoton));
     expect(opened, [Uri.parse(t.creditosBlog)]);

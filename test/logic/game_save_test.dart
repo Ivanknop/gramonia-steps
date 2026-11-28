@@ -73,7 +73,7 @@ void main() {
       expect(engine.isFinished(game.chapter), isFalse);
       expect(game.chapter.stageIndex, greaterThan(0));
       expect(game.chapter.has('hoja_dorada'), isFalse);
-      expect(game.chapter.count('flor_lila'), 15);
+      expect(game.chapter.count('flor_lila'), 10);
     },
   );
 
@@ -399,6 +399,49 @@ void main() {
     test('la pregunta de los avisos se guarda', () {
       final game = const GameSave.initial().copyWith(notificationsAsked: true);
       expect(decode(game.encode()).notificationsAsked, isTrue);
+    });
+  });
+
+  group('1.2.1: ahora son 10 flores lilas (antes, 15)', () {
+    // Una partida guardada por la 1.2.0 (versión 7), tal cual la escribe: en
+    // la caperuza lila, con 12 flores (más de las 10 que se piden ahora).
+    const v7 =
+        '{"version":7,'
+        '"steps":{"lastReading":51200,"totalSteps":6400,"todaySteps":2100,'
+        '"todayDate":"2026-11-27","lastReadingAt":"2026-11-27T18:20:05.512"},'
+        '"chapter":{"stageIndex":1,"stepsInStage":4900,'
+        '"inventory":{"flor_amarilla":15,"flor_lila":12},'
+        '"sinceLast":{"flor_lila":50},'
+        '"found":{"flor_amarilla":15,"flor_lila":12},'
+        '"unseen":3,"entered":true},'
+        '"player":{"name":"Regi","introSeen":true,"gender":"chica"},'
+        '"wallet":{"coins":731,"dailyBonusDate":"2026-11-27",'
+        '"welcomeBonusPaid":true,"notices":[]},'
+        '"notificationsAsked":true}';
+
+    test('se abre igual: pasos, etapa, flores, monedas y nombre', () {
+      final game = decode(v7);
+      expect(game.steps.totalSteps, 6400);
+      expect(game.chapter.stageIndex, 1);
+      expect(game.chapter.stepsInStage, 4900);
+      expect(game.chapter.count('flor_lila'), 12);
+      expect(game.chapter.found['flor_lila'], 12);
+      expect(game.wallet.coins, 731);
+      expect(game.playerName, 'Regi');
+      // Se guarda en la misma versión: no hace falta migrar.
+      expect(decode(game.encode()), game);
+    });
+
+    test('con el próximo paso se completa la etapa; las flores quedan', () {
+      final game = decode(v7);
+      final r = engine.advance(game.chapter, 1, Random(1));
+      expect(
+        r.events.whereType<StageCompleted>().single.stage.id,
+        'casa_abuelita',
+      );
+      expect(engine.currentStage(r.progress)!.id, 'nido_rocanron');
+      expect(r.progress.count('flor_lila'), 12);
+      expect(r.progress.found['flor_lila'], 12);
     });
   });
 }

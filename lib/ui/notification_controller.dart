@@ -47,16 +47,26 @@ class NotificationController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Interruptor de "Mis pasos". Al activar se pide el permiso; si se niega,
-  /// queda apagado y devuelve false.
+  /// Interruptor de "Mis pasos". Al activar se pide el permiso; si se niega
+  /// (o el celular da un error), queda apagado y devuelve false. Nunca
+  /// tira el error: quien espera la respuesta tiene que poder seguir.
   Future<bool> setEnabled(bool enabled) async {
-    if (enabled && !await notifier.requestPermission()) return false;
+    if (enabled && !await _askPermission()) return false;
     if (_disposed) return false;
     _enabled = enabled;
     notifyListeners();
     await prefs.saveEnabled(enabled);
     if (!enabled) await _reset();
     return true;
+  }
+
+  Future<bool> _askPermission() async {
+    try {
+      return await notifier.requestPermission();
+    } catch (error) {
+      debugPrint('[avisos] no se pudo pedir el permiso: $error');
+      return false;
+    }
   }
 
   /// La app pasa a segundo plano (o se apaga la pantalla).
@@ -73,7 +83,13 @@ class NotificationController extends ChangeNotifier {
     _timer = null;
     final had = !_summary.isEmpty;
     _summary.clear();
-    if (had && _enabled) await notifier.cancel();
+    if (had && _enabled) {
+      try {
+        await notifier.cancel();
+      } catch (error) {
+        debugPrint('[avisos] no se pudo sacar la notificación: $error');
+      }
+    }
   }
 
   void _onEvents(List<ChapterEvent> events) {
@@ -86,7 +102,9 @@ class NotificationController extends ChangeNotifier {
   void _post() {
     _timer = null;
     if (!_enabled || _foreground || _summary.isEmpty) return;
-    notifier.show(_summary.build());
+    notifier.show(_summary.build()).catchError((Object error) {
+      debugPrint('[avisos] no se pudo mostrar la notificación: $error');
+    });
   }
 
   @override

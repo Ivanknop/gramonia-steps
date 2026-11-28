@@ -246,7 +246,7 @@ void main() {
     final use = chapter1.usesOf('semilla_agua').single as TradedIn;
     expect(use.exchange.outputs, ['semilla_fuego']);
     final flor = chapter1.usesOf('flor_lila').single as NeededFor;
-    expect(flor.count, 15);
+    expect(flor.count, 10);
     expect(flor.stage.id, 'casa_abuelita');
     // Las ofrendas salen al azar o por canje: se consiguen en la etapa 6.
     expect(chapter1.stageWhereFound('escama'), 5);

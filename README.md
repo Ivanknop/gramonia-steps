@@ -13,9 +13,9 @@ Requiere Android 8 o superior y un celular con sensor de pasos.
 1. Desde el celular, entrá a [la última versión](https://github.com/Ivanknop/gramonia-steps/releases/latest) y descargá el archivo `.apk`.
 2. Abrí el archivo descargado. Si el celular avisa que es un archivo de origen desconocido, tocá **Configuración** y activá **Permitir de esta fuente** para el navegador o el gestor de archivos.
 3. Tocá **Instalar**. Si aparece Google Play Protect, elegí **Instalar de todas formas**.
-4. Abrí *Gramonia* (así aparece debajo del ícono) y aceptá el permiso de **Actividad física**. Sin ese permiso no se cuentan los pasos.
+4. Abrí *Gramonia Steps* (así aparece debajo del ícono) y aceptá el permiso de **Actividad física**. Sin ese permiso no se cuentan los pasos.
 
-Para que cuente bien los pasos, en algunos celulares (Xiaomi, Samsung) conviene sacar la app del ahorro de batería: Ajustes → Apps → Gramonia → Batería → Sin restricciones.
+Para que cuente bien los pasos, en algunos celulares (Xiaomi, Samsung) conviene sacar la app del ahorro de batería: Ajustes → Apps → Gramonia Steps → Batería → Sin restricciones.
 
 **Para actualizar**, descargá el APK nuevo e instalalo encima. La partida se conserva.
 

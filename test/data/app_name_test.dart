@@ -8,8 +8,8 @@ void main() {
     final manifest = File('android/app/src/main/AndroidManifest.xml')
         .readAsStringSync();
     final gradle = File('android/app/build.gradle.kts').readAsStringSync();
-    // El manifest toma el nombre de build.gradle.kts: "Gramonia" en release
-    // y "Gramonia DEV" en debug.
+    // El manifest toma el nombre de build.gradle.kts: "Gramonia Steps" en release
+    // y "Gramonia Steps DEV" en debug.
     expect(manifest, contains(r'android:label="${appLabel}"'));
     expect(
       gradle,

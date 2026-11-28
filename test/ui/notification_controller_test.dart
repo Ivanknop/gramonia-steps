@@ -76,6 +76,21 @@ void main() {
     expect(prefs.enabled, isFalse);
   });
 
+  test(
+    'si el celular da un error al pedir el permiso, quedan apagadas',
+    () async {
+      await make(enabled: false);
+      notifier.fail = true;
+      expect(await n.setEnabled(true), isFalse);
+      expect(n.enabled, isFalse);
+      expect(prefs.enabled, isFalse);
+      // Se puede volver a probar.
+      notifier.fail = false;
+      expect(await n.setEnabled(true), isTrue);
+      expect(n.enabled, isTrue);
+    },
+  );
+
   test('con el juego a la vista no hay notificaciones', () {
     fakeAsync((async) {
       make();
@@ -91,22 +106,22 @@ void main() {
       make();
       async.flushMicrotasks();
       n.onPause();
-      // Diez flores, en cinco lecturas seguidas.
-      for (var i = 0; i < 5; i++) {
+      // Ocho flores, en cuatro lecturas seguidas.
+      for (var i = 0; i < 4; i++) {
         steps.addDebugSteps(100);
         async.elapse(const Duration(seconds: 1));
       }
       expect(notifier.shown, isEmpty); // Espera para juntarlas.
       async.elapse(delay);
       expect(notifier.shown.length, 1);
-      expect(notifier.shown.single.title, '¡Encontraste 10 objetos!');
+      expect(notifier.shown.single.title, '¡Encontraste 8 objetos!');
       expect(notifier.shown.single.alert, isTrue);
 
       // Más objetos: se actualiza la misma, en silencio.
-      steps.addDebugSteps(100);
+      steps.addDebugSteps(50);
       async.elapse(delay);
       expect(notifier.shown.length, 2);
-      expect(notifier.shown.last.lines, ['Flor lila ×12']);
+      expect(notifier.shown.last.lines, ['Flor lila ×9']);
       expect(notifier.shown.last.alert, isFalse);
     });
   });
@@ -116,7 +131,7 @@ void main() {
       make();
       async.flushMicrotasks();
       n.onPause();
-      steps.addDebugSteps(750); // 15 flores: termina la etapa.
+      steps.addDebugSteps(500); // 10 flores: termina la etapa.
       async.elapse(delay);
       expect(notifier.shown.last.title, startsWith('¡Etapa completada'));
       expect(notifier.shown.last.alert, isTrue);

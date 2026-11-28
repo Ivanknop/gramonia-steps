@@ -286,7 +286,7 @@ void main() {
     testWidgets('el Lobo saluda y vende lo que falta de la etapa', (
       tester,
     ) async {
-      saveAt('casa_abuelita', 700, {'flor_lila': 12});
+      saveAt('casa_abuelita', 700, {'flor_lila': 7});
       final c = await showShop(tester);
       expect(
         find.text('Pasen. Soy el Lobo. Guardo cosas para quien camina.'),
@@ -299,7 +299,7 @@ void main() {
       await tester.tap(find.text('300'));
       await tester.pumpAndSettle();
       expect(c.coins, 400);
-      expect(c.game.chapter.count('flor_lila'), 13);
+      expect(c.game.chapter.count('flor_lila'), 8);
       expect(find.text('Buena elección: una flor lila.'), findsOneWidget);
       expect(find.text(Strings.shopMissing(2)), findsOneWidget);
     });
@@ -343,7 +343,7 @@ void main() {
     testWidgets('si la compra completa la etapa, se festeja al volver', (
       tester,
     ) async {
-      saveAt('casa_abuelita', 300, {'flor_lila': 14});
+      saveAt('casa_abuelita', 300, {'flor_lila': 9});
       final c = await showHome(tester, daily: CoinRange.none);
       await tester.tap(find.byType(CoinChip));
       await tester.pumpAndSettle();

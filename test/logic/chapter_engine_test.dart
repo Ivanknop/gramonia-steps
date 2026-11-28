@@ -438,4 +438,55 @@ void main() {
       );
     });
   });
+
+  group('la cruz del mapa (por dónde va Sofía)', () {
+    const real = ChapterEngine(chapter1);
+    ChapterProgress at(String stageId, int steps) => ChapterProgress(
+      stageIndex: chapter1.stages.indexWhere((s) => s.id == stageId),
+      stepsInStage: steps,
+      inventory: const {},
+      sinceLast: const {},
+    );
+    MapPoint point(String stageId) =>
+        chapter1.stages.firstWhere((s) => s.id == stageId).mapPoint!;
+
+    test('todas las etapas tienen su lugar en el mapa', () {
+      for (final stage in chapter1.stages) {
+        final p = stage.mapPoint;
+        expect(p, isNotNull, reason: stage.id);
+        expect(p!.x, inInclusiveRange(0, 1), reason: stage.id);
+        expect(p.y, inInclusiveRange(0, 1), reason: stage.id);
+      }
+    });
+
+    test('al empezar el tramo, en el lugar de la etapa anterior', () {
+      expect(real.mapPosition(at('nido_rocanron', 0)), point('casa_abuelita'));
+    });
+
+    test('a mitad del tramo, a mitad de camino', () {
+      final from = point('laberinto_hormigas'), to = point('puerto');
+      final half = real.mapPosition(at('puerto', 5000))!; // Tramo de 10.000.
+      expect(half.x, closeTo((from.x + to.x) / 2, 1e-9));
+      expect(half.y, closeTo((from.y + to.y) / 2, 1e-9));
+    });
+
+    test('al llegar y durante la etapa, en el lugar', () {
+      expect(real.mapPosition(at('puerto', 10000)), point('puerto'));
+      expect(real.mapPosition(at('puerto', 12345)), point('puerto'));
+      expect(
+        real.mapPosition(at('jardin_abuelita', 300)),
+        point('jardin_abuelita'),
+      );
+    });
+
+    test('después del final, en el último lugar', () {
+      final done = ChapterProgress(
+        stageIndex: chapter1.stages.length,
+        stepsInStage: 0,
+        inventory: const {},
+        sinceLast: const {},
+      );
+      expect(real.mapPosition(done), point('barco'));
+    });
+  });
 }
