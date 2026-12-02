@@ -66,9 +66,9 @@ const shopBulkCount = 10;
 // queda para siempre. Los id se guardan en el celular. Precios
 // provisorios: ver la simulación en docs/diseno.md.
 
-const capePrice = 500;
-const songPrice = 600;
-const lookPrice = 1000;
+const capePrice = 1500;
+const songPrice = 1500;
+const lookPrice = 3000;
 
 /// Dibujos de Sofía con caperuza: tienen una versión por color,
 /// `<id>_<sufijo>.webp`, que arma tool/caperuzas.py (misma lista, SOFIA).

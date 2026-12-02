@@ -251,7 +251,7 @@ Todo lo conseguido en el capítulo, con la cantidad total (aunque se haya canjea
 
 Lo estético **no ayuda a avanzar**: solo cambia cómo se ve o se oye. Se compra una vez y queda para siempre en la partida. Se elige qué usar desde la tienda y desde "Mis pasos". Los datos están en `lib/data/juego.dart` y los textos en `textos.dart` ("TIENDA ESTÉTICA").
 
-- **Precios (provisorios):** caperuza 500, canción 600, estética 1.000.
+- **Precios:** caperuza 1.500, canción 1.500, estética 3.000 (aprobados el 2 dic 2026; antes, 500, 600 y 1.000).
 - **Colores de caperuza:** la de siempre es la lila (gratis). Hay 6 más, los del arcoíris, y cada uno aparece en la tienda al llegar a la isla de su color en el capítulo 2:
   - roja: al terminar "Hacia la Isla Roja";
   - naranja y amarilla: al llegar a las Islas Naranja y Amarilla;
@@ -264,7 +264,7 @@ Lo estético **no ayuda a avanzar**: solo cambia cómo se ve o se oye. Se compra
 - **Estéticas:** cambian el color base de la app y suman un adorno encima. "Clásica" es la de siempre y es gratis; Navidad (rojo, con nieve que cae) y Halloween (naranja, con murciélagos) están siempre a la venta. Hay una sola activa a la vez.
 - **Quien atiende** comenta cada compra estética con una línea propia: el Lobo ("Les queda bien. No digo más.") y el Lobo-Caballito ("Se ve desde lejos en el mar.").
 
-**Precios y simulación** (`dart run tool/simulate.dart`, 2 dic 2026). Todo lo estético cuesta 5.000 monedas (6 caperuzas a 500 y 2 estéticas a 1.000; las canciones, cuando haya, a 600 cada una). Sin usar la tienda de la etapa, en el capítulo 1 se ganan unas 10.700 monedas y en el 2 unas 15.400: alcanza para todo más de 5 veces. **Propuesta, todavía sin aplicar:** caperuza 1.500, canción 1.500 y estética 3.000 (todo, unas 15.000 monedas). Así lo estético compite con la tienda de la etapa y es una meta de verdad.
+**Precios y simulación** (`dart run tool/simulate.dart`, 2 dic 2026). Sin usar la tienda de la etapa, en el capítulo 1 se ganan unas 10.700 monedas y en el 2 unas 15.400. Con los primeros precios (caperuza 500, canción 600, estética 1.000) todo costaba 5.000 y alcanzaba para todo más de 5 veces. Con los de ahora (1.500, 1.500 y 3.000), todo cuesta 15.000 (más las canciones, cuando haya): lo estético compite con la tienda de la etapa y es una meta de verdad.
 
 ## Más adelante
 

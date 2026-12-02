@@ -57,7 +57,7 @@ void main() {
       genero: Genero.chica,
       notificationsAsked: true,
       wallet: const Wallet(
-        coins: 3000,
+        coins: 6000,
         dailyBonusDate: '2026-12-02',
         welcomeBonusPaid: true,
       ),
@@ -135,7 +135,7 @@ void main() {
   ) async {
     final c = await showShop(tester);
     await tapBuy(tester, 'estetica_navidad', lookPrice);
-    expect(c.coins, 3000 - lookPrice);
+    expect(c.coins, 6000 - lookPrice);
     expect(c.look.id, 'estetica_navidad');
     expect(storage.saved.cosmetics.owned, {'estetica_navidad'});
     expect(
@@ -173,7 +173,7 @@ void main() {
     final c = await showShop(tester);
     await tapBuy(tester, 'estetica_halloween', lookPrice);
     expect(c.coins, 200);
-    expect(find.textContaining(Strings.formatNumber(800)), findsOneWidget);
+    expect(find.textContaining(Strings.formatNumber(lookPrice - 200)), findsOneWidget);
   });
 
   testWidgets('la canción de prueba se ofrece si su archivo está', (

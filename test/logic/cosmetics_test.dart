@@ -17,7 +17,7 @@ void main() {
   );
   const withSong = CosmeticShop([...cosmeticCatalog, song], capitulos);
 
-  GameSave rich([int coins = 5000]) =>
+  GameSave rich([int coins = 9000]) =>
       const GameSave.initial('cap1').copyWith(wallet: Wallet(coins: coins));
 
   /// En el capítulo 2, en la etapa [stageId] con [steps] pasos.
@@ -81,22 +81,22 @@ void main() {
 
   test('comprar: se pagan las monedas, queda para siempre y se usa', () {
     final g = shop.buy(inCap2('mapa_arcoiris', 0), 'caperuza_roja', const {})!;
-    expect(g.wallet.coins, 5000 - capePrice);
+    expect(g.wallet.coins, 9000 - capePrice);
     expect(g.cosmetics.owned, {'caperuza_roja'});
     expect(shop.cape(g).suffix, 'roja');
     // Volver a la lila (gratis) y otra vez a la roja, sin pagar.
     final lila = shop.select(g, 'caperuza_lila')!;
     expect(shop.cape(lila).suffix, '');
     final again = shop.select(lila, 'caperuza_roja')!;
-    expect(again.wallet.coins, 5000 - capePrice);
+    expect(again.wallet.coins, 9000 - capePrice);
     expect(shop.buy(again, 'caperuza_roja', const {}), isNull);
   });
 
   test('no se puede comprar lo que no aparece ni sin monedas', () {
     expect(shop.buy(rich(), 'caperuza_roja', const {}), isNull);
     expect(shop.select(rich(), 'caperuza_roja'), isNull);
-    expect(shop.buy(rich(999), 'estetica_navidad', const {}), isNull);
-    final g = shop.buy(rich(1000), 'estetica_navidad', const {})!;
+    expect(shop.buy(rich(lookPrice - 1), 'estetica_navidad', const {}), isNull);
+    final g = shop.buy(rich(lookPrice), 'estetica_navidad', const {})!;
     expect(g.wallet.coins, 0);
     expect(shop.look(g).decoration, LookDecoration.snow);
   });
