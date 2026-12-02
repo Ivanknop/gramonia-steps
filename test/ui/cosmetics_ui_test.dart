@@ -173,7 +173,10 @@ void main() {
     final c = await showShop(tester);
     await tapBuy(tester, 'estetica_halloween', lookPrice);
     expect(c.coins, 200);
-    expect(find.textContaining(Strings.formatNumber(lookPrice - 200)), findsOneWidget);
+    expect(
+      find.textContaining(Strings.formatNumber(lookPrice - 200)),
+      findsOneWidget,
+    );
   });
 
   testWidgets('la canción de prueba se ofrece si su archivo está', (

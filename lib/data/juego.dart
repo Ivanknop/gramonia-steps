@@ -3,6 +3,7 @@
 library;
 
 import '../logic/cosmetics.dart';
+import '../logic/daily_mission.dart';
 import '../logic/music.dart';
 import '../logic/shop.dart';
 import '../logic/wallet.dart';
@@ -173,3 +174,20 @@ const looks = [
 
 /// Todo lo de la tienda estética, en el orden en que se muestra.
 const cosmeticCatalog = <Cosmetic>[...capeColors, ...shopSongs, ...looks];
+
+// ── Misión del día y racha ──────────────────────────────────────────────
+// Premios provisorios: ver la simulación en docs/diseno.md.
+
+const missionRules = MissionRules(
+  // "Caminá N pasos hoy": entre 2.000 y 4.000, de a 500.
+  minSteps: 2000,
+  maxSteps: 4000,
+  stepSize: 500,
+  // Premio: de 30 (2.000 pasos) a 60 monedas (4.000 pasos).
+  minCoins: 30,
+  maxCoins: 60,
+  // Cada 7 días seguidos (7, 14, 21…), la especial: 6.000 pasos, 200 monedas.
+  bigEvery: 7,
+  bigSteps: 6000,
+  bigCoins: 200,
+);

@@ -113,6 +113,30 @@ class _MyStepsScreenState extends State<MyStepsScreen> {
               StepBarChart(bars: bars, label: labels),
               const SizedBox(height: 24),
               Text(Strings.historySince, style: text.bodySmall),
+              if (widget.controller.missions != null) ...[
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.local_fire_department,
+                      color: Colors.deepOrange,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      Strings.streak(widget.controller.streak),
+                      key: const ValueKey('my-steps-streak'),
+                      style: text.titleMedium,
+                    ),
+                  ],
+                ),
+                if (widget.controller.mission case final m?)
+                  Text(
+                    m.done
+                        ? Strings.missionDone(m.coins)
+                        : Strings.missionGoal(m.steps),
+                    style: text.bodyMedium,
+                  ),
+              ],
               _ForSofiaChoices(controller: widget.controller),
               if (widget.music case final music?) ...[
                 const Divider(height: 32),

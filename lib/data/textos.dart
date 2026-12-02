@@ -145,6 +145,26 @@ abstract final class Strings {
       '¡Gracias por jugar desde el principio! Recibiste ${coins(n)} para '
       'la Tienda del Lobo';
   static const coinNoticeButton = '¡Genial!';
+
+  // Misión del día y racha (REVISAR CON REGI, 1.3.0).
+  static const missionTitle = 'Misión del día';
+  static const bigMissionTitle = '¡Misión especial de la racha!';
+  static String missionGoal(int steps) =>
+      'Caminá ${formatNumber(steps)} pasos hoy';
+  static String missionProgress(int have, int need) =>
+      '${formatNumber(have > need ? need : have)} de ${formatNumber(need)} pasos';
+  static String missionPrize(int n) => 'Premio: ${coins(n)}';
+  static String missionDone(int n) => '¡Cumplida! Ganaste ${coins(n)}.';
+  static String streak(int days) =>
+      days == 1 ? 'Racha: 1 día' : 'Racha: $days días';
+  static String streakToBig(int days) => days == 1
+      ? 'Mañana toca la misión especial.'
+      : 'Faltan $days días para la misión especial.';
+  static String missionReward(int n) =>
+      '¡Misión del día cumplida! Ganaste ${coins(n)}.';
+  static String bigMissionReward(int n) =>
+      '¡Una semana entera de misiones! ¡Misión especial cumplida: ${coins(n)}!';
+  static const missionNotification = '¡Misión del día cumplida!';
   static const coinsHowTo =
       'Las monedas aparecen caminando, cuando no sale ningún objeto.';
 

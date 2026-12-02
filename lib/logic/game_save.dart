@@ -5,6 +5,7 @@ import 'campaign.dart';
 import 'chapter_engine.dart';
 import 'chapter_progress.dart';
 import 'cosmetics.dart';
+import 'daily_mission.dart';
 import 'step_state.dart';
 import 'story.dart';
 import 'wallet.dart';
@@ -23,6 +24,7 @@ class GameSave {
     this.genero,
     this.notificationsAsked = false,
     this.cosmetics = CosmeticState.initial,
+    this.mission = MissionState.initial,
   });
 
   /// Partida nueva, en el capítulo [chapterId] (el primero).
@@ -35,7 +37,8 @@ class GameSave {
       wallet = Wallet.initial,
       genero = null,
       notificationsAsked = false,
-      cosmetics = CosmeticState.initial;
+      cosmetics = CosmeticState.initial,
+      mission = MissionState.initial;
 
   /// Versión del formato guardado (no es la de la app). Qué cambió en cada
   /// una: docs/codigo.md.
@@ -94,6 +97,7 @@ class GameSave {
     genero: genero,
     notificationsAsked: notificationsAsked,
     cosmetics: cosmetics,
+    mission: mission,
   );
 
   /// Monedas y bonos cobrados.
@@ -109,6 +113,9 @@ class GameSave {
   /// Tienda estética: lo comprado y lo que se usa.
   final CosmeticState cosmetics;
 
+  /// Misión del día y racha.
+  final MissionState mission;
+
   /// [chapter] es el progreso del capítulo actual. Con [introSeen] en
   /// verdadero, la introducción del capítulo actual queda vista.
   GameSave copyWith({
@@ -120,6 +127,7 @@ class GameSave {
     Genero? genero,
     bool? notificationsAsked,
     CosmeticState? cosmetics,
+    MissionState? mission,
   }) => GameSave(
     steps: steps ?? this.steps,
     chapterId: chapterId,
@@ -135,6 +143,7 @@ class GameSave {
     genero: genero ?? this.genero,
     notificationsAsked: notificationsAsked ?? this.notificationsAsked,
     cosmetics: cosmetics ?? this.cosmetics,
+    mission: mission ?? this.mission,
   );
 
   String encode() => jsonEncode({
@@ -153,6 +162,7 @@ class GameSave {
     },
     'wallet': wallet.toJson(),
     'cosmetics': cosmetics.toJson(),
+    'mission': mission.toJson(),
   });
 
   /// Lee la partida: [source] (actual o versión 2) y [legacySource] (versión
@@ -177,6 +187,7 @@ class GameSave {
     var notificationsAsked = false;
     Wallet? wallet;
     CosmeticState? cosmetics;
+    MissionState? mission;
     // Hay una partida de una versión anterior (y no es una instalación nueva).
     var isOld = legacySource != null && legacySource.isNotEmpty;
 
@@ -213,6 +224,8 @@ class GameSave {
       cosmetics = _tryParse(
         () => CosmeticState.fromJson(_map(json['cosmetics'])),
       );
+      // También opcional: las de antes de las misiones arrancan sin racha.
+      mission = _tryParse(() => MissionState.fromJson(_map(json['mission'])));
       if (json['version'] == version) {
         // Versión 8: un progreso por capítulo.
         final saved = _tryParse(() => _map(json['chapters'])) ?? const {};
@@ -283,6 +296,7 @@ class GameSave {
         genero: genero,
         notificationsAsked: notificationsAsked,
         cosmetics: cosmetics ?? CosmeticState.initial,
+        mission: mission ?? MissionState.initial,
       ),
     );
   }
@@ -309,7 +323,8 @@ class GameSave {
       other.wallet == wallet &&
       other.genero == genero &&
       other.notificationsAsked == notificationsAsked &&
-      other.cosmetics == cosmetics;
+      other.cosmetics == cosmetics &&
+      other.mission == mission;
 
   @override
   int get hashCode => Object.hash(
@@ -323,13 +338,14 @@ class GameSave {
     genero,
     notificationsAsked,
     cosmetics,
+    mission,
   );
 
   @override
   String toString() =>
       'GameSave($steps, $chapterId: $chapter, otros: $otherChapters, '
       'player: $playerName, intros: $introsSeen, '
-      '$wallet, $genero, avisos: $notificationsAsked, $cosmetics)';
+      '$wallet, $genero, avisos: $notificationsAsked, $cosmetics, $mission)';
 }
 
 bool _sameChapters(

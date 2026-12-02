@@ -1,0 +1,209 @@
+import 'package:fake_async/fake_async.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' hide StepState;
+import 'package:rpg/data/juego.dart';
+import 'package:rpg/data/textos.dart';
+import 'package:rpg/logic/daily_mission.dart';
+import 'package:rpg/logic/step_state.dart';
+import 'package:rpg/logic/wallet.dart';
+import 'package:rpg/ui/coins.dart';
+import 'package:rpg/ui/home_screen.dart';
+import 'package:rpg/ui/my_steps_screen.dart';
+import 'package:rpg/ui/notification_controller.dart';
+import 'package:rpg/ui/step_controller.dart';
+
+import '../fakes/fake_random.dart';
+import '../fakes/fakes.dart';
+
+void main() {
+  late FakeStorage storage;
+  late FakeClock clock;
+  const engine = MissionEngine(missionRules);
+
+  /// Hoy, con [today] pasos ya caminados (antes de abrir la app).
+  void walked(int today, {String date = '2026-12-02'}) {
+    storage = FakeStorage(
+      StepState(
+        lastReading: 1000,
+        totalSteps: 20000 + today,
+        todaySteps: today,
+        todayDate: date,
+      ),
+    );
+    storage.saved = storage.saved.copyWith(
+      playerName: 'Regi',
+      introSeen: true,
+      notificationsAsked: true,
+      wallet: const Wallet(coins: 100, dailyBonusDate: '2026-12-02'),
+    );
+    clock = FakeClock(DateTime(2026, 12, 2, 18));
+  }
+
+  StepController make() => StepController(
+    sensor: FakeSensor(),
+    storage: storage,
+    clock: clock,
+    random: FixedRandom(1),
+    saveDelay: Duration.zero,
+    dailyBonus: CoinRange.none,
+  );
+
+  final todayMission = engine
+      .refresh(MissionState.initial, '2026-12-02')
+      .today!;
+
+  test('al abrir, la misión del día; los pasos de antes cuentan', () async {
+    walked(todayMission.steps);
+    final c = make();
+    await c.start();
+    addTearDown(c.dispose);
+    expect(c.mission!.done, isTrue);
+    expect(c.streak, 1);
+    expect(c.coins, 100 + todayMission.coins);
+    expect(c.coinNotices.single.kind, CoinNoticeKind.mission);
+    expect(storage.saved.mission.today!.done, isTrue);
+  });
+
+  test('si faltan pasos, se cumple al caminarlos y se cobra una vez', () async {
+    walked(0);
+    final c = make();
+    await c.start();
+    addTearDown(c.dispose);
+    expect(c.mission!.done, isFalse);
+    expect(c.mission, todayMission);
+    await c.addDebugSteps(todayMission.steps - 1);
+    expect(c.mission!.done, isFalse);
+    await c.addDebugSteps(1);
+    expect(c.mission!.done, isTrue);
+    await c.addDebugSteps(1000);
+    // Un solo premio (las otras monedas son de las tiradas del capítulo).
+    expect(
+      c.coinNotices.where((n) => n.kind == CoinNoticeKind.mission),
+      hasLength(1),
+    );
+  });
+
+  test('al día siguiente, otra misión; con la de ayer cumplida, sigue la '
+      'racha', () async {
+    walked(todayMission.steps);
+    final c = make();
+    await c.start();
+    addTearDown(c.dispose);
+    clock.time = DateTime(2026, 12, 3, 9);
+    c.refreshDay();
+    expect(c.mission!.date, '2026-12-03');
+    expect(c.mission!.done, isFalse);
+    expect(c.streak, 1);
+    // El 3 no se cumple; el 4, la racha vuelve a 0.
+    clock.time = DateTime(2026, 12, 4, 9);
+    c.refreshDay();
+    expect(c.streak, 0);
+  });
+
+  test('la séptima seguida: 6.000 pasos, 200 monedas y su festejo', () async {
+    walked(6000);
+    storage.saved = storage.saved.copyWith(
+      mission: const MissionState(
+        today: DailyMission(
+          date: '2026-12-01',
+          steps: 3000,
+          coins: 45,
+          done: true,
+        ),
+        streak: 6,
+      ),
+    );
+    final c = make();
+    await c.start();
+    addTearDown(c.dispose);
+    expect(c.mission!.big, isTrue);
+    expect(c.mission!.steps, 6000);
+    expect(c.streak, 7);
+    expect(c.coins, 100 + 200);
+    expect(c.coinNotices.single.kind, CoinNoticeKind.bigMission);
+  });
+
+  testWidgets('la tarjeta de la misión y el aviso del premio', (tester) async {
+    walked(0);
+    final c = make();
+    await c.start();
+    addTearDown(c.dispose);
+    await tester.pumpWidget(
+      MaterialApp(home: HomeScreen(controller: c, showDebug: true)),
+    );
+    await tester.pump();
+    expect(find.byKey(const ValueKey('mission-card')), findsOneWidget);
+    expect(find.text(Strings.missionGoal(todayMission.steps)), findsOneWidget);
+    expect(find.text(Strings.streak(0)), findsOneWidget);
+    await c.addDebugSteps(todayMission.steps);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(CoinNoticeOverlay), findsOneWidget);
+    expect(
+      find.text(Strings.missionReward(todayMission.coins)),
+      findsOneWidget,
+    );
+    expect(find.text(Strings.missionDone(todayMission.coins)), findsOneWidget);
+    expect(find.text(Strings.streak(1)), findsOneWidget);
+  });
+
+  testWidgets('el festejo de la misión especial', (tester) async {
+    walked(0);
+    final c = make();
+    await c.start();
+    addTearDown(c.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: CoinNoticeOverlay(
+            chapter: c.engine.chapter,
+            notice: const CoinNotice(CoinNoticeKind.bigMission, 200),
+            onDone: () {},
+          ),
+        ),
+      ),
+    );
+    expect(find.byKey(const ValueKey('big-mission')), findsOneWidget);
+    expect(find.text(Strings.bigMissionReward(200)), findsOneWidget);
+    await tester.pump(const Duration(seconds: 7));
+  });
+
+  testWidgets('en "Mis pasos": la racha', (tester) async {
+    walked(todayMission.steps);
+    final c = make();
+    await c.start();
+    addTearDown(c.dispose);
+    await tester.pumpWidget(MaterialApp(home: MyStepsScreen(controller: c)));
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('my-steps-streak')),
+      200,
+    );
+    expect(find.text(Strings.streak(1)), findsOneWidget);
+  });
+
+  test('en segundo plano, la notificación avisa la misión cumplida', () {
+    fakeAsync((async) {
+      walked(0);
+      final c = make();
+      c.start();
+      async.flushMicrotasks();
+      final notifier = FakeNotifier();
+      final n = NotificationController(
+        notifier: notifier,
+        prefs: FakeNotificationPrefs()..enabled = true,
+        steps: c,
+        delay: const Duration(seconds: 15),
+      );
+      n.start();
+      async.flushMicrotasks();
+      n.onPause();
+      c.addDebugSteps(todayMission.steps);
+      async.elapse(const Duration(seconds: 20));
+      expect(notifier.shown, isNotEmpty);
+      expect(notifier.shown.last.lines, contains(Strings.missionNotification));
+      expect(notifier.shown.last.alert, isTrue);
+      n.dispose();
+      c.dispose();
+    });
+  });
+}

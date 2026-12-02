@@ -46,6 +46,7 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 - Ninguna actualización puede perder pasos, objetos, etapas, monedas ni historial. Si cambia lo que se guarda, subir `GameSave.version`, convertir la partida vieja en `GameSave.decode` y sumar un test que cargue una partida real de la versión anterior.
 - Monedas (1.2.0): una sola moneda, la de la billetera. Se ganan al fallar una tirada al azar, con el bono del día y con el bono de bienvenida para partidas de antes. Se gastan en la Tienda del Lobo, que vende lo que falta de la etapa actual, y en el botón "Comprar bien" del barco. No hay "monedas de oro". Los números y precios están en `lib/data/juego.dart` (el precio de los bienes, en `chapter1.dart`); la simulación calcula cuánto se ahorra quien compra todo.
 - Tienda estética (1.3.0): pestaña "Para Sofía" con colores de caperuza (aparecen al llegar a cada Isla Arcoíris), canciones y estéticas. No ayuda a avanzar. Datos en `juego.dart`.
+- Misión del día (1.3.0): "Caminá N pasos hoy" (2.000 a 4.000), con racha; cada 7 días seguidos, una de 6.000. Cifras en `juego.dart` (`missionRules`). Con la tienda, quien compra todo no debería ahorrar más del 25% (simulación con `--misiones`).
 - Mejoras de la tienda que ayuden a avanzar y experiencia quedan para más adelante.
 
 ## Plan de desarrollo
@@ -61,7 +62,7 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 
 - Conectar el celular por WiFi (depuración inalámbrica): `adb pair IP:PUERTO` y después `adb connect IP:PUERTO`; verificar con `adb devices`.
 - Correr en el celular: `flutter run`
-- Simular el balance de un capítulo (1.000 partidas): `dart run tool/simulate.dart [cap1|cap2]` (sin capítulo, el 1)
+- Simular el balance de un capítulo (1.000 partidas): `dart run tool/simulate.dart [cap1|cap2] [--misiones]` (sin capítulo, el 1; con `--misiones`, 8.000 pasos por día y todas las misiones cumplidas)
 - Convertir dibujos de `arte/` a WebP: `python3 tool/convert_art.py` (el nombre del archivo es el `id`). Los GIF de `arte/personajes/` pasan a WebP animado; los de `arte/lugares/<id de etapa>.gif`, a pantallas de llegada. Se puede pasar solo algunos `id` para no convertir todo (los animados tardan).
 - Si un dibujo trae el fondo de cuadritos pintado (falsa transparencia): `python3 -I canon/tool/clean_checker.py entrada.jpeg arte/objetos/<id>.png` (la herramienta es del canon) y después `convert_art.py`. Revisarlo a ojo.
 - Dibujos de Sofía con cada color de caperuza (tienda "Para Sofía"): `python3 tool/caperuzas.py` (después de cambiar un dibujo de Sofía en `arte/personajes/`; se puede pasar solo algunos `id`).

@@ -8,6 +8,7 @@ import '../data/juego.dart';
 import '../logic/chapter.dart';
 import '../logic/chapter_engine.dart';
 import '../logic/chapter_progress.dart';
+import '../logic/daily_mission.dart';
 import '../logic/wallet.dart';
 import '../data/textos.dart';
 import 'arrival.dart';
@@ -293,6 +294,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       _StepsHeader(controller: controller),
                       _StatusNotice(controller: controller),
+                      if (controller.mission case final mission?) ...[
+                        const SizedBox(height: 12),
+                        MissionCard(
+                          mission: mission,
+                          todaySteps: controller.state.todaySteps,
+                          streak: controller.streak,
+                          bigEvery: missionRules.bigEvery,
+                        ),
+                      ],
                       const SizedBox(height: 12),
                       if (stage == null)
                         _ChapterDoneCard(
@@ -532,6 +542,84 @@ class _StepsHeader extends StatelessWidget {
           ),
           Text(Strings.total(state.totalSteps), style: text.bodyLarge),
         ],
+      ),
+    );
+  }
+}
+
+/// La misión del día: cuántos pasos, el avance, el premio y la racha.
+class MissionCard extends StatelessWidget {
+  const MissionCard({
+    super.key,
+    required this.mission,
+    required this.todaySteps,
+    required this.streak,
+    required this.bigEvery,
+  });
+
+  final DailyMission mission;
+  final int todaySteps;
+  final int streak;
+  final int bigEvery;
+
+  /// Días que faltan para la próxima misión especial (contando desde hoy).
+  int get _daysToBig {
+    final today = mission.done ? streak : streak + 1;
+    return (today ~/ bigEvery + 1) * bigEvery - today;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final colors = Theme.of(context).colorScheme;
+    return Panel(
+      key: const ValueKey('mission-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  mission.big ? Icons.celebration : Icons.flag,
+                  color: colors.tertiary,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    mission.big
+                        ? Strings.bigMissionTitle
+                        : Strings.missionTitle,
+                    style: text.titleMedium,
+                  ),
+                ),
+                const Icon(
+                  Icons.local_fire_department,
+                  color: Colors.deepOrange,
+                ),
+                Text(Strings.streak(streak), style: text.labelLarge),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(Strings.missionGoal(mission.steps), style: text.bodyLarge),
+            const SizedBox(height: 8),
+            LinearProgressIndicator(
+              value: (todaySteps / mission.steps).clamp(0, 1).toDouble(),
+              minHeight: 10,
+              borderRadius: BorderRadius.circular(5),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              mission.done
+                  ? Strings.missionDone(mission.coins)
+                  : '${Strings.missionProgress(todaySteps, mission.steps)} · '
+                        '${Strings.missionPrize(mission.coins)}',
+            ),
+            if (!mission.big)
+              Text(Strings.streakToBig(_daysToBig), style: text.bodySmall),
+          ],
+        ),
       ),
     );
   }

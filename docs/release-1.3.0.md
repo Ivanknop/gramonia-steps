@@ -1,0 +1,39 @@
+# Caminando por Gramonia 1.3.0
+
+## Novedades
+
+### ⛵ Capítulo 2: Hacia la Isla Negra
+- Cuando el barco zarpa del Muelle, empieza el capítulo 2. Sofía y vos navegan rumbo a la Isla Negra, pasando por las **Islas Arcoíris**.
+- **En el mar, tus pasos empujan el barco:** cada paso que das, avanzamos un poquito.
+- Seis etapas nuevas. Hay que alimentar a un delfín, ganarse la confianza de los Cape-Lobos, ayudar a los enanos naranjas y a los esqueletos amarillos, escaparse de los duendecillos bailarines, calmar a las sirenahadas… y aguantar la tormenta de Mututu.
+- En el camino hay una parada en la **Isla Verde**. No hace falta hacer nada: los pasos siguen contando.
+- La tienda en el mar la atiende el **Lobo-Caballito de Mar**. Vende lo que falta para cada etapa.
+- El capítulo dura unas 3 semanas, como el primero.
+
+### 🎨 Tienda "Para Sofía"
+- La tienda ahora tiene dos pestañas: **"Para la etapa"** (como siempre) y **"Para Sofía"**.
+- **Caperuzas de colores:** roja, naranja, amarilla, verde, celeste y azul. Cada color aparece cuando llegás a la isla de ese color. Sofía la usa en todos lados.
+- **Estéticas:** Navidad (con nieve) y Halloween (con murciélagos). Cambian los colores del juego.
+- Lo de "Para Sofía" no ayuda a avanzar: es solo para que se vea lindo. Se compra una vez y queda para siempre. Lo elegís en la tienda o en **Mis pasos**.
+
+### 🔥 Misión del día y racha
+- Cada día hay una misión: **"Caminá N pasos hoy"** (entre 2.000 y 4.000). Si la cumplís, ganás monedas.
+- Cuentan todos los pasos del día, aunque no hayas abierto el juego.
+- Cada día seguido con la misión cumplida suma a tu **racha**. Si un día no la cumplís, la racha vuelve a cero.
+- **Cada 7 días seguidos**, una misión especial de 6.000 pasos, con un premio grande y festejo.
+- Si tenés los avisos activados, el celular te avisa cuando la cumplís.
+
+### ✨ Otras mejoras
+- La bolsa muestra el capítulo en el que estás. Con un botón, podés mirar lo que juntaste en el capítulo 1.
+- Cuando completás una etapa, la siguiente empieza de cero. Los pasos que sobran no se pierden: siguen en tu total y en Mis pasos.
+
+## Si ya venías jugando (1.2.x)
+- **Instalá encima:** se conservan tus pasos, tu etapa, tu bolsa, tus monedas y tu historial.
+- Si ya habías zarpado, al abrir vas a ver el comienzo del capítulo 2. Los pasos que caminaste después de zarpar siguen en tu total, pero el capítulo 2 empieza de cero.
+
+## Para que cuente bien los pasos
+En algunos celulares (Xiaomi, Samsung) conviene sacar el juego del ahorro de batería: Ajustes → Apps → Gramonia → Batería → Sin restricciones. Así los pasos y los avisos llegan aunque no tengas el juego abierto.
+
+## Qué archivo bajar
+- **gramonia-1.3.0.apk:** para casi todos los celulares de los últimos años (64 bits).
+- Si no se instala, probá con **gramonia-1.3.0-32bits.apk** (celulares más viejos).

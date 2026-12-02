@@ -25,7 +25,9 @@ class WelcomeBonus {
   int amountFor(int totalSteps) => max(0, totalSteps) ~/ everySteps * coins;
 }
 
-enum CoinNoticeKind { daily, welcome }
+/// De dónde vienen las monedas del aviso: bono del día, de bienvenida,
+/// misión del día o la misión especial (cada 7 días seguidos).
+enum CoinNoticeKind { daily, welcome, mission, bigMission }
 
 /// Aviso de monedas recibidas que todavía no se mostró. Se guarda en la
 /// partida: si la app se cierra antes de verlo, aparece al volver.
@@ -127,6 +129,14 @@ class Wallet {
       ],
     );
   }
+
+  /// Premio con su aviso (por ejemplo, la misión del día).
+  Wallet reward(CoinNoticeKind kind, int amount) => amount <= 0
+      ? this
+      : _copy(
+          coins: coins + amount,
+          notices: [...notices, CoinNotice(kind, amount)],
+        );
 
   /// Ya se mostró el aviso.
   Wallet dismiss(CoinNotice notice) {

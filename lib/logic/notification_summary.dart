@@ -70,6 +70,15 @@ class NotificationSummary {
     }
   }
 
+  /// Se cumplió la misión del día: un renglón, y suena.
+  void addMission() {
+    _missionDone = true;
+    _stageSincePost = true;
+    _milestones.add(Strings.missionNotification);
+  }
+
+  var _missionDone = false;
+
   void _count(ItemType item) {
     final (_, n) = _items[item.id] ?? (item, 0);
     _items[item.id] = (item, n + 1);
@@ -86,6 +95,7 @@ class NotificationSummary {
       (final String done, _, _) => done,
       (_, 1, final stage?) => Strings.notificationStageDone(stage.name),
       (_, > 1, _) => Strings.notificationStages(_stages),
+      _ when _missionDone && _items.isEmpty => Strings.missionNotification,
       _ when _items.length == 1 && count == 1 => Strings.found(
         _items.values.single.$1.foundName,
       ),
@@ -110,6 +120,7 @@ class NotificationSummary {
     _stages = 0;
     _lastStage = null;
     _finished = null;
+    _missionDone = false;
     _posted = false;
     _stageSincePost = false;
   }

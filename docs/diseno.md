@@ -73,6 +73,10 @@ Cambios del 2 dic 2026 (versión 1.3.0, tanda C: tienda estética):
 - Colores de caperuza, canciones y estéticas (Navidad y Halloween). Se compran una vez, quedan para siempre y se eligen en la tienda y en "Mis pasos".
 - La partida sigue en la versión 8 (todavía no salió): suma `cosmetics`, que es opcional. Sin ese campo, se arranca con lo de siempre.
 
+Cambios del 2 dic 2026 (versión 1.3.0, tanda D: misión diaria y racha):
+- **Misión del día** y **racha** (ver "Misión del día y racha"). Funciona en cualquier capítulo, también durante un tramo o con el capítulo terminado.
+- La partida suma `mission` (opcional, sigue en la versión 8).
+
 ## Resumen
 
 El Capítulo 1 lleva a la jugadora de la casa de la abuelita hasta el barco, en unos 110.000 pasos reales repartidos en 8 etapas.
@@ -265,6 +269,28 @@ Lo estético **no ayuda a avanzar**: solo cambia cómo se ve o se oye. Se compra
 - **Quien atiende** comenta cada compra estética con una línea propia: el Lobo ("Les queda bien. No digo más.") y el Lobo-Caballito ("Se ve desde lejos en el mar.").
 
 **Precios y simulación** (`dart run tool/simulate.dart`, 2 dic 2026). Sin usar la tienda de la etapa, en el capítulo 1 se ganan unas 10.700 monedas y en el 2 unas 15.400. Con los primeros precios (caperuza 500, canción 600, estética 1.000) todo costaba 5.000 y alcanzaba para todo más de 5 veces. Con los de ahora (1.500, 1.500 y 3.000), todo cuesta 15.000 (más las canciones, cuando haya): lo estético compite con la tienda de la etapa y es una meta de verdad.
+
+## Misión del día y racha
+
+Cifras en `lib/data/juego.dart` (`missionRules`), textos en `textos.dart` (provisorios, para revisar con Regi).
+
+- **Una misión por día:** "Caminá N pasos hoy". N es al azar entre 2.000 y 4.000, de a 500. Se renueva a medianoche (fecha local, igual que el bono del día). Si se atrasa la fecha del celular, no se regenera. Sale de una semilla con la fecha y se guarda en la partida: abrir y cerrar la app no la cambia.
+- **Los pasos son los del día:** los mismos del historial de "Mis pasos", aunque se hayan caminado antes de abrir la app.
+- **Racha:** cada día con la misión cumplida suma 1. Si un día no se cumple (o no se abre la app), vuelve a 0. Cuando la racha llega a 6, la misión del día siguiente (la séptima seguida) es sí o sí de **6.000 pasos**. Después sigue la cuenta (8, 9…), y cada séptimo día (14, 21…) vuelve a ser de 6.000.
+- **Premios (provisorios):** misión común, de 30 a 60 monedas según N (30 por 2.000, 45 por 3.000, 60 por 4.000). La de 6.000, 200 monedas, con un aviso propio de festejo. Se cobran solas al cumplirse, con un aviso de 6 segundos como el del bono.
+- **Dónde se ve:** una tarjeta en la pantalla del juego con la misión, su avance, el premio, la racha y cuántos días faltan para la especial; y en "Mis pasos", "Racha: N días". Si las notificaciones están activadas, la notificación del celular también avisa cuando se cumple (y suena).
+
+**Simulación con misiones** (`dart run tool/simulate.dart cap1 --misiones`, 2 dic 2026): se camina 8.000 pasos por día y se cumplen todas las misiones. El bono del día también se cobra una vez por día, ahora cada 8.000 pasos.
+
+| Capítulo | Sin tienda | Comprando todo | Ahorro | Monedas ganadas (sin tienda) |
+| --- | --- | --- | --- | --- |
+| 1, sin misiones (4.500 pasos por día) | 93.132 | 80.556 | 14% | 10.671 |
+| 1, con misiones (8.000 pasos por día) | 93.287 | 80.493 | 14% | 10.899 |
+| 2, sin misiones (4.500 pasos por día) | 100.420 | 81.212 | 19% | 15.411 |
+| 2, con misiones (8.000 pasos por día) | 100.228 | 80.927 | 19% | 15.524 |
+
+- "Comprando todo" sigue por debajo del 25% en los dos capítulos: no hace falta cambiar premios ni precios.
+- Por cada paso, las misiones dan más o menos lo mismo que se pierde al cobrar el bono del día menos seguido (cada 8.000 pasos en vez de cada 4.500). Sirven más para caminar todos los días que para avanzar más rápido.
 
 ## Más adelante
 

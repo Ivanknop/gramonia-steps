@@ -10,6 +10,7 @@ import '../logic/chapter.dart';
 import '../logic/chapter_engine.dart';
 import '../logic/clock.dart';
 import '../logic/cosmetics.dart';
+import '../logic/daily_mission.dart';
 import '../logic/game_save.dart';
 import '../logic/shop.dart';
 import '../logic/story.dart';
@@ -53,6 +54,7 @@ class StepController extends ChangeNotifier {
     this.prices = shopPrices,
     this.catalog = cosmeticCatalog,
     this.loadAssets,
+    this.missions = const MissionEngine(missionRules),
   }) : random = random ?? Random(),
        historyStorage = historyStorage ?? MemoryStepHistoryStorage(),
        _game = GameSave.initial(campaign.first.id);
@@ -81,6 +83,45 @@ class StepController extends ChangeNotifier {
 
   /// La tienda del capítulo actual.
   Shop get shop => Shop(engine, prices);
+
+  /// Misión del día y racha. Si es nula (algunos tests), no hay misiones.
+  final MissionEngine? missions;
+
+  /// La misión de hoy (null si todavía no hay, o sin misiones).
+  DailyMission? get mission {
+    final m = _game.mission.today;
+    return m != null && m.date == dateKey(clock.now()) ? m : null;
+  }
+
+  /// Días seguidos con la misión cumplida.
+  int get streak => _game.mission.streak;
+
+  final _missionsDone = StreamController<MissionReward>.broadcast();
+
+  /// Cada misión cumplida (para la notificación del celular).
+  Stream<MissionReward> get missionsDone => _missionsDone.stream;
+
+  /// Renueva la misión si empezó otro día y, si los pasos de hoy alcanzan,
+  /// la da por cumplida y cobra el premio. Devuelve si cambió algo.
+  bool _checkMission() {
+    final engine = missions;
+    if (engine == null || _disposed) return false;
+    final today = dateKey(clock.now());
+    final fresh = engine.refresh(_game.mission, today);
+    final steps = state.todayDate == today ? state.todaySteps : 0;
+    final (next, reward) = engine.check(fresh, today, steps);
+    if (next == _game.mission) return false;
+    var wallet = _game.wallet;
+    if (reward != null) {
+      wallet = wallet.reward(
+        reward.big ? CoinNoticeKind.bigMission : CoinNoticeKind.mission,
+        reward.coins,
+      );
+      _missionsDone.add(reward);
+    }
+    _game = _game.copyWith(mission: next, wallet: wallet);
+    return true;
+  }
 
   /// Lo de la tienda "Para Sofía".
   final List<Cosmetic> catalog;
@@ -233,6 +274,7 @@ class StepController extends ChangeNotifier {
     _record(loaded.steps);
     _update(tracker.refreshDay(loaded.steps, clock.now()));
     _claimDailyBonus();
+    _checkMission();
     notifyListeners();
     await _flush();
     _dayTimer = Timer.periodic(dayCheckInterval, (_) => refreshDay());
@@ -266,7 +308,8 @@ class StepController extends ChangeNotifier {
       _update(next);
       _scheduleSave();
     }
-    if (_claimDailyBonus()) {
+    final bonus = _claimDailyBonus();
+    if (_checkMission() || bonus) {
       notifyListeners();
       _scheduleSave();
     }
@@ -444,6 +487,7 @@ class StepController extends ChangeNotifier {
     final advance = campaign.advance(_game, delta, random);
     _game = advance.game.copyWith(steps: next);
     _record(next);
+    _checkMission();
     if (advance.events.isNotEmpty) {
       _log('eventos: ${advance.events.length}');
       _events.add(ChapterEvents(advance.chapter, advance.events));
@@ -467,6 +511,7 @@ class StepController extends ChangeNotifier {
     _subscription?.cancel();
     _dayTimer?.cancel();
     _events.close();
+    _missionsDone.close();
     if (_saveTimer != null) {
       _saveTimer!.cancel();
       storage.save(_game);

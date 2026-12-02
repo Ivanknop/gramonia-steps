@@ -101,6 +101,7 @@ class _CoinNoticeOverlayState extends State<CoinNoticeOverlay> {
     final text = Theme.of(context).textTheme;
     final notice = widget.notice;
     final welcome = notice.kind == CoinNoticeKind.welcome;
+    final big = notice.kind == CoinNoticeKind.bigMission;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _close,
@@ -125,17 +126,36 @@ class _CoinNoticeOverlayState extends State<CoinNoticeOverlay> {
                             widget.chapter.character(widget.chapter.shopkeeper),
                             size: 140,
                           )
-                        else
+                        else if (big)
                           const Icon(
-                            Icons.monetization_on,
+                            Icons.celebration,
+                            key: ValueKey('big-mission'),
+                            color: coinColor,
+                            size: 110,
+                          )
+                        else
+                          Icon(
+                            notice.kind == CoinNoticeKind.mission
+                                ? Icons.directions_walk
+                                : Icons.monetization_on,
                             color: coinColor,
                             size: 96,
                           ),
                         const SizedBox(height: 12),
                         Text(
-                          welcome
-                              ? Strings.welcomeBonus(notice.amount)
-                              : Strings.dailyBonus(notice.amount),
+                          switch (notice.kind) {
+                            CoinNoticeKind.welcome => Strings.welcomeBonus(
+                              notice.amount,
+                            ),
+                            CoinNoticeKind.daily => Strings.dailyBonus(
+                              notice.amount,
+                            ),
+                            CoinNoticeKind.mission => Strings.missionReward(
+                              notice.amount,
+                            ),
+                            CoinNoticeKind.bigMission =>
+                              Strings.bigMissionReward(notice.amount),
+                          },
                           textAlign: TextAlign.center,
                           style: text.headlineSmall,
                         ),

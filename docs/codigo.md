@@ -61,6 +61,8 @@ Tiene que ser igual a la versión de `version:` en `pubspec.yaml` (lo que va ant
 
 - `cosmetics.dart` (tienda "Para Sofía"): el catálogo (`CapeColor`, `ShopSong`, `Look`), cuándo aparece cada cosa (`Unlock`: siempre, al terminar una etapa, al llegar a un lugar o al pasar por una parada), lo comprado y elegido (`CosmeticState`, en la partida como `cosmetics`), y las reglas (`CosmeticShop`). Lo gratis (lila, aventura, clásica) no hace falta comprarlo. Si lo elegido ya no existe en el catálogo, se usa lo gratis.
 
+- `daily_mission.dart`: `MissionEngine.refresh` arma la misión al empezar un día nuevo (con la fecha como semilla) y decide si la racha sigue: sigue solo si la misión de ayer se cumplió. `check` la da por cumplida con los pasos del día y devuelve el premio una sola vez. `StepController` la revisa al abrir, con cada lectura y en el chequeo del cambio de día (cada minuto), y avisa por `missionsDone` (para la notificación del celular).
+
 ## Servicios y pantallas
 
 - `CapeScope` (`widgets.dart`): está arriba de todas las pantallas (en `app.dart`) con el sufijo del color de la caperuza. `GameImage` cambia los dibujos de Sofía (`capeCharacters`) por `<id>_<sufijo>.webp`; si ese archivo no está, usa el de siempre.
@@ -78,4 +80,4 @@ Tiene que ser igual a la versión de `version:` en `pubspec.yaml` (lo que va ant
 
 - `caperuzas.py`: arma los dibujos de Sofía de cada color de caperuza (ver "Tienda estética" en `docs/diseno.md`). Usa las funciones de `convert_art.py`, que saltea las máscaras (`*_mascara.png`). Los animados tardan unos minutos. `test/data/caperuzas_test.dart` revisa que los colores y los dibujos sean los mismos que en `juego.dart`.
 - `check_art.dart`: recorre todos los capítulos y lista los dibujos que faltan (también los fondos) (la app muestra un ícono genérico) y los que sobran (están en `assets/` pero ningún dato los usa). Aparte, muestra las animaciones y las pantallas de llegada que todavía no están; son opcionales, y sin ellas se ve el dibujo quieto o el fondo de la etapa.
-- `simulate.dart`: `dart run tool/simulate.dart [capítulo] [partidas] [semilla]` (capítulo: `cap1`, `cap2`…; sin capítulo, `cap1`). Imprime tablas en Markdown para pegar en `docs/diseno.md`: una sin usar la Tienda del Lobo (pero usando el botón "Comprar bien" del barco, que es parte de la etapa) y otra comprando en la Tienda todo lo posible apenas alcanzan las monedas (con el bono del día, sin el de bienvenida).
+- `simulate.dart`: `dart run tool/simulate.dart [capítulo] [--misiones] [partidas] [semilla]` (capítulo: `cap1`, `cap2`…; sin capítulo, `cap1`). Con `--misiones`, cada día son 8.000 pasos y se cumplen todas las misiones del día. Imprime tablas en Markdown para pegar en `docs/diseno.md`: una sin usar la Tienda del Lobo (pero usando el botón "Comprar bien" del barco, que es parte de la etapa) y otra comprando en la Tienda todo lo posible apenas alcanzan las monedas (con el bono del día, sin el de bienvenida).

@@ -30,11 +30,13 @@ class NotificationController extends ChangeNotifier {
   var _foreground = true;
   final _summary = NotificationSummary();
   StreamSubscription<ChapterEvents>? _events;
+  StreamSubscription<Object>? _missions;
   Timer? _timer;
   bool _disposed = false;
 
   Future<void> start() async {
     _events = steps.events.listen(_onEvents);
+    _missions = steps.missionsDone.listen((_) => _onMission());
     final enabled = await prefs.loadEnabled();
     if (_disposed) return;
     _enabled = enabled;
@@ -93,6 +95,12 @@ class NotificationController extends ChangeNotifier {
     _timer ??= Timer(delay, _post);
   }
 
+  void _onMission() {
+    if (!_enabled || _foreground) return;
+    _summary.addMission();
+    _timer ??= Timer(delay, _post);
+  }
+
   void _post() {
     _timer = null;
     if (!_enabled || _foreground || _summary.isEmpty) return;
@@ -106,6 +114,7 @@ class NotificationController extends ChangeNotifier {
     _disposed = true;
     _timer?.cancel();
     _events?.cancel();
+    _missions?.cancel();
     super.dispose();
   }
 }

@@ -1,6 +1,7 @@
 // Simula muchas partidas de un capítulo con el motor real del juego.
-// Uso: dart run tool/simulate.dart [capítulo] [partidas] [semilla]
-// (capítulo: cap1, cap2…; sin capítulo, cap1).
+// Uso: dart run tool/simulate.dart [capítulo] [--misiones] [partidas] [semilla]
+// (capítulo: cap1, cap2…; sin capítulo, cap1). Con --misiones, cada día son
+// 8.000 pasos y se cumple la misión del día todos los días.
 // Tablas para docs/diseno.md, sin tienda y comprando todo (docs/codigo.md).
 
 // ignore_for_file: avoid_print
@@ -12,10 +13,18 @@ import 'package:rpg/data/juego.dart';
 import 'package:rpg/logic/chapter.dart';
 import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/logic/chapter_progress.dart';
+import 'package:rpg/logic/daily_mission.dart';
 import 'package:rpg/logic/shop.dart';
 
 /// Pasos por día de referencia (docs/diseno.md).
-const stepsPerDay = 4500;
+var stepsPerDay = 4500;
+
+/// Pasos por día con las misiones (se cumplen todas).
+const missionStepsPerDay = 8000;
+
+/// Si se suman las misiones del día (--misiones).
+var withMissions = false;
+const missions = MissionEngine(missionRules);
 
 // Todas las tiradas y tramos son múltiplos de 50: avanzar de a 50 es exacto.
 const tick = 50;
@@ -40,6 +49,11 @@ void play(Random random, Result out, {required bool buy}) {
   var earned = 0;
   var spent = 0;
   var bought = 0;
+  var mission = MissionState.initial;
+  var day = DateTime(2027);
+  var dayStart = 0;
+  String key(DateTime d) =>
+      '${d.year}-${'${d.month}'.padLeft(2, '0')}-${'${d.day}'.padLeft(2, '0')}';
 
   void record(int before) {
     if (p.stageIndex != before) {
@@ -54,6 +68,23 @@ void play(Random random, Result out, {required bool buy}) {
       final daily = dailyBonusCoins.roll(random);
       coins += daily;
       earned += daily;
+      if (withMissions) {
+        if (total > 0) day = day.add(const Duration(days: 1));
+        dayStart = total;
+        mission = missions.refresh(mission, key(day));
+      }
+    }
+    if (withMissions) {
+      final (next, reward) = missions.check(
+        mission,
+        key(day),
+        total - dayStart,
+      );
+      mission = next;
+      if (reward != null) {
+        coins += reward.coins;
+        earned += reward.coins;
+      }
     }
     final before = p.stageIndex;
     final advance = engine.advance(p, tick, random);
@@ -129,6 +160,11 @@ void table(Result r) {
 
 void main(List<String> arguments) {
   var args = arguments;
+  if (args.contains('--misiones')) {
+    withMissions = true;
+    stepsPerDay = missionStepsPerDay;
+    args = args.where((a) => a != '--misiones').toList();
+  }
   var id = capitulos.first.id;
   if (args.isNotEmpty && capitulos.contains(args.first)) {
     id = args.first;
@@ -151,7 +187,12 @@ void main(List<String> arguments) {
     play(shopRandom, buying, buy: true);
   }
 
-  print('${chapter.name}. Simulación: $games partidas, semilla $seed.\n');
+  print('${chapter.name}. Simulación: $games partidas, semilla $seed.');
+  print(
+    withMissions
+        ? 'Con misiones: ${fmt(stepsPerDay)} pasos por día, todas cumplidas.\n'
+        : 'Sin misiones: ${fmt(stepsPerDay)} pasos por día.\n',
+  );
   print('### Sin usar la tienda\n');
   table(walking);
   print(

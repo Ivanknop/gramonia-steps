@@ -74,12 +74,15 @@ void main() {
         home: MyStepsScreen(controller: steps, music: music),
       ),
     );
-    await tester.ensureVisible(find.byType(SwitchListTile));
+    // La lista se arma a medida que se desplaza.
+    await tester.scrollUntilVisible(find.byType(SwitchListTile), 200);
     await tester.pumpAndSettle();
     expect(
       tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
       isFalse,
     );
+    await tester.ensureVisible(find.byType(Switch));
+    await tester.pumpAndSettle();
     await tester.tap(find.byType(Switch));
     await tester.pump();
     expect(prefs.muted, isTrue);
