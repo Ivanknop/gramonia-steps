@@ -21,6 +21,9 @@ void main() {
         stage.background: '$cap: fondo de la etapa ${i + 1} (${stage.id})',
       },
       for (final c in chapter.characters) c.image: '$cap: personaje ${c.id}',
+      for (final stage in chapter.stages)
+        for (final stop in stage.stops)
+          stop.image: '$cap: parada ${stop.id} (en el tramo de ${stage.id})',
       chapter.walkingBackground: '$cap: mapa de las caminatas',
       chapter.islandBackground: '$cap: fondo de la introducción y el cierre',
       chapter.shopBackground: '$cap: fondo de la tienda',

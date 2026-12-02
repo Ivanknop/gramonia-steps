@@ -53,6 +53,8 @@ class NotificationSummary {
           _count(item);
         case ItemFound():
           break; // Gemas: sin aviso.
+        case StopReached(:final stop):
+          _milestones.add(Strings.passedBy(stop.texto.lugar));
         case Arrived(:final stage):
           _milestones.add(Strings.arrivedAt(stage.place, stage.placeArticle));
         case StageCompleted(:final stage):

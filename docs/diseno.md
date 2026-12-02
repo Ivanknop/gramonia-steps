@@ -60,6 +60,14 @@ Cambios del 2 dic 2026 (versión 1.3.0, tanda A: varios capítulos):
 - Debug: además de "+1.000 pasos", "+10.000 pasos".
 - Para probar, el Capítulo 2 tiene por ahora solo su primera etapa (Hacia la Isla Roja: 20 peces para el delfín, 1 en 4 cada 100 pasos). El resto llega en la tanda B.
 
+Cambios del 2 dic 2026 (versión 1.3.0, tanda B: el Capítulo 2):
+- **Capítulo 2: Hacia la Isla Negra**, completo: 6 etapas, unos 100.000 pasos (ver "Capítulo 2" al final).
+- **En el mar, los pasos empujan el barco.** Los tramos dicen "Navegando hasta…" y los textos lo cuentan (`TextoCapitulo.viaje`).
+- **Paradas** (mecánica nueva, chica): una etapa puede tener paradas dentro de su tramo de llegar. Al pasar por sus pasos se ve una ventana con el dibujo del lugar, un texto corto y "Seguir". No frena los pasos ni pide nada; si la app estaba cerrada, se muestra al abrir. Se guarda que ya se vio (`stopsSeen`, en el progreso del capítulo). La primera: la Isla Verde.
+- **Entregar lo juntado** (`Stage.handsOver`): al completar "Hacia la Isla Roja", los 20 peces se le dan al delfín y salen del inventario (en la bolsa siguen contando). Así no se canjean enseguida por regalos en la etapa 2.
+- Cada capítulo tiene sus frases de la tienda: el Lobo-Caballito de Mar tiene las suyas.
+- Canon: lo nuevo quedó en `canon/` como **(a confirmar)**, en un commit del repo del canon.
+
 ## Resumen
 
 El Capítulo 1 lleva a la jugadora de la casa de la abuelita hasta el barco, en unos 110.000 pasos reales repartidos en 8 etapas.
@@ -260,3 +268,67 @@ Objetos de misión:
 - **El barco:** destraba el mar y el próximo capítulo.
 
 La caperuza de Caperucita Pirata no se consigue en este capítulo: se gana al final de la saga ("una caperucita no nace, se hace").
+
+---
+
+# Capítulo 2: Hacia la Isla Negra
+
+Diseño del 2 dic 2026 (Iván). Textos provisorios: "REVISAR CON REGI (cap. 2)" en `lib/data/textos.dart`. Números en `lib/data/chapter2.dart`.
+
+## Resumen
+
+- Sofía y quien juega salen del Muelle en el barco rumbo a la Isla Negra. Hace mucho que nadie navega más allá de la costa: antes navegaban las Caperucitas Piratas, pero ya no queda ninguna. El camino pasa por las Islas Arcoíris.
+- **Los pasos empujan el barco:** el barco no tiene motor; cada paso lo hace avanzar.
+- **La Pluma del Rocanón sigue siendo para Mututu:** en la Isla Violeta ayuda a calmar a las sirenahadas, pero Sofía se la queda.
+- **Final:** después de la tormenta, el bote se hunde frente al muelle de la Isla Negra. "Continuará..." y créditos.
+- Mismas mecánicas que el capítulo 1 (azar con garantía 3×, fijos, canjes, tramos de llegar, monedas por tirada fallida), más las **paradas** y **entregar lo juntado** (ver "Cambios").
+- Música: aventura en las etapas 1 a 4, tensión en la 5 y la 6. Tienda: el Lobo-Caballito de Mar.
+
+## Etapas
+
+| # | id | Etapa | Llegar | Qué hay que juntar | Cómo aparecen | Recompensa |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `hacia_isla_roja` | Hacia la Isla Roja | — | 20 peces para el delfín (se le entregan) | Pez: 1 en 7 cada 100 | Delfín amigo (`delfin_amigo`) |
+| 2 | `mapa_arcoiris` | El mapa de las Islas Arcoíris | — | 3 regalos para los Cape-Lobos y 5 rincones explorados | Regalo: 1 en 60 cada 100. Pez (común): 1 en 4 cada 100. **Canje:** 8 peces → 1 regalo. Rincones: fijos, uno cada 3.200, en orden | Mapa de las Islas Arcoíris (`mapa_islas`) |
+| 3 | `naranja_amarilla` | Islas Naranja y Amarilla | 4.000 | 3 hongos luminosos y 3 huesitos perdidos | Cada uno: 1 en 40 cada 100, por separado | Una noche de descanso (`noche_descanso`) |
+| 4 | `celeste_azul` | Isla Celeste e Isla Azul | 6.000, con parada en la Isla Verde a los 3.000 | 5 notas de canción y 6 animales azules | Nota: 1 en 25 cada 100. Animales: fijos, uno cada 2.000, en orden | Escape de los duendecillos (`escape_duendecillos`) |
+| 5 | `isla_violeta` | La Isla Violeta | 5.000 | 3 perlas de calma | Perla: 1 en 150 cada 100. Concha violeta: 1 en 6 cada 50. **Canje:** 15 conchas → 1 perla | El bote escondido (`bote_escondido`) |
+| 6 | `ultima_travesia` | La última travesía | 2.000 | 10 olas superadas | Fijas: una cada 1.500 | La Isla Negra a la vista (`isla_negra_vista`) |
+
+**Cambios respecto del punto de partida** (para llegar a la meta: unos 100.000 pasos y 8 de cada 10 partidas entre 90.000 y 110.000). Con los números originales, el promedio daba 94.908, pero 8 de cada 10 partidas quedaban entre 82.750 y 107.700: demasiado azar, sobre todo en las etapas 3, 4 y 5. Para que el capítulo sea más parejo, se bajó el azar y se alargaron los fijos:
+- "1 en N": pez 4 → 7; hongos y huesitos 50 → 40; notas 30 → 25; perla 100 → 150; concha 8 → 6.
+- Fijos: rincones cada 2.000 → 3.200; animales cada 1.300 → 2.000; olas cada 1.000 → 1.500.
+
+## Qué pasa en cada etapa
+
+1. **Hacia la Isla Roja:** un delfín acompaña al barco; se pescan peces para darle de comer y se hace amigo de viaje. Al llegar, los Cape-Lobos se asustan: hace muchísimo que no ven un barco con bandera pirata y confunden a Sofía con una Caperucita Pirata.
+2. **El mapa:** los Cape-Lobos dan el mapa de las Islas Arcoíris solo a quien se gana su confianza: hay que explorar la isla y llevarles regalos.
+3. **Islas Naranja y Amarilla:** dos pedidos a la vez. Los enanos naranjas (bajo tierra) necesitan hongos luminosos para sus túneles; los esqueletos amarillos perdieron huesitos jugando a la pelota. Al final, una noche de descanso.
+4. **Isla Celeste e Isla Azul:** en el camino, la parada en la Isla Verde, abandonada (un desierto con el muelle destruido). Los duendecillos bailarines de la Celeste de noche se quedan con los barcos: las notas de canción los entretienen. La Azul es una selva de animales azules.
+5. **Isla Violeta:** las sirenahadas, cómplices de Mututu, quieren romper el barco. Las perlas de calma y la Pluma del Rocanón las calman; la princesa sirenahada les da un bote escondido hace miles de años. La pluma vuelve a la mochila.
+6. **La última travesía:** estalla la tormenta; hay que mantenerse a flote. Llegan a la Isla Negra y el bote se hunde.
+
+## Cuánto dura (simulación de 1.000 partidas, 2 dic 2026)
+
+`dart run tool/simulate.dart cap2`. "Sin tienda" no entra nunca a la tienda; "comprando todo" compra apenas alcanzan las monedas. Los dos cobran el bono del día cada 4.500 pasos y **empiezan el capítulo sin monedas** (en el juego se llega con lo que sobró del capítulo 1, así que la tienda puede ayudar un poco más al principio).
+
+| # | Etapa | Sin tienda | Suerte (10%) | Mala suerte (90%) | Comprando todo | Ahorro |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Hacia la Isla Roja | 13.444 | 10.300 | 16.600 | 10.210 | 24% |
+| 2 | El mapa de las Islas Arcoíris | 16.000 | 16.000 | 16.000 | 13.112 | 18% |
+| 3 | Islas Naranja y Amarilla | 18.558 | 11.800 | 25.900 | 14.357 | 23% |
+| 4 | Isla Celeste e Isla Azul | 19.847 | 18.000 | 24.500 | 18.289 | 8% |
+| 5 | La Isla Violeta | 15.570 | 12.200 | 19.200 | 9.614 | 38% |
+| 6 | La última travesía | 17.000 | 17.000 | 17.000 | 15.630 | 8% |
+| | **Capítulo completo** | **100.420** | **91.500** | **109.800** | **81.212** | **19%** |
+
+- Sin tienda: 22,3 días a 4.500 pasos; 8 de cada 10 partidas entre 91.500 y 109.800. Mínimo 80.800, máximo 125.600.
+- Comprando todo: 18,0 días (entre 75.800 y 86.850). Ahorro: 19.208 pasos, 4,3 días.
+- Monedas ganadas en el capítulo, sin tienda: 15.411 en promedio.
+- La tienda vende lo que falta de cada etapa con los mismos precios que el capítulo 1 (también rincones, animales y olas, a 1.200).
+- Test de balance: `test/data/chapter2_test.dart` (300 partidas: promedio entre 95.000 y 105.000, y al menos 75% entre 90.000 y 110.000).
+
+## Personajes nuevos
+
+Delfín (`delfin`), Cape-Lobos (`capelobos`), enanos naranjas (`enanos_naranjas`), esqueletos amarillos (`esqueletos_amarillos`), duendecillos bailarines (`duendecillos`), sirenahadas (`sirenahadas`), princesa sirenahada (`princesa_sirenahada`) y el Lobo-Caballito de Mar (`lobo_caballito`), que atiende la tienda en el mar. En los tramos sigue Sofía de espaldas. Los dibujos que faltan están en `docs/objetos-cap2.md`.
+

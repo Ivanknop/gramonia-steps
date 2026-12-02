@@ -36,6 +36,8 @@ Tiene que ser igual a la versión de `version:` en `pubspec.yaml` (lo que va ant
 ## Lógica (`lib/logic/`)
 
 - `ChapterEngine.advance`: al completar una etapa, los pasos que sobran no pasan a la siguiente; vuelven en `ChapterAdvance.unused`. `advanceAll` sí los pasa: solo se usa para rearmar una partida vieja desde el total de pasos.
+- Paradas (`Stop`): van dentro del tramo de llegar de una etapa. El motor avisa `StopReached` al pasar por sus pasos; `pendingStops` dice cuáles se pasaron y todavía no se vieron (por ejemplo, con la app cerrada, o si la etapa terminó antes de abrirla), y `markStopSeen` las guarda en `ChapterProgress.stopsSeen`. Ese campo es opcional en el JSON: las partidas de antes no lo tienen.
+- `Stage.handsOver`: al completar la etapa, los objetos que pide salen del inventario (se entregan). En `found` siguen, para la bolsa.
 - `Campaign` (`campaign.dart`): suma los pasos al capítulo actual y, si termina, pasa la partida al siguiente (`moveOn`) en su etapa 0, con 0 pasos. Si ese capítulo ya estaba empezado, sigue donde había quedado. Los eventos de cada avance llevan su capítulo (`ChapterEvents`), porque la partida ya puede estar en el siguiente.
 
 - `Spawn` (`chapter.dart`): si todos los `items` son objetos que pide la etapa, sale el primero que falte, y dejan de salir cuando no falta ninguno. Si son objetos comunes (la etapa no los pide), sale uno al azar y siguen saliendo.

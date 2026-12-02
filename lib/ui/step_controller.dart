@@ -269,6 +269,16 @@ class StepController extends ChangeNotifier {
     _scheduleSave();
   }
 
+  /// Se cerró la ventana de una parada del tramo: no se vuelve a mostrar.
+  void markStopSeen(String stopId) {
+    if (_disposed) return;
+    final next = engine.markStopSeen(_game.chapter, stopId);
+    if (identical(next, _game.chapter)) return;
+    _game = _game.copyWith(chapter: next);
+    notifyListeners();
+    _scheduleSave();
+  }
+
   /// Botón "Entrar" de la pantalla de llegada.
   void enterStage() {
     if (_disposed || !engine.needsEntering(_game.chapter)) return;

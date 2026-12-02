@@ -19,6 +19,7 @@ import 'package:rpg/ui/found_item.dart';
 import 'package:rpg/ui/home_screen.dart';
 import 'package:rpg/ui/stage_done.dart';
 import 'package:rpg/ui/step_controller.dart';
+import 'package:rpg/ui/stop.dart';
 import 'package:rpg/ui/story_screens.dart';
 import 'package:rpg/ui/widgets.dart';
 
@@ -201,7 +202,10 @@ void main() {
   ) async {
     storage.saved = saveAt(4, 3200, const {});
     await show(tester);
-    expect(find.text(Strings.walkingTo('Muelle', 'el')), findsOneWidget);
+    expect(
+      find.text(Strings.walkingTo(chapter1.texto.viaje, 'Muelle', 'el')),
+      findsOneWidget,
+    );
     expect(find.text(chapter1.stages[4].travelText), findsOneWidget);
     expect(find.text(Strings.stageProgress(3200, 10000)), findsOneWidget);
     expect(background(chapter1.walkingBackground), findsOneWidget);
@@ -273,7 +277,9 @@ void main() {
     await closeEverything(tester);
     expect(find.byType(ArrivalScreen), findsNothing);
     expect(
-      find.text(Strings.walkingTo('Montaña Dragón', 'la')),
+      find.text(
+        Strings.walkingTo(chapter1.texto.viaje, 'Montaña Dragón', 'la'),
+      ),
       findsOneWidget,
     );
   });
@@ -311,7 +317,10 @@ void main() {
     // Y empieza el tramo de caminata hasta el Árbol Mágico, con el mapa.
     await tester.pumpAndSettle(); // Termina el fundido de salida.
     expect(find.byType(StageDoneOverlay), findsNothing);
-    expect(find.text(Strings.walkingTo('Árbol Mágico', 'el')), findsOneWidget);
+    expect(
+      find.text(Strings.walkingTo(chapter1.texto.viaje, 'Árbol Mágico', 'el')),
+      findsOneWidget,
+    );
     expect(background(chapter1.walkingBackground), findsOneWidget);
     // La cruz de por dónde va Sofía está en la portada, no acá.
     expect(find.byKey(const ValueKey('map-marker')), findsNothing);
@@ -337,7 +346,10 @@ void main() {
     await tester.pumpAndSettle(); // Termina el fundido de salida.
     expect(find.byType(FoundItemOverlay), findsNothing);
     expect(find.byType(StageDoneOverlay), findsNothing);
-    expect(find.text(Strings.walkingTo('Bosque Mágico', 'el')), findsOneWidget);
+    expect(
+      find.text(Strings.walkingTo(chapter1.texto.viaje, 'Bosque Mágico', 'el')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('el cartel dura 6 segundos, o se cierra antes con la x', (
@@ -384,7 +396,10 @@ void main() {
     expect(engineStage(), 4);
     await closeEverything(tester);
     // La etapa 4 arranca con su tramo: se ve el mapa en el fondo.
-    expect(find.text(Strings.walkingTo('Muelle', 'el')), findsOneWidget);
+    expect(
+      find.text(Strings.walkingTo(chapter1.texto.viaje, 'Muelle', 'el')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('el botón de debug avanza la etapa y muestra el cartel', (
@@ -506,14 +521,128 @@ void main() {
     expect(find.text(first.intro), findsOneWidget);
   });
 
+  /// Cierra lo que haya en pantalla (carteles, diálogos, llegadas,
+  /// paradas, fin de etapa) hasta que no quede nada. Devuelve si llegó al
+  /// cierre ("Continuará...").
+  Future<bool> drain(WidgetTester tester) async {
+    for (var i = 0; i < 400; i++) {
+      await tester.pump(const Duration(milliseconds: 900));
+      if (find.byType(EndingScreen).evaluate().isNotEmpty) return true;
+      final found = find.byType(FoundItemOverlay).hitTestable();
+      if (found.evaluate().isNotEmpty) {
+        await tester.tap(found.first);
+        await tester.pump(FoundItemOverlay.flyDuration);
+        continue;
+      }
+      var tapped = false;
+      for (final label in [
+        Strings.stopButton,
+        Strings.enterButton,
+        Strings.continueButton,
+        Strings.stageDialogueButton,
+      ]) {
+        final button = find.text(label).hitTestable();
+        if (button.evaluate().isNotEmpty) {
+          await tester.tap(button.first);
+          tapped = true;
+          break;
+        }
+      }
+      if (tapped) continue;
+      final dialogue = find.byType(DialogueView).hitTestable();
+      if (dialogue.evaluate().isNotEmpty) {
+        await tester.tap(dialogue.first);
+        continue;
+      }
+      return false;
+    }
+    return false;
+  }
+
+  testWidgets('en el tramo, la parada de la Isla Verde (y no frena)', (
+    tester,
+  ) async {
+    final i = chapter2.stages.indexWhere((s) => s.id == 'celeste_azul');
+    storage.saved = saveAt(i, 2500, const {}, chapterId: chapter2.id);
+    await show(tester);
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        Strings.walkingTo(chapter2.texto.viaje, 'Islas Celeste y Azul', 'las'),
+      ),
+      findsOneWidget,
+    );
+    await tapText(tester, Strings.debugAdd(debugStepBonus));
+    await tester.pumpAndSettle();
+    expect(find.byType(StopOverlay), findsOneWidget);
+    expect(find.text(t.paradaIslaVerde.texto), findsOneWidget);
+    // Los pasos siguieron contando.
+    expect(controller.game.chapter.stepsInStage, 3500);
+    await tester.tap(find.text(Strings.stopButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(StopOverlay), findsNothing);
+    expect(controller.game.chapter.stopsSeen, {'isla_verde'});
+  });
+
+  testWidgets('si la app estaba cerrada, la parada se ve al abrir', (
+    tester,
+  ) async {
+    final i = chapter2.stages.indexWhere((s) => s.id == 'celeste_azul');
+    storage.saved = saveAt(i, 4000, const {}, chapterId: chapter2.id);
+    await show(tester);
+    await tester.pumpAndSettle();
+    expect(find.byType(StopOverlay), findsOneWidget);
+    await tester.tap(find.text(Strings.stopButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(StopOverlay), findsNothing);
+  });
+
+  testWidgets('el capítulo 2 completo, de la Isla Roja a "Continuará..."', (
+    tester,
+  ) async {
+    storage.saved = GameSave(
+      chapterId: chapter2.id,
+      steps: savedSteps,
+      chapter: const ChapterProgress(
+        stageIndex: 0,
+        stepsInStage: 0,
+        inventory: {},
+        sinceLast: {},
+        entered: false,
+      ),
+    );
+    await show(tester);
+    var ended = await drain(tester);
+    final stagesSeen = <String>{};
+    for (var taps = 0; taps < 150 && !ended; taps++) {
+      stagesSeen.add(
+        controller.engine.currentStage(controller.game.chapter)!.id,
+      );
+      await tapText(tester, Strings.debugAdd(debugStepBonus));
+      ended = await drain(tester);
+    }
+    expect(ended, isTrue);
+    expect(controller.engine.isFinished(controller.game.chapter), isTrue);
+    expect(stagesSeen, chapter2.stages.map((s) => s.id).toSet());
+    expect(controller.game.chapter.stopsSeen, {'isla_verde'});
+    expect(find.text(chapter2.texto.cierre.first), findsOneWidget);
+    expect(
+      controller.engine.rewardsEarned(controller.game.chapter),
+      hasLength(chapter2.stages.length),
+    );
+  });
+
   testWidgets('con el último capítulo terminado, el final se vuelve a ver', (
     tester,
   ) async {
-    storage.saved = saveAt(
+    final done = saveAt(
       chapter2.stages.length,
       0,
       const {},
       chapterId: chapter2.id,
+    );
+    storage.saved = done.copyWith(
+      chapter: done.chapter.copyWith(stopsSeen: {'isla_verde'}),
     );
     await show(tester);
     await tester.pumpAndSettle();
@@ -857,7 +986,9 @@ void main() {
     await tester.pumpAndSettle();
     // Mismo lugar (la Aldea): no hay tramo de caminata.
     expect(
-      find.text(Strings.walkingTo('Campo de Caperucitas', 'el')),
+      find.text(
+        Strings.walkingTo(chapter1.texto.viaje, 'Campo de Caperucitas', 'el'),
+      ),
       findsNothing,
     );
     expect(find.text(Strings.stageOf(2, 8)), findsOneWidget);

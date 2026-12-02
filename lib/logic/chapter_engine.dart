@@ -22,6 +22,12 @@ class ExchangeMade extends ChapterEvent {
   final ItemType item;
 }
 
+/// Se pasó por una parada del tramo de "llegar".
+class StopReached extends ChapterEvent {
+  const StopReached(super.stage, this.stop);
+  final Stop stop;
+}
+
 /// Terminó el tramo de "llegar": empiezan a aparecer objetos.
 class Arrived extends ChapterEvent {
   const Arrived(super.stage);
@@ -108,6 +114,27 @@ class ChapterEngine {
     return stage != null && stage.hasEntrance && !isTraveling(p) && !p.entered;
   }
 
+  /// Paradas por las que ya se pasó y todavía no se vieron (por ejemplo,
+  /// porque la app estaba cerrada), en orden.
+  List<(Stage, Stop)> pendingStops(ChapterProgress p) => [
+    for (final (i, stage) in chapter.stages.indexed)
+      if (i <= p.stageIndex)
+        for (final stop in stage.stops)
+          if (!p.stopsSeen.contains(stop.id) &&
+              (i < p.stageIndex || p.stepsInStage >= stop.at))
+            (stage, stop),
+  ];
+
+  /// Si ya se pasó por la parada [id] (aunque no se haya visto).
+  bool stopReached(ChapterProgress p, String id) =>
+      p.stopsSeen.contains(id) || pendingStops(p).any((e) => e.$2.id == id);
+
+  /// Ya se vio la parada [id].
+  ChapterProgress markStopSeen(ChapterProgress p, String id) =>
+      p.stopsSeen.contains(id)
+      ? p
+      : p.copyWith(stopsSeen: Set.unmodifiable({...p.stopsSeen, id}));
+
   /// Ya se entró a la etapa (después de "Entrar" y del diálogo).
   ChapterProgress enter(ChapterProgress p) =>
       needsEntering(p) ? p.copyWith(entered: true) : p;
@@ -149,6 +176,11 @@ class ChapterEngine {
       final stage = chapter.stages[run.stageIndex];
 
       if (_isComplete(stage, run.inventory)) {
+        if (stage.handsOver) {
+          for (final r in stage.requirements) {
+            run.inventory[r.item] = (run.inventory[r.item] ?? 0) - r.count;
+          }
+        }
         run.events.add(StageCompleted(stage));
         run.stageIndex++;
         run.inStage = 0;
@@ -166,6 +198,11 @@ class ChapterEngine {
       // Tramo de "llegar": no aparece nada.
       if (run.inStage < stage.travelSteps) {
         final take = min(stage.travelSteps - run.inStage, remaining);
+        for (final stop in stage.stops) {
+          if (run.inStage < stop.at && stop.at <= run.inStage + take) {
+            run.events.add(StopReached(stage, stop));
+          }
+        }
         run.inStage += take;
         remaining -= take;
         if (run.inStage == stage.travelSteps) run.events.add(Arrived(stage));
@@ -333,7 +370,8 @@ class _Run {
       sinceLast = {...p.sinceLast},
       found = {...p.found},
       unseen = p.unseen,
-      entered = p.entered;
+      entered = p.entered,
+      stopsSeen = p.stopsSeen;
 
   int stageIndex;
   int inStage;
@@ -342,6 +380,7 @@ class _Run {
   final Map<String, int> found;
   int unseen;
   bool entered;
+  final Set<String> stopsSeen;
   int coins = 0;
   final events = <ChapterEvent>[];
 
@@ -360,5 +399,6 @@ class _Run {
     found: Map.unmodifiable(found),
     unseen: unseen,
     entered: entered,
+    stopsSeen: stopsSeen,
   );
 }

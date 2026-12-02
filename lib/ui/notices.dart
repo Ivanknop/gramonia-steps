@@ -47,6 +47,13 @@ class DialogueMoment extends Moment {
   final Stage stage;
 }
 
+/// Se pasó por una parada del tramo: su dibujo y un texto corto.
+class StopMoment extends Moment {
+  const StopMoment(this.stage, this.stop);
+  final Stage stage;
+  final Stop stop;
+}
+
 /// Cierre del capítulo: "Continuará...".
 class EndingMoment extends Moment {
   const EndingMoment(this.chapter);
@@ -94,6 +101,8 @@ List<Moment> momentsFor(Chapter chapter, List<ChapterEvent> events) {
             order.add(DialogueMoment(chapter, next));
           }
         }
+      case StopReached(:final stage, :final stop):
+        order.add(StopMoment(stage, stop));
       case Arrived(:final stage):
         order.add(ArrivalMoment(stage));
       case ChapterCompleted():

@@ -55,9 +55,10 @@ class _ShopScreenState extends State<ShopScreen> {
     ShopClosed.chapterDone => _controller.engine.chapter.texto.tiendaCerrada,
   };
 
-  /// Tocar al Lobo: dice otra cosa.
+  /// Tocar a quien atiende: dice otra cosa.
   void _chat() => setState(() {
-    _line = t.loboDichos[_saying % t.loboDichos.length];
+    final lines = _controller.engine.chapter.texto.tiendaDichos;
+    _line = lines[_saying % lines.length];
     _saying++;
   });
 

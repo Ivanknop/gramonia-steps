@@ -62,6 +62,8 @@ class TextoCapitulo {
     required this.terminado,
     required this.tienda,
     required this.tiendaCerrada,
+    required this.tiendaDichos,
+    this.viaje = 'Caminando hasta',
   });
 
   /// "Capítulo 1" (en la bolsa y en la pantalla de título).
@@ -87,6 +89,41 @@ class TextoCapitulo {
 
   /// Lo que dice quien atiende la tienda con el capítulo terminado.
   final String tiendaCerrada;
+
+  /// Lo que dice quien atiende la tienda al tocarlo (uno por vez).
+  final List<String> tiendaDichos;
+
+  /// Cómo se viaja en los tramos: "Caminando hasta" o, en el mar,
+  /// "Navegando hasta".
+  final String viaje;
+}
+
+/// Textos de una parada en un tramo (se escriben en lib/data/textos.dart).
+class TextoParada {
+  const TextoParada({required this.lugar, required this.texto});
+
+  /// "Isla Verde".
+  final String lugar;
+
+  /// Lo que se cuenta al pasar.
+  final String texto;
+}
+
+/// Una parada dentro del tramo de "llegar" de una etapa: al pasar por
+/// [at] pasos, se ve su dibujo y un texto corto. No frena los pasos ni pide
+/// nada, y no es una etapa.
+class Stop {
+  const Stop({required this.id, required this.at, required this.texto});
+
+  /// Se guarda en el celular (que ya se vio): no cambiarlo sin migrar.
+  final String id;
+
+  /// Pasos del tramo en los que se pasa por la parada.
+  final int at;
+  final TextoParada texto;
+
+  /// Dibujo del lugar.
+  String get image => 'assets/places/$id.webp';
 }
 
 /// Un tipo de objeto que se puede tener en el inventario.
@@ -279,6 +316,8 @@ class Stage {
     this.dialogue = const [],
     this.music = MusicTrack.aventura,
     this.travelSteps = 0,
+    this.stops = const [],
+    this.handsOver = false,
     required this.requirements,
     required this.spawns,
     this.exchanges = const [],
@@ -327,6 +366,13 @@ class Stage {
 
   /// Tramo de viaje al principio de la etapa: no aparece ningún objeto.
   final int travelSteps;
+
+  /// Paradas dentro del tramo de viaje, en orden.
+  final List<Stop> stops;
+
+  /// Si al completar la etapa se entregan los objetos que pide (los peces
+  /// al delfín): salen del inventario, pero siguen en la bolsa.
+  final bool handsOver;
   String get travelText => texto.camino;
 
   final List<Requirement> requirements;

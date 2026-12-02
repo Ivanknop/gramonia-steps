@@ -60,8 +60,14 @@ abstract final class Strings {
   static String stageOf(int number, int count) => 'Etapa $number de $count';
   static String stageProgress(int steps, int goal) =>
       '${formatNumber(steps)} / ${formatNumber(goal)} pasos';
-  static String walkingTo(String place, [String article = '']) =>
-      'Caminando hasta ${_withArticle(article, place)}';
+
+  /// [how]: "Caminando hasta" o "Navegando hasta" (según el capítulo).
+  static String walkingTo(String how, String place, [String article = '']) =>
+      '$how ${_withArticle(article, place)}';
+
+  /// En la notificación, al pasar por una parada del tramo.
+  static String passedBy(String place) => 'Pasaste por la $place';
+  static const stopButton = 'Seguir';
 
   /// "Llegaste al Muelle", "Llegaste a la Montaña Dragón".
   static String arrivedAt(String place, [String article = '']) =>
@@ -570,6 +576,7 @@ const capitulo1 = TextoCapitulo(
   terminado: '¡El barco zarpó!',
   tienda: 'Tienda del Lobo',
   tiendaCerrada: loboFinal,
+  tiendaDichos: loboDichos,
 );
 
 // ── Personajes ──────────────────────────────────────────────────────────
@@ -865,27 +872,53 @@ const compraBien =
 // ════ CAPÍTULO 2: Hacia la Isla Negra ════
 // REVISAR CON REGI (cap. 2): todos los textos de esta sección son
 // provisorios. Los números están en chapter2.dart: si cambian, revisar que
-// el texto diga lo mismo.
+// el texto diga lo mismo. En este capítulo los pasos empujan el barco.
 
 const _delfin = 'delfin';
+const _capelobos = 'capelobos';
+const _enanos = 'enanos_naranjas';
+const _esqueletos = 'esqueletos_amarillos';
+const _duendecillos = 'duendecillos';
+const _sirenahadas = 'sirenahadas';
 
 const capitulo2 = TextoCapitulo(
   numero: 'Capítulo 2',
   titulo: 'Hacia la Isla Negra',
   intro: introduccion2,
   cierre: [
-    'La tormenta pasó. El bote se hundió frente al muelle de la Isla Negra.',
-    '¿Y ahora? ¿Qué nos espera en la isla de Mututu?',
+    'El bote se hundió frente al muelle de la Isla Negra. Pero llegamos.',
+    '¿Dónde estará Mututu?',
   ],
   terminado: '¡Llegamos a la Isla Negra!',
   tienda: 'Tienda del Lobo-Caballito',
   tiendaCerrada: 'Ya llegaron. Yo me quedo en el mar. Suerte.',
+  tiendaDichos: loboCaballitoDichos,
+  viaje: 'Navegando hasta',
 );
 
 // ── Personajes ──────────────────────────────────────────────────────────
 
 const delfin = 'Delfín';
+const capelobos = 'Cape-Lobos';
+const enanosNaranjas = 'Enanos naranjas';
+const esqueletosAmarillos = 'Esqueletos amarillos';
+const duendecillos = 'Duendecillos bailarines';
+const sirenahadas = 'Sirenahadas';
+const princesaSirenahada = 'Princesa sirenahada';
 const loboCaballito = 'Lobo-Caballito de Mar';
+
+// ── Tienda del Lobo-Caballito de Mar ──
+// Como todos los Lobos: guardián y de pocas palabras.
+
+/// Al tocarlo (uno por vez, en orden).
+const loboCaballitoDichos = [
+  'Cada lugar tiene su Lobo. El mar también.',
+  'Sí, tengo cola de caballito de mar. No pregunten.',
+  'Los pasos empujan el barco. Las monedas, no.',
+  'Las olas traen cosas. Yo las guardo.',
+  'Vendo. No nado lejos.',
+  'Todos los caminos conducen al Árbol Mágico. Este es de agua.',
+];
 
 // ── Introducción: el barco zarpa ────────────────────────────────────────
 
@@ -906,9 +939,13 @@ const introduccion2 = [
   ),
   Linea(
     _sofia,
-    'La Isla Negra está más allá. La pluma del Rocanón va bien guardada.',
+    'La Isla Negra está más allá. La Pluma del Rocanón va bien guardada.',
   ),
-  Linea(_sofia, 'Cada paso que des, el barco avanza. ¡Vamos!'),
+  Linea(
+    _sofia,
+    'El barco no tiene motor. ¡Lo empujan tus pasos! Cada paso que des, '
+    'avanzamos un poquito.',
+  ),
 ];
 
 // ── Etapa 1: Hacia la Isla Roja ─────────────────────────────────────────
@@ -921,8 +958,8 @@ const haciaIslaRoja = TextoEtapa(
       'Un delfín acompaña al barco. ¡Pesquemos 20 peces para darle de comer! '
       'Así se hace amigo de viaje.',
   alTerminar:
-      '¡Ñam, ñam! El delfín salta y da una vuelta en el aire. Ya es nuestro '
-      'amigo. Allá adelante se ve una isla roja…',
+      '¡Ñam, ñam! El delfín da un salto. Ya es nuestro amigo. Llegamos a la '
+      'Isla Roja… ¡y los Cape-Lobos corren a esconderse!',
 );
 const recompensaDelfin = 'Delfín amigo';
 
@@ -930,10 +967,277 @@ const dialogoDelfin = [
   Linea(_sofia, '¡Mirá, {nombre}! ¡Un delfín nada al lado del barco!'),
   Linea(_delfin, '¡Iiiik, iiiik!'),
   Linea(_sofia, 'Me parece que tiene hambre. ¿Le pescamos unos peces?'),
+  Linea(_jugador, 'Mientras caminamos, el barco avanza y la red pesca.'),
 ];
 
 const pez = TextoObjeto(
   nombre: 'Pez',
   conArticulo: 'un pez',
   mensaje: '¡Un pez plateado! El delfín lo mira con ganas.',
+);
+
+// ── Etapa 2: El mapa de las Islas Arcoíris ──────────────────────────────
+
+const mapaArcoiris = TextoEtapa(
+  nombre: 'El mapa de las Islas Arcoíris',
+  lugar: 'Isla Roja',
+  articulo: 'la',
+  tarjeta:
+      'Los Cape-Lobos dan el mapa solo a quien es de confianza. Llevales 3 '
+      'regalos y explorá 5 rincones de la isla. 8 peces se cambian por un '
+      'regalo.',
+  alTerminar:
+      'Los Cape-Lobos se sacan las orejas de lobo y sonríen. ¡Nos dan el '
+      'mapa de las Islas Arcoíris!',
+);
+const recompensaMapa = 'Mapa de las Islas Arcoíris';
+
+const dialogoCapelobos = [
+  Linea(_capelobos, '¡Una Caperucita Pirata! ¡Escóndanse!'),
+  Linea(_sofia, '¡No soy pirata! La bandera venía con el barco.'),
+  Linea(
+    _capelobos,
+    'Hace muchísimo que no llega un barco. Las piratas ya no navegan.',
+  ),
+  Linea(
+    _narracion,
+    'Nadie sabe si los Cape-Lobos son Caperucitas disfrazadas de lobos o '
+    'lobos disfrazados de Caperucitas.',
+  ),
+  Linea(
+    _capelobos,
+    'El mapa de las Islas Arcoíris es solo para quien es de confianza.',
+  ),
+  Linea(_sofia, '{nombre}, exploremos la isla y llevémosles regalos.'),
+  Linea(_jugador, 'Y si juntamos 8 peces, los envolvemos como regalo.'),
+];
+
+const regaloCapelobos = TextoObjeto(
+  nombre: 'Regalo para los Cape-Lobos',
+  conArticulo: 'un regalo para los Cape-Lobos',
+  mensaje: 'Un regalo envuelto en hojas de palmera. ¡Con moño y todo!',
+);
+const rinconPlaya = TextoObjeto(
+  nombre: 'La playa roja',
+  conArticulo: 'la playa roja',
+  mensaje: 'Una playa de arena roja. ¡Quema un poquito los pies!',
+);
+const rinconCueva = TextoObjeto(
+  nombre: 'La cueva de los ecos',
+  conArticulo: 'la cueva de los ecos',
+  mensaje: 'Hola, hola, hola… ¡La cueva repite todo!',
+);
+const rinconVolcan = TextoObjeto(
+  nombre: 'El volcán dormido',
+  conArticulo: 'el volcán dormido',
+  mensaje: 'Un volcán chiquito que ronca. Mejor no despertarlo.',
+);
+const rinconPalmeras = TextoObjeto(
+  nombre: 'El bosque de palmeras',
+  conArticulo: 'el bosque de palmeras',
+  mensaje: 'Palmeras altísimas, llenas de cocos rojos.',
+);
+const rinconMirador = TextoObjeto(
+  nombre: 'El mirador',
+  conArticulo: 'el mirador',
+  mensaje: 'Desde acá arriba se ven todas las Islas Arcoíris.',
+);
+
+/// Canje de la etapa 2.
+const canjePeces =
+    'Envolvemos 8 peces en una hoja de palmera. ¡Listo: {objeto}!';
+
+// ── Etapa 3: Islas Naranja y Amarilla ───────────────────────────────────
+
+const naranjaAmarilla = TextoEtapa(
+  nombre: 'Islas Naranja y Amarilla',
+  lugar: 'Islas Naranja y Amarilla',
+  articulo: 'las',
+  camino:
+      'Con el mapa, sabemos el camino: dos islas, una naranja y otra '
+      'amarilla. Cada paso empuja el barco.',
+  tarjeta:
+      'Los enanos naranjas necesitan 3 hongos luminosos para sus túneles. '
+      'Los esqueletos amarillos perdieron 3 huesitos.',
+  alTerminar:
+      'Los túneles brillan otra vez y los esqueletos bailan: clac, clac. '
+      'Esta noche dormimos en la playa, bajo las plumas del Rocanón.',
+);
+const recompensaDescanso = 'Una noche de descanso';
+
+const dialogoNaranjaAmarilla = [
+  Linea(_enanos, '¡Hola, los de allá arriba! Vivimos abajo de la tierra.'),
+  Linea(
+    _enanos,
+    'Se nos apagaron los hongos que alumbran los túneles. ¿Nos traen 3?',
+  ),
+  Linea(_esqueletos, 'Clac, clac. ¡Nosotros también necesitamos ayuda!'),
+  Linea(_esqueletos, 'Jugando a la pelota perdimos 3 huesitos.'),
+  Linea(
+    _sofia,
+    '¡Ayudamos a los dos, {nombre}! Y después, a descansar un poquito.',
+  ),
+];
+
+const hongoLuminoso = TextoObjeto(
+  nombre: 'Hongo luminoso',
+  conArticulo: 'un hongo luminoso',
+  mensaje: 'Un hongo que brilla como una linterna.',
+);
+const huesito = TextoObjeto(
+  nombre: 'Huesito perdido',
+  conArticulo: 'un huesito perdido',
+  mensaje: 'Un huesito amarillo. ¿De qué esqueleto será?',
+);
+
+// ── Etapa 4: Isla Celeste e Isla Azul ───────────────────────────────────
+
+const celesteAzul = TextoEtapa(
+  nombre: 'Isla Celeste e Isla Azul',
+  lugar: 'Islas Celeste y Azul',
+  articulo: 'las',
+  camino:
+      'Navegamos hacia dos islas: una celeste y otra azul. A mitad de '
+      'camino está la Isla Verde. Cada paso empuja el barco.',
+  tarjeta:
+      'Juntá 5 notas de canción para entretener a los duendecillos. En la '
+      'selva de la Isla Azul, buscá 6 animales azules.',
+  alTerminar:
+      'Los duendecillos bailan toda la noche con nuestra canción. ¡Ni miran '
+      'el barco! Al amanecer, nos vamos despacito.',
+);
+const recompensaEscape = 'Escape de los duendecillos';
+
+/// Parada en el tramo de la etapa 4.
+const paradaIslaVerde = TextoParada(
+  lugar: 'Isla Verde',
+  texto:
+      'La Isla Verde está vacía. Es un desierto, y su muelle está roto. Hace '
+      'mucho que nadie vive acá. Seguimos navegando.',
+);
+
+const dialogoDuendecillos = [
+  Linea(_duendecillos, '¡Hola, hola! ¡Vengan a bailar y a cantar!'),
+  Linea(
+    _sofiaPreocupada,
+    '{nombre}, dicen que de noche los duendecillos se ponen traviesos.',
+  ),
+  Linea(
+    _sofiaPreocupada,
+    'Se quedan con los barcos de los viajeros para hacerse casas.',
+  ),
+  Linea(_jugador, 'Si les cantamos, se quedan bailando y no miran el barco.'),
+  Linea(
+    _sofia,
+    '¡Juntemos 5 notas de canción! Y en la Isla Azul hay animales azules.',
+  ),
+];
+
+const notaCancion = TextoObjeto(
+  nombre: 'Nota de canción',
+  conArticulo: 'una nota de canción',
+  mensaje: '¡La, la, laaa! Una nota que da ganas de bailar.',
+);
+const monoAzul = TextoObjeto(
+  nombre: 'Mono azul',
+  conArticulo: 'un mono azul',
+  mensaje: 'Un mono azul cuelga de la cola y saluda.',
+);
+const tucanAzul = TextoObjeto(
+  nombre: 'Tucán azul',
+  conArticulo: 'un tucán azul',
+  mensaje: '¡Qué pico tan grande y tan azul!',
+);
+const ranaAzul = TextoObjeto(
+  nombre: 'Rana azul',
+  conArticulo: 'una rana azul',
+  mensaje: 'Croac. Una rana azul salta de hoja en hoja.',
+);
+const jaguarAzul = TextoObjeto(
+  nombre: 'Jaguar azul',
+  conArticulo: 'un jaguar azul',
+  mensaje: 'Un jaguar azul duerme la siesta. Shhh.',
+);
+const mariposaAzul = TextoObjeto(
+  nombre: 'Mariposa azul',
+  conArticulo: 'una mariposa azul',
+  mensaje: 'Una mariposa azul se posa en la caperuza.',
+);
+const tortugaAzul = TextoObjeto(
+  nombre: 'Tortuga azul',
+  conArticulo: 'una tortuga azul',
+  mensaje: 'Una tortuga azul camina despacito, despacito.',
+);
+
+// ── Etapa 5: La Isla Violeta ────────────────────────────────────────────
+
+const islaVioleta = TextoEtapa(
+  nombre: 'La Isla Violeta',
+  lugar: 'Isla Violeta',
+  articulo: 'la',
+  camino:
+      'El mar se pone violeta. Se escuchan canciones raras. Cada paso empuja '
+      'el barco.',
+  tarjeta:
+      'Las sirenahadas quieren romper el barco. Juntá 3 perlas de calma. 15 '
+      'conchas violetas se cambian por una perla.',
+  alTerminar:
+      'Las perlas brillan, y la Pluma del Rocanón también. Las sirenahadas '
+      'se calman. La princesa nos regala un bote escondido hace miles de '
+      'años. La pluma vuelve a la mochila: es para Mututu.',
+);
+const recompensaBote = 'El bote escondido';
+
+const dialogoSirenahadas = [
+  Linea(_sirenahadas, 'Qué barco tan lindo… para romperlo.'),
+  Linea(_sofiaPreocupada, '¡No! Vamos a la Isla Negra a calmar a Mututu.'),
+  Linea(_sirenahadas, 'Mututu es nuestro amigo. Por acá no se pasa.'),
+  Linea(
+    _sofiaPreocupada,
+    '{nombre}, si juntamos 3 perlas de calma, quizás nos escuchen.',
+  ),
+  Linea(_jugador, 'Y 15 conchas violetas valen una perla.'),
+];
+
+const conchaVioleta = TextoObjeto(
+  nombre: 'Concha violeta',
+  conArticulo: 'una concha violeta',
+  mensaje: 'Si la acercás al oído, se escucha el mar.',
+);
+const perlaCalma = TextoObjeto(
+  nombre: 'Perla de calma',
+  conArticulo: 'una perla de calma',
+  mensaje: 'Una perla tibia. Al tocarla, todo se calma.',
+);
+
+/// Canje de la etapa 5.
+const canjeConchas =
+    'Las 15 conchas violetas cantan juntas… y se vuelven {objeto}.';
+
+// ── Etapa 6: La última travesía ─────────────────────────────────────────
+
+const ultimaTravesia = TextoEtapa(
+  nombre: 'La última travesía',
+  lugar: 'Isla Negra',
+  articulo: 'la',
+  camino:
+      'Estalla la tormenta de Mututu. El bote salta y salta. ¡Cada paso nos '
+      'mantiene a flote!',
+  tarjeta: 'La tormenta sacude el bote. Superá 10 olas, una cada 1.500 pasos.',
+  alTerminar:
+      '¡La última ola! Ahí está el muelle de la Isla Negra… y el bote hace '
+      'glu, glu. ¡Se hunde! Llegamos con lo justo.',
+);
+const recompensaIslaNegra = 'La Isla Negra a la vista';
+
+const dialogoTormenta2 = [
+  Linea(_sofiaPreocupada, '¡{nombre}, agarrate fuerte!'),
+  Linea(_jugador, '¡Hay que pasar 10 olas!'),
+  Linea(_sofia, 'Un paso, otro paso. ¡No paremos!'),
+];
+
+const ola = TextoObjeto(
+  nombre: 'Ola superada',
+  conArticulo: 'una ola superada',
+  mensaje: '¡Uff! Una ola menos. El bote sigue a flote.',
 );

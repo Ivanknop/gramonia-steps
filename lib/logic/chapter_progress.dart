@@ -8,6 +8,7 @@ class ChapterProgress {
     this.found = const {},
     this.unseen = 0,
     this.entered = true,
+    this.stopsSeen = const {},
   });
 
   const ChapterProgress.initial()
@@ -17,7 +18,8 @@ class ChapterProgress {
       sinceLast = const {},
       found = const {},
       unseen = 0,
-      entered = true;
+      entered = true,
+      stopsSeen = const {};
 
   /// Etapa actual (0 = la primera). Si es igual a la cantidad de etapas,
   /// el capítulo está terminado.
@@ -44,6 +46,9 @@ class ChapterProgress {
   /// Vuelve a falso al pasar a otra etapa.
   final bool entered;
 
+  /// Paradas de los tramos (por [Stop.id]) que ya se vieron.
+  final Set<String> stopsSeen;
+
   int count(String itemId) => inventory[itemId] ?? 0;
 
   bool has(String itemId) => count(itemId) > 0;
@@ -59,6 +64,7 @@ class ChapterProgress {
     found: found,
     unseen: unseen,
     entered: entered,
+    stopsSeen: stopsSeen,
   );
 
   /// La misma partida, con otros pasos dentro de la etapa.
@@ -70,6 +76,7 @@ class ChapterProgress {
     found: found,
     unseen: unseen,
     entered: entered,
+    stopsSeen: stopsSeen,
   );
 
   /// La misma partida, con un [itemId] más (por ejemplo, comprado en la
@@ -83,6 +90,7 @@ class ChapterProgress {
     found: Map.unmodifiable({...found, itemId: foundCount(itemId) + 1}),
     unseen: unseen,
     entered: entered,
+    stopsSeen: stopsSeen,
   );
 
   /// La misma partida, sin rastros de un objeto que ya no existe (ni en el
@@ -95,9 +103,14 @@ class ChapterProgress {
     found: Map.unmodifiable({...found}..remove(itemId)),
     unseen: unseen,
     entered: entered,
+    stopsSeen: stopsSeen,
   );
 
-  ChapterProgress copyWith({int? unseen, bool? entered}) => ChapterProgress(
+  ChapterProgress copyWith({
+    int? unseen,
+    bool? entered,
+    Set<String>? stopsSeen,
+  }) => ChapterProgress(
     stageIndex: stageIndex,
     stepsInStage: stepsInStage,
     inventory: inventory,
@@ -105,6 +118,7 @@ class ChapterProgress {
     found: found,
     unseen: unseen ?? this.unseen,
     entered: entered ?? this.entered,
+    stopsSeen: stopsSeen ?? this.stopsSeen,
   );
 
   Map<String, Object?> toJson() => {
@@ -115,6 +129,7 @@ class ChapterProgress {
     'found': found,
     'unseen': unseen,
     'entered': entered,
+    if (stopsSeen.isNotEmpty) 'stopsSeen': stopsSeen.toList(),
   };
 
   /// Lanza una excepción si el JSON no tiene la forma esperada. Acepta las
@@ -132,6 +147,9 @@ class ChapterProgress {
       found: json['found'] == null ? inventory : ints(json['found']),
       unseen: json['unseen'] as int? ?? 0,
       entered: json['entered'] as bool? ?? true,
+      stopsSeen: Set.unmodifiable(
+        (json['stopsSeen'] as List?)?.cast<String>() ?? const <String>[],
+      ),
     );
   }
 
@@ -144,7 +162,9 @@ class ChapterProgress {
       _sameMap(other.sinceLast, sinceLast) &&
       _sameMap(other.found, found) &&
       other.unseen == unseen &&
-      other.entered == entered;
+      other.entered == entered &&
+      other.stopsSeen.length == stopsSeen.length &&
+      other.stopsSeen.containsAll(stopsSeen);
 
   @override
   int get hashCode => Object.hash(
@@ -159,13 +179,14 @@ class ChapterProgress {
     Object.hashAllUnordered(found.entries.map((e) => '${e.key}=${e.value}')),
     unseen,
     entered,
+    Object.hashAllUnordered(stopsSeen),
   );
 
   @override
   String toString() =>
       'ChapterProgress(stage: $stageIndex, steps: $stepsInStage, '
       'inventory: $inventory, sinceLast: $sinceLast, found: $found, '
-      'unseen: $unseen, entered: $entered)';
+      'unseen: $unseen, entered: $entered, stops: $stopsSeen)';
 }
 
 bool _sameMap(Map<String, int> a, Map<String, int> b) {

@@ -22,6 +22,7 @@ import 'notices.dart';
 import 'shop_screen.dart';
 import '../logic/shop.dart';
 import 'stage_done.dart';
+import 'stop.dart';
 import 'story_screens.dart';
 import 'step_controller.dart';
 import 'theme.dart';
@@ -95,9 +96,15 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_checkedDoor || !controller.loaded) return;
     _checkedDoor = true;
     controller.removeListener(_onLoaded);
-    // Primero los bonos de monedas, después la puerta de la etapa.
-    final first = <Moment>[..._newCoinMoments()];
-    first.addAll(_door());
+    // Primero los bonos de monedas, después las paradas que pasaron con la
+    // app cerrada y la puerta de la etapa.
+    final engine = controller.engine;
+    final first = <Moment>[
+      ..._newCoinMoments(),
+      for (final (stage, stop) in engine.pendingStops(controller.game.chapter))
+        StopMoment(stage, stop),
+      ..._door(),
+    ];
     if (first.isEmpty) return;
     _queue.insertAll(0, first);
     if (_current != null) return;
@@ -380,6 +387,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 duration: StageBackground.fadeDuration,
                 child: switch (current) {
                   null => const SizedBox.shrink(),
+                  StopMoment(:final stop) => StopOverlay(
+                    key: ObjectKey(current),
+                    stop: stop,
+                    onDone: () {
+                      controller.markStopSeen(stop.id);
+                      _next();
+                    },
+                  ),
                   ArrivalMoment(:final stage) => ArrivalScreen(
                     key: ObjectKey(current),
                     stage: stage,
@@ -564,7 +579,11 @@ class _StageCard extends StatelessWidget {
             ),
             if (traveling)
               Text(
-                Strings.walkingTo(stage.place, stage.placeArticle),
+                Strings.walkingTo(
+                  engine.chapter.texto.viaje,
+                  stage.place,
+                  stage.placeArticle,
+                ),
                 style: text.headlineMedium,
               )
             else

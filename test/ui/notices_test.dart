@@ -33,6 +33,7 @@ void main() {
       switch (m) {
         FoundMoment(:final item, :final count) => '${item.id}×$count',
         StageMoment(:final stage) => 'fin:${stage.id}',
+        StopMoment(:final stop) => 'parada:${stop.id}',
         ArrivalMoment(:final stage) => 'llegada:${stage.id}',
         DialogueMoment(:final stage) => 'diálogo:${stage.id}',
         EndingMoment() => 'continuará',

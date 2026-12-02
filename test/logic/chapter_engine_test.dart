@@ -29,6 +29,7 @@ const testTexto = TextoCapitulo(
   terminado: 'Fin',
   tienda: 'Tienda',
   tiendaCerrada: 'Cerrado',
+  tiendaDichos: ['Hola'],
 );
 
 final testChapter = Chapter(
@@ -128,6 +129,7 @@ List<String> describe(List<ChapterEvent> events) => [
     switch (e) {
       ItemFound(:final item) => 'objeto:${item.id}',
       ExchangeMade(:final item) => 'canje:${item.id}',
+      StopReached(:final stop) => 'parada:${stop.id}',
       Arrived(:final stage) => 'llegó:${stage.id}',
       StageCompleted(:final stage) => 'etapa:${stage.id}',
       ChapterCompleted() => 'fin',
@@ -518,6 +520,81 @@ void main() {
         sinceLast: const {},
       );
       expect(real.mapPosition(done), point('barco'));
+    });
+  });
+
+  group('paradas en el tramo', () {
+    const stop = Stop(
+      id: 'parada',
+      at: 50,
+      texto: TextoParada(lugar: 'Isla', texto: 'Pasamos.'),
+    );
+    final withStop = Chapter(
+      id: 'paradas',
+      texto: testTexto,
+      mapAspectRatio: 1,
+      shopkeeper: 'nena',
+      shopBackground: 'test',
+      walkingBackground: 'test',
+      islandBackground: 'test',
+      walkingCharacter: 'nena',
+      characters: const [Character(id: 'nena', name: 'Nena')],
+      items: const [
+        ItemType(
+          id: 'flor',
+          texto: TextoObjeto(
+            nombre: 'Flor',
+            conArticulo: 'una flor',
+            mensaje: 'm',
+          ),
+        ),
+      ],
+      stages: const [
+        Stage(
+          id: 'viaje',
+          texto: _texto,
+          travelSteps: 100,
+          stops: [stop],
+          requirements: [Requirement('flor')],
+          spawns: [
+            FixedSpawn(items: ['flor'], every: 10),
+          ],
+          reward: Reward(id: 'r', name: 'R'),
+          background: 'test',
+          introCharacter: 'nena',
+          completeCharacter: 'nena',
+        ),
+      ],
+    );
+    final e = ChapterEngine(withStop);
+
+    test('al pasar por la parada, un aviso; no frena los pasos', () {
+      final r = e.advance(e.start(), 80, FixedRandom(0));
+      expect(describe(r.events), ['parada:parada']);
+      expect(r.progress.stepsInStage, 80);
+      expect(e.pendingStops(r.progress).single.$2, stop);
+    });
+
+    test('antes de llegar a la parada, nada', () {
+      final r = e.advance(e.start(), 49, FixedRandom(0));
+      expect(r.events, isEmpty);
+      expect(e.pendingStops(r.progress), isEmpty);
+      expect(e.stopReached(r.progress, 'parada'), isFalse);
+    });
+
+    test('vista, no vuelve a estar pendiente', () {
+      final p = e.advance(e.start(), 80, FixedRandom(0)).progress;
+      final seen = e.markStopSeen(p, 'parada');
+      expect(e.pendingStops(seen), isEmpty);
+      expect(e.stopReached(seen, 'parada'), isTrue);
+      expect(seen.stopsSeen, {'parada'});
+      expect(ChapterProgress.fromJson(seen.toJson()), seen);
+    });
+
+    test('si la etapa terminó sin verla, sigue pendiente', () {
+      final p = e.advanceAll(e.start(), 500, FixedRandom(0)).progress;
+      expect(e.isFinished(p), isTrue);
+      expect(e.pendingStops(p).single.$2, stop);
     });
   });
 }

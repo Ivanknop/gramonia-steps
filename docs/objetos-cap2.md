@@ -1,34 +1,96 @@
 # Gramonia – Dibujos y música que faltan para el Capítulo 2
 
-Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026, tanda A). Mientras no estén, el juego muestra un ícono genérico (objetos y personajes) o un fondo oscuro (fondos y mapa): no se rompe nada. `dart run tool/check_art.dart` los lista en "Faltan".
+Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026, tanda B). Mientras no estén, el juego muestra un ícono genérico (objetos y personajes) o un fondo oscuro (fondos y mapa): no se rompe nada. `dart run tool/check_art.dart` los lista en "Faltan".
 
 - **Nombres de archivo:** cada dibujo se llama como su `id`.
 - **Objetos y recompensas:** `arte/objetos/<id>.jpeg` → `python3 tool/convert_art.py` → `assets/items/<id>.webp`.
 - **Personajes:** `arte/personajes/<id>.jpeg` (o `.gif`, animado) → `assets/characters/<id>.webp`.
-- **Fondos y mapa:** van directo a `assets/backgrounds/` como WebP, igual que los del capítulo 1 (vertical, como `walking.webp`, 768 × 1376).
+- **Parada de la Isla Verde:** `arte/lugares/isla_verde.gif` (puede ser un GIF de un solo cuadro) → `assets/places/isla_verde.webp`.
+- **Fondos y mapa:** van directo a `assets/backgrounds/` como WebP, igual que los del capítulo 1 (verticales, como `walking.webp`, 768 × 1376).
 - Estilo: como dice `canon/estilo/visual.md` (skill `gramonia-arte`).
-
-Por ahora el capítulo tiene solo su primera etapa (para probar la tanda A). En la tanda B se suma el resto.
+- **Música:** el capítulo usa los temas de siempre (aventura en las etapas 1 a 4, tensión en la 5 y la 6). No falta ninguna.
 
 ## Personajes
 
 | Archivo | Quién | Notas |
 | --- | --- | --- |
 | `arte/personajes/delfin.jpeg` | El delfín | Acompaña al barco. Amigable, juguetón. |
-| `arte/personajes/lobo_caballito.jpeg` | Lobo-Caballito de Mar | Atiende la tienda en el mar. Como todos los Lobos: guardián, de pocas palabras. Mitad lobo, mitad caballito de mar. |
+| `arte/personajes/capelobos.jpeg` | Los Cape-Lobos de la Isla Roja | Nadie sabe si son Caperucitas disfrazadas de lobos o lobos disfrazados de Caperucitas. Asustadizos. |
+| `arte/personajes/enanos_naranjas.jpeg` | Enanos naranjas | Viven bajo tierra, en túneles. |
+| `arte/personajes/esqueletos_amarillos.jpeg` | Esqueletos amarillos | Simpáticos, juegan a la pelota ("clac, clac"). Nada de miedo. |
+| `arte/personajes/duendecillos.jpeg` | Duendecillos bailarines | Bailan y cantan; de noche, traviesos. |
+| `arte/personajes/sirenahadas.jpeg` | Sirenahadas | Mitad sirena, mitad hada. Enojadas al principio. |
+| `arte/personajes/princesa_sirenahada.jpeg` | Princesa sirenahada | Calma a sus hermanas. |
+| `arte/personajes/lobo_caballito.jpeg` | Lobo-Caballito de Mar | Atiende la tienda en el mar. Guardián, de pocas palabras. Mitad lobo, mitad caballito de mar. |
 
-## Objetos y recompensas
+## Objetos y recompensas, por etapa
 
-| Archivo | Nombre | Etapa | Rol |
-| --- | --- | --- | --- |
-| `arte/objetos/pez.jpeg` | Pez | 1. Hacia la Isla Roja | Hay que juntar 20 (para el delfín) |
-| `arte/objetos/delfin_amigo.jpeg` | Delfín amigo | 1. Hacia la Isla Roja | Recompensa |
+### 1. Hacia la Isla Roja
+
+| Archivo | Nombre | Rol |
+| --- | --- | --- |
+| `arte/objetos/pez.jpeg` | Pez | Hay que juntar 20 (y común en la etapa 2) |
+| `arte/objetos/delfin_amigo.jpeg` | Delfín amigo | Recompensa |
+
+### 2. El mapa de las Islas Arcoíris
+
+| Archivo | Nombre | Rol |
+| --- | --- | --- |
+| `arte/objetos/regalo_capelobos.jpeg` | Regalo para los Cape-Lobos | Hay que juntar 3 (envuelto en hojas de palmera) |
+| `arte/objetos/rincon_playa.jpeg` | La playa roja | Rincón explorado |
+| `arte/objetos/rincon_cueva.jpeg` | La cueva de los ecos | Rincón explorado |
+| `arte/objetos/rincon_volcan.jpeg` | El volcán dormido | Rincón explorado |
+| `arte/objetos/rincon_palmeras.jpeg` | El bosque de palmeras | Rincón explorado |
+| `arte/objetos/rincon_mirador.jpeg` | El mirador | Rincón explorado |
+| `arte/objetos/mapa_islas.jpeg` | Mapa de las Islas Arcoíris | Recompensa |
+
+### 3. Islas Naranja y Amarilla
+
+| Archivo | Nombre | Rol |
+| --- | --- | --- |
+| `arte/objetos/hongo_luminoso.jpeg` | Hongo luminoso | Hay que juntar 3 |
+| `arte/objetos/huesito.jpeg` | Huesito perdido | Hay que juntar 3 |
+| `arte/objetos/noche_descanso.jpeg` | Una noche de descanso | Recompensa (dormir en la playa bajo las estrellas) |
+
+### 4. Isla Celeste e Isla Azul
+
+| Archivo | Nombre | Rol |
+| --- | --- | --- |
+| `arte/objetos/nota_cancion.jpeg` | Nota de canción | Hay que juntar 5 |
+| `arte/objetos/mono_azul.jpeg` | Mono azul | Animal azul visto |
+| `arte/objetos/tucan_azul.jpeg` | Tucán azul | Animal azul visto |
+| `arte/objetos/rana_azul.jpeg` | Rana azul | Animal azul visto |
+| `arte/objetos/jaguar_azul.jpeg` | Jaguar azul | Animal azul visto |
+| `arte/objetos/mariposa_azul.jpeg` | Mariposa azul | Animal azul visto |
+| `arte/objetos/tortuga_azul.jpeg` | Tortuga azul | Animal azul visto |
+| `arte/objetos/escape_duendecillos.jpeg` | Escape de los duendecillos | Recompensa |
+| `arte/lugares/isla_verde.gif` | Isla Verde | Parada: isla desierta con el muelle destruido |
+
+### 5. La Isla Violeta
+
+| Archivo | Nombre | Rol |
+| --- | --- | --- |
+| `arte/objetos/concha_violeta.jpeg` | Concha violeta | Común: 15 se canjean por una perla |
+| `arte/objetos/perla_calma.jpeg` | Perla de calma | Hay que juntar 3 |
+| `arte/objetos/bote_escondido.jpeg` | El bote escondido | Recompensa |
+
+### 6. La última travesía
+
+| Archivo | Nombre | Rol |
+| --- | --- | --- |
+| `arte/objetos/ola.jpeg` | Ola superada | Hay que juntar 10 |
+| `arte/objetos/isla_negra_vista.jpeg` | La Isla Negra a la vista | Recompensa |
 
 ## Fondos y mapa
 
 | Archivo | Qué es |
 | --- | --- |
-| `assets/backgrounds/mapa_cap2.webp` | Mapa de las caminatas del capítulo 2: las Islas Arcoíris y la Isla Negra, con el Muelle de Gramonia en un borde. La cruz de la portada se ubica con los puntos de `chapter2.dart`: hay que medirlos cuando esté el dibujo. |
-| `assets/backgrounds/cap2_isla_negra.webp` | Introducción y cierre del capítulo: el barco en el mar con la Isla Negra a lo lejos (al final, el bote hundido frente a su muelle). |
+| `assets/backgrounds/mapa_cap2.webp` | Mapa de las caminatas del capítulo 2: el Muelle abajo, las siete Islas Arcoíris (Roja, Naranja, Amarilla, Verde, Celeste, Azul, Violeta) y la Isla Negra arriba. Los puntos de la cruz están en `chapter2.dart` y son provisorios: hay que medirlos cuando esté el dibujo. |
+| `assets/backgrounds/cap2_isla_negra.webp` | Introducción y cierre: el barco en el mar con la Isla Negra a lo lejos. |
 | `assets/backgrounds/cap2_stage_1.webp` | Etapa 1: el barco en el mar, con el delfín al lado. |
+| `assets/backgrounds/cap2_stage_2.webp` | Etapa 2: la Isla Roja. |
+| `assets/backgrounds/cap2_stage_3.webp` | Etapa 3: las Islas Naranja y Amarilla. |
+| `assets/backgrounds/cap2_stage_4.webp` | Etapa 4: la Isla Celeste y la selva de la Isla Azul. |
+| `assets/backgrounds/cap2_stage_5.webp` | Etapa 5: la Isla Violeta, con sirenahadas. |
+| `assets/backgrounds/cap2_stage_6.webp` | Etapa 6: la tormenta, el bote entre olas. |
 | `assets/backgrounds/tienda_mar.webp` | La tienda del Lobo-Caballito, en el mar. |
