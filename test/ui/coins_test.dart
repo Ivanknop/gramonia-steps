@@ -283,13 +283,13 @@ void main() {
       return c;
     }
 
-    testWidgets('el Lobo saluda y vende lo que falta de la etapa', (
+    testWidgets('el Lobo ofrece ayuda y vende lo que falta de la etapa', (
       tester,
     ) async {
       saveAt('casa_abuelita', 700, {'flor_lila': 7});
       final c = await showShop(tester);
       expect(
-        find.text('Pasen. Soy el Lobo. Guardo cosas para quien camina.'),
+        find.text('Puedo ayudarte con unas pocas monedas a cambio.'),
         findsOneWidget,
       );
       expect(find.text(t.florLila.nombre), findsOneWidget);
@@ -302,6 +302,27 @@ void main() {
       expect(c.game.chapter.count('flor_lila'), 8);
       expect(find.text('Buena elección: una flor lila.'), findsOneWidget);
       expect(find.text(Strings.shopMissing(2)), findsOneWidget);
+    });
+
+    testWidgets('con 10 o más que faltan, se compran 10 de una vez', (
+      tester,
+    ) async {
+      saveAt('casa_abuelita', 3500);
+      final c = await showShop(tester);
+      final many = find.byKey(const ValueKey('buy-many-flor_lila'));
+      expect(find.text(Strings.shopBuyMany(10, 3000)), findsOneWidget);
+      await tester.tap(many);
+      await tester.pumpAndSettle();
+      expect(c.coins, 500);
+      expect(c.game.chapter.stageIndex, 2); // La etapa se completó.
+    });
+
+    testWidgets('con menos de 10 que faltan, no hay botón de 10', (
+      tester,
+    ) async {
+      saveAt('casa_abuelita', 3500, {'flor_lila': 1});
+      await showShop(tester);
+      expect(find.byKey(const ValueKey('buy-many-flor_lila')), findsNothing);
     });
 
     testWidgets('sin monedas, el Lobo avisa cuántas faltan', (tester) async {

@@ -26,14 +26,15 @@ class ShopPrices {
       .price;
 }
 
-/// Algo que se puede comprar: un objeto que la etapa actual pide y falta.
+/// Algo que se puede comprar: un objeto que la etapa actual pide y falta (o
+/// el [Stage.shopItem] de la etapa).
 class Offer {
   const Offer({required this.item, required this.price, required this.missing});
 
   final ItemType item;
   final int price;
 
-  /// Cuántos faltan para la etapa.
+  /// Cuántos faltan para la etapa (o para el próximo canje).
   final int missing;
 }
 
@@ -59,8 +60,8 @@ class Purchase {
   final List<ChapterEvent> events;
 }
 
-/// Tienda del Lobo: vende solo los objetos que pide la etapa actual y que
-/// todavía faltan, uno por vez.
+/// Tienda del Lobo: vende de a uno los objetos que pide la etapa actual y
+/// faltan, o solo el [Stage.shopItem] si la etapa tiene uno.
 class Shop {
   const Shop(this.engine, this.prices);
 
@@ -77,6 +78,15 @@ class Shop {
   List<Offer> offers(ChapterProgress p) {
     if (closedReason(p) != null) return const [];
     final stage = engine.currentStage(p)!;
+    if (stage.shopItem case final sold?) {
+      return [
+        Offer(
+          item: engine.chapter.item(sold.item),
+          price: sold.price,
+          missing: _missingForExchange(stage, p, sold.item),
+        ),
+      ];
+    }
     return [
       for (final r in stage.requirements)
         if (p.count(r.item) < r.count)
@@ -86,6 +96,16 @@ class Shop {
             missing: r.count - p.count(r.item),
           ),
     ];
+  }
+
+  /// Cuántos faltan de [item] para el próximo canje que lo usa (1 si no hay).
+  int _missingForExchange(Stage stage, ChapterProgress p, String item) {
+    for (final e in stage.exchanges) {
+      if (!e.inputs.contains(item)) continue;
+      final have = e.inputs.fold(0, (sum, id) => sum + p.count(id));
+      return max(1, e.count - have);
+    }
+    return 1;
   }
 
   /// Lo que se compra con monedas en la etapa (los bienes del barco) vale
@@ -113,8 +133,34 @@ class Shop {
   Purchase? buy(ChapterProgress p, int coins, String itemId, Random random) {
     final offer = offers(p).where((o) => o.item.id == itemId).firstOrNull;
     if (offer == null || coins < offer.price) return null;
+    final traded = engine.exchange(p.withItem(itemId));
     // Con 0 pasos, el motor solo cierra la etapa si ya está completa.
-    final advance = engine.advance(p.withItem(itemId), 0, random);
-    return Purchase(advance.progress, offer.price, advance.events);
+    final advance = engine.advance(traded.progress, 0, random);
+    return Purchase(advance.progress, offer.price, [
+      ...traded.events,
+      ...advance.events,
+    ]);
+  }
+
+  /// Compra [count] de una vez, al precio de [count] sueltos. Devuelve null
+  /// si no alcanzan las monedas o si faltan menos de [count].
+  Purchase? buyMany(
+    ChapterProgress p,
+    int coins,
+    String itemId,
+    int count,
+    Random random,
+  ) {
+    final offer = offers(p).where((o) => o.item.id == itemId).firstOrNull;
+    if (offer == null || offer.missing < count) return null;
+    if (coins < offer.price * count) return null;
+    var progress = p;
+    final events = <ChapterEvent>[];
+    for (var i = 0; i < count; i++) {
+      final one = buy(progress, offer.price, itemId, random)!;
+      progress = one.progress;
+      events.addAll(one.events);
+    }
+    return Purchase(progress, offer.price * count, events);
   }
 }

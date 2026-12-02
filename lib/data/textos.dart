@@ -148,6 +148,8 @@ abstract final class Strings {
   static const shopForSale = 'Para la etapa';
   static String shopMissing(int n) => n == 1 ? 'Falta 1' : 'Faltan $n';
   static String shopPrice(int price) => formatNumber(price);
+  static String shopBuyMany(int n, int price) =>
+      'Comprar $n (${formatNumber(price)})';
   static const shopTapLobo = 'Tocá al Lobo para charlar';
 
   // Notificaciones del celular.
@@ -459,9 +461,8 @@ const dialogoDragones = [
     'una escama brillante y una flor de las nubes.',
   ),
   Linea(
-    _dragones,
-    'Y si encuentran gemas… ¡nos encantan! Por 100 gemas, les damos una '
-    'ofrenda.',
+    _sofia,
+    '¡Y el Lobo cambia gemas por ofrendas! Juntemos 100 gemas por cada una.',
   ),
 ];
 
@@ -499,14 +500,8 @@ const dialogoBarco = [
 // ── Tienda del Lobo ──
 // Habla poco y les habla a Sofía y a quien juega ("ustedes").
 
-/// Al entrar a la tienda (uno al azar).
-const loboSaludos = [
-  '{Bienvenidos|Bienvenidas|Pasen}. Soy el Lobo. Guardo cosas para quien '
-      'camina.',
-  'Hola, Sofía. Hola, {nombre}. Miren con calma. Mirar no cuesta.',
-  '¿Otra vez por acá? Bien. Las cosas no se venden solas.',
-  'Shhh. Los frascos duermen. Pasen despacio.',
-];
+/// Al entrar a la tienda, cuando hay algo para vender.
+const loboVende = 'Puedo ayudarte con unas pocas monedas a cambio.';
 
 /// Al tocar al Lobo (uno por vez, en orden).
 const loboDichos = [
@@ -526,6 +521,9 @@ const loboCompra = [
   'Trato hecho. Acá tienen {objeto}.',
   'Listo. Ya llevan {objeto} en la bolsa.',
 ];
+
+/// Al comprar varios de una vez. {cantidad} es cuántos.
+const loboCompraVarias = '{cantidad} de una vez. Trato hecho.';
 
 /// Con la compra se completó la etapa.
 const loboEtapaCompleta = '¡Ya tienen todo! Vayan. El camino espera.';
@@ -736,7 +734,7 @@ const montana = TextoEtapa(
   camino:
       'La Montaña Dragón es la más alta de Gramonia. El sendero sube y sube '
       'entre piedras y nubes. Respirá hondo y seguí, paso a paso.',
-  tarjeta: 'Los dragones piden 4 ofrendas. Por 100 gemas te dan una.',
+  tarjeta: 'Los dragones piden 4 ofrendas.',
   alTerminar:
       'Los dragones reciben las ofrendas, abren sus alas enormes y vuelan '
       'hacia el mar. Con un gran soplido… ¡la tormenta se calma!',
@@ -770,8 +768,7 @@ const florNubes = TextoObjeto(
       'Entre las nubes crece una flor blanca y suave: ¡la flor de las nubes!',
 );
 const canjeGemas =
-    'Los dragones cuentan tus 100 gemas, sonríen con todos sus dientes y te '
-    'dan a cambio: {objeto}.';
+    'El Lobo cuenta tus 100 gemas, una por una, y te da a cambio: {objeto}.';
 
 // ── Etapa 7: La casa de papá ────────────────────────────────────────────
 

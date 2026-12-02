@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/chapter1.dart' show mapAspectRatio;
 import '../data/textos.dart';
 import '../data/version.dart';
+import '../logic/chapter.dart';
+import 'map_marker.dart';
 import 'theme.dart';
 
 /// Portada: el mapa de la isla, el título y el botón para empezar.
@@ -12,6 +15,7 @@ class TitleScreen extends StatelessWidget {
     required this.started,
     required this.onStart,
     this.onCredits,
+    this.marker,
   });
 
   /// El mapa de la isla.
@@ -22,6 +26,9 @@ class TitleScreen extends StatelessWidget {
   final VoidCallback onStart;
   final VoidCallback? onCredits;
 
+  /// Dónde está Sofía en el mapa (una cruz). Null: sin cruz.
+  final MapPoint? marker;
+
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
@@ -31,6 +38,8 @@ class TitleScreen extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Image.asset(background, fit: BoxFit.cover),
+          if (marker case final point?)
+            MapMarker(point: point, aspectRatio: mapAspectRatio),
           // Oscurece arriba y abajo para que se lean el título y el botón.
           const DecoratedBox(
             decoration: BoxDecoration(

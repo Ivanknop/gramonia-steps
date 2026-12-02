@@ -222,9 +222,11 @@ class StepController extends ChangeNotifier {
   /// Compra un objeto en la Tienda del Lobo. Devuelve lo que pasó, o null si
   /// no se pudo (no se vende o no alcanzan las monedas). Si con la compra se
   /// completa la etapa, los eventos llegan como al caminar.
-  Future<Purchase?> buy(String itemId) async {
+  Future<Purchase?> buy(String itemId, {int count = 1}) async {
     if (_disposed) return null;
-    final purchase = shop.buy(_game.chapter, coins, itemId, random);
+    final purchase = count == 1
+        ? shop.buy(_game.chapter, coins, itemId, random)
+        : shop.buyMany(_game.chapter, coins, itemId, count, random);
     if (purchase == null) return null;
     _game = _game.copyWith(
       chapter: purchase.progress,

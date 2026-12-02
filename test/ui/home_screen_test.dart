@@ -308,8 +308,8 @@ void main() {
     expect(find.byType(StageDoneOverlay), findsNothing);
     expect(find.text(Strings.walkingTo('Árbol Mágico', 'el')), findsOneWidget);
     expect(background(chapter1.walkingBackground), findsOneWidget);
-    // Con la cruz que marca por dónde va Sofía.
-    expect(find.byKey(const ValueKey('map-marker')), findsOneWidget);
+    // La cruz de por dónde va Sofía está en la portada, no acá.
+    expect(find.byKey(const ValueKey('map-marker')), findsNothing);
   });
 
   testWidgets('los carteles se cierran antes tocándolos', (tester) async {

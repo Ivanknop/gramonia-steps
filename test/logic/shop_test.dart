@@ -189,6 +189,107 @@ void main() {
     }
   });
 
+  group('montaña dragón: el Lobo vende gemas', () {
+    test('solo gemas, a 50, con cuántas faltan para el canje', () {
+      final offer = shop.offers(at('montana_dragon', {'gema': 30})).single;
+      expect(offer.item.id, 'gema');
+      expect(offer.price, 50);
+      expect(offer.missing, 70);
+    });
+
+    test('las ofrendas no se venden', () {
+      expect(
+        shop.buy(at('montana_dragon'), 9999, 'piedra_fuego', Random(1)),
+        isNull,
+      );
+    });
+
+    test('con la gema 100, el Lobo la cambia por una ofrenda', () {
+      final buy = shop.buy(
+        at('montana_dragon', {'gema': 99}),
+        50,
+        'gema',
+        Random(1),
+      )!;
+      expect(buy.price, 50);
+      expect(buy.progress.count('gema'), 0);
+      expect(buy.progress.count('piedra_fuego'), 1);
+      expect(buy.events.single, isA<ExchangeMade>());
+    });
+
+    test('si el canje da la última ofrenda, la etapa se completa', () {
+      final buy = shop.buy(
+        at('montana_dragon', {
+          'gema': 99,
+          'piedra_fuego': 1,
+          'agua_cascada': 1,
+          'escama': 1,
+        }),
+        50,
+        'gema',
+        Random(1),
+      )!;
+      expect(buy.events.whereType<StageCompleted>(), hasLength(1));
+      expect(buy.progress.stageIndex, stageIndex('montana_dragon') + 1);
+    });
+  });
+
+  group('comprar 10 de una vez', () {
+    test('cuesta como 10 sueltas y suma las 10', () {
+      final buy = shop.buyMany(
+        at('montana_dragon', {'gema': 30}),
+        500,
+        'gema',
+        10,
+        Random(1),
+      )!;
+      expect(buy.price, 500);
+      expect(buy.progress.count('gema'), 40);
+    });
+
+    test('si llega a 100 gemas, el Lobo hace el canje', () {
+      final buy = shop.buyMany(
+        at('montana_dragon', {'gema': 90}),
+        500,
+        'gema',
+        10,
+        Random(1),
+      )!;
+      expect(buy.progress.count('gema'), 0);
+      expect(buy.progress.count('piedra_fuego'), 1);
+      expect(buy.events.whereType<ExchangeMade>(), hasLength(1));
+    });
+
+    test('con las 10 flores que faltan, la etapa se completa', () {
+      final buy = shop.buyMany(
+        at('casa_abuelita'),
+        3000,
+        'flor_lila',
+        10,
+        Random(1),
+      )!;
+      expect(buy.price, 3000);
+      expect(buy.events.whereType<StageCompleted>(), hasLength(1));
+    });
+
+    test('no se compra si no alcanzan o si faltan menos de 10', () {
+      expect(
+        shop.buyMany(at('montana_dragon'), 499, 'gema', 10, Random(1)),
+        isNull,
+      );
+      expect(
+        shop.buyMany(
+          at('casa_abuelita', {'flor_lila': 1}),
+          9999,
+          'flor_lila',
+          10,
+          Random(1),
+        ),
+        isNull,
+      );
+    });
+  });
+
   group('comprar', () {
     test('suma el objeto (también a la bolsa) y dice el precio', () {
       final p = at('casa_abuelita', {'flor_lila': 4});

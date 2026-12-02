@@ -80,6 +80,9 @@ class _GameFlowState extends State<GameFlow> {
             key: const ValueKey(FlowScreen.title),
             background: controller.engine.chapter.walkingBackground,
             started: controller.hasStarted,
+            marker: controller.hasStarted
+                ? controller.engine.mapPosition(controller.game.chapter)
+                : null,
             onStart: _start,
             onCredits: () => CreditsScreen.show(
               context,

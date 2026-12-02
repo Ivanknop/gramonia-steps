@@ -103,9 +103,10 @@ void main() {
           ...t.introduccion,
           for (final stage in chapter1.stages) ...stage.dialogue,
         ].map((l) => l.texto).followedBy([
-          ...t.loboSaludos,
+          t.loboVende,
           ...t.loboDichos,
           ...t.loboCompra,
+          t.loboCompraVarias,
           t.loboEtapaCompleta,
           t.loboSinMonedas,
           t.loboViajando,
@@ -113,7 +114,7 @@ void main() {
           t.loboFinal,
         ]);
     // Después de elegir la variante, solo pueden quedar estas marcas.
-    const marcas = {'{nombre}', '{objeto}', '{faltan}'};
+    const marcas = {'{nombre}', '{objeto}', '{faltan}', '{cantidad}'};
     for (final texto in all) {
       for (final genero in [...Genero.values, null]) {
         final listo = conGenero(texto, genero);

@@ -177,6 +177,15 @@ class CoinPurchase {
   final String message;
 }
 
+/// Lo único que vende la Tienda del Lobo en una etapa, en vez de lo que pide:
+/// [item] a [price] monedas cada uno.
+class ShopItem {
+  const ShopItem(this.item, {required this.price});
+
+  final String item;
+  final int price;
+}
+
 /// Al juntar [count] objetos de [inputs], se cambian solos por el primero que
 /// falte de [outputs].
 class Exchange {
@@ -237,6 +246,7 @@ class Stage {
     required this.spawns,
     this.exchanges = const [],
     this.coinPurchase,
+    this.shopItem,
     required this.reward,
     required this.background,
     required this.introCharacter,
@@ -288,6 +298,9 @@ class Stage {
 
   /// Bienes que se compran con monedas, con su botón (el barco).
   final CoinPurchase? coinPurchase;
+
+  /// Si está, la tienda vende solo esto en la etapa (las gemas del canje).
+  final ShopItem? shopItem;
   final Reward reward;
   String get completeMessage => texto.alTerminar;
 

@@ -111,6 +111,16 @@ class ChapterEngine {
     return spawn.every - walked % spawn.every;
   }
 
+  /// Aplica los canjes de la etapa actual (por ejemplo, después de comprar
+  /// el objeto que se canjea).
+  ChapterAdvance exchange(ChapterProgress p) {
+    final stage = currentStage(p);
+    if (stage == null) return ChapterAdvance(p, const [], 0);
+    final run = _Run(p);
+    _applyExchanges(stage, run);
+    return ChapterAdvance(run.toProgress(), List.unmodifiable(run.events), 0);
+  }
+
   /// Suma [steps] al capítulo. Recorre tirada por tirada: un salto grande
   /// pasa por todas las tiradas en orden y puede completar varias etapas.
   /// Después del final, los pasos ya no cambian nada.

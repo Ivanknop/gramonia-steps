@@ -43,6 +43,13 @@ Cambios del 28 nov 2026 (versión 1.2.1):
 - Dibujos nuevos de las recompensas "Salida a la costa" (el pasadizo del laberinto) y "Los dragones calman la tormenta" (el soplido).
 - Los textos que cambiaron están juntos en `lib/data/textos.dart`, en "REVISAR CON REGI (1.2.1)".
 
+Cambios del 2 dic 2026:
+- **Montaña Dragón:** los dragones piden las 4 ofrendas, pero ya no cambian gemas: el Lobo cambia 100 gemas por una ofrenda. En esta etapa la Tienda del Lobo no vende ofrendas: vende gemas, a 50 monedas cada una. Al comprar la gema número 100, el canje se hace enseguida. Las ofrendas siguen saliendo al azar, y las gemas y las monedas, caminando.
+- La tarjeta de la etapa solo dice "Los dragones piden 4 ofrendas." En el diálogo, Sofía cuenta que el Lobo cambia gemas por ofrendas.
+- Al entrar a la tienda, cuando hay algo para vender, el Lobo dice: "Puedo ayudarte con unas pocas monedas a cambio." (reemplaza los saludos al azar).
+- **Comprar 10:** en la tienda, si a un objeto le faltan 10 o más (gemas para el canje, flores), hay un botón "Comprar 10" al precio de 10 sueltos. El número está en `shopBulkCount`. El Lobo dice "10 de una vez. Trato hecho."
+- La cruz del mapa pasa a la portada: marca dónde está Sofía según la partida. En el fondo del juego ya no hay cruz.
+
 ## Resumen
 
 El Capítulo 1 lleva a la jugadora de la casa de la abuelita hasta el barco, en unos 110.000 pasos reales repartidos en 8 etapas.
@@ -77,7 +84,7 @@ Las mismas reglas sirven para todos los objetos. Solo cambian el objeto y sus n�
 | 3 | El nido del Rocanón | 3.000 | 3 semillas de fuego | Semilla de fuego: 1 en 100 cada 200 pasos. Semilla de agua o de hielo: 1 en 10 cada 50 pasos (mitad y mitad). **Canje:** 10 de agua o hielo → 1 de fuego | Pluma del Rocanón |
 | 4 | El laberinto de las hormigas | 2.000 | 6 piezas del acertijo | Fijas: una cada 1.000 pasos | Salida a la costa |
 | 5 | El puerto | 10.000 | 1 pista | Pista: 1 en 100 cada 50 pasos | Pista: "los dragones pueden calmarla" |
-| 6 | La montaña dragón | 15.000 | 4 ofrendas | Ofrenda: 1 en 200 cada 100 pasos. Gema preciosa: fija, una cada 50 pasos. **Canje:** 100 gemas → 1 ofrenda | Los dragones calman la tormenta |
+| 6 | La montaña dragón | 15.000 | 4 ofrendas | Ofrenda: 1 en 200 cada 100 pasos. Gema preciosa: fija, una cada 50 pasos. **Canje con el Lobo:** 100 gemas → 1 ofrenda. La tienda vende gemas a 50 monedas | Los dragones calman la tormenta |
 | 7 | La casa de papá Caperucita | 5.000 | 4 objetos para la mochila | Fijos: uno cada 2.000 pasos | Mochila con insumos |
 | 8 | El barco (en el puerto) | 5.000 | 5 bienes: madera, clavos, cuerdas, bandera pirata y ancla | Cada bien: 1 en **100** cada 100 pasos. 1 moneda a la billetera: 1 en 10 cada 50 pasos. **Botón "Comprar bien":** 20 monedas → el bien que falte | El barco zarpa: fin del capítulo |
 
@@ -90,29 +97,31 @@ Los números están en `lib/data/chapter1.dart` (sección "Monedas y Tienda del 
 - **Al caminar:** en cada tirada al azar en la que no sale el objeto, entre 6 y 25 monedas (antes 13 a 51; se bajó el 24 nov 2026 para que la tienda ayude menos). Los objetos fijos y los tramos de caminata no dan monedas. Cuando la etapa ya tiene todo lo que pide, no da más monedas.
 - **Bono del día:** entre 35 y 78 monedas la primera vez que se abre la app en el día (fecha local). Se guarda el último día cobrado: no se repite al reabrir, y si se atrasa la fecha del celular tampoco. Aviso: "¡Bono del día: N monedas!".
 - **Bono de bienvenida a la 1.2.0:** solo las partidas de antes (1.1.0 o anteriores), una vez: 20 monedas por cada 500 pasos ya caminados, redondeado hacia abajo (antes de la tanda C eran 10 cada 100). Queda marcado en la partida: no se vuelve a cobrar al reabrir ni al reinstalar encima. Aviso: "¡Gracias por jugar desde el principio! Recibiste N monedas para la Tienda del Lobo". Las partidas nuevas no lo reciben.
-- **Tienda del Lobo:** se entra desde la pantalla del juego (la tarjeta de la tienda o el saldo de arriba a la izquierda). Vende solo los objetos que pide la etapa actual y faltan, de a uno. No vende nada durante un tramo de caminata, antes de entrar a la etapa ni después de que zarpa el barco. Si la compra completa la etapa, se festeja al volver al juego.
-- **Precios**, según cuántos de ese objeto pide la etapa: 10 o más → 300 monedas (flores); de 6 a 9 → 600; menos de 6 → 1.200 (semillas de fuego, piezas, pista, ofrendas, cosas de la mochila, bienes del barco).
+- **Tienda del Lobo:** se entra desde la pantalla del juego (la tarjeta de la tienda o el saldo de arriba a la izquierda). Vende solo los objetos que pide la etapa actual y faltan, de a uno. En la Montaña Dragón, en cambio, vende solo gemas (50 monedas cada una) para el canje de ofrendas. No vende nada durante un tramo de caminata, antes de entrar a la etapa ni después de que zarpa el barco. Si la compra completa la etapa, se festeja al volver al juego.
+- **Precios**, según cuántos de ese objeto pide la etapa: 10 o más → 300 monedas (flores); de 6 a 9 → 600; menos de 6 → 1.200 (semillas de fuego, piezas, pista, cosas de la mochila). Las ofrendas no se venden.
 - **Bienes del barco:** 20 monedas cada uno, con el botón "Comprar bien (20 monedas)" de la etapa: compra el primero que falte. Si no alcanza, avisa cuántas faltan. En la tienda valen lo mismo.
 - El saldo se ve en la pantalla del juego, en la tienda y en la bolsa.
-- **El Lobo:** como todos los Lobos de Gramonia, es guardián y habla poco. Saluda, comenta cada compra, avisa cuántas monedas faltan y, si se lo toca, charla.
+- **El Lobo:** como todos los Lobos de Gramonia, es guardián y habla poco. Ofrece ayuda ("Puedo ayudarte con unas pocas monedas a cambio."), comenta cada compra, avisa cuántas monedas faltan y, si se lo toca, charla.
 
-### Cuánto dura el capítulo, con tienda y sin tienda (simulación de 1.000 partidas, 1.2.1)
+### Cuánto dura el capítulo, con tienda y sin tienda (simulación de 1.000 partidas, 2 dic 2026)
 
 "Sin tienda" no entra nunca a la Tienda del Lobo, pero en el barco usa el botón "Comprar bien" (es parte de la etapa, como antes el canje). "Comprando todo" compra apenas alcanzan las monedas. Los dos cobran el bono del día cada 4.500 pasos; ninguno tiene bono de bienvenida.
 
 | # | Etapa | Sin tienda | Comprando todo | Ahorro |
 | --- | --- | --- | --- | --- |
 | 1 | Un paseo por el jardín | 1.500 | 1.500 | 0% |
-| 2 | La caperuza lila | 4.778 | 3.280 | 31% |
-| 3 | El nido del Rocanón | 14.944 | 8.941 | 40% |
-| 4 | El laberinto de las hormigas | 8.000 | 7.974 | 0% |
-| 5 | El puerto | 14.603 | 11.936 | 18% |
-| 6 | La Montaña Dragón | 31.306 | 25.696 | 18% |
-| 7 | La casa de papá | 13.000 | 12.917 | 1% |
-| 8 | El barco | 5.000 | 5.002 | 0% |
-| | **Capítulo completo** | **93.132** | **77.248** | **17%** |
+| 2 | La caperuza lila | 4.778 | 3.310 | 31% |
+| 3 | El nido del Rocanón | 14.944 | 8.882 | 41% |
+| 4 | El laberinto de las hormigas | 8.000 | 7.973 | 0% |
+| 5 | El puerto | 14.603 | 11.926 | 18% |
+| 6 | La Montaña Dragón | 31.306 | 28.965 | 7% |
+| 7 | La casa de papá | 13.000 | 13.000 | 0% |
+| 8 | El barco | 5.000 | 5.000 | 0% |
+| | **Capítulo completo** | **93.132** | **80.556** | **14%** |
 
-- Sin tienda: 20,7 días a 4.500 pasos (entre 84.950 y 101.450 en 8 de cada 10 partidas). Comprando todo: 17,2 días. Ahorro: unos 15.900 pasos, 3,5 días.
+- Sin tienda: 20,7 días a 4.500 pasos (entre 84.950 y 101.450 en 8 de cada 10 partidas). Comprando todo: 17,9 días. Ahorro: unos 12.600 pasos, 2,8 días.
+- Con las gemas a 50 monedas, una ofrenda comprada cuesta hasta 5.000 monedas (antes, 1.200 la ofrenda): en la Montaña Dragón la tienda ahorra 7% (antes, 18%). Sin tienda, la etapa no cambia.
+- Antes del 2 dic 2026 (ofrendas a 1.200 en la tienda): comprando todo, 77.248 pasos y 3,5 días de ahorro.
 - Con 15 flores lilas (tanda C): la caperuza duraba 7.139 sin tienda y 4.953 comprando todo; el capítulo, 95.397 y 78.935.
 - **El barco ya es solo su caminata (5.000 pasos):** al llegar hay miles de monedas juntadas en el camino, y los 5 bienes cuestan 100. Antes de la tanda C la etapa duraba unos 19.000 pasos.
 - Si se quisiera que el barco vuelva a pedir caminar, se probaron otros precios por bien (500 partidas): con 1.200, el capítulo sin tienda sigue en 95.292 (se junta igual antes de llegar) y comprando todo pasa a 88.313; con 3.000, el barco dura 12.287 sin tienda (capítulo 103.084) y 19.689 comprando todo (capítulo 93.679).
@@ -175,9 +184,9 @@ Antes de los tramos nuevos, el capítulo daba 105.076 en promedio (95.050 con su
 
 ### Mapa
 
-- Durante un tramo de caminata, el fondo es el mapa de Gramonia y una cruz roja marca por dónde va Sofía: sale del lugar de la etapa anterior y avanza en línea recta hasta el de la etapa, según los pasos del tramo.
+- La portada es el mapa de Gramonia. Con una partida empezada, una cruz roja marca dónde está Sofía: en una caminata, sale del lugar de la etapa anterior y avanza en línea recta hasta el de la etapa, según los pasos del tramo; en una etapa, está en su lugar.
+- Durante un tramo de caminata, el fondo del juego también es el mapa, pero sin cruz.
 - Cada etapa tiene su punto en el mapa en `lib/data/chapter1.dart` (sección "Mapa de las caminatas"), como fracción del dibujo. Para moverlo, se cambian esos dos números.
-- Fuera de las caminatas el fondo es el dibujo de la etapa, así que no hay cruz.
 
 ### Notificaciones del celular
 

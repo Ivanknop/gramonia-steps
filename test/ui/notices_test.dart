@@ -91,8 +91,8 @@ void main() {
     final found = moments(p, 50, dice: 1).single as FoundMoment;
     expect(
       found.message,
-      'Los dragones cuentan tus 100 gemas, sonríen con todos sus dientes y te '
-      'dan a cambio: Piedra de fuego.',
+      'El Lobo cuenta tus 100 gemas, una por una, y te da a cambio: Piedra '
+      'de fuego.',
     );
   });
 

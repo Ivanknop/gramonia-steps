@@ -51,9 +51,13 @@ const shopPrices = ShopPrices([
   PriceTier(moreThan: 9, price: 300),
   // De 6 a 9.
   PriceTier(moreThan: 5, price: 600),
-  // Menos de 6 (piezas del acertijo, ofrendas, bienes del barco).
+  // Menos de 6 (piezas del acertijo, cosas de la mochila).
   PriceTier(moreThan: 0, price: 1200),
 ]);
+
+/// En la tienda, el botón "Comprar N" compra tantos de una vez. Aparece si
+/// faltan al menos esos.
+const shopBulkCount = 10;
 
 /// Bienes del barco: se compran con el botón de la etapa (y en la tienda),
 /// a este precio cada uno.
@@ -285,6 +289,8 @@ const chapter1 = Chapter(
           message: t.canjeGemas,
         ),
       ],
+      // El Lobo no vende ofrendas: vende gemas para el canje.
+      shopItem: ShopItem('gema', price: 50),
       reward: Reward(id: 'tormenta_calmada', name: t.recompensaMontana),
     ),
     Stage(
