@@ -1,7 +1,10 @@
 import 'dart:math';
 
 import 'package:rpg/data/chapter2.dart';
+import 'package:rpg/data/juego.dart';
 import 'package:rpg/data/textos.dart' as t;
+import 'package:rpg/logic/chapter_progress.dart';
+import 'package:rpg/logic/shop.dart';
 import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/logic/music.dart';
 import 'package:rpg/logic/story.dart';
@@ -210,5 +213,33 @@ void main() {
     expect(average, inInclusiveRange(95000, 105000));
     final inside = totals.where((s) => s >= 90000 && s <= 110000).length;
     expect(inside / totals.length, greaterThanOrEqualTo(0.75));
+  });
+
+  test('la tienda del mar vende lo que pide cada etapa', () {
+    const shop = Shop(engine, shopPrices);
+    for (final (i, stage) in chapter2.stages.indexed) {
+      // Ya llegados y adentro de la etapa, sin nada juntado.
+      final p = ChapterProgress(
+        stageIndex: i,
+        stepsInStage: stage.travelSteps,
+        inventory: const {},
+        sinceLast: const {},
+      );
+      expect(shop.closedReason(p), isNull, reason: stage.id);
+      final sold = shop.offers(p).map((o) => o.item.id).toSet();
+      expect(sold, {
+        for (final r in stage.requirements) r.item,
+      }, reason: stage.id);
+      // Y comprando todo, la etapa se completa.
+      var q = p;
+      var coins = 1000000;
+      while (q.stageIndex == i) {
+        final offer = shop.offers(q).first;
+        final bought = shop.buy(q, coins, offer.item.id, FixedRandom(1))!;
+        coins -= bought.price;
+        q = bought.progress;
+      }
+      expect(q.stageIndex, i + 1, reason: stage.id);
+    }
   });
 }
