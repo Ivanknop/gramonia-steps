@@ -134,15 +134,16 @@ void main() {
   test('el botón de debug avanza el capítulo y avisa', () async {
     c = make();
     final received = <List<ChapterEvent>>[];
-    c.events.listen(received.add);
+    c.events.listen((batch) => received.add(batch.events));
     await c.start();
     // 1.600 pasos dan 15 flores amarillas (una cada 100, a los 1.500) y
-    // pasan a la etapa 2 con 100 pasos.
+    // pasan a la etapa 2. Los 100 que sobran no pasan: quedan en el total.
     await c.addDebugSteps(1600);
     await settle();
     expect(c.game.chapter.count('flor_amarilla'), 15);
     expect(c.game.chapter.stageIndex, 1);
-    expect(c.game.chapter.stepsInStage, 100);
+    expect(c.game.chapter.stepsInStage, 0);
+    expect(c.state.totalSteps, 1600);
     expect(received, hasLength(1));
     expect(received.single.whereType<StageCompleted>(), hasLength(1));
     expect(storage.saved.chapter, c.game.chapter);
@@ -151,7 +152,7 @@ void main() {
   test('las lecturas reales avanzan el capítulo igual que el debug', () async {
     c = make();
     final received = <ChapterEvent>[];
-    c.events.listen(received.addAll);
+    c.events.listen((batch) => received.addAll(batch.events));
     await c.start();
     sensor.emit(5000); // base
     sensor.emit(5120); // +120: una flor amarilla (cada 100)

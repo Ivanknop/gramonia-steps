@@ -29,7 +29,8 @@ class FoundMoment extends Moment {
 
 /// Ventana de fin de etapa, con el personaje y la recompensa.
 class StageMoment extends Moment {
-  const StageMoment(this.stage);
+  const StageMoment(this.chapter, this.stage);
+  final Chapter chapter;
   final Stage stage;
 }
 
@@ -41,13 +42,21 @@ class ArrivalMoment extends Moment {
 
 /// Diálogo al entrar a una etapa (tipo historieta).
 class DialogueMoment extends Moment {
-  const DialogueMoment(this.stage);
+  const DialogueMoment(this.chapter, this.stage);
+  final Chapter chapter;
   final Stage stage;
 }
 
-/// Cierre del capítulo: la Isla Negra y "Continuará...".
+/// Cierre del capítulo: "Continuará...".
 class EndingMoment extends Moment {
-  const EndingMoment();
+  const EndingMoment(this.chapter);
+  final Chapter chapter;
+}
+
+/// Empieza un capítulo nuevo: su pantalla de título y su introducción.
+class ChapterIntroMoment extends Moment {
+  const ChapterIntroMoment(this.chapter);
+  final Chapter chapter;
 }
 
 /// Aviso de monedas recibidas (bono del día o de bienvenida).
@@ -75,20 +84,20 @@ List<Moment> momentsFor(Chapter chapter, List<ChapterEvent> events) {
         final message = exchange.message.replaceAll('{objeto}', item.name);
         _add(groups, order, stage, item, message);
       case StageCompleted(:final stage):
-        order.add(StageMoment(stage));
+        order.add(StageMoment(chapter, stage));
         // La etapa siguiente no tiene tramo pero sí diálogo: va enseguida.
         // (Si tiene tramo, el diálogo viene después de "Entrar".)
         final i = chapter.stages.indexOf(stage) + 1;
         if (i < chapter.stages.length) {
           final next = chapter.stages[i];
           if (!next.hasTravel && next.hasDialogue) {
-            order.add(DialogueMoment(next));
+            order.add(DialogueMoment(chapter, next));
           }
         }
       case Arrived(:final stage):
         order.add(ArrivalMoment(stage));
       case ChapterCompleted():
-        order.add(const EndingMoment());
+        order.add(EndingMoment(chapter));
       case ItemFound():
         break;
     }

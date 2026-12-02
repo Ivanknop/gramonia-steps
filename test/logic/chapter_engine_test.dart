@@ -22,8 +22,21 @@ const _texto = TextoEtapa(
 );
 
 /// Capítulo chico para probar cada mecánica por separado.
+const testTexto = TextoCapitulo(
+  numero: 'Capítulo de prueba',
+  titulo: 'Prueba',
+  cierre: [],
+  terminado: 'Fin',
+  tienda: 'Tienda',
+  tiendaCerrada: 'Cerrado',
+);
+
 final testChapter = Chapter(
-  name: 'Prueba',
+  id: 'prueba',
+  texto: testTexto,
+  mapAspectRatio: 1,
+  shopkeeper: 'nena',
+  shopBackground: 'test',
   walkingBackground: 'test',
   islandBackground: 'test',
   walkingCharacter: 'nena',
@@ -178,8 +191,8 @@ void main() {
       expect(describe(a.events), describe(b.events));
     });
 
-    test('de a un paso da lo mismo que de golpe', () {
-      final once = engine.advance(start, 2000, Random(7));
+    test('de a un paso da lo mismo que de golpe (con advanceAll)', () {
+      final once = engine.advanceAll(start, 2000, Random(7));
       final random = Random(7);
       var p = start;
       final events = <ChapterEvent>[];
@@ -271,8 +284,21 @@ void main() {
   });
 
   group('avance general', () {
-    test('un salto grande completa varias etapas y el sobrante pasa', () {
+    test('al completar una etapa, los pasos que sobran no pasan', () {
       final r = engine.advance(start, 30 + 200 + 5, FixedRandom(0));
+      expect(describe(r.events), [
+        'objeto:flor',
+        'objeto:flor',
+        'objeto:flor',
+        'etapa:azar',
+      ]);
+      expect(r.progress.stageIndex, 1);
+      expect(r.progress.stepsInStage, 0);
+      expect(r.unused, 200 + 5);
+    });
+
+    test('advanceAll: un salto grande completa varias etapas', () {
+      final r = engine.advanceAll(start, 30 + 200 + 5, FixedRandom(0));
       expect(describe(r.events), [
         'objeto:flor',
         'objeto:flor',
@@ -293,11 +319,12 @@ void main() {
     });
 
     test('fin del capítulo y pasos después del fin', () {
-      final done = engine.advance(start, 100000, Random(1));
+      final done = engine.advanceAll(start, 100000, Random(1));
       expect(engine.isFinished(done.progress), isTrue);
       expect(describe(done.events).last, 'fin');
       final after = engine.advance(done.progress, 5000, Random(1));
       expect(after.events, isEmpty);
+      expect(after.unused, 5000);
       expect(after.progress, done.progress);
     });
 
@@ -319,7 +346,7 @@ void main() {
     const real = ChapterEngine(chapter1);
 
     test('con suerte total (todo sale) termina y da cada recompensa', () {
-      final r = real.advance(start, 1000000, FixedRandom(0));
+      final r = real.advanceAll(start, 1000000, FixedRandom(0));
       expect(real.isFinished(r.progress), isTrue);
       expect(
         r.events.whereType<StageCompleted>().map((e) => e.stage.id),
@@ -328,7 +355,7 @@ void main() {
     });
 
     test('con mala suerte total, la garantía y los canjes lo terminan', () {
-      final r = real.advance(start, 1000000, FixedRandom(999999));
+      final r = real.advanceAll(start, 1000000, FixedRandom(999999));
       expect(real.isFinished(r.progress), isTrue);
     });
 
@@ -372,7 +399,11 @@ void main() {
 
     test('los objetos sin aviso no suman a lo nuevo sin ver', () {
       final quiet = Chapter(
-        name: 'Gemas',
+        id: 'gemas',
+        texto: testTexto,
+        mapAspectRatio: 1,
+        shopkeeper: 'nena',
+        shopBackground: 'test',
         walkingBackground: 'test',
         islandBackground: 'test',
         walkingCharacter: 'nena',
@@ -431,7 +462,7 @@ void main() {
 
     test('las recompensas son las de las etapas terminadas', () {
       expect(engine.rewardsEarned(start), isEmpty);
-      final p = engine.advance(start, 1000000, FixedRandom(0)).progress;
+      final p = engine.advanceAll(start, 1000000, FixedRandom(0)).progress;
       expect(
         engine.rewardsEarned(p),
         testChapter.stages.map((s) => s.reward).toList(),

@@ -60,7 +60,12 @@ class CreditsScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset(background, fit: BoxFit.cover),
+          Image.asset(
+            background,
+            fit: BoxFit.cover,
+            // Sin el dibujo (todavía no está), el fondo negro.
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          ),
           const ColoredBox(color: Colors.black54),
           // Todo en una sola pantalla, sin desplazar.
           SafeArea(

@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' hide StepState;
 import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/chapter2.dart';
+import 'package:rpg/data/juego.dart';
 import 'package:rpg/data/textos.dart' as t;
 import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/game_save.dart';
@@ -17,6 +19,7 @@ import 'package:rpg/ui/found_item.dart';
 import 'package:rpg/ui/home_screen.dart';
 import 'package:rpg/ui/stage_done.dart';
 import 'package:rpg/ui/step_controller.dart';
+import 'package:rpg/ui/story_screens.dart';
 import 'package:rpg/ui/widgets.dart';
 
 import '../fakes/fake_random.dart';
@@ -146,7 +149,9 @@ void main() {
     int steps,
     Map<String, int> inventory, {
     bool entered = true,
+    String chapterId = 'cap1',
   }) => GameSave(
+    chapterId: chapterId,
     steps: savedSteps,
     chapter: ChapterProgress(
       stageIndex: stage,
@@ -401,7 +406,7 @@ void main() {
   ) async {
     storage.saved = saveAt(8, 0, const {});
     await show(tester);
-    expect(find.text(Strings.chapterDoneTitle), findsOneWidget);
+    expect(find.text(chapter1.texto.terminado), findsOneWidget);
     expect(find.text(chapter1.stages.last.completeMessage), findsOneWidget);
     expect(find.byIcon(Icons.lock), findsNothing);
   });
@@ -443,7 +448,7 @@ void main() {
     expect(background(chapter1.stages.last.background), findsOneWidget);
   });
 
-  testWidgets('al zarpar el barco: la Isla Negra y "Continuará..."', (
+  testWidgets('al zarpar el barco: "Continuará..." y empieza el capítulo 2', (
     tester,
   ) async {
     storage.saved = saveAt(7, 5000, {
@@ -468,14 +473,55 @@ void main() {
     expect(find.byType(EndingScreen), findsOneWidget);
     expect(find.text(t.continuara), findsWidgets); // Borde y relleno.
     expect(find.text(t.cierre.first), findsOneWidget);
+    expect(controller.game.chapterId, chapter2.id);
+    // Los pasos que sobraron al zarpar no cuentan para el capítulo 2.
+    expect(controller.game.chapter.stepsInStage, 0);
     await tester.tap(find.text(Strings.backButton));
     await tester.pumpAndSettle();
     expect(find.byType(EndingScreen), findsNothing);
 
-    // Se puede volver a ver desde la tarjeta del final.
+    // El título del capítulo 2 y su introducción.
+    expect(find.byType(ChapterTitleCard), findsOneWidget);
+    expect(find.text(chapter2.texto.titulo), findsWidgets);
+    await tester.tap(find.text(Strings.chapterStart));
+    await tester.pumpAndSettle();
+    for (var i = 1; i < chapter2.texto.intro.length; i++) {
+      await tester.tap(find.byType(DialogueView));
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text(Strings.introButton));
+    await tester.pumpAndSettle();
+    expect(controller.game.introSeen, isTrue);
+
+    // Enseguida, el diálogo de la primera etapa.
+    final first = chapter2.stages.first;
+    expect(find.textContaining('delfín nada'), findsOneWidget);
+    for (var i = 1; i < first.dialogue.length; i++) {
+      await tester.tap(find.byType(DialogueView));
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text(Strings.stageDialogueButton));
+    await tester.pumpAndSettle();
+    expect(controller.game.chapter.entered, isTrue);
+    expect(find.text(first.intro), findsOneWidget);
+  });
+
+  testWidgets('con el último capítulo terminado, el final se vuelve a ver', (
+    tester,
+  ) async {
+    storage.saved = saveAt(
+      chapter2.stages.length,
+      0,
+      const {},
+      chapterId: chapter2.id,
+    );
+    await show(tester);
+    await tester.pumpAndSettle();
+    expect(find.text(chapter2.texto.terminado), findsOneWidget);
     await tapText(tester, Strings.seeEnding);
     await tester.pumpAndSettle();
     expect(find.byType(EndingScreen), findsOneWidget);
+    expect(find.text(chapter2.texto.cierre.first), findsOneWidget);
 
     // Y desde el final, los créditos.
     await tester.tap(find.text(Strings.creditsButton));
@@ -490,6 +536,7 @@ void main() {
       MaterialApp(
         home: EndingScreen(
           background: 'assets/backgrounds/no_existe.webp',
+          lines: chapter1.texto.cierre,
           onBack: () {},
         ),
       ),
@@ -626,6 +673,7 @@ void main() {
     tester,
   ) async {
     storage.saved = GameSave(
+      chapterId: 'cap1',
       steps: savedSteps,
       chapter: const ChapterProgress(
         stageIndex: 3,
@@ -679,6 +727,84 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(Strings.bagEmpty), findsOneWidget);
     expect(find.text(Strings.noRewardsYet), findsOneWidget);
+  });
+
+  testWidgets('la bolsa: el capítulo actual y, con un botón, los anteriores', (
+    tester,
+  ) async {
+    storage.saved =
+        GameSave(
+          chapterId: chapter1.id,
+          steps: savedSteps,
+          chapter: ChapterProgress(
+            stageIndex: chapter1.stages.length,
+            stepsInStage: 0,
+            inventory: const {'ancla': 1},
+            sinceLast: const {},
+            found: const {'ancla': 1},
+          ),
+        ).startChapter(
+          chapter2.id,
+          const ChapterProgress(
+            stageIndex: 0,
+            stepsInStage: 300,
+            inventory: {'pez': 2},
+            sinceLast: {},
+            found: {'pez': 2},
+          ),
+        );
+    await show(tester);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BagButton));
+    await tester.pumpAndSettle();
+    // El capítulo 2: sus peces, sin recompensas todavía.
+    expect(find.byKey(const ValueKey('bag-chapters')), findsOneWidget);
+    expect(find.text(chapter2.item('pez').name), findsOneWidget);
+    expect(find.text(Strings.noRewardsYet), findsOneWidget);
+    expect(find.text('Ancla'), findsNothing);
+
+    // El capítulo 1: lo que se juntó y todas sus recompensas.
+    await tester.tap(find.text(chapter1.texto.numero));
+    await tester.pumpAndSettle();
+    expect(find.text('Ancla'), findsOneWidget);
+    expect(find.text(chapter2.item('pez').name), findsNothing);
+    expect(find.text(chapter1.stages.first.reward.name), findsOneWidget);
+  });
+
+  testWidgets('con un solo capítulo, la bolsa no muestra los botones', (
+    tester,
+  ) async {
+    await show(tester);
+    await tester.tap(find.byType(BagButton));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('bag-chapters')), findsNothing);
+  });
+
+  testWidgets('en el capítulo 2 atiende el Lobo-Caballito de Mar', (
+    tester,
+  ) async {
+    storage.saved = saveAt(0, 300, const {}, chapterId: chapter2.id);
+    await show(tester);
+    await tester.pumpAndSettle();
+    expect(find.text(chapter2.texto.tienda), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('shop-card')),
+      200,
+    );
+    await tester.tap(find.byKey(const ValueKey('shop-card')));
+    await tester.pumpAndSettle();
+    expect(find.text(chapter2.texto.tienda), findsOneWidget);
+    expect(
+      find.text(chapter2.character(chapter2.shopkeeper).name),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('debug: botones de +1.000 y +10.000 pasos', (tester) async {
+    await show(tester);
+    expect(find.text(Strings.debugAdd(debugStepBonus)), findsOneWidget);
+    await tapText(tester, Strings.debugAdd(debugBigStepBonus));
+    expect(controller.state.totalSteps, savedSteps.totalSteps + 10000);
   });
 
   testWidgets('si falta un dibujo, se ve un ícono genérico', (tester) async {

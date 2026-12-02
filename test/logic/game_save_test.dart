@@ -1,6 +1,9 @@
+import 'dart:convert';
 import 'dart:math';
 
+import 'package:rpg/data/capitulos.dart';
 import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/juego.dart';
 import 'package:rpg/logic/chapter.dart';
 import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/logic/chapter_progress.dart';
@@ -22,13 +25,14 @@ void main() {
   GameSave decode(String? source, {String? legacy}) => GameSave.decode(
     source,
     legacySource: legacy,
-    engine: engine,
+    campaign: capitulos,
     welcomeBonus: welcomeBonus,
     random: Random(1),
   );
 
   test('ida y vuelta en el formato actual', () {
     const game = GameSave(
+      chapterId: 'cap1',
       steps: steps,
       chapter: ChapterProgress(
         stageIndex: 1,
@@ -41,7 +45,7 @@ void main() {
   });
 
   test('sin nada guardado arranca de cero', () {
-    expect(decode(null), const GameSave.initial());
+    expect(decode(null), const GameSave.initial('cap1'));
   });
 
   test(
@@ -86,7 +90,7 @@ void main() {
   });
 
   test('todo roto arranca de cero sin romperse', () {
-    expect(decode('{roto', legacy: 'roto'), const GameSave.initial());
+    expect(decode('{roto', legacy: 'roto'), const GameSave.initial('cap1'));
   });
 
   test('partida v3: el paseo por el jardín cuenta como hecho', () {
@@ -142,16 +146,21 @@ void main() {
 
   test('el nombre y la introducción vista se guardan', () {
     const game = GameSave(
+      chapterId: 'cap1',
       steps: steps,
       chapter: ChapterProgress.initial(),
       playerName: 'Regi',
-      introSeen: true,
+      introsSeen: {'cap1'},
     );
     expect(decode(game.encode()), game);
   });
 
   test('las partidas de antes no tienen nombre ni introducción vista', () {
-    const old = GameSave(steps: steps, chapter: ChapterProgress.initial());
+    const old = GameSave(
+      chapterId: 'cap1',
+      steps: steps,
+      chapter: ChapterProgress.initial(),
+    );
     final json = old.encode().replaceFirst(RegExp(r',"player":\{[^}]*\}'), '');
     expect(json, isNot(contains('player')));
     final game = decode(json);
@@ -246,8 +255,8 @@ void main() {
     });
 
     test('lo convertido se guarda en la versión actual', () {
-      expect(GameSave.version, 7);
-      expect(decode(v110).encode(), contains('"version":7'));
+      expect(GameSave.version, 8);
+      expect(decode(v110).encode(), contains('"version":8'));
     });
 
     test('las partidas de versiones más viejas también lo reciben', () {
@@ -260,7 +269,7 @@ void main() {
       final fresh = decode(null);
       expect(fresh.wallet, Wallet.initial);
       // Una partida nueva que ya caminó mucho, guardada y vuelta a abrir.
-      final walked = const GameSave.initial().copyWith(
+      final walked = const GameSave.initial('cap1').copyWith(
         steps: const StepState(
           lastReading: 1,
           totalSteps: 50000,
@@ -274,6 +283,7 @@ void main() {
 
   test('las monedas y los bonos se guardan', () {
     const game = GameSave(
+      chapterId: 'cap1',
       steps: steps,
       chapter: ChapterProgress.initial(),
       wallet: Wallet(
@@ -288,13 +298,11 @@ void main() {
 
   test('el género se guarda; las partidas de antes no lo tienen', () {
     for (final genero in Genero.values) {
-      final game = const GameSave.initial().copyWith(
-        playerName: 'Regi',
-        genero: genero,
-      );
+      final game = const GameSave.initial('cap1')
+          .copyWith(playerName: 'Regi', genero: genero);
       expect(decode(game.encode()).genero, genero);
     }
-    expect(decode(const GameSave.initial().encode()).genero, isNull);
+    expect(decode(const GameSave.initial('cap1').encode()).genero, isNull);
   });
 
   group('versión 7: las monedas de oro pasan a la billetera', () {
@@ -384,6 +392,7 @@ void main() {
 
     test('sin monedas de oro, la partida queda igual', () {
       const game = GameSave(
+        chapterId: 'cap1',
         steps: steps,
         chapter: ChapterProgress(
           stageIndex: 7,
@@ -397,7 +406,8 @@ void main() {
     });
 
     test('la pregunta de los avisos se guarda', () {
-      final game = const GameSave.initial().copyWith(notificationsAsked: true);
+      final game = const GameSave.initial('cap1')
+          .copyWith(notificationsAsked: true);
       expect(decode(game.encode()).notificationsAsked, isTrue);
     });
   });
@@ -442,6 +452,161 @@ void main() {
       expect(engine.currentStage(r.progress)!.id, 'nido_rocanron');
       expect(r.progress.count('flor_lila'), 12);
       expect(r.progress.found['flor_lila'], 12);
+    });
+  });
+
+  group('versión 8: un progreso por capítulo', () {
+    // Partidas guardadas por la 1.2.1 (versión 7), tal cual las escribe.
+    const v7Medio =
+        '{"version":7,'
+        '"steps":{"lastReading":388120,"totalSteps":61250,"todaySteps":3870,'
+        '"todayDate":"2026-12-01","lastReadingAt":"2026-12-01T21:14:09.330"},'
+        '"chapter":{"stageIndex":5,"stepsInStage":17200,'
+        '"inventory":{"flor_amarilla":15,"flor_lila":10,"semilla_fuego":3,'
+        '"semilla_agua":1,"pieza_hoja":1,"pieza_gota":1,"pieza_piedra":1,'
+        '"pieza_sol":1,"pieza_luna":1,"pieza_estrella":1,"pista":1,'
+        '"gema":63,"escama":1},'
+        '"sinceLast":{"piedra_fuego":2200},'
+        '"found":{"flor_amarilla":15,"flor_lila":10,"semilla_fuego":3,'
+        '"semilla_agua":6,"semilla_hielo":4,"pieza_hoja":1,"pieza_gota":1,'
+        '"pieza_piedra":1,"pieza_sol":1,"pieza_luna":1,"pieza_estrella":1,'
+        '"pista":1,"gema":63,"escama":1},'
+        '"unseen":1,"entered":true},'
+        '"player":{"name":"Regi","introSeen":true,"gender":"chica",'
+        '"notificationsAsked":true},'
+        '"wallet":{"coins":1840,"dailyBonusDate":"2026-12-01",'
+        '"welcomeBonusPaid":true,"notices":[]}}';
+
+    test('v7 en medio del capítulo 1: sigue igual, en el capítulo 1', () {
+      final game = decode(v7Medio);
+      expect(game.chapterId, 'cap1');
+      expect(engine.currentStage(game.chapter)!.id, 'montana_dragon');
+      expect(game.chapter.stepsInStage, 17200);
+      expect(game.chapter.count('gema'), 63);
+      expect(game.chapter.count('escama'), 1);
+      expect(game.chapter.sinceLast, {'piedra_fuego': 2200});
+      expect(game.chapter.foundCount('semilla_hielo'), 4);
+      expect(game.chapter.unseen, 1);
+      expect(game.otherChapters, isEmpty);
+      expect(game.steps.totalSteps, 61250);
+      expect(game.steps.todaySteps, 3870);
+      expect(game.wallet.coins, 1840);
+      expect(game.wallet.notices, isEmpty);
+      expect(game.playerName, 'Regi');
+      expect(game.genero, Genero.chica);
+      expect(game.notificationsAsked, isTrue);
+      expect(game.introSeen, isTrue);
+      final saved = game.encode();
+      expect(saved, contains('"version":8'));
+      expect(decode(saved), game);
+    });
+
+    const v7Zarpado =
+        '{"version":7,'
+        '"steps":{"lastReading":512004,"totalSteps":131500,"todaySteps":6020,'
+        '"todayDate":"2026-12-01","lastReadingAt":"2026-12-01T19:40:51.007"},'
+        '"chapter":{"stageIndex":8,"stepsInStage":0,'
+        '"inventory":{"flor_amarilla":15,"flor_lila":10,"semilla_fuego":3,'
+        '"semilla_hielo":2,"pieza_hoja":1,"pieza_gota":1,"pieza_piedra":1,'
+        '"pieza_sol":1,"pieza_luna":1,"pieza_estrella":1,"pista":1,'
+        '"gema":12,"piedra_fuego":1,"agua_cascada":1,"escama":1,'
+        '"flor_nubes":1,"farol_luciernagas":1,"manta":1,"pan":1,'
+        '"mermelada":1,"madera":1,"clavos":1,"cuerdas":1,"bandera":1,'
+        '"ancla":1},'
+        '"sinceLast":{},'
+        '"found":{"flor_amarilla":15,"flor_lila":10,"semilla_fuego":3,'
+        '"semilla_agua":8,"semilla_hielo":4,"pieza_hoja":1,"pieza_gota":1,'
+        '"pieza_piedra":1,"pieza_sol":1,"pieza_luna":1,"pieza_estrella":1,'
+        '"pista":1,"gema":412,"piedra_fuego":1,"agua_cascada":1,"escama":1,'
+        '"flor_nubes":1,"farol_luciernagas":1,"manta":1,"pan":1,'
+        '"mermelada":1,"madera":1,"clavos":1,"cuerdas":1,"bandera":1,'
+        '"ancla":1},'
+        '"unseen":0,"entered":false},'
+        '"player":{"name":"Regi","introSeen":true,"gender":"chica",'
+        '"notificationsAsked":true},'
+        '"wallet":{"coins":2210,"dailyBonusDate":"2026-12-01",'
+        '"welcomeBonusPaid":true,"notices":[]}}';
+
+    test('v7 con el barco zarpado: empieza el capítulo 2 desde 0', () {
+      final game = decode(v7Zarpado);
+      expect(game.chapterId, 'cap2');
+      // El capítulo 2, en su etapa 0 y con 0 pasos (falta su diálogo).
+      expect(game.chapter, ChapterEngine(capitulos.chapter('cap2')).start());
+      expect(game.chapter.stepsInStage, 0);
+      expect(game.chapter.entered, isFalse);
+      // Su introducción todavía no se vio; la del capítulo 1, sí.
+      expect(game.introSeen, isFalse);
+      expect(game.introsSeen, {'cap1'});
+      // El capítulo 1 queda entero, para la bolsa.
+      final cap1 = game.progressOf('cap1')!;
+      expect(engine.isFinished(cap1), isTrue);
+      expect(cap1.count('ancla'), 1);
+      expect(cap1.foundCount('gema'), 412);
+      expect(engine.rewardsEarned(cap1), hasLength(chapter1.stages.length));
+      // Los pasos de después de zarpar quedan en el total.
+      expect(game.steps.totalSteps, 131500);
+      expect(game.steps.todaySteps, 6020);
+      expect(game.wallet.coins, 2210);
+      expect(game.playerName, 'Regi');
+      expect(game.genero, Genero.chica);
+      expect(game.notificationsAsked, isTrue);
+      // Guardada y vuelta a abrir, igual.
+      final again = decode(game.encode());
+      expect(again, game);
+      expect(again.progressOf('cap1'), cap1);
+    });
+
+    const v7Nueva =
+        '{"version":7,'
+        '"steps":{"lastReading":null,"totalSteps":0,"todaySteps":0,'
+        '"todayDate":"","lastReadingAt":null},'
+        '"chapter":{"stageIndex":0,"stepsInStage":0,"inventory":{},'
+        '"sinceLast":{},"found":{},"unseen":0,"entered":true},'
+        '"player":{"name":null,"introSeen":false,"gender":null,'
+        '"notificationsAsked":false},'
+        '"wallet":{"coins":0,"dailyBonusDate":null,'
+        '"welcomeBonusPaid":false,"notices":[]}}';
+
+    test('v7 recién instalada: una partida nueva del capítulo 1', () {
+      final game = decode(v7Nueva);
+      expect(game.chapterId, 'cap1');
+      expect(game.chapter, const ChapterProgress.initial());
+      expect(game.otherChapters, isEmpty);
+      expect(game.introsSeen, isEmpty);
+      expect(game.playerName, isNull);
+      expect(game.genero, isNull);
+      expect(game.steps.totalSteps, 0);
+      expect(game.wallet.coins, 0);
+      expect(game.wallet.notices, isEmpty);
+      expect(decode(game.encode()), game);
+    });
+
+    test('se guarda el progreso de cada capítulo', () {
+      final game = decode(v7Zarpado);
+      final json = jsonDecode(game.encode()) as Map<String, dynamic>;
+      expect(json['chapterId'], 'cap2');
+      expect((json['chapters'] as Map).keys, unorderedEquals(['cap1', 'cap2']));
+      expect((json['player'] as Map)['introsSeen'], ['cap1']);
+    });
+
+    test('un capítulo que no existe se ignora', () {
+      final game = decode(v7Zarpado).copyWith(
+        chapter: const ChapterProgress(
+          stageIndex: 0,
+          stepsInStage: 700,
+          inventory: {'pez': 6},
+          sinceLast: {},
+        ),
+      );
+      final json = jsonDecode(game.encode()) as Map<String, dynamic>;
+      (json['chapters'] as Map)['cap9'] = {'stageIndex': 'roto'};
+      json['chapterId'] = 'cap9';
+      final read = decode(jsonEncode(json));
+      // Sin capítulo válido, el primero; terminado, sigue en el siguiente
+      // donde había quedado.
+      expect(read.chapterId, 'cap2');
+      expect(read.chapter, game.chapter);
+      expect(read.progressOf('cap1'), game.progressOf('cap1'));
     });
   });
 }

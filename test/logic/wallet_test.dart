@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/juego.dart';
 import 'package:rpg/logic/wallet.dart';
 import 'package:test/test.dart';
 

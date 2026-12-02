@@ -50,6 +50,16 @@ Cambios del 2 dic 2026:
 - **Comprar 10:** en la tienda, si a un objeto le faltan 10 o más (gemas para el canje, flores), hay un botón "Comprar 10" al precio de 10 sueltos. El número está en `shopBulkCount`. El Lobo dice "10 de una vez. Trato hecho."
 - La cruz del mapa pasa a la portada: marca dónde está Sofía según la partida. En el fondo del juego ya no hay cruz.
 
+Cambios del 2 dic 2026 (versión 1.3.0, tanda A: varios capítulos):
+- **Los pasos que sobran ya no pasan.** Al completar una etapa (o un capítulo), los pasos que sobran de esa lectura quedan en el total y en "Mis pasos", pero no cuentan para lo que sigue: la etapa nueva empieza de 0. Un salto grande completa como mucho una etapa. Las partidas muy viejas que se rearman desde el total de pasos (versiones 1 y 2) siguen pasándolos, para no perder etapas. La simulación del capítulo 1 no cambia (avanza de a 50 pasos y todo es múltiplo de 50).
+- **Varios capítulos.** Al zarpar el barco se ve el cierre de siempre ("Continuará..." y créditos) y, al tocar "Volver", la pantalla de título del Capítulo 2 y su introducción. Quien ya había zarpado la ve una sola vez al abrir. Los pasos de la lectura que hizo zarpar el barco no cuentan para el capítulo 2.
+- Partida versión 8: guarda el capítulo actual y el progreso de cada capítulo por separado. La billetera, el nombre, el género, las preferencias y los pasos son de toda la partida. Si el barco ya había zarpado, la partida pasa al capítulo 2, en su etapa 0 y con 0 pasos: lo caminado después de zarpar queda en el total y en "Mis pasos".
+- **Bolsa:** muestra el capítulo actual. Con más de un capítulo empezado, arriba hay un botón por capítulo para mirar los objetos y recompensas de los anteriores.
+- **Tienda por capítulo:** quién atiende, el fondo, el nombre de la tienda y lo que dice con el capítulo terminado son datos del capítulo (el Lobo en el 1, el Lobo-Caballito de Mar en el 2).
+- Lo común a todos los capítulos (monedas, bonos, precios, música, debug) pasa a `lib/data/juego.dart`. La simulación acepta el capítulo: `dart run tool/simulate.dart cap2`.
+- Debug: además de "+1.000 pasos", "+10.000 pasos".
+- Para probar, el Capítulo 2 tiene por ahora solo su primera etapa (Hacia la Isla Roja: 20 peces para el delfín, 1 en 4 cada 100 pasos). El resto llega en la tanda B.
+
 ## Resumen
 
 El Capítulo 1 lleva a la jugadora de la casa de la abuelita hasta el barco, en unos 110.000 pasos reales repartidos en 8 etapas.
@@ -69,10 +79,10 @@ Las mismas reglas sirven para todos los objetos. Solo cambian el objeto y sus n�
 - **Canje:** al juntar X objetos comunes, se cambian solos por 1 objeto de la etapa. Si la etapa pide varios objetos distintos, el canje da el primero que falte.
 - **Llegar:** toda etapa que es en otro lugar empieza con un tramo de viaje. Durante ese tramo no aparece nada. Los objetos empiezan a aparecer al llegar.
 - **Fin de etapa:** cuando se juntan todos los objetos que pide la etapa, se entrega la recompensa y empieza la siguiente.
-  - Los pasos que sobran pasan a la etapa siguiente. Un salto grande de pasos puede completar varias etapas de golpe.
+  - Los pasos que sobran no pasan a la etapa siguiente: quedan en el total y en "Mis pasos", y la etapa nueva empieza de 0 (desde la 1.3.0).
   - Un objeto de etapa que ya no hace falta deja de aparecer.
   - Los objetos comunes que sobran quedan en el inventario.
-- Después de que el barco zarpa, los pasos se siguen contando en el total, pero ya no hay etapas.
+- Cuando el barco zarpa, empieza el Capítulo 2 (desde la 1.3.0), también de 0.
 - No hace falta mirar el celular mientras se camina: todo se junta solo y los avisos se ven al abrir la app.
 
 ## Etapas del capítulo
@@ -92,7 +102,7 @@ Las mismas reglas sirven para todos los objetos. Solo cambian el objeto y sus n�
 
 ## Monedas y Tienda del Lobo
 
-Los números están en `lib/data/chapter1.dart` (sección "Monedas y Tienda del Lobo").
+Los números están en `lib/data/juego.dart` (sección "Monedas y Tienda del Lobo"); el precio de los bienes del barco, en `chapter1.dart`.
 
 - **Al caminar:** en cada tirada al azar en la que no sale el objeto, entre 6 y 25 monedas (antes 13 a 51; se bajó el 24 nov 2026 para que la tienda ayude menos). Los objetos fijos y los tramos de caminata no dan monedas. Cuando la etapa ya tiene todo lo que pide, no da más monedas.
 - **Bono del día:** entre 35 y 78 monedas la primera vez que se abre la app en el día (fecha local). Se guarda el último día cobrado: no se repite al reabrir, y si se atrasa la fecha del celular tampoco. Aviso: "¡Bono del día: N monedas!".

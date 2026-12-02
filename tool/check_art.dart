@@ -1,33 +1,48 @@
-// Compara los dibujos de assets/ con los que pide chapter1.dart.
+// Compara los dibujos de assets/ con los que piden los capítulos
+// (lib/data/capitulos.dart).
 // Uso: dart run tool/check_art.dart (más en docs/codigo.md).
 
 // ignore_for_file: avoid_print
 
 import 'dart:io';
 
-import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/capitulos.dart';
 
 void main() {
-  final wanted = <String, String>{
-    for (final item in chapter1.items) item.image: 'objeto ${item.id}',
-    for (final (i, stage) in chapter1.stages.indexed)
-      stage.reward.image:
-          'recompensa de la etapa ${i + 1} (${stage.reward.id})',
-    for (final c in chapter1.characters) c.image: 'personaje ${c.id}',
-  };
-
-  final optional = <String, String>{
-    for (final c in chapter1.characters)
-      ?c.animatedImage:
-          'animación de ${c.id} (arte/personajes/${c.animation}.gif)',
-    for (final stage in chapter1.stages)
-      if (stage.hasTravel)
-        stage.arrivalImage:
-            'llegada a ${stage.place} (arte/lugares/${stage.id}.gif)',
-  };
+  final wanted = <String, String>{};
+  final optional = <String, String>{};
+  for (final chapter in capitulos.chapters) {
+    final cap = chapter.id;
+    wanted.addAll({
+      for (final item in chapter.items) item.image: '$cap: objeto ${item.id}',
+      for (final (i, stage) in chapter.stages.indexed) ...{
+        stage.reward.image:
+            '$cap: recompensa de la etapa ${i + 1} (${stage.reward.id})',
+        stage.background: '$cap: fondo de la etapa ${i + 1} (${stage.id})',
+      },
+      for (final c in chapter.characters) c.image: '$cap: personaje ${c.id}',
+      chapter.walkingBackground: '$cap: mapa de las caminatas',
+      chapter.islandBackground: '$cap: fondo de la introducción y el cierre',
+      chapter.shopBackground: '$cap: fondo de la tienda',
+    });
+    optional.addAll({
+      for (final c in chapter.characters)
+        ?c.animatedImage:
+            '$cap: animación de ${c.id} (arte/personajes/${c.animation}.gif)',
+      for (final stage in chapter.stages)
+        if (stage.hasTravel)
+          stage.arrivalImage:
+              '$cap: llegada a ${stage.place} (arte/lugares/${stage.id}.gif)',
+    });
+  }
 
   final present = <String>{
-    for (final dir in ['assets/items', 'assets/characters', 'assets/places'])
+    for (final dir in [
+      'assets/items',
+      'assets/characters',
+      'assets/places',
+      'assets/backgrounds',
+    ])
       if (Directory(dir).existsSync())
         for (final f in Directory(dir).listSync().whereType<File>())
           f.path.replaceAll(r'\', '/'),

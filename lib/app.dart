@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'data/chapter1.dart' show musicVolume;
+import 'data/juego.dart' show musicVolume;
 import 'services/music_player.dart';
 import 'services/step_sensor.dart';
 import 'services/game_storage.dart';

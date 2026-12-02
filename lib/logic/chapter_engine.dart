@@ -36,12 +36,21 @@ class ChapterCompleted extends ChapterEvent {
 }
 
 class ChapterAdvance {
-  const ChapterAdvance(this.progress, this.events, [this.coins = 0]);
+  const ChapterAdvance(
+    this.progress,
+    this.events, [
+    this.coins = 0,
+    this.unused = 0,
+  ]);
   final ChapterProgress progress;
   final List<ChapterEvent> events;
 
   /// Monedas ganadas en las tiradas en las que no salió nada.
   final int coins;
+
+  /// Pasos que no contaron: los que sobraron al completar una etapa (o
+  /// después del final).
+  final int unused;
 }
 
 enum StageStatus { done, current, locked }
@@ -121,12 +130,20 @@ class ChapterEngine {
     return ChapterAdvance(run.toProgress(), List.unmodifiable(run.events), 0);
   }
 
-  /// Suma [steps] al capítulo. Recorre tirada por tirada: un salto grande
-  /// pasa por todas las tiradas en orden y puede completar varias etapas.
+  /// Progreso al empezar el capítulo. Si la primera etapa tiene diálogo,
+  /// falta entrar.
+  ChapterProgress start() => const ChapterProgress.initial().copyWith(
+    entered: !chapter.stages.first.hasEntrance,
+  );
+
+  /// Suma [steps] al capítulo. Recorre tirada por tirada, en orden. Al
+  /// completar una etapa, los pasos que sobran no pasan a la siguiente
+  /// (quedan en el total y en "Mis pasos"): la etapa nueva empieza de 0.
   /// Después del final, los pasos ya no cambian nada.
   ChapterAdvance advance(ChapterProgress p, int steps, Random random) {
     final run = _Run(p);
     var remaining = max(0, steps);
+    var unused = 0;
 
     while (run.stageIndex < chapter.stages.length) {
       final stage = chapter.stages[run.stageIndex];
@@ -137,6 +154,8 @@ class ChapterEngine {
         run.inStage = 0;
         run.entered = false;
         run.sinceLast.clear();
+        unused += remaining;
+        remaining = 0;
         if (run.stageIndex == chapter.stages.length) {
           run.events.add(ChapterCompleted(stage));
         }
@@ -189,6 +208,27 @@ class ChapterEngine {
       run.toProgress(),
       List.unmodifiable(run.events),
       run.coins,
+      unused + remaining,
+    );
+  }
+
+  /// Como [advance], pero los pasos que sobran al completar una etapa sí
+  /// pasan a la siguiente. Solo para rearmar una partida vieja desde el
+  /// total de pasos (docs/codigo.md), para que no pierda etapas.
+  ChapterAdvance advanceAll(ChapterProgress p, int steps, Random random) {
+    var r = advance(p, steps, random);
+    final events = [...r.events];
+    var coins = r.coins;
+    while (r.unused > 0 && !isFinished(r.progress)) {
+      r = advance(r.progress, r.unused, random);
+      events.addAll(r.events);
+      coins += r.coins;
+    }
+    return ChapterAdvance(
+      r.progress,
+      List.unmodifiable(events),
+      coins,
+      r.unused,
     );
   }
 

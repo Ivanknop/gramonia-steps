@@ -4,18 +4,25 @@ Explicaciones que antes estaban en comentarios largos del código. Los comentari
 
 ## Datos (`lib/data/`)
 
+### `capitulos.dart`, `juego.dart` y `chapterN.dart`
+
+- `capitulos.dart` tiene la lista de capítulos, en orden (`Campaign`). Al terminar uno, la partida pasa al siguiente. Se suman al final, nunca en el medio: el `id` del capítulo (`cap1`, `cap2`) queda guardado en el celular.
+- `juego.dart` tiene las cifras comunes a todos los capítulos: monedas por tirada, bono del día y de bienvenida, precios de la tienda, música, tope de pasos por día y los botones de debug.
+- Cada `chapterN.dart` tiene las cifras de su capítulo: etapas, objetos, personajes, mapa, quién atiende la tienda y su fondo.
+
 ### `chapter1.dart`
 
 - Son las cifras del Capítulo 1: para ajustar el juego, se cambian ahí.
 - Los textos están en `textos.dart` y las reglas, en `docs/diseno.md`. Si se cambian números, hay que repetir la simulación: `dart run tool/simulate.dart`.
 - Los `id` quedan guardados en el celular: no se cambian sin migrar la partida.
 - `test/data/chapter1_test.dart` revisa que todo lo que pide cada etapa tenga una forma de aparecer y que no falte ningún texto.
-- `maxStepsPerDay`: tope de pasos por cada día que pasó desde la última lectura del sensor. Si una lectura trae más que eso de golpe, se considera absurda: no se suma y se toma como base nueva. Como depende del tiempo, no se pierden pasos reales si la app pasa varios días sin abrirse.
+- `maxStepsPerDay` (en `juego.dart`): tope de pasos por cada día que pasó desde la última lectura del sensor. Si una lectura trae más que eso de golpe, se considera absurda: no se suma y se toma como base nueva. Como depende del tiempo, no se pierden pasos reales si la app pasa varios días sin abrirse.
 - Mapa de las caminatas: cada lugar es un punto de `assets/backgrounds/walking.webp`, medido como fracción del dibujo (x: 0 a la izquierda y 1 a la derecha; y: 0 arriba y 1 abajo). Mientras se camina, una cruz va de un lugar al otro según los pasos del tramo.
 
 ### `textos.dart`
 
-- Están **todos** los textos visibles. Arriba, los de las pantallas (botones, avisos, "Mis pasos"); abajo, la historia del Capítulo 1 (personajes, etapas y objetos).
+- Están **todos** los textos visibles. Arriba, los de las pantallas (botones, avisos, "Mis pasos"); abajo, la historia de cada capítulo (personajes, etapas y objetos). Cada capítulo tiene su `TextoCapitulo`: número, título, introducción, cierre, título del final y textos de la tienda.
+- Los del Capítulo 2 son provisorios: están marcados "REVISAR CON REGI (cap. 2)".
 - Estilo de los Cuentos de Gramonia: frases cortas, para chicas y chicos de primaria. A quien juega se le habla de "vos".
 - Género: en la presentación, quien juega elige chico, chica o "prefiero no decir". Todo lo que tiene género lleva sus tres variantes, `{chico|chica|neutro}`; por ejemplo, `lo damos {juntos|juntas|en equipo}`. La neutra es la de "prefiero no decir" y también la de quien todavía no respondió: nada de "lista/listo" ni "bienvenido/a". Cuando Sofía y quien juega van juntos, el plural sigue a quien juega (Sofía es chica: con un chico, "cansados"; con una chica, "cansadas").
 - Historia: cada línea es `Linea(quién habla, 'qué dice')`. Puede hablar `_sofia`, `_sofiaSinCaperuza`, `_sofiaPreocupada`, `_hada`, `_rocanon`, `_dragones`, `_papa`, `_jugador` (quien juega) o `_narracion` (sin personaje). Sofía habla desde la izquierda y los demás, desde la derecha. `{nombre}` se reemplaza por el nombre de quien juega.
@@ -28,6 +35,9 @@ Tiene que ser igual a la versión de `version:` en `pubspec.yaml` (lo que va ant
 
 ## Lógica (`lib/logic/`)
 
+- `ChapterEngine.advance`: al completar una etapa, los pasos que sobran no pasan a la siguiente; vuelven en `ChapterAdvance.unused`. `advanceAll` sí los pasa: solo se usa para rearmar una partida vieja desde el total de pasos.
+- `Campaign` (`campaign.dart`): suma los pasos al capítulo actual y, si termina, pasa la partida al siguiente (`moveOn`) en su etapa 0, con 0 pasos. Si ese capítulo ya estaba empezado, sigue donde había quedado. Los eventos de cada avance llevan su capítulo (`ChapterEvents`), porque la partida ya puede estar en el siguiente.
+
 - `Spawn` (`chapter.dart`): si todos los `items` son objetos que pide la etapa, sale el primero que falte, y dejan de salir cuando no falta ninguno. Si son objetos comunes (la etapa no los pide), sale uno al azar y siguen saliendo.
 - `CoinSpawn`: cada `every` pasos se tira un número del 1 al `oneIn`; si sale 1, suma `coins` monedas. No es un objeto: no va a la bolsa ni tiene garantía, y si no sale, tampoco da las monedas de una tirada fallida. Sale mientras a la etapa le falte algo.
 - `ChapterEngine.mapPosition`: en un tramo de caminata, Sofía avanza en línea recta desde el lugar de la etapa anterior hasta el de esta, según los pasos del tramo. Durante la etapa está en su lugar, y después del final, en el último.
@@ -37,13 +47,14 @@ Tiene que ser igual a la versión de `version:` en `pubspec.yaml` (lo que va ant
 
 ### `game_save.dart`
 
-- `GameSave` es toda la partida guardada: pasos, progreso del capítulo y monedas. El historial de pasos por día se guarda aparte (`StepHistoryStorage`). Las reglas para no perder la partida están en el `CLAUDE.md`.
+- `GameSave` es toda la partida guardada: pasos, capítulo actual, progreso de cada capítulo y monedas. `chapter` es el progreso del capítulo actual; los demás están en `otherChapters`. El historial de pasos por día se guarda aparte (`StepHistoryStorage`). Las reglas para no perder la partida están en el `CLAUDE.md`.
 - Versiones del formato guardado (no son las de la app):
   - 3: etapas con inventario por cantidades (azar, fijos, canjes).
   - 4: se sumó una etapa al principio (el paseo por el jardín).
   - 5: el nido y el laberinto empiezan con un tramo de caminata. Es la de la app 1.0.0 y 1.1.0.
   - 6: monedas, bono diario y bono de bienvenida (app 1.2.0). En la 1.2.0 también se suma `player.gender`, que es opcional: si falta, se pregunta.
   - 7: una sola moneda. Las monedas de oro del barco dejan de ser un objeto: las que había en el inventario pasan a la billetera, 1 a 1. Se suma `player.notificationsAsked`.
+  - 8: varios capítulos (app 1.3.0). Se guarda `chapterId` y un progreso por capítulo en `chapters`; `player.introSeen` pasa a `player.introsSeen` (lista de capítulos). Las de la 7 pasan a `cap1`; si el barco ya había zarpado, `moveOn` empieza el capítulo 2 desde 0.
 - `decode`: `source` es la partida guardada (en el formato actual o en el de la versión 2) y `legacySource`, la de la versión 1 (solo pasos), si existe. Si el progreso del capítulo falta, está roto o es de una versión vieja (con otras etapas y objetos), se reconstruye aplicando el total de pasos a las reglas actuales: así no se pierde lo caminado. Las partidas de antes de las monedas (versión 5 o anterior) reciben una sola vez el `welcomeBonus`, según los pasos ya caminados. Queda marcado en la billetera, así que al volver a abrir (o al reinstalar encima) no se cobra de nuevo. Las partidas nuevas no lo reciben.
 
 ## Servicios y pantallas
@@ -57,5 +68,5 @@ Tiene que ser igual a la versión de `version:` en `pubspec.yaml` (lo que va ant
 
 ## Herramientas (`tool/`)
 
-- `check_art.dart`: lista los dibujos que faltan (la app muestra un ícono genérico) y los que sobran (están en `assets/` pero ningún dato los usa). Aparte, muestra las animaciones y las pantallas de llegada que todavía no están; son opcionales, y sin ellas se ve el dibujo quieto o el fondo de la etapa.
-- `simulate.dart`: `dart run tool/simulate.dart [partidas] [semilla]`. Imprime tablas en Markdown para pegar en `docs/diseno.md`: una sin usar la Tienda del Lobo (pero usando el botón "Comprar bien" del barco, que es parte de la etapa) y otra comprando en la Tienda todo lo posible apenas alcanzan las monedas (con el bono del día, sin el de bienvenida).
+- `check_art.dart`: recorre todos los capítulos y lista los dibujos que faltan (también los fondos) (la app muestra un ícono genérico) y los que sobran (están en `assets/` pero ningún dato los usa). Aparte, muestra las animaciones y las pantallas de llegada que todavía no están; son opcionales, y sin ellas se ve el dibujo quieto o el fondo de la etapa.
+- `simulate.dart`: `dart run tool/simulate.dart [capítulo] [partidas] [semilla]` (capítulo: `cap1`, `cap2`…; sin capítulo, `cap1`). Imprime tablas en Markdown para pegar en `docs/diseno.md`: una sin usar la Tienda del Lobo (pero usando el botón "Comprar bien" del barco, que es parte de la etapa) y otra comprando en la Tienda todo lo posible apenas alcanzan las monedas (con el bono del día, sin el de bienvenida).

@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../data/chapter1.dart' show shopBackground, shopBulkCount, shopkeeper;
+import '../data/juego.dart' show shopBulkCount;
 import '../data/textos.dart' as t;
 import '../data/textos.dart' show Strings;
 import '../logic/chapter_engine.dart';
@@ -52,7 +52,7 @@ class _ShopScreenState extends State<ShopScreen> {
     null => null,
     ShopClosed.traveling => t.loboViajando,
     ShopClosed.notEntered => t.loboSinEntrar,
-    ShopClosed.chapterDone => t.loboFinal,
+    ShopClosed.chapterDone => _controller.engine.chapter.texto.tiendaCerrada,
   };
 
   /// Tocar al Lobo: dice otra cosa.
@@ -95,7 +95,7 @@ class _ShopScreenState extends State<ShopScreen> {
       backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: const Text(Strings.shopTitle),
+        title: Text(_controller.engine.chapter.texto.tienda),
         backgroundColor: Theme.of(context).colorScheme.surface
             .withValues(alpha: 0.85),
         actions: [
@@ -112,7 +112,7 @@ class _ShopScreenState extends State<ShopScreen> {
         fit: StackFit.expand,
         children: [
           Image.asset(
-            shopBackground,
+            _controller.engine.chapter.shopBackground,
             fit: BoxFit.cover,
             gaplessPlayback: true,
             errorBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -129,6 +129,9 @@ class _ShopScreenState extends State<ShopScreen> {
                   padding: const EdgeInsets.all(16),
                   children: [
                     _LoboSays(
+                      name: engine.chapter
+                          .character(engine.chapter.shopkeeper)
+                          .name,
                       line: paraQuienJuega(
                         _line,
                         _controller.playerName ?? '',
@@ -136,7 +139,7 @@ class _ShopScreenState extends State<ShopScreen> {
                       ),
                       onTap: _chat,
                       lobo: GameImage.of(
-                        engine.chapter.character(shopkeeper),
+                        engine.chapter.character(engine.chapter.shopkeeper),
                         size: 170,
                       ),
                     ),
@@ -225,11 +228,14 @@ class _ShopScreenState extends State<ShopScreen> {
 /// El Lobo con su globo de diálogo. Se lo toca para charlar.
 class _LoboSays extends StatelessWidget {
   const _LoboSays({
+    required this.name,
     required this.line,
     required this.onTap,
     required this.lobo,
   });
 
+  /// Quién atiende (el Lobo o el Lobo-Caballito).
+  final String name;
   final String line;
   final VoidCallback onTap;
   final Widget lobo;
@@ -255,7 +261,7 @@ class _LoboSays extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    t.lobo,
+                    name,
                     style: text.labelLarge?.copyWith(
                       color: colors.primary,
                       fontWeight: FontWeight.bold,
@@ -277,7 +283,7 @@ class _LoboSays extends StatelessWidget {
           const SizedBox(height: 4),
           lobo,
           Text(
-            Strings.shopTapLobo,
+            Strings.shopTapToChat,
             style: text.labelMedium?.copyWith(
               color: Colors.white,
               shadows: const [Shadow(blurRadius: 6, color: Colors.black)],

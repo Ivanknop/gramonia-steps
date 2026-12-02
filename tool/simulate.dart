@@ -1,12 +1,15 @@
-// Simula muchas partidas del Capítulo 1 con el motor real del juego.
-// Uso: dart run tool/simulate.dart [partidas] [semilla]
+// Simula muchas partidas de un capítulo con el motor real del juego.
+// Uso: dart run tool/simulate.dart [capítulo] [partidas] [semilla]
+// (capítulo: cap1, cap2…; sin capítulo, cap1).
 // Tablas para docs/diseno.md, sin tienda y comprando todo (docs/codigo.md).
 
 // ignore_for_file: avoid_print
 
 import 'dart:math';
 
-import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/capitulos.dart';
+import 'package:rpg/data/juego.dart';
+import 'package:rpg/logic/chapter.dart';
 import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/shop.dart';
@@ -17,11 +20,12 @@ const stepsPerDay = 4500;
 // Todas las tiradas y tramos son múltiplos de 50: avanzar de a 50 es exacto.
 const tick = 50;
 
-const engine = ChapterEngine(chapter1);
-const shop = Shop(engine, shopPrices);
+late final Chapter chapter;
+late final ChapterEngine engine;
+late final Shop shop;
 
 class Result {
-  final perStage = [for (final _ in chapter1.stages) <int>[]];
+  final perStage = [for (final _ in chapter.stages) <int>[]];
   final totals = <int>[];
   final coinsEarned = <int>[];
   final coinsSpent = <int>[];
@@ -29,7 +33,7 @@ class Result {
 }
 
 void play(Random random, Result out, {required bool buy}) {
-  var p = const ChapterProgress.initial();
+  ChapterProgress p = engine.start();
   var total = 0;
   var inStage = 0;
   var coins = 0;
@@ -101,7 +105,7 @@ double mean(List<int> xs) => xs.reduce((a, b) => a + b) / xs.length;
 String days(num steps) => (steps / stepsPerDay).toStringAsFixed(1);
 
 void table(Result r) {
-  final stages = chapter1.stages;
+  final stages = chapter.stages;
   print('| # | Etapa | Promedio | Suerte (10%) | Mala suerte (90%) |');
   print('| --- | --- | --- | --- | --- |');
   for (var i = 0; i < stages.length; i++) {
@@ -123,7 +127,16 @@ void table(Result r) {
   );
 }
 
-void main(List<String> args) {
+void main(List<String> arguments) {
+  var args = arguments;
+  var id = capitulos.first.id;
+  if (args.isNotEmpty && capitulos.contains(args.first)) {
+    id = args.first;
+    args = args.skip(1).toList();
+  }
+  chapter = capitulos.chapter(id);
+  engine = ChapterEngine(chapter);
+  shop = Shop(engine, shopPrices);
   final games = args.isNotEmpty ? int.parse(args[0]) : 1000;
   final seed = args.length > 1 ? int.parse(args[1]) : 2026;
 
@@ -138,7 +151,7 @@ void main(List<String> args) {
     play(shopRandom, buying, buy: true);
   }
 
-  print('Simulación: $games partidas, semilla $seed.\n');
+  print('${chapter.name}. Simulación: $games partidas, semilla $seed.\n');
   print('### Sin usar la tienda\n');
   table(walking);
   print(
@@ -161,11 +174,11 @@ void main(List<String> args) {
     '${(100 * saved / mean(walking.totals)).toStringAsFixed(0)}% del '
     'capítulo).',
   );
-  for (var i = 0; i < chapter1.stages.length; i++) {
+  for (var i = 0; i < chapter.stages.length; i++) {
     final a = mean(walking.perStage[i]);
     final b = mean(buying.perStage[i]);
     print(
-      '- ${chapter1.stages[i].name}: ${fmt(a)} → ${fmt(b)} '
+      '- ${chapter.stages[i].name}: ${fmt(a)} → ${fmt(b)} '
       '(${(100 * (a - b) / a).toStringAsFixed(0)}% menos)',
     );
   }

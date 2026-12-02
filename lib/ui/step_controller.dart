@@ -3,7 +3,10 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
-import '../data/chapter1.dart';
+import '../data/capitulos.dart';
+import '../data/juego.dart';
+import '../logic/campaign.dart';
+import '../logic/chapter.dart';
 import '../logic/chapter_engine.dart';
 import '../logic/clock.dart';
 import '../logic/game_save.dart';
@@ -25,6 +28,14 @@ enum StepStatus {
   tracking,
 }
 
+/// Eventos de un avance, con el capítulo donde pasaron (puede no ser el
+/// actual: al terminar un capítulo, la partida ya pasó al siguiente).
+class ChapterEvents {
+  const ChapterEvents(this.chapter, this.events);
+  final Chapter chapter;
+  final List<ChapterEvent> events;
+}
+
 /// Une el sensor, la lógica de pasos y el guardado. La pantalla lo escucha.
 class StepController extends ChangeNotifier {
   StepController({
@@ -33,15 +44,15 @@ class StepController extends ChangeNotifier {
     StepHistoryStorage? historyStorage,
     this.clock = const SystemClock(),
     this.tracker = const StepTracker(),
-    this.engine = const ChapterEngine(chapter1),
+    this.campaign = capitulos,
     Random? random,
     this.saveDelay = const Duration(seconds: 1),
     this.dayCheckInterval = const Duration(minutes: 1),
     this.dailyBonus = dailyBonusCoins,
-    ShopPrices prices = shopPrices,
+    this.prices = shopPrices,
   }) : random = random ?? Random(),
        historyStorage = historyStorage ?? MemoryStepHistoryStorage(),
-       shop = Shop(engine, prices);
+       _game = GameSave.initial(campaign.first.id);
 
   final StepSensor sensor;
   final GameStorage storage;
@@ -50,7 +61,12 @@ class StepController extends ChangeNotifier {
   final StepHistoryStorage historyStorage;
   final Clock clock;
   final StepTracker tracker;
-  final ChapterEngine engine;
+
+  /// Todos los capítulos.
+  final Campaign campaign;
+
+  /// Reglas del capítulo actual.
+  ChapterEngine get engine => campaign.engine(_game.chapterId);
 
   /// Azar para la aparición de objetos (en los tests, con semilla fija).
   final Random random;
@@ -58,14 +74,16 @@ class StepController extends ChangeNotifier {
   /// Monedas del bono del día.
   final CoinRange dailyBonus;
 
-  /// Tienda del Lobo.
-  final Shop shop;
+  final ShopPrices prices;
+
+  /// La tienda del capítulo actual.
+  Shop get shop => Shop(engine, prices);
 
   /// Como mucho se guarda una vez por [saveDelay], para no escribir en cada paso.
   final Duration saveDelay;
   final Duration dayCheckInterval;
 
-  GameSave _game = const GameSave.initial();
+  GameSave _game;
   GameSave get game => _game;
   StepState get state => _game.steps;
 
@@ -83,10 +101,10 @@ class StepController extends ChangeNotifier {
   /// Días del historial que cambiaron y todavía no se guardaron.
   final _unsavedDays = <String>{};
 
-  final _events = StreamController<List<ChapterEvent>>.broadcast();
+  final _events = StreamController<ChapterEvents>.broadcast();
 
   /// Objetos conseguidos y etapas terminadas, agrupados por cada avance.
-  Stream<List<ChapterEvent>> get events => _events.stream;
+  Stream<ChapterEvents> get events => _events.stream;
 
   bool _loaded = false;
 
@@ -128,7 +146,7 @@ class StepController extends ChangeNotifier {
     _scheduleSave();
   }
 
-  /// Ya se vio la introducción: no se vuelve a mostrar.
+  /// Ya se vio la introducción del capítulo actual: no se vuelve a mostrar.
   void markIntroSeen() {
     if (_disposed || _game.introSeen) return;
     _game = _game.copyWith(introSeen: true);
@@ -224,15 +242,20 @@ class StepController extends ChangeNotifier {
   /// completa la etapa, los eventos llegan como al caminar.
   Future<Purchase?> buy(String itemId, {int count = 1}) async {
     if (_disposed) return null;
+    final shop = this.shop;
     final purchase = count == 1
         ? shop.buy(_game.chapter, coins, itemId, random)
         : shop.buyMany(_game.chapter, coins, itemId, count, random);
     if (purchase == null) return null;
-    _game = _game.copyWith(
-      chapter: purchase.progress,
-      wallet: _game.wallet.spend(purchase.price),
+    _game = campaign.moveOn(
+      _game.copyWith(
+        chapter: purchase.progress,
+        wallet: _game.wallet.spend(purchase.price),
+      ),
     );
-    if (purchase.events.isNotEmpty) _events.add(purchase.events);
+    if (purchase.events.isNotEmpty) {
+      _events.add(ChapterEvents(shop.engine.chapter, purchase.events));
+    }
     notifyListeners();
     await _flush(); // Las monedas se guardan enseguida.
     return purchase;
@@ -340,16 +363,12 @@ class StepController extends ChangeNotifier {
     if (_disposed || next == state) return;
     // Los pasos nuevos (reales o de debug) avanzan el capítulo.
     final delta = next.totalSteps - state.totalSteps;
-    final advance = engine.advance(_game.chapter, delta, random);
-    _game = _game.copyWith(
-      steps: next,
-      chapter: advance.progress,
-      wallet: _game.wallet.add(advance.coins),
-    );
+    final advance = campaign.advance(_game, delta, random);
+    _game = advance.game.copyWith(steps: next);
     _record(next);
     if (advance.events.isNotEmpty) {
       _log('eventos: ${advance.events.length}');
-      _events.add(advance.events);
+      _events.add(ChapterEvents(advance.chapter, advance.events));
     }
     notifyListeners();
   }

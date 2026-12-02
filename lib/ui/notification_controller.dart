@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../logic/chapter_engine.dart';
 import '../logic/notification_summary.dart';
 import '../services/system_notifier.dart';
 import 'step_controller.dart';
@@ -30,7 +29,7 @@ class NotificationController extends ChangeNotifier {
 
   var _foreground = true;
   final _summary = NotificationSummary();
-  StreamSubscription<List<ChapterEvent>>? _events;
+  StreamSubscription<ChapterEvents>? _events;
   Timer? _timer;
   bool _disposed = false;
 
@@ -87,9 +86,9 @@ class NotificationController extends ChangeNotifier {
     }
   }
 
-  void _onEvents(List<ChapterEvent> events) {
+  void _onEvents(ChapterEvents batch) {
     if (!_enabled || _foreground) return;
-    _summary.add(events);
+    _summary.add(batch.chapter, batch.events);
     if (_summary.isEmpty) return; // Solo gemas.
     _timer ??= Timer(delay, _post);
   }

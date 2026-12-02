@@ -1,78 +1,21 @@
-/// Cifras del Capítulo 1. Para ajustar el juego, cambiar acá.
+/// Cifras del Capítulo 1. Para ajustar el juego, cambiar acá (lo común a
+/// todos los capítulos está en juego.dart).
 /// Los `id` se guardan en el celular: no cambiarlos sin migrar la partida.
 /// Más en docs/codigo.md.
 library;
 
 import '../logic/chapter.dart';
 import '../logic/music.dart';
-import '../logic/shop.dart';
-import '../logic/wallet.dart';
+import 'juego.dart';
 import 'textos.dart' as t;
-
-/// Pasos que suma el botón de debug.
-const int debugStepBonus = 1000;
-
-/// Tope de pasos por día desde la última lectura del sensor. Una lectura con
-/// más que eso no se suma: queda como base nueva (ver docs/codigo.md).
-const int maxStepsPerDay = 30000;
-
-/// Archivo de cada tema (loops de tool/make_loops.py).
-const musicAssets = {
-  MusicTrack.intro: 'assets/music/intro.ogg',
-  MusicTrack.aventura: 'assets/music/aventura.ogg',
-  MusicTrack.tension: 'assets/music/tension.ogg',
-  MusicTrack.finale: 'assets/music/final.ogg',
-};
-
-/// Volumen de la música (1 = el volumen multimedia del celular).
-const double musicVolume = 0.5;
-
-/// Fundido al cambiar de tema.
-const musicFade = Duration(milliseconds: 1500);
-
-// ── Monedas y Tienda del Lobo ───────────────────────────────────────────
-// Al cambiar estos números, repetir la simulación (también calcula cuánto
-// se ahorra quien compra todo lo que puede).
-
-/// Monedas en cada tirada al azar en la que no sale el objeto, mientras a la
-/// etapa le falte algo.
-const missCoins = CoinRange(6, 25);
-
-/// Bono del día: la primera vez que se abre la app en el día.
-const dailyBonusCoins = CoinRange(35, 78);
-
-/// Bono de bienvenida a la 1.2.0 (solo partidas de antes, una vez): 20
-/// monedas por cada 500 pasos ya caminados, redondeado hacia abajo.
-const welcomeBonus = WelcomeBonus(coins: 20, everySteps: 500);
-
-/// Precios de la Tienda del Lobo, según cuántos de ese objeto pide la etapa.
-const shopPrices = ShopPrices([
-  // 10 o más (las flores: 15 amarillas, 10 lilas).
-  PriceTier(moreThan: 9, price: 300),
-  // De 6 a 9.
-  PriceTier(moreThan: 5, price: 600),
-  // Menos de 6 (piezas del acertijo, cosas de la mochila).
-  PriceTier(moreThan: 0, price: 1200),
-]);
-
-/// En la tienda, el botón "Comprar N" compra tantos de una vez. Aparece si
-/// faltan al menos esos.
-const shopBulkCount = 10;
 
 /// Bienes del barco: se compran con el botón de la etapa (y en la tienda),
 /// a este precio cada uno.
 const goodsPrice = 20;
 
-/// Quién atiende la tienda y dónde.
-const shopkeeper = 'lobo';
-const shopBackground = 'assets/backgrounds/tienda.webp';
-
 // ── Mapa de las caminatas ──
 // Cada lugar en walking.webp, como fracción del dibujo (x: 0 izquierda,
 // 1 derecha; y: 0 arriba, 1 abajo).
-
-/// Ancho / alto del dibujo del mapa (768 × 1376), para ubicar la cruz.
-const mapAspectRatio = 768 / 1376;
 
 const _campoCaperucitas = MapPoint(0.85, 0.53); // Las casitas lilas.
 const _arbolMagico = MapPoint(0.51, 0.47); // Las raíces del Árbol.
@@ -85,11 +28,17 @@ const _ofrendas = ['piedra_fuego', 'agua_cascada', 'escama', 'flor_nubes'];
 const _bienes = ['madera', 'clavos', 'cuerdas', 'bandera', 'ancla'];
 
 const chapter1 = Chapter(
-  name: t.capitulo1,
+  id: 'cap1',
+  texto: t.capitulo1,
   walkingBackground: 'assets/backgrounds/walking.webp',
+  // Ancho / alto del dibujo del mapa (768 × 1376).
+  mapAspectRatio: 768 / 1376,
   // La Isla Negra (el barco frente a la isla de Mututu).
   islandBackground: 'assets/backgrounds/isla_negra.webp',
   walkingCharacter: 'caperucita_espalda',
+  // Atiende la Tienda del Lobo.
+  shopkeeper: 'lobo',
+  shopBackground: 'assets/backgrounds/tienda.webp',
   coinsPerMiss: missCoins,
   characters: [
     Character(id: 'caperucita_sin_caperuza', name: t.sofia),

@@ -14,12 +14,12 @@ void main() {
 
   test('sin nada guardado devuelve la partida inicial', () async {
     SharedPreferences.setMockInitialValues({});
-    expect(await PrefsGameStorage().load(), const GameSave.initial());
+    expect(await PrefsGameStorage().load(), const GameSave.initial('cap1'));
   });
 
   test('lo que se guarda se vuelve a leer', () async {
     SharedPreferences.setMockInitialValues({});
-    final game = const GameSave.initial().copyWith(steps: oldSteps);
+    final game = const GameSave.initial('cap1').copyWith(steps: oldSteps);
     await PrefsGameStorage().save(game);
     expect(await PrefsGameStorage().load(), game);
   });

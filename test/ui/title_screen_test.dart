@@ -9,6 +9,7 @@ void main() {
     MaterialApp(
       home: TitleScreen(
         background: chapter1.walkingBackground,
+        mapAspectRatio: chapter1.mapAspectRatio,
         started: marker != null,
         onStart: () {},
         marker: marker,

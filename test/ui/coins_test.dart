@@ -1,9 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' hide StepState;
+import 'package:rpg/data/capitulos.dart';
 import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/juego.dart';
 import 'package:rpg/data/textos.dart' as t;
 import 'package:rpg/data/textos.dart' show Strings;
-import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/game_save.dart';
 import 'package:rpg/logic/step_state.dart';
@@ -220,12 +221,13 @@ void main() {
     ) async {
       // Una partida de la 1.1.0, como la lee el celular al actualizar.
       final old = const GameSave(
+        chapterId: 'cap1',
         steps: savedSteps,
         chapter: ChapterProgress.initial(),
       ).encode().replaceFirst('"version":${GameSave.version}', '"version":5');
       storage.saved = GameSave.decode(
         old,
-        engine: const ChapterEngine(chapter1),
+        campaign: capitulos,
         welcomeBonus: welcomeBonus,
       );
       final c = await showHome(tester);
@@ -268,7 +270,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('shop-card')));
       await tester.pumpAndSettle();
       expect(find.byType(ShopScreen), findsOneWidget);
-      expect(find.text(Strings.shopTitle), findsOneWidget);
+      expect(find.text(chapter1.texto.tienda), findsOneWidget);
     });
 
     Future<StepController> showShop(WidgetTester tester) async {
@@ -340,7 +342,7 @@ void main() {
     testWidgets('al tocar al Lobo, charla', (tester) async {
       saveAt('casa_abuelita', 0);
       await showShop(tester);
-      await tester.tap(find.text(Strings.shopTapLobo));
+      await tester.tap(find.text(Strings.shopTapToChat));
       await tester.pumpAndSettle();
       expect(find.text(t.loboDichos.first), findsOneWidget);
     });

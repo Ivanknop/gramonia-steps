@@ -1,7 +1,8 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../data/chapter1.dart';
-import '../logic/chapter_engine.dart';
+import '../data/capitulos.dart';
+import '../data/juego.dart';
+import '../logic/campaign.dart';
 import '../logic/game_save.dart';
 
 /// Dónde se guarda la partida.
@@ -12,9 +13,9 @@ abstract interface class GameStorage {
 
 /// Guarda la partida en el celular con SharedPreferences.
 class PrefsGameStorage implements GameStorage {
-  PrefsGameStorage({this.engine = const ChapterEngine(chapter1)});
+  PrefsGameStorage({this.campaign = capitulos});
 
-  final ChapterEngine engine;
+  final Campaign campaign;
 
   static const key = 'game_save';
 
@@ -29,7 +30,7 @@ class PrefsGameStorage implements GameStorage {
     return GameSave.decode(
       prefs.getString(key) ?? prefs.getString(v2Key),
       legacySource: prefs.getString(legacyKey),
-      engine: engine,
+      campaign: campaign,
       welcomeBonus: welcomeBonus,
     );
   }

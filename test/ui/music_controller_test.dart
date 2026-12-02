@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/juego.dart';
 import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/music.dart';
 import 'package:rpg/ui/music_controller.dart';

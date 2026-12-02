@@ -19,7 +19,7 @@ class FakeClock implements Clock {
 
 class FakeStorage implements GameStorage {
   FakeStorage([StepState steps = const StepState.initial()])
-    : saved = GameSave(steps: steps, chapter: const GameSave.initial().chapter);
+    : saved = const GameSave.initial('cap1').copyWith(steps: steps);
   GameSave saved;
   int saveCount = 0;
 

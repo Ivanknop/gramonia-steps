@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rpg/app.dart';
-import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/juego.dart';
 import 'package:rpg/data/textos.dart';
 import 'package:rpg/logic/music.dart';
 import 'package:rpg/logic/story.dart';

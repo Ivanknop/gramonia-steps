@@ -18,10 +18,10 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 
 ## Reglas
 
-- Textos: como dice el canon (`canon/estilo/escritura.md`, skill `gramonia-textos`). Los cuentos también están en `arte/cuentos/`. Código, nombres de variables y comentarios técnicos pueden ir en inglés. Los textos de la historia también van en `textos.dart`, nunca en `chapter1.dart`.
-- El archivo de datos es `lib/data/chapter1.dart` (pasos por etapa, objetos y sus umbrales, recompensas, `id`). Las cifras nunca se repiten en la lógica.
+- Textos: como dice el canon (`canon/estilo/escritura.md`, skill `gramonia-textos`). Los cuentos también están en `arte/cuentos/`. Código, nombres de variables y comentarios técnicos pueden ir en inglés. Los textos de la historia también van en `textos.dart`, nunca en los `chapterN.dart`.
+- Los capítulos están en `lib/data/capitulos.dart`, en orden (se suman al final, nunca en el medio). **Las cifras de cada capítulo van en su `chapterN.dart`; las comunes, en `juego.dart`** (monedas por tirada, bono del día, precios, música, debug). Las cifras nunca se repiten en la lógica.
 - Trabajar en partes chicas que se puedan probar en el celular.
-- Mantener siempre un botón de debug "+1.000 pasos" (solo en builds de debug) para probar sin caminar.
+- Mantener siempre un botón de debug "+1.000 pasos" (solo en builds de debug) para probar sin caminar. Al lado está "+10.000 pasos", para llegar rápido a otro capítulo.
 - Además de la keystore y `key.properties` (regla del canon), nunca subir `docs/keys`. Sin la keystore no se pueden publicar actualizaciones de la misma app.
 
 ## Pasos: trampas conocidas
@@ -36,12 +36,13 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 - Cada etapa se completa juntando los objetos que pide (sin combate, como en todo Gramonia).
 - Mecánicas genéricas para todos los objetos: aparición al azar (cada K pasos, 1 en N), garantía de mala suerte (sale seguro a los 3×N×K pasos), objetos fijos (uno cada M pasos), canje (X comunes → 1 objeto de la etapa) y tramo de "llegar" sin objetos al inicio de algunas etapas.
 - El azar usa un `Random` con semilla inyectable para los tests.
-- Al completar una etapa se entrega la recompensa y los pasos que sobran pasan a la siguiente (un salto grande puede completar varias).
+- Al completar una etapa se entrega la recompensa. Los pasos que sobran **no** pasan a la etapa siguiente ni al capítulo siguiente: quedan en el total y en "Mis pasos", y lo nuevo empieza de 0. Solo al rearmar una partida vieja desde el total de pasos se usa `advanceAll`, que sí los pasa (para no perder etapas).
+- Al terminar un capítulo, la partida pasa al siguiente (cierre, créditos, título e introducción del nuevo). Cada capítulo guarda su progreso aparte; la billetera, el nombre, el género, las preferencias y los pasos son de toda la partida.
 - No hay que mirar el celular mientras se camina: los objetos se juntan solos. Con el juego en segundo plano, una sola notificación del celular (que se va actualizando) cuenta lo conseguido, si están activadas en "Mis pasos".
-- Capítulo 1: 8 etapas, unos 110.000 pasos en promedio (unas 3 semanas y media). Todo cambio de lugar es un tramo de caminata. Empieza en el jardín de la abuelita y termina cuando el barco zarpa. Al cambiar números, repetir la simulación de `docs/diseno.md`.
+- Capítulo 1: 8 etapas, unos 110.000 pasos en promedio (unas 3 semanas y media). Todo cambio de lugar es un tramo de caminata. Empieza en el jardín de la abuelita y termina cuando el barco zarpa. Capítulo 2 (1.3.0, en desarrollo): Hacia la Isla Negra (`chapter2.dart`). Al cambiar números, repetir la simulación de `docs/diseno.md`.
 - Los `id` de objetos y etapas y el número de etapa quedan guardados en el celular: no se cambian (ni se agregan etapas antes de otras) sin migrar la partida vieja en `lib/logic/game_save.dart`.
 - Ninguna actualización puede perder pasos, objetos, etapas, monedas ni historial. Si cambia lo que se guarda, subir `GameSave.version`, convertir la partida vieja en `GameSave.decode` y sumar un test que cargue una partida real de la versión anterior.
-- Monedas (1.2.0): una sola moneda, la de la billetera. Se ganan al fallar una tirada al azar, con el bono del día y con el bono de bienvenida para partidas de antes. Se gastan en la Tienda del Lobo, que vende lo que falta de la etapa actual, y en el botón "Comprar bien" del barco. No hay "monedas de oro". Los números y precios están en `lib/data/chapter1.dart`; la simulación calcula cuánto se ahorra quien compra todo.
+- Monedas (1.2.0): una sola moneda, la de la billetera. Se ganan al fallar una tirada al azar, con el bono del día y con el bono de bienvenida para partidas de antes. Se gastan en la Tienda del Lobo, que vende lo que falta de la etapa actual, y en el botón "Comprar bien" del barco. No hay "monedas de oro". Los números y precios están en `lib/data/juego.dart` (el precio de los bienes, en `chapter1.dart`); la simulación calcula cuánto se ahorra quien compra todo.
 - Mejoras de la tienda y experiencia quedan para más adelante.
 
 ## Plan de desarrollo
@@ -57,7 +58,7 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 
 - Conectar el celular por WiFi (depuración inalámbrica): `adb pair IP:PUERTO` y después `adb connect IP:PUERTO`; verificar con `adb devices`.
 - Correr en el celular: `flutter run`
-- Simular el balance del capítulo (1.000 partidas): `dart run tool/simulate.dart`
+- Simular el balance de un capítulo (1.000 partidas): `dart run tool/simulate.dart [cap1|cap2]` (sin capítulo, el 1)
 - Convertir dibujos de `arte/` a WebP: `python3 tool/convert_art.py` (el nombre del archivo es el `id`). Los GIF de `arte/personajes/` pasan a WebP animado; los de `arte/lugares/<id de etapa>.gif`, a pantallas de llegada. Se puede pasar solo algunos `id` para no convertir todo (los animados tardan).
 - Si un dibujo trae el fondo de cuadritos pintado (falsa transparencia): `python3 -I canon/tool/clean_checker.py entrada.jpeg arte/objetos/<id>.png` (la herramienta es del canon) y después `convert_art.py`. Revisarlo a ojo.
 - Ver qué dibujos faltan o sobran: `dart run tool/check_art.dart`

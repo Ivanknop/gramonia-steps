@@ -52,6 +52,43 @@ class TextoEtapa {
   final String alTerminar;
 }
 
+/// Textos de un capítulo (se escriben en lib/data/textos.dart).
+class TextoCapitulo {
+  const TextoCapitulo({
+    required this.numero,
+    required this.titulo,
+    this.intro = const [],
+    required this.cierre,
+    required this.terminado,
+    required this.tienda,
+    required this.tiendaCerrada,
+  });
+
+  /// "Capítulo 1" (en la bolsa y en la pantalla de título).
+  final String numero;
+
+  /// "La pluma del Rocanón".
+  final String titulo;
+
+  /// "Capítulo 1: La pluma del Rocanón".
+  String get nombre => '$numero: $titulo';
+
+  /// Diálogo de la introducción (se ve una sola vez, al empezar).
+  final List<Linea> intro;
+
+  /// Líneas del cierre, antes de "Continuará...".
+  final List<String> cierre;
+
+  /// Título de la tarjeta del final ("¡El barco zarpó!").
+  final String terminado;
+
+  /// Nombre de la tienda ("Tienda del Lobo").
+  final String tienda;
+
+  /// Lo que dice quien atiende la tienda con el capítulo terminado.
+  final String tiendaCerrada;
+}
+
 /// Un tipo de objeto que se puede tener en el inventario.
 class ItemType {
   const ItemType({
@@ -326,17 +363,26 @@ class Stage {
 
 class Chapter {
   const Chapter({
-    required this.name,
+    required this.id,
+    required this.texto,
     required this.items,
     required this.stages,
     required this.walkingBackground,
+    required this.mapAspectRatio,
     required this.islandBackground,
     required this.characters,
     required this.walkingCharacter,
+    required this.shopkeeper,
+    required this.shopBackground,
     this.coinsPerMiss = CoinRange.none,
   });
 
-  final String name;
+  /// Se guarda en el celular (`cap1`, `cap2`…): no cambiarlo sin migrar la
+  /// partida.
+  final String id;
+  final TextoCapitulo texto;
+
+  String get name => texto.nombre;
 
   /// Monedas en cada tirada al azar en la que no sale el objeto (mientras
   /// a la etapa le falte algo).
@@ -345,10 +391,17 @@ class Chapter {
   final List<Stage> stages;
   final List<Character> characters;
 
+  /// Personaje (por id) que atiende la tienda, y su fondo.
+  final String shopkeeper;
+  final String shopBackground;
+
+  /// Ancho / alto del dibujo del mapa, para ubicar la cruz.
+  final double mapAspectRatio;
+
   /// Fondo de los tramos de caminata (el mapa).
   final String walkingBackground;
 
-  /// La Isla Negra: introducción y cierre del capítulo.
+  /// Fondo de la introducción y del cierre del capítulo.
   final String islandBackground;
 
   /// Personaje (por id) que se ve mientras se camina hasta un lugar.

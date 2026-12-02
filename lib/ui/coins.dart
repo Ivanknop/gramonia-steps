@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../data/chapter1.dart' show shopkeeper;
 import '../data/textos.dart';
 import '../logic/chapter.dart';
 import '../logic/wallet.dart';
@@ -123,7 +122,7 @@ class _CoinNoticeOverlayState extends State<CoinNoticeOverlay> {
                       children: [
                         if (welcome)
                           GameImage.of(
-                            widget.chapter.character(shopkeeper),
+                            widget.chapter.character(widget.chapter.shopkeeper),
                             size: 140,
                           )
                         else

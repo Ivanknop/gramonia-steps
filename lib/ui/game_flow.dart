@@ -14,7 +14,8 @@ import 'title_screen.dart';
 enum FlowScreen { title, presentation, intro, game }
 
 /// Ordena las pantallas grandes: portada → presentación (si todavía no se
-/// sabe el nombre de quien juega) → introducción (una sola vez) → juego.
+/// sabe el nombre de quien juega) → introducción del capítulo actual (una
+/// sola vez) → juego.
 class GameFlow extends StatefulWidget {
   const GameFlow({
     super.key,
@@ -79,6 +80,7 @@ class _GameFlowState extends State<GameFlow> {
           FlowScreen.title => TitleScreen(
             key: const ValueKey(FlowScreen.title),
             background: controller.engine.chapter.walkingBackground,
+            mapAspectRatio: controller.engine.chapter.mapAspectRatio,
             started: controller.hasStarted,
             marker: controller.hasStarted
                 ? controller.engine.mapPosition(controller.game.chapter)

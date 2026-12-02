@@ -4,7 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/chapter1.dart';
+import '../data/juego.dart';
 import '../logic/chapter.dart';
 import '../logic/chapter_engine.dart';
 import '../logic/chapter_progress.dart';
@@ -22,6 +22,7 @@ import 'notices.dart';
 import 'shop_screen.dart';
 import '../logic/shop.dart';
 import 'stage_done.dart';
+import 'story_screens.dart';
 import 'step_controller.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -48,7 +49,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  StreamSubscription<List<ChapterEvent>>? _events;
+  StreamSubscription<ChapterEvents>? _events;
 
   /// Carteles, ventanas de fin de etapa y caminatas, uno después del otro.
   final _queue = <Moment>[];
@@ -94,13 +95,9 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_checkedDoor || !controller.loaded) return;
     _checkedDoor = true;
     controller.removeListener(_onLoaded);
-    final chapter = controller.game.chapter;
     // Primero los bonos de monedas, después la puerta de la etapa.
     final first = <Moment>[..._newCoinMoments()];
-    if (controller.engine.needsEntering(chapter)) {
-      final stage = controller.engine.currentStage(chapter)!;
-      first.add(stage.hasTravel ? ArrivalMoment(stage) : DialogueMoment(stage));
-    }
+    first.addAll(_door());
     if (first.isEmpty) return;
     _queue.insertAll(0, first);
     if (_current != null) return;
@@ -111,9 +108,31 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  void _onEvents(List<ChapterEvent> events) {
+  /// La puerta de la etapa actual, si falta entrar: la pantalla de llegada
+  /// o el diálogo.
+  List<Moment> _door() {
+    final controller = widget.controller;
+    final engine = controller.engine;
+    if (!engine.needsEntering(controller.game.chapter)) return const [];
+    final stage = engine.currentStage(controller.game.chapter)!;
+    return [
+      stage.hasTravel
+          ? ArrivalMoment(stage)
+          : DialogueMoment(engine.chapter, stage),
+    ];
+  }
+
+  void _onEvents(ChapterEvents batch) {
     if (!mounted) return;
-    _queue.addAll(momentsFor(widget.controller.engine.chapter, events));
+    final controller = widget.controller;
+    _queue.addAll(momentsFor(batch.chapter, batch.events));
+    // Terminó el capítulo y empezó otro: después del cierre, su título y su
+    // introducción.
+    if (batch.chapter.id != controller.game.chapterId &&
+        !controller.game.introSeen &&
+        !_queue.any((m) => m is ChapterIntroMoment)) {
+      _queue.add(ChapterIntroMoment(controller.engine.chapter));
+    }
     if (_current == null) _next();
     setState(() {}); // El número de la bolsa descuenta lo que está en camino.
   }
@@ -128,10 +147,21 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _current = next);
   }
 
+  /// Se vio la introducción del capítulo nuevo: si su primera etapa tiene
+  /// diálogo, va enseguida.
+  void _chapterIntroDone() {
+    widget.controller.markIntroSeen();
+    _queue.insertAll(0, _door());
+    _next();
+  }
+
   /// "Entrar" en la pantalla de llegada: el diálogo, si la etapa tiene.
   void _enter(Stage stage) {
     if (stage.hasDialogue) {
-      setState(() => _current = DialogueMoment(stage));
+      setState(
+        () =>
+            _current = DialogueMoment(widget.controller.engine.chapter, stage),
+      );
     } else {
       _entered(stage);
     }
@@ -236,8 +266,10 @@ class _HomeScreenState extends State<HomeScreen> {
               : (stage ?? engine.chapter.stages.last).background;
           _precacheNext(chapter.stageIndex);
           final current = _current;
-          // Con el cierre ("Continuará...") suena el tema del final.
-          final ending = current is EndingMoment;
+          // Con el cierre ("Continuará...") y la introducción del capítulo
+          // nuevo suena el tema del final.
+          final ending =
+              current is EndingMoment || current is ChapterIntroMoment;
           WidgetsBinding.instance.addPostFrameCallback(
             (_) => widget.music?.setEnding(ending),
           );
@@ -258,8 +290,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       if (stage == null)
                         _ChapterDoneCard(
                           engine: engine,
-                          onSeeEnding: () =>
-                              setState(() => _current = const EndingMoment()),
+                          onSeeEnding: () => setState(
+                            () => _current = EndingMoment(engine.chapter),
+                          ),
                         )
                       else ...[
                         _StageCard(
@@ -291,10 +324,20 @@ class _HomeScreenState extends State<HomeScreen> {
                         const SizedBox(height: 12),
                         Panel(
                           padding: const EdgeInsets.all(8),
-                          child: OutlinedButton(
-                            onPressed: () =>
-                                controller.addDebugSteps(debugStepBonus),
-                            child: Text(Strings.debugAdd(debugStepBonus)),
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 8,
+                            children: [
+                              for (final steps in [
+                                debugStepBonus,
+                                debugBigStepBonus,
+                              ])
+                                OutlinedButton(
+                                  onPressed: () =>
+                                      controller.addDebugSteps(steps),
+                                  child: Text(Strings.debugAdd(steps)),
+                                ),
+                            ],
                           ),
                         ),
                       ],
@@ -342,26 +385,36 @@ class _HomeScreenState extends State<HomeScreen> {
                     stage: stage,
                     onEnter: () => _enter(stage),
                   ),
-                  EndingMoment() => EndingScreen(
+                  EndingMoment(chapter: final ended) => EndingScreen(
                     key: ObjectKey(current),
-                    background: engine.chapter.islandBackground,
+                    background: ended.islandBackground,
+                    lines: ended.texto.cierre,
                     onBack: _next,
                     onCredits: () => CreditsScreen.show(
                       context,
-                      engine.chapter.walkingBackground,
+                      ended.walkingBackground,
                       music: widget.music,
                     ),
                   ),
-                  DialogueMoment(:final stage) => DialogueView(
+                  ChapterIntroMoment(chapter: final next) => ChapterIntroView(
                     key: ObjectKey(current),
-                    chapter: engine.chapter,
-                    lines: stage.dialogue,
+                    chapter: next,
+                    showTitle: controller.campaign.indexOf(next.id) > 0,
                     playerName: controller.playerName ?? '',
                     genero: controller.genero,
-                    background: stage.background,
-                    doneLabel: Strings.stageDialogueButton,
-                    onDone: () => _entered(stage),
+                    onDone: _chapterIntroDone,
                   ),
+                  DialogueMoment(chapter: final where, :final stage) =>
+                    DialogueView(
+                      key: ObjectKey(current),
+                      chapter: where,
+                      lines: stage.dialogue,
+                      playerName: controller.playerName ?? '',
+                      genero: controller.genero,
+                      background: stage.background,
+                      doneLabel: Strings.stageDialogueButton,
+                      onDone: () => _entered(stage),
+                    ),
                   CoinMoment(:final notice) => CoinNoticeOverlay(
                     key: ObjectKey(current),
                     chapter: engine.chapter,
@@ -374,12 +427,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     target: _bagCenter,
                     onLanded: _onLanded,
                   ),
-                  StageMoment(:final stage) => StageDoneOverlay(
-                    key: ObjectKey(current),
-                    chapter: engine.chapter,
-                    stage: stage,
-                    onDone: _next,
-                  ),
+                  StageMoment(chapter: final where, :final stage) =>
+                    StageDoneOverlay(
+                      key: ObjectKey(current),
+                      chapter: where,
+                      stage: stage,
+                      onDone: _next,
+                    ),
                 },
               ),
             ],
@@ -389,14 +443,14 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  int? _precached;
+  (String, int)? _precached;
 
   /// Carga de antemano los fondos que pueden venir (el de la etapa
   /// siguiente y el mapa), para que los fundidos no titilen.
   void _precacheNext(int stageIndex) {
-    if (_precached == stageIndex) return;
-    _precached = stageIndex;
     final chapter = widget.controller.engine.chapter;
+    if (_precached == (chapter.id, stageIndex)) return;
+    _precached = (chapter.id, stageIndex);
     final upcoming = [
       AssetImage(chapter.walkingBackground),
       if (stageIndex + 1 < chapter.stages.length)
@@ -405,7 +459,8 @@ class _HomeScreenState extends State<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       for (final image in upcoming) {
-        precacheImage(image, context);
+        // Si falta el dibujo, se ve el fondo de reemplazo.
+        precacheImage(image, context, onError: (_, _) {});
       }
     });
   }
@@ -431,6 +486,8 @@ class StageBackground extends StatelessWidget {
         key: ValueKey(asset),
         fit: BoxFit.cover,
         gaplessPlayback: true,
+        // Sin el dibujo (todavía no está), un fondo oscuro.
+        errorBuilder: (_, _, _) => const DarkFallback(),
       ),
     );
   }
@@ -764,10 +821,10 @@ class _ShopCard extends StatelessWidget {
           ),
           // Quieto: el animado se ve adentro de la tienda.
           leading: GameImage.character(
-            engine.chapter.character(shopkeeper).image,
+            engine.chapter.character(engine.chapter.shopkeeper).image,
             size: 56,
           ),
-          title: Text(Strings.shopTitle, style: text.titleMedium),
+          title: Text(engine.chapter.texto.tienda, style: text.titleMedium),
           subtitle: Row(
             children: [
               const Icon(Icons.monetization_on, color: coinColor, size: 18),
@@ -861,7 +918,7 @@ class _ChapterDoneCard extends StatelessWidget {
                 GameImage(last.reward.image, size: 130),
               ],
             ),
-            Text(Strings.chapterDoneTitle, style: text.headlineSmall),
+            Text(engine.chapter.texto.terminado, style: text.headlineSmall),
             const SizedBox(height: 8),
             Text(last.completeMessage, textAlign: TextAlign.center),
             const SizedBox(height: 12),

@@ -36,6 +36,7 @@ abstract final class Strings {
   static const notificationsYes = '¡Sí!';
   static const notificationsNo = 'Ahora no';
   static const introButton = '¡Vamos!';
+  static const chapterStart = 'Empezar';
   static const stageDialogueButton = '¡Vamos!';
 
   // Cierre del capítulo.
@@ -85,7 +86,6 @@ abstract final class Strings {
   ) => '$inputs: $have / $need → $output';
   static const or = ' o ';
   static const journeyTitle = 'El viaje';
-  static const chapterDoneTitle = '¡El barco zarpó!';
 
   // Objetos conseguidos.
   static String found(String foundName) => '¡Encontraste $foundName!';
@@ -143,14 +143,13 @@ abstract final class Strings {
       'Las monedas aparecen caminando, cuando no sale ningún objeto.';
 
   // Tienda del Lobo.
-  static const shopTitle = 'Tienda del Lobo';
   static const shopEnter = 'Entrar a la tienda';
   static const shopForSale = 'Para la etapa';
   static String shopMissing(int n) => n == 1 ? 'Falta 1' : 'Faltan $n';
   static String shopPrice(int price) => formatNumber(price);
   static String shopBuyMany(int n, int price) =>
       'Comprar $n (${formatNumber(price)})';
-  static const shopTapLobo = 'Tocá al Lobo para charlar';
+  static const shopTapToChat = 'Tocá para charlar';
 
   // Notificaciones del celular.
   static const notificationsSwitch = 'Avisos en el celular';
@@ -563,7 +562,15 @@ const creditosBlogBoton = 'Leer los cuentos';
 // Los números están en chapter1.dart: si cambian, revisar que el texto diga
 // lo mismo.
 
-const capitulo1 = 'Capítulo 1: La pluma del Rocanón';
+const capitulo1 = TextoCapitulo(
+  numero: 'Capítulo 1',
+  titulo: 'La pluma del Rocanón',
+  intro: introduccion,
+  cierre: cierre,
+  terminado: '¡El barco zarpó!',
+  tienda: 'Tienda del Lobo',
+  tiendaCerrada: loboFinal,
+);
 
 // ── Personajes ──────────────────────────────────────────────────────────
 
@@ -854,3 +861,79 @@ const ancla = TextoObjeto(
 /// Al comprar un bien con el botón de la etapa.
 const compraBien =
     'El vendedor del puerto cuenta tus monedas y te da: {objeto}.';
+
+// ════ CAPÍTULO 2: Hacia la Isla Negra ════
+// REVISAR CON REGI (cap. 2): todos los textos de esta sección son
+// provisorios. Los números están en chapter2.dart: si cambian, revisar que
+// el texto diga lo mismo.
+
+const _delfin = 'delfin';
+
+const capitulo2 = TextoCapitulo(
+  numero: 'Capítulo 2',
+  titulo: 'Hacia la Isla Negra',
+  intro: introduccion2,
+  cierre: [
+    'La tormenta pasó. El bote se hundió frente al muelle de la Isla Negra.',
+    '¿Y ahora? ¿Qué nos espera en la isla de Mututu?',
+  ],
+  terminado: '¡Llegamos a la Isla Negra!',
+  tienda: 'Tienda del Lobo-Caballito',
+  tiendaCerrada: 'Ya llegaron. Yo me quedo en el mar. Suerte.',
+);
+
+// ── Personajes ──────────────────────────────────────────────────────────
+
+const delfin = 'Delfín';
+const loboCaballito = 'Lobo-Caballito de Mar';
+
+// ── Introducción: el barco zarpa ────────────────────────────────────────
+
+const introduccion2 = [
+  Linea(_narracion, 'El barco sale del Muelle. Adelante, solo hay mar.'),
+  Linea(
+    _narracion,
+    'Hace mucho, mucho tiempo que nadie navega más allá de la costa.',
+  ),
+  Linea(
+    _narracion,
+    'Antes navegaban las Caperucitas Piratas. Pero ya no queda ninguna.',
+  ),
+  Linea(
+    _sofia,
+    '{nombre}, ¿ves esas islas de colores, allá lejos? ¡Son las Islas '
+    'Arcoíris!',
+  ),
+  Linea(
+    _sofia,
+    'La Isla Negra está más allá. La pluma del Rocanón va bien guardada.',
+  ),
+  Linea(_sofia, 'Cada paso que des, el barco avanza. ¡Vamos!'),
+];
+
+// ── Etapa 1: Hacia la Isla Roja ─────────────────────────────────────────
+
+const haciaIslaRoja = TextoEtapa(
+  nombre: 'Hacia la Isla Roja',
+  lugar: 'Isla Roja',
+  articulo: 'la',
+  tarjeta:
+      'Un delfín acompaña al barco. ¡Pesquemos 20 peces para darle de comer! '
+      'Así se hace amigo de viaje.',
+  alTerminar:
+      '¡Ñam, ñam! El delfín salta y da una vuelta en el aire. Ya es nuestro '
+      'amigo. Allá adelante se ve una isla roja…',
+);
+const recompensaDelfin = 'Delfín amigo';
+
+const dialogoDelfin = [
+  Linea(_sofia, '¡Mirá, {nombre}! ¡Un delfín nada al lado del barco!'),
+  Linea(_delfin, '¡Iiiik, iiiik!'),
+  Linea(_sofia, 'Me parece que tiene hambre. ¿Le pescamos unos peces?'),
+];
+
+const pez = TextoObjeto(
+  nombre: 'Pez',
+  conArticulo: 'un pez',
+  mensaje: '¡Un pez plateado! El delfín lo mira con ganas.',
+);

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../data/chapter1.dart' show mapAspectRatio;
 import '../data/textos.dart';
 import '../data/version.dart';
 import '../logic/chapter.dart';
@@ -12,14 +11,18 @@ class TitleScreen extends StatelessWidget {
   const TitleScreen({
     super.key,
     required this.background,
+    required this.mapAspectRatio,
     required this.started,
     required this.onStart,
     this.onCredits,
     this.marker,
   });
 
-  /// El mapa de la isla.
+  /// El mapa del capítulo actual.
   final String background;
+
+  /// Ancho / alto del mapa, para ubicar la cruz.
+  final double mapAspectRatio;
 
   /// Si ya se empezó a jugar ("Seguir caminando" en vez de "Empezar").
   final bool started;
@@ -37,7 +40,12 @@ class TitleScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset(background, fit: BoxFit.cover),
+          Image.asset(
+            background,
+            fit: BoxFit.cover,
+            // Sin el dibujo (todavía no está), el fondo oscuro.
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          ),
           if (marker case final point?)
             MapMarker(point: point, aspectRatio: mapAspectRatio),
           // Oscurece arriba y abajo para que se lean el título y el botón.

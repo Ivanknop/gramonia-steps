@@ -12,8 +12,9 @@ void main() {
   final stages = chapter1.stages;
   const start = ChapterProgress.initial();
 
+  // Con advanceAll, para ver varias etapas seguidas en un solo grupo.
   List<ChapterEvent> events(ChapterProgress p, int steps, {int dice = 0}) =>
-      engine.advance(p, steps, FixedRandom(dice)).events;
+      engine.advanceAll(p, steps, FixedRandom(dice)).events;
 
   List<Moment> moments(ChapterProgress p, int steps, {int dice = 0}) =>
       momentsFor(chapter1, events(p, steps, dice: dice));
@@ -35,6 +36,7 @@ void main() {
         ArrivalMoment(:final stage) => 'llegada:${stage.id}',
         DialogueMoment(:final stage) => 'diálogo:${stage.id}',
         EndingMoment() => 'continuará',
+        ChapterIntroMoment(:final chapter) => 'capítulo:${chapter.id}',
         CoinMoment(:final notice) => 'monedas:${notice.amount}',
       },
   ];

@@ -77,22 +77,36 @@ class BagButtonState extends State<BagButton>
 }
 
 /// Todo lo conseguido en el capítulo, con su cantidad, y las recompensas.
-class BagScreen extends StatelessWidget {
+/// Si hay capítulos anteriores, se pueden mirar también.
+class BagScreen extends StatefulWidget {
   const BagScreen({super.key, required this.controller});
 
   final StepController controller;
 
   @override
+  State<BagScreen> createState() => _BagScreenState();
+}
+
+class _BagScreenState extends State<BagScreen> {
+  /// Capítulo que se mira. Null: el actual.
+  String? _selected;
+
+  StepController get controller => widget.controller;
+
+  @override
   Widget build(BuildContext context) {
-    final engine = controller.engine;
-    final chapter = engine.chapter;
     final text = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(title: const Text(Strings.bagTitle)),
       body: ListenableBuilder(
         listenable: controller,
         builder: (context, _) {
-          final progress = controller.game.chapter;
+          final game = controller.game;
+          final started = controller.campaign.started(game);
+          final id = _selected ?? game.chapterId;
+          final engine = controller.campaign.engine(id);
+          final chapter = engine.chapter;
+          final progress = game.progressOf(id) ?? engine.start();
           final items = [
             for (final item in chapter.items)
               if (progress.foundCount(item.id) > 0) item,
@@ -100,6 +114,26 @@ class BagScreen extends StatelessWidget {
           final rewards = engine.rewardsEarned(progress);
           return CustomScrollView(
             slivers: [
+              if (started.length > 1)
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: SegmentedButton<String>(
+                      key: const ValueKey('bag-chapters'),
+                      showSelectedIcon: false,
+                      segments: [
+                        for (final c in started)
+                          ButtonSegment(
+                            value: c.id,
+                            label: Text(c.texto.numero),
+                          ),
+                      ],
+                      selected: {id},
+                      onSelectionChanged: (ids) =>
+                          setState(() => _selected = ids.single),
+                    ),
+                  ),
+                ),
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                 sliver: SliverToBoxAdapter(

@@ -1,4 +1,4 @@
-import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/juego.dart';
 import 'package:rpg/logic/step_state.dart';
 import 'package:rpg/logic/step_tracker.dart';
 import 'package:test/test.dart';

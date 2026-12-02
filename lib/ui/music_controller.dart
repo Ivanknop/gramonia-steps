@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import '../data/chapter1.dart' as data;
+import '../data/juego.dart' as data;
 import '../logic/music.dart';
 import '../services/music_player.dart';
 import 'step_controller.dart';

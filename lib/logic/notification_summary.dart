@@ -34,14 +34,17 @@ class NotificationSummary {
   final _milestones = <String>[];
   var _stages = 0;
   Stage? _lastStage;
-  var _finished = false;
+
+  /// Título del final del capítulo, si terminó ("¡El barco zarpó!").
+  String? _finished;
 
   var _posted = false;
   var _stageSincePost = false;
 
   bool get isEmpty => _items.isEmpty && _milestones.isEmpty;
 
-  void add(List<ChapterEvent> events) {
+  /// Suma lo que pasó en [chapter].
+  void add(Chapter chapter, List<ChapterEvent> events) {
     for (final event in events) {
       switch (event) {
         case ItemFound(:final item) when item.notify:
@@ -58,9 +61,9 @@ class NotificationSummary {
           _stageSincePost = true;
           _milestones.add(Strings.notificationStageDone(stage.name));
         case ChapterCompleted():
-          _finished = true;
+          _finished = chapter.texto.terminado;
           _stageSincePost = true;
-          _milestones.add(Strings.chapterDoneTitle);
+          _milestones.add(chapter.texto.terminado);
       }
     }
   }
@@ -78,7 +81,7 @@ class NotificationSummary {
     _stageSincePost = false;
     final count = _items.values.fold(0, (sum, e) => sum + e.$2);
     final title = switch ((_finished, _stages, _lastStage)) {
-      (true, _, _) => Strings.chapterDoneTitle,
+      (final String done, _, _) => done,
       (_, 1, final stage?) => Strings.notificationStageDone(stage.name),
       (_, > 1, _) => Strings.notificationStages(_stages),
       _ when _items.length == 1 && count == 1 => Strings.found(
@@ -104,7 +107,7 @@ class NotificationSummary {
     _milestones.clear();
     _stages = 0;
     _lastStage = null;
-    _finished = false;
+    _finished = null;
     _posted = false;
     _stageSincePost = false;
   }

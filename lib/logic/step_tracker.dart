@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import '../data/chapter1.dart' as data;
+import '../data/juego.dart' as data;
 import 'clock.dart';
 import 'step_state.dart';
 

@@ -4,17 +4,21 @@ import '../data/textos.dart' as t;
 import '../data/textos.dart' show Strings;
 import 'theme.dart';
 
-/// Cierre del capítulo: la Isla Negra y "Continuará...". Si falta la
+/// Cierre del capítulo: su dibujo, [lines] y "Continuará...". Si falta la
 /// imagen, un fondo oscuro de reemplazo.
 class EndingScreen extends StatelessWidget {
   const EndingScreen({
     super.key,
     required this.background,
+    required this.lines,
     required this.onBack,
     this.onCredits,
   });
 
   final String background;
+
+  /// Líneas antes de "Continuará..." (las del capítulo).
+  final List<String> lines;
   final VoidCallback onBack;
 
   /// Si no es nulo, se ve el botón "Créditos".
@@ -31,11 +35,11 @@ class EndingScreen extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const _DarkFallback(),
+        const DarkFallback(),
         Image.asset(
           background,
           fit: BoxFit.cover,
-          errorBuilder: (_, _, _) => const _DarkFallback(),
+          errorBuilder: (_, _, _) => const DarkFallback(),
         ),
         const DecoratedBox(
           decoration: BoxDecoration(
@@ -51,7 +55,7 @@ class EndingScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 48, 24, 32),
             child: Column(
               children: [
-                for (final line in t.cierre)
+                for (final line in lines)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Text(
@@ -102,9 +106,9 @@ class EndingScreen extends StatelessWidget {
   }
 }
 
-/// Fondo oscuro de reemplazo, si no está la imagen de la Isla Negra.
-class _DarkFallback extends StatelessWidget {
-  const _DarkFallback();
+/// Fondo oscuro de reemplazo, si todavía no está el dibujo.
+class DarkFallback extends StatelessWidget {
+  const DarkFallback({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -26,6 +26,7 @@ class ArrivalScreen extends StatelessWidget {
           key: const ValueKey('arrival-background'),
           fit: BoxFit.cover,
           gaplessPlayback: true,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
         ),
         // Si algún día hay una imagen (o GIF) propia del lugar, va encima.
         Image.asset(
