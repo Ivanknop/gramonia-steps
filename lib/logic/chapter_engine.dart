@@ -100,7 +100,7 @@ class ChapterEngine {
     final to = stage.mapPoint;
     if (to == null || !isTraveling(p)) return to;
     final from = p.stageIndex == 0
-        ? null
+        ? chapter.startPoint
         : chapter.stages[p.stageIndex - 1].mapPoint;
     if (from == null) return to;
     return from.lerp(to, p.stepsInStage / stage.travelSteps);

@@ -15,21 +15,25 @@ import '../fakes/fake_random.dart';
 void main() {
   const engine = ChapterEngine(chapter2);
 
-  test('6 etapas, de la Isla Roja a la Isla Negra', () {
+  test('8 etapas, una por isla, de la Roja a la Isla Negra', () {
     expect(chapter2.id, 'cap2');
     expect(chapter2.stages.map((s) => s.id), [
       'hacia_isla_roja',
       'mapa_arcoiris',
-      'naranja_amarilla',
-      'celeste_azul',
+      'isla_naranja',
+      'isla_amarilla',
+      'isla_celeste',
+      'isla_azul',
       'isla_violeta',
       'ultima_travesia',
     ]);
     expect(chapter2.stages.map((s) => s.reward.id), [
       'delfin_amigo',
       'mapa_islas',
+      'tuneles_iluminados',
       'noche_descanso',
       'escape_duendecillos',
+      'paseo_selva',
       'bote_escondido',
       'isla_negra_vista',
     ]);
@@ -56,19 +60,20 @@ void main() {
     expect(chapter2.texto.tiendaDichos, isNotEmpty);
   });
 
-  test('música: aventura en las etapas 1 a 4, tensión en la 5 y la 6', () {
+  test('música: aventura en las etapas 1 a 6, tensión en la 7 y la 8', () {
     expect(chapter2.stages.map((s) => s.music), [
-      ...List.filled(4, MusicTrack.aventura),
+      ...List.filled(6, MusicTrack.aventura),
       MusicTrack.tension,
       MusicTrack.tension,
     ]);
   });
 
-  test('la Isla Verde es una parada a mitad del tramo de la etapa 4', () {
-    final stage = chapter2.stages[3];
+  test('la Isla Verde es una parada a mitad del tramo a la Isla Celeste', () {
+    final stage = chapter2.stages.firstWhere((s) => s.id == 'isla_celeste');
     final stop = stage.stops.single;
     expect(stop.id, 'isla_verde');
-    expect(stop.at, inExclusiveRange(0, stage.travelSteps));
+    expect(stop.at, 10000);
+    expect(stage.travelSteps, 20000);
     expect(stop.texto.lugar, 'Isla Verde');
     for (final s in chapter2.stages) {
       for (final st in s.stops) {
@@ -188,7 +193,10 @@ void main() {
 
   test('los peces se entregan al delfín: no sirven para el canje', () {
     var p = engine.start();
-    // Con todo a favor, 20 peces en 2.000 pasos.
+    // El tramo hasta la Isla Roja y, con todo a favor, 20 peces en 2.000
+    // pasos.
+    p = engine.advance(p, 3000, FixedRandom(0)).progress;
+    p = engine.enter(p);
     p = engine.advance(p, 2000, FixedRandom(0)).progress;
     expect(p.stageIndex, 1);
     expect(p.count('pez'), 0);
@@ -196,8 +204,8 @@ void main() {
     expect(p.count('regalo_capelobos'), 0);
   });
 
-  test('balance: 300 partidas promedian unos 100.000 pasos, '
-      '8 de cada 10 entre 90.000 y 110.000', () {
+  test('balance: 300 partidas promedian unos 150.000 pasos, '
+      'casi todas entre 135.000 y 165.000', () {
     final random = Random(2026);
     final totals = <int>[];
     for (var game = 0; game < 300; game++) {
@@ -210,8 +218,8 @@ void main() {
       totals.add(steps);
     }
     final average = totals.reduce((a, b) => a + b) / totals.length;
-    expect(average, inInclusiveRange(95000, 105000));
-    final inside = totals.where((s) => s >= 90000 && s <= 110000).length;
+    expect(average, inInclusiveRange(143000, 158000));
+    final inside = totals.where((s) => s >= 135000 && s <= 165000).length;
     expect(inside / totals.length, greaterThanOrEqualTo(0.75));
   });
 
@@ -241,5 +249,33 @@ void main() {
       }
       expect(q.stageIndex, i + 1, reason: stage.id);
     }
+  });
+
+  test('tramos de navegación entre isla e isla', () {
+    expect(
+      {for (final s in chapter2.stages) s.id: s.travelSteps},
+      {
+        'hacia_isla_roja': 3000,
+        'mapa_arcoiris': 0,
+        'isla_naranja': 5000,
+        'isla_amarilla': 7000,
+        'isla_celeste': 20000,
+        'isla_azul': 5000,
+        'isla_violeta': 7000,
+        'ultima_travesia': 2000,
+      },
+    );
+  });
+
+  test('en el primer tramo, la cruz sale del Muelle', () {
+    final start = engine.mapPosition(engine.start())!;
+    expect(start, chapter2.startPoint);
+    final half = engine.mapPosition(
+      engine.advance(engine.start(), 1500, FixedRandom(1)).progress,
+    )!;
+    expect(
+      half,
+      chapter2.startPoint!.lerp(chapter2.stages.first.mapPoint!, 0.5),
+    );
   });
 }

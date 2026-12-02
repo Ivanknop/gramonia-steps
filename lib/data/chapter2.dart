@@ -1,4 +1,5 @@
-/// Cifras del Capítulo 2: Hacia la Isla Negra. Para ajustar el juego,
+/// Cifras del Capítulo 2: Hacia la Isla Negra (8 etapas, una por isla, con
+/// un tramo de navegación entre isla e isla). Para ajustar el juego,
 /// cambiar acá (lo común a todos los capítulos está en juego.dart).
 /// Los `id` se guardan en el celular: no cambiarlos sin migrar la partida.
 /// En este capítulo los pasos empujan el barco (docs/diseno.md).
@@ -14,11 +15,14 @@ import 'textos.dart' as t;
 // 1 derecha; y: 0 arriba, 1 abajo). Provisorios hasta que esté el dibujo:
 // el Muelle abajo y la Isla Negra arriba.
 
-const _islaRoja = MapPoint(0.25, 0.78);
-const _naranjaAmarilla = MapPoint(0.72, 0.64);
-const _celesteAzul = MapPoint(0.3, 0.44);
-const _islaVioleta = MapPoint(0.7, 0.28);
-const _islaNegra = MapPoint(0.5, 0.1);
+const _muelle = MapPoint(0.5, 0.95); // Punto de partida (no es etapa).
+const _islaRoja = MapPoint(0.25, 0.82);
+const _islaNaranja = MapPoint(0.7, 0.72);
+const _islaAmarilla = MapPoint(0.3, 0.62);
+const _islaCeleste = MapPoint(0.3, 0.42);
+const _islaAzul = MapPoint(0.72, 0.36);
+const _islaVioleta = MapPoint(0.3, 0.24);
+const _islaNegra = MapPoint(0.55, 0.08);
 
 const _rincones = [
   'rincon_playa',
@@ -42,6 +46,7 @@ const chapter2 = Chapter(
   walkingBackground: 'assets/backgrounds/mapa_cap2.webp',
   // Ancho / alto del dibujo del mapa (como el del capítulo 1).
   mapAspectRatio: 768 / 1376,
+  startPoint: _muelle,
   // El barco en el mar, con la Isla Negra a lo lejos (intro y cierre).
   islandBackground: 'assets/backgrounds/cap2_isla_negra.webp',
   walkingCharacter: 'caperucita_espalda',
@@ -81,19 +86,21 @@ const chapter2 = Chapter(
     ItemType(id: 'rincon_mirador', texto: t.rinconMirador),
     // Etapa 3.
     ItemType(id: 'hongo_luminoso', texto: t.hongoLuminoso),
-    ItemType(id: 'huesito', texto: t.huesito),
     // Etapa 4.
+    ItemType(id: 'huesito', texto: t.huesito),
+    // Etapa 5.
     ItemType(id: 'nota_cancion', texto: t.notaCancion),
+    // Etapa 6.
     ItemType(id: 'mono_azul', texto: t.monoAzul),
     ItemType(id: 'tucan_azul', texto: t.tucanAzul),
     ItemType(id: 'rana_azul', texto: t.ranaAzul),
     ItemType(id: 'jaguar_azul', texto: t.jaguarAzul),
     ItemType(id: 'mariposa_azul', texto: t.mariposaAzul),
     ItemType(id: 'tortuga_azul', texto: t.tortugaAzul),
-    // Etapa 5.
+    // Etapa 7.
     ItemType(id: 'concha_violeta', texto: t.conchaVioleta),
     ItemType(id: 'perla_calma', texto: t.perlaCalma),
-    // Etapa 6.
+    // Etapa 8.
     ItemType(id: 'ola', texto: t.ola),
   ],
   stages: [
@@ -105,6 +112,8 @@ const chapter2 = Chapter(
       introCharacter: 'delfin',
       completeCharacter: 'delfin',
       background: 'assets/backgrounds/cap2_stage_1.webp',
+      // Del Muelle a la Isla Roja.
+      travelSteps: 3000,
       requirements: [Requirement('pez', 20)],
       spawns: [
         RandomSpawn(items: ['pez'], every: 100, oneIn: 7),
@@ -146,36 +155,62 @@ const chapter2 = Chapter(
       reward: Reward(id: 'mapa_islas', name: t.recompensaMapa),
     ),
     Stage(
-      id: 'naranja_amarilla',
-      mapPoint: _naranjaAmarilla,
-      texto: t.naranjaAmarilla,
-      dialogue: t.dialogoNaranjaAmarilla,
+      id: 'isla_naranja',
+      mapPoint: _islaNaranja,
+      texto: t.islaNaranja,
+      dialogue: t.dialogoEnanos,
       introCharacter: 'enanos_naranjas',
-      completeCharacter: 'esqueletos_amarillos',
+      completeCharacter: 'enanos_naranjas',
       background: 'assets/backgrounds/cap2_stage_3.webp',
-      travelSteps: 4000,
-      requirements: [
-        Requirement('hongo_luminoso', 3),
-        Requirement('huesito', 3),
-      ],
+      travelSteps: 5000,
+      requirements: [Requirement('hongo_luminoso', 3)],
       spawns: [
         RandomSpawn(items: ['hongo_luminoso'], every: 100, oneIn: 40),
+      ],
+      reward: Reward(id: 'tuneles_iluminados', name: t.recompensaTuneles),
+    ),
+    Stage(
+      id: 'isla_amarilla',
+      mapPoint: _islaAmarilla,
+      texto: t.islaAmarilla,
+      dialogue: t.dialogoEsqueletos,
+      introCharacter: 'esqueletos_amarillos',
+      completeCharacter: 'esqueletos_amarillos',
+      background: 'assets/backgrounds/cap2_stage_4.webp',
+      travelSteps: 7000,
+      requirements: [Requirement('huesito', 3)],
+      spawns: [
         RandomSpawn(items: ['huesito'], every: 100, oneIn: 40),
       ],
       reward: Reward(id: 'noche_descanso', name: t.recompensaDescanso),
     ),
     Stage(
-      id: 'celeste_azul',
-      mapPoint: _celesteAzul,
-      texto: t.celesteAzul,
+      id: 'isla_celeste',
+      mapPoint: _islaCeleste,
+      texto: t.islaCeleste,
       dialogue: t.dialogoDuendecillos,
       introCharacter: 'duendecillos',
       completeCharacter: 'duendecillos',
-      background: 'assets/backgrounds/cap2_stage_4.webp',
-      travelSteps: 6000,
-      stops: [Stop(id: 'isla_verde', at: 3000, texto: t.paradaIslaVerde)],
+      background: 'assets/backgrounds/cap2_stage_5.webp',
+      // Amarilla → Verde (10.000) y Verde → Celeste (10.000).
+      travelSteps: 20000,
+      stops: [Stop(id: 'isla_verde', at: 10000, texto: t.paradaIslaVerde)],
+      requirements: [Requirement('nota_cancion', 5)],
+      spawns: [
+        RandomSpawn(items: ['nota_cancion'], every: 100, oneIn: 25),
+      ],
+      reward: Reward(id: 'escape_duendecillos', name: t.recompensaEscape),
+    ),
+    Stage(
+      id: 'isla_azul',
+      mapPoint: _islaAzul,
+      texto: t.islaAzul,
+      dialogue: t.dialogoSelva,
+      introCharacter: 'caperucita',
+      completeCharacter: 'caperucita',
+      background: 'assets/backgrounds/cap2_stage_6.webp',
+      travelSteps: 5000,
       requirements: [
-        Requirement('nota_cancion', 5),
         Requirement('mono_azul'),
         Requirement('tucan_azul'),
         Requirement('rana_azul'),
@@ -183,11 +218,8 @@ const chapter2 = Chapter(
         Requirement('mariposa_azul'),
         Requirement('tortuga_azul'),
       ],
-      spawns: [
-        RandomSpawn(items: ['nota_cancion'], every: 100, oneIn: 25),
-        FixedSpawn(items: _animales, every: 2000),
-      ],
-      reward: Reward(id: 'escape_duendecillos', name: t.recompensaEscape),
+      spawns: [FixedSpawn(items: _animales, every: 2000)],
+      reward: Reward(id: 'paseo_selva', name: t.recompensaSelva),
     ),
     Stage(
       id: 'isla_violeta',
@@ -197,8 +229,8 @@ const chapter2 = Chapter(
       music: MusicTrack.tension,
       introCharacter: 'sirenahadas',
       completeCharacter: 'princesa_sirenahada',
-      background: 'assets/backgrounds/cap2_stage_5.webp',
-      travelSteps: 5000,
+      background: 'assets/backgrounds/cap2_stage_7.webp',
+      travelSteps: 7000,
       requirements: [Requirement('perla_calma', 3)],
       spawns: [
         RandomSpawn(items: ['perla_calma'], every: 100, oneIn: 150),
@@ -222,7 +254,7 @@ const chapter2 = Chapter(
       music: MusicTrack.tension,
       introCharacter: 'sofia_preocupada',
       completeCharacter: 'caperucita',
-      background: 'assets/backgrounds/cap2_stage_6.webp',
+      background: 'assets/backgrounds/cap2_stage_8.webp',
       travelSteps: 2000,
       requirements: [Requirement('ola', 10)],
       spawns: [

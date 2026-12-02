@@ -5,10 +5,10 @@
 ### ⛵ Capítulo 2: Hacia la Isla Negra
 - Cuando el barco zarpa del Muelle, empieza el capítulo 2. Sofía y vos navegan rumbo a la Isla Negra, pasando por las **Islas Arcoíris**.
 - **En el mar, tus pasos empujan el barco:** cada paso que das, avanzamos un poquito.
-- Seis etapas nuevas. Hay que alimentar a un delfín, ganarse la confianza de los Cape-Lobos, ayudar a los enanos naranjas y a los esqueletos amarillos, escaparse de los duendecillos bailarines, calmar a las sirenahadas… y aguantar la tormenta de Mututu.
+- Ocho etapas nuevas, una por isla, con un tramo de navegación entre isla e isla. Hay que alimentar a un delfín, ganarse la confianza de los Cape-Lobos, ayudar a los enanos naranjas y a los esqueletos amarillos, escaparse de los duendecillos bailarines, calmar a las sirenahadas… y aguantar la tormenta de Mututu.
 - En el camino hay una parada en la **Isla Verde**. No hace falta hacer nada: los pasos siguen contando.
 - La tienda en el mar la atiende el **Lobo-Caballito de Mar**. Vende lo que falta para cada etapa.
-- El capítulo dura unas 3 semanas, como el primero.
+- Es más largo que el primero: unas 5 semanas caminando 4.500 pasos por día.
 
 ### 🎨 Tienda "Para Sofía"
 - La tienda ahora tiene dos pestañas: **"Para la etapa"** (como siempre) y **"Para Sofía"**.

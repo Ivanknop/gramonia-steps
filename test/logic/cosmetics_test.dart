@@ -54,20 +54,16 @@ void main() {
   });
 
   test('cada color aparece al llegar a la isla de su color', () {
-    expect(capes(inCap2('hacia_isla_roja', 500)), {''});
-    expect(capes(inCap2('mapa_arcoiris', 0)), {'', 'roja'});
-    // Navegando hacia las islas Naranja y Amarilla: todavía no.
-    expect(capes(inCap2('naranja_amarilla', 3999)), {'', 'roja'});
-    expect(capes(inCap2('naranja_amarilla', 4000)), {
-      '',
-      'roja',
-      'naranja',
-      'amarilla',
-    });
+    expect(capes(inCap2('hacia_isla_roja', 2999)), {''});
+    expect(capes(inCap2('hacia_isla_roja', 3000)), {'', 'roja'});
+    expect(capes(inCap2('isla_naranja', 4999)), {'', 'roja'});
+    expect(capes(inCap2('isla_naranja', 5000)), {'', 'roja', 'naranja'});
+    expect(capes(inCap2('isla_amarilla', 7000)), hasLength(4));
     // La verde, al pasar por la parada de la Isla Verde.
-    expect(capes(inCap2('celeste_azul', 2999)), hasLength(4));
-    expect(capes(inCap2('celeste_azul', 3000)), contains('verde'));
-    expect(capes(inCap2('celeste_azul', 6000)), {
+    expect(capes(inCap2('isla_celeste', 9999)), hasLength(4));
+    expect(capes(inCap2('isla_celeste', 10000)), contains('verde'));
+    expect(capes(inCap2('isla_celeste', 20000)), contains('celeste'));
+    expect(capes(inCap2('isla_azul', 5000)), {
       '',
       'roja',
       'naranja',

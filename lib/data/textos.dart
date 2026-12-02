@@ -990,12 +990,15 @@ const haciaIslaRoja = TextoEtapa(
   nombre: 'Hacia la Isla Roja',
   lugar: 'Isla Roja',
   articulo: 'la',
+  camino:
+      'El barco sale del Muelle rumbo a la primera Isla Arcoíris: la Roja. '
+      'Cada paso empuja el barco.',
   tarjeta:
       'Un delfín acompaña al barco. ¡Pesquemos 20 peces para darle de comer! '
       'Así se hace amigo de viaje.',
   alTerminar:
-      '¡Ñam, ñam! El delfín da un salto. Ya es nuestro amigo. Llegamos a la '
-      'Isla Roja… ¡y los Cape-Lobos corren a esconderse!',
+      '¡Ñam, ñam! El delfín da un salto. Ya es nuestro amigo. En la playa '
+      'roja, los Cape-Lobos corren a esconderse…',
 );
 const recompensaDelfin = 'Delfín amigo';
 
@@ -1083,36 +1086,31 @@ const rinconMirador = TextoObjeto(
 const canjePeces =
     'Envolvemos 8 peces en una hoja de palmera. ¡Listo: {objeto}!';
 
-// ── Etapa 3: Islas Naranja y Amarilla ───────────────────────────────────
+// ── Etapa 3: La Isla Naranja ────────────────────────────────────────────
 
-const naranjaAmarilla = TextoEtapa(
-  nombre: 'Islas Naranja y Amarilla',
-  lugar: 'Islas Naranja y Amarilla',
-  articulo: 'las',
+const islaNaranja = TextoEtapa(
+  nombre: 'La Isla Naranja',
+  lugar: 'Isla Naranja',
+  articulo: 'la',
   camino:
-      'Con el mapa, sabemos el camino: dos islas, una naranja y otra '
-      'amarilla. Cada paso empuja el barco.',
+      'Con el mapa, sabemos el camino: la próxima es la Isla Naranja. Cada '
+      'paso empuja el barco.',
   tarjeta:
-      'Los enanos naranjas necesitan 3 hongos luminosos para sus túneles. '
-      'Los esqueletos amarillos perdieron 3 huesitos.',
+      'Los enanos naranjas viven bajo tierra. Necesitan 3 hongos luminosos '
+      'para alumbrar sus túneles.',
   alTerminar:
-      'Los túneles brillan otra vez y los esqueletos bailan: clac, clac. '
-      'Esta noche dormimos en la playa, bajo las plumas del Rocanón.',
+      'Los túneles brillan otra vez. Los enanos aplauden desde abajo de la '
+      'tierra. ¡Gracias, gracias!',
 );
-const recompensaDescanso = 'Una noche de descanso';
+const recompensaTuneles = 'Los túneles iluminados';
 
-const dialogoNaranjaAmarilla = [
+const dialogoEnanos = [
   Linea(_enanos, '¡Hola, los de allá arriba! Vivimos abajo de la tierra.'),
   Linea(
     _enanos,
     'Se nos apagaron los hongos que alumbran los túneles. ¿Nos traen 3?',
   ),
-  Linea(_esqueletos, 'Clac, clac. ¡Nosotros también necesitamos ayuda!'),
-  Linea(_esqueletos, 'Jugando a la pelota perdimos 3 huesitos.'),
-  Linea(
-    _sofia,
-    '¡Ayudamos a los dos, {nombre}! Y después, a descansar un poquito.',
-  ),
+  Linea(_sofia, '¡Claro! Buscamos hongos luminosos, {nombre}.'),
 ];
 
 const hongoLuminoso = TextoObjeto(
@@ -1120,31 +1118,52 @@ const hongoLuminoso = TextoObjeto(
   conArticulo: 'un hongo luminoso',
   mensaje: 'Un hongo que brilla como una linterna.',
 );
+
+// ── Etapa 4: La Isla Amarilla ───────────────────────────────────────────
+
+const islaAmarilla = TextoEtapa(
+  nombre: 'La Isla Amarilla',
+  lugar: 'Isla Amarilla',
+  articulo: 'la',
+  camino:
+      'Navegamos hacia la Isla Amarilla. Desde lejos se escucha: clac, clac. '
+      'Cada paso empuja el barco.',
+  tarjeta: 'Los esqueletos amarillos perdieron 3 huesitos. ¡Busquémoslos!',
+  alTerminar:
+      'Los esqueletos bailan con sus huesitos: clac, clac. Esta noche '
+      'dormimos en la playa, bajo las plumas del Rocanón.',
+);
+const recompensaDescanso = 'Una noche de descanso';
+
+const dialogoEsqueletos = [
+  Linea(_esqueletos, 'Clac, clac. ¡Hola! ¿Nos ayudan?'),
+  Linea(_esqueletos, 'Jugando a la pelota perdimos 3 huesitos.'),
+  Linea(_sofia, '¡Los buscamos, {nombre}! Y después, a descansar un poquito.'),
+];
+
 const huesito = TextoObjeto(
   nombre: 'Huesito perdido',
   conArticulo: 'un huesito perdido',
   mensaje: 'Un huesito amarillo. ¿De qué esqueleto será?',
 );
 
-// ── Etapa 4: Isla Celeste e Isla Azul ───────────────────────────────────
+// ── Etapa 5: La Isla Celeste ────────────────────────────────────────────
 
-const celesteAzul = TextoEtapa(
-  nombre: 'Isla Celeste e Isla Azul',
-  lugar: 'Islas Celeste y Azul',
-  articulo: 'las',
+const islaCeleste = TextoEtapa(
+  nombre: 'La Isla Celeste',
+  lugar: 'Isla Celeste',
+  articulo: 'la',
   camino:
-      'Navegamos hacia dos islas: una celeste y otra azul. A mitad de '
-      'camino está la Isla Verde. Cada paso empuja el barco.',
-  tarjeta:
-      'Juntá 5 notas de canción para entretener a los duendecillos. En la '
-      'selva de la Isla Azul, buscá 6 animales azules.',
+      'Un tramo largo hasta la Isla Celeste. A mitad de camino está la Isla '
+      'Verde. Cada paso empuja el barco.',
+  tarjeta: 'Juntá 5 notas de canción para entretener a los duendecillos.',
   alTerminar:
       'Los duendecillos bailan toda la noche con nuestra canción. ¡Ni miran '
       'el barco! Al amanecer, nos vamos despacito.',
 );
 const recompensaEscape = 'Escape de los duendecillos';
 
-/// Parada en el tramo de la etapa 4.
+/// Parada en el tramo de la etapa 5.
 const paradaIslaVerde = TextoParada(
   lugar: 'Isla Verde',
   texto:
@@ -1163,10 +1182,7 @@ const dialogoDuendecillos = [
     'Se quedan con los barcos de los viajeros para hacerse casas.',
   ),
   Linea(_jugador, 'Si les cantamos, se quedan bailando y no miran el barco.'),
-  Linea(
-    _sofia,
-    '¡Juntemos 5 notas de canción! Y en la Isla Azul hay animales azules.',
-  ),
+  Linea(_sofia, '¡Juntemos 5 notas de canción!'),
 ];
 
 const notaCancion = TextoObjeto(
@@ -1174,6 +1190,30 @@ const notaCancion = TextoObjeto(
   conArticulo: 'una nota de canción',
   mensaje: '¡La, la, laaa! Una nota que da ganas de bailar.',
 );
+
+// ── Etapa 6: La Isla Azul ───────────────────────────────────────────────
+
+const islaAzul = TextoEtapa(
+  nombre: 'La Isla Azul',
+  lugar: 'Isla Azul',
+  articulo: 'la',
+  camino:
+      'Navegamos hacia la Isla Azul, una selva enorme. Cada paso empuja el '
+      'barco.',
+  tarjeta:
+      'La selva de la Isla Azul está llena de animales azules. ¡Encontrá 6!',
+  alTerminar:
+      'Monos, tucanes, ranas, un jaguar, una mariposa y una tortuga. ¡Todos '
+      'azules! Qué paseo tan lindo.',
+);
+const recompensaSelva = 'Un paseo por la selva azul';
+
+const dialogoSelva = [
+  Linea(_sofia, '{nombre}, ¡mirá esta selva! Todo es azul.'),
+  Linea(_jugador, 'Hasta los animales son azules.'),
+  Linea(_sofia, 'Exploremos despacito, a ver cuántos encontramos.'),
+];
+
 const monoAzul = TextoObjeto(
   nombre: 'Mono azul',
   conArticulo: 'un mono azul',
@@ -1205,7 +1245,7 @@ const tortugaAzul = TextoObjeto(
   mensaje: 'Una tortuga azul camina despacito, despacito.',
 );
 
-// ── Etapa 5: La Isla Violeta ────────────────────────────────────────────
+// ── Etapa 7: La Isla Violeta ────────────────────────────────────────────
 
 const islaVioleta = TextoEtapa(
   nombre: 'La Isla Violeta',
@@ -1246,11 +1286,11 @@ const perlaCalma = TextoObjeto(
   mensaje: 'Una perla tibia. Al tocarla, todo se calma.',
 );
 
-/// Canje de la etapa 5.
+/// Canje de la etapa 7.
 const canjeConchas =
     'Las 15 conchas violetas cantan juntas… y se vuelven {objeto}.';
 
-// ── Etapa 6: La última travesía ─────────────────────────────────────────
+// ── Etapa 8: La última travesía ─────────────────────────────────────────
 
 const ultimaTravesia = TextoEtapa(
   nombre: 'La última travesía',

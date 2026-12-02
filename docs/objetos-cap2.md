@@ -1,6 +1,6 @@
 # Gramonia – Dibujos y música que faltan para el Capítulo 2
 
-Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026, tanda B). Mientras no estén, el juego muestra un ícono genérico (objetos y personajes) o un fondo oscuro (fondos y mapa): no se rompe nada. `dart run tool/check_art.dart` los lista en "Faltan".
+Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, una por isla). Mientras no estén, el juego muestra un ícono genérico (objetos y personajes) o un fondo oscuro (fondos y mapa): no se rompe nada. `dart run tool/check_art.dart` los lista en "Faltan".
 
 - **Nombres de archivo:** cada dibujo se llama como su `id`.
 - **Objetos y recompensas:** `arte/objetos/<id>.jpeg` → `python3 tool/convert_art.py` → `assets/items/<id>.webp`.
@@ -46,29 +46,41 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026, tanda B). M
 | `arte/objetos/rincon_mirador.jpeg` | El mirador | Rincón explorado |
 | `arte/objetos/mapa_islas.jpeg` | Mapa de las Islas Arcoíris | Recompensa |
 
-### 3. Islas Naranja y Amarilla
+### 3. La Isla Naranja
 
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
 | `arte/objetos/hongo_luminoso.jpeg` | Hongo luminoso | Hay que juntar 3 |
-| `arte/objetos/huesito.jpeg` | Huesito perdido | Hay que juntar 3 |
-| `arte/objetos/noche_descanso.jpeg` | Una noche de descanso | Recompensa (dormir en la playa bajo las estrellas) |
+| `arte/objetos/tuneles_iluminados.jpeg` | Los túneles iluminados | Recompensa |
 
-### 4. Isla Celeste e Isla Azul
+### 4. La Isla Amarilla
 
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
+| `arte/objetos/huesito.jpeg` | Huesito perdido | Hay que juntar 3 |
+| `arte/objetos/noche_descanso.jpeg` | Una noche de descanso | Recompensa (dormir en la playa bajo las estrellas) |
+
+### 5. La Isla Celeste
+
+| Archivo | Nombre | Rol |
+| --- | --- | --- |
+| `arte/lugares/isla_verde.gif` | Isla Verde | Parada en el tramo: isla desierta con el muelle destruido |
 | `arte/objetos/nota_cancion.jpeg` | Nota de canción | Hay que juntar 5 |
+| `arte/objetos/escape_duendecillos.jpeg` | Escape de los duendecillos | Recompensa |
+
+### 6. La Isla Azul
+
+| Archivo | Nombre | Rol |
+| --- | --- | --- |
 | `arte/objetos/mono_azul.jpeg` | Mono azul | Animal azul visto |
 | `arte/objetos/tucan_azul.jpeg` | Tucán azul | Animal azul visto |
 | `arte/objetos/rana_azul.jpeg` | Rana azul | Animal azul visto |
 | `arte/objetos/jaguar_azul.jpeg` | Jaguar azul | Animal azul visto |
 | `arte/objetos/mariposa_azul.jpeg` | Mariposa azul | Animal azul visto |
 | `arte/objetos/tortuga_azul.jpeg` | Tortuga azul | Animal azul visto |
-| `arte/objetos/escape_duendecillos.jpeg` | Escape de los duendecillos | Recompensa |
-| `arte/lugares/isla_verde.gif` | Isla Verde | Parada: isla desierta con el muelle destruido |
+| `arte/objetos/paseo_selva.jpeg` | Un paseo por la selva azul | Recompensa |
 
-### 5. La Isla Violeta
+### 7. La Isla Violeta
 
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
@@ -76,12 +88,16 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026, tanda B). M
 | `arte/objetos/perla_calma.jpeg` | Perla de calma | Hay que juntar 3 |
 | `arte/objetos/bote_escondido.jpeg` | El bote escondido | Recompensa |
 
-### 6. La última travesía
+### 8. La última travesía
 
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
 | `arte/objetos/ola.jpeg` | Ola superada | Hay que juntar 10 |
 | `arte/objetos/isla_negra_vista.jpeg` | La Isla Negra a la vista | Recompensa |
+
+## Llegadas (opcionales)
+
+Al terminar cada tramo se ve la pantalla de llegada con el fondo de la etapa. Si hay un dibujo o GIF propio del lugar, va encima: `arte/lugares/<id de etapa>.gif` → `assets/places/<id>.webp` (`hacia_isla_roja`, `isla_naranja`, `isla_amarilla`, `isla_celeste`, `isla_azul`, `isla_violeta`, `ultima_travesia`).
 
 ## Fondos y mapa
 
@@ -89,10 +105,12 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026, tanda B). M
 | --- | --- |
 | `assets/backgrounds/mapa_cap2.webp` | Mapa de las caminatas del capítulo 2: el Muelle abajo, las siete Islas Arcoíris (Roja, Naranja, Amarilla, Verde, Celeste, Azul, Violeta) y la Isla Negra arriba. Los puntos de la cruz están en `chapter2.dart` y son provisorios: hay que medirlos cuando esté el dibujo. |
 | `assets/backgrounds/cap2_isla_negra.webp` | Introducción y cierre: el barco en el mar con la Isla Negra a lo lejos. |
-| `assets/backgrounds/cap2_stage_1.webp` | Etapa 1: el barco en el mar, con el delfín al lado. |
+| `assets/backgrounds/cap2_stage_1.webp` | Etapa 1: el barco en el mar, con el delfín al lado y la Isla Roja cerca. |
 | `assets/backgrounds/cap2_stage_2.webp` | Etapa 2: la Isla Roja. |
-| `assets/backgrounds/cap2_stage_3.webp` | Etapa 3: las Islas Naranja y Amarilla. |
-| `assets/backgrounds/cap2_stage_4.webp` | Etapa 4: la Isla Celeste y la selva de la Isla Azul. |
-| `assets/backgrounds/cap2_stage_5.webp` | Etapa 5: la Isla Violeta, con sirenahadas. |
-| `assets/backgrounds/cap2_stage_6.webp` | Etapa 6: la tormenta, el bote entre olas. |
+| `assets/backgrounds/cap2_stage_3.webp` | Etapa 3: la Isla Naranja (túneles). |
+| `assets/backgrounds/cap2_stage_4.webp` | Etapa 4: la Isla Amarilla. |
+| `assets/backgrounds/cap2_stage_5.webp` | Etapa 5: la Isla Celeste, con duendecillos. |
+| `assets/backgrounds/cap2_stage_6.webp` | Etapa 6: la selva de la Isla Azul. |
+| `assets/backgrounds/cap2_stage_7.webp` | Etapa 7: la Isla Violeta, con sirenahadas. |
+| `assets/backgrounds/cap2_stage_8.webp` | Etapa 8: la tormenta, el bote entre olas. |
 | `assets/backgrounds/tienda_mar.webp` | La tienda del Lobo-Caballito, en el mar. |

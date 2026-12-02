@@ -508,17 +508,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.game.introSeen, isTrue);
 
-    // Enseguida, el diálogo de la primera etapa.
-    final first = chapter2.stages.first;
-    expect(find.textContaining('delfín nada'), findsOneWidget);
-    for (var i = 1; i < first.dialogue.length; i++) {
-      await tester.tap(find.byType(DialogueView));
-      await tester.pumpAndSettle();
-    }
-    await tester.tap(find.text(Strings.stageDialogueButton));
-    await tester.pumpAndSettle();
-    expect(controller.game.chapter.entered, isTrue);
-    expect(find.text(first.intro), findsOneWidget);
+    // Enseguida, el tramo hasta la Isla Roja (el barco avanza con los
+    // pasos); el diálogo del delfín, al llegar.
+    expect(
+      find.text(Strings.walkingTo(chapter2.texto.viaje, 'Isla Roja', 'la')),
+      findsOneWidget,
+    );
+    expect(controller.engine.isTraveling(controller.game.chapter), isTrue);
   });
 
   /// Cierra lo que haya en pantalla (carteles, diálogos, llegadas,
@@ -562,14 +558,12 @@ void main() {
   testWidgets('en el tramo, la parada de la Isla Verde (y no frena)', (
     tester,
   ) async {
-    final i = chapter2.stages.indexWhere((s) => s.id == 'celeste_azul');
-    storage.saved = saveAt(i, 2500, const {}, chapterId: chapter2.id);
+    final i = chapter2.stages.indexWhere((s) => s.id == 'isla_celeste');
+    storage.saved = saveAt(i, 9500, const {}, chapterId: chapter2.id);
     await show(tester);
     await tester.pumpAndSettle();
     expect(
-      find.text(
-        Strings.walkingTo(chapter2.texto.viaje, 'Islas Celeste y Azul', 'las'),
-      ),
+      find.text(Strings.walkingTo(chapter2.texto.viaje, 'Isla Celeste', 'la')),
       findsOneWidget,
     );
     await tapText(tester, Strings.debugAdd(debugStepBonus));
@@ -577,7 +571,7 @@ void main() {
     expect(find.byType(StopOverlay), findsOneWidget);
     expect(find.text(t.paradaIslaVerde.texto), findsOneWidget);
     // Los pasos siguieron contando.
-    expect(controller.game.chapter.stepsInStage, 3500);
+    expect(controller.game.chapter.stepsInStage, 10500);
     await tester.tap(find.text(Strings.stopButton));
     await tester.pumpAndSettle();
     expect(find.byType(StopOverlay), findsNothing);
@@ -587,8 +581,8 @@ void main() {
   testWidgets('si la app estaba cerrada, la parada se ve al abrir', (
     tester,
   ) async {
-    final i = chapter2.stages.indexWhere((s) => s.id == 'celeste_azul');
-    storage.saved = saveAt(i, 4000, const {}, chapterId: chapter2.id);
+    final i = chapter2.stages.indexWhere((s) => s.id == 'isla_celeste');
+    storage.saved = saveAt(i, 12000, const {}, chapterId: chapter2.id);
     await show(tester);
     await tester.pumpAndSettle();
     expect(find.byType(StopOverlay), findsOneWidget);
@@ -614,7 +608,7 @@ void main() {
     await show(tester);
     var ended = await drain(tester);
     final stagesSeen = <String>{};
-    for (var taps = 0; taps < 150 && !ended; taps++) {
+    for (var taps = 0; taps < 250 && !ended; taps++) {
       stagesSeen.add(
         controller.engine.currentStage(controller.game.chapter)!.id,
       );

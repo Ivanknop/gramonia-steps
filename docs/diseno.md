@@ -77,6 +77,13 @@ Cambios del 2 dic 2026 (versión 1.3.0, tanda D: misión diaria y racha):
 - **Misión del día** y **racha** (ver "Misión del día y racha"). Funciona en cualquier capítulo, también durante un tramo o con el capítulo terminado.
 - La partida suma `mission` (opcional, sigue en la versión 8).
 
+Cambios del 2 dic 2026 (capítulo 2 con tramos entre islas):
+- **Entre isla e isla hay un tramo de navegación:** Muelle → Roja 3.000; Roja → Naranja 5.000; Naranja → Amarilla 7.000; Amarilla → Verde 10.000; Verde → Celeste 10.000; Celeste → Azul 5.000; Azul → Violeta 7.000; Violeta → Isla Negra 2.000.
+- Cada isla es su etapa: el capítulo 2 pasa de 6 a 8 etapas (la Naranja y la Amarilla, y la Celeste y la Azul, se separan). Recompensas nuevas: "Los túneles iluminados" y "Un paseo por la selva azul". La Isla Verde sigue siendo una parada, a mitad del tramo hasta la Celeste.
+- Lo que se junta no cambia: el capítulo pasa de unos 100.000 a unos 150.000 pasos.
+- En el primer tramo, la cruz del mapa sale del Muelle (`Chapter.startPoint`).
+- Los colores de caperuza aparecen al llegar a cada isla (la roja, al llegar a la Isla Roja).
+
 ## Resumen
 
 El Capítulo 1 lleva a la jugadora de la casa de la abuelita hasta el barco, en unos 110.000 pasos reales repartidos en 8 etapas.
@@ -257,10 +264,10 @@ Lo estético **no ayuda a avanzar**: solo cambia cómo se ve o se oye. Se compra
 
 - **Precios:** caperuza 1.500, canción 1.500, estética 3.000 (aprobados el 2 dic 2026; antes, 500, 600 y 1.000).
 - **Colores de caperuza:** la de siempre es la lila (gratis). Hay 6 más, los del arcoíris, y cada uno aparece en la tienda al llegar a la isla de su color en el capítulo 2:
-  - roja: al terminar "Hacia la Isla Roja";
-  - naranja y amarilla: al llegar a las Islas Naranja y Amarilla;
+  - roja: al llegar a la Isla Roja;
+  - naranja y amarilla: al llegar a cada una;
   - verde: al pasar por la parada de la Isla Verde;
-  - celeste y azul: al llegar a las Islas Celeste y Azul.
+  - celeste y azul: al llegar a cada una.
 
   Antes de eso no se ven; la tienda solo dice que hay más.
 - **Dibujos por color:** todos los de Sofía con caperuza (de frente, saludando, de espaldas, caminando, preocupada) se generan con `python3 tool/caperuzas.py`. El script cambia el tono solo de la caperuza lila, conservando luces y sombras, y en las animaciones lo hace cuadro por cuadro. Solo cambian las manchas violetas grandes, así que la franja violeta de la remera queda igual. Para casos raros: máscara `arte/personajes/<id>_mascara.png`, o un dibujo hecho a mano `arte/personajes/<id>_<color>.*`, que reemplaza al generado. El juego usa el color elegido en todos lados donde aparece Sofía; sin caperuza (en el jardín) no cambia. Si falta un dibujo de un color, se ve el lila.
@@ -286,8 +293,8 @@ Cifras en `lib/data/juego.dart` (`missionRules`), textos en `textos.dart` (provi
 | --- | --- | --- | --- | --- |
 | 1, sin misiones (4.500 pasos por día) | 93.132 | 80.556 | 14% | 10.671 |
 | 1, con misiones (8.000 pasos por día) | 93.287 | 80.493 | 14% | 10.899 |
-| 2, sin misiones (4.500 pasos por día) | 100.420 | 81.212 | 19% | 15.411 |
-| 2, con misiones (8.000 pasos por día) | 100.228 | 80.927 | 19% | 15.524 |
+| 2, sin misiones (4.500 pasos por día) | 150.690 | 126.211 | 16% | 16.040 |
+| 2, con misiones (8.000 pasos por día) | 151.035 | 124.977 | 17% | 16.517 |
 
 - "Comprando todo" sigue por debajo del 25% en los dos capítulos: no hace falta cambiar premios ni precios.
 - Por cada paso, las misiones dan más o menos lo mismo que se pierde al cobrar el bono del día menos seguido (cada 8.000 pasos en vez de cada 4.500). Sirven más para caminar todos los días que para avanzar más rápido.
@@ -327,56 +334,64 @@ Diseño del 2 dic 2026 (Iván). Textos provisorios: "REVISAR CON REGI (cap. 2)" 
 
 ## Resumen
 
-- Sofía y quien juega salen del Muelle en el barco rumbo a la Isla Negra. Hace mucho que nadie navega más allá de la costa: antes navegaban las Caperucitas Piratas, pero ya no queda ninguna. El camino pasa por las Islas Arcoíris.
-- **Los pasos empujan el barco:** el barco no tiene motor; cada paso lo hace avanzar.
+- Sofía y quien juega salen del Muelle en el barco rumbo a la Isla Negra. Hace mucho que nadie navega más allá de la costa: antes navegaban las Caperucitas Piratas, pero ya no queda ninguna. El camino pasa por las Islas Arcoíris, una por una.
+- **Los pasos empujan el barco:** el barco no tiene motor; cada paso lo hace avanzar. **Entre isla e isla hay un tramo de navegación** (como viene del capítulo 1, el capítulo puede ser largo).
 - **La Pluma del Rocanón sigue siendo para Mututu:** en la Isla Violeta ayuda a calmar a las sirenahadas, pero Sofía se la queda.
 - **Final:** después de la tormenta, el bote se hunde frente al muelle de la Isla Negra. "Continuará..." y créditos.
 - Mismas mecánicas que el capítulo 1 (azar con garantía 3×, fijos, canjes, tramos de llegar, monedas por tirada fallida), más las **paradas** y **entregar lo juntado** (ver "Cambios").
-- Música: aventura en las etapas 1 a 4, tensión en la 5 y la 6. Tienda: el Lobo-Caballito de Mar.
+- 8 etapas, unos **150.000 pasos** (unas 5 semanas a 4.500 por día). Música: aventura en las etapas 1 a 6, tensión en la 7 y la 8. Tienda: el Lobo-Caballito de Mar.
 
 ## Etapas
 
-| # | id | Etapa | Llegar | Qué hay que juntar | Cómo aparecen | Recompensa |
+| # | id | Etapa | Navegar | Qué hay que juntar | Cómo aparecen | Recompensa |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `hacia_isla_roja` | Hacia la Isla Roja | — | 20 peces para el delfín (se le entregan) | Pez: 1 en 7 cada 100 | Delfín amigo (`delfin_amigo`) |
-| 2 | `mapa_arcoiris` | El mapa de las Islas Arcoíris | — | 3 regalos para los Cape-Lobos y 5 rincones explorados | Regalo: 1 en 60 cada 100. Pez (común): 1 en 4 cada 100. **Canje:** 8 peces → 1 regalo. Rincones: fijos, uno cada 3.200, en orden | Mapa de las Islas Arcoíris (`mapa_islas`) |
-| 3 | `naranja_amarilla` | Islas Naranja y Amarilla | 4.000 | 3 hongos luminosos y 3 huesitos perdidos | Cada uno: 1 en 40 cada 100, por separado | Una noche de descanso (`noche_descanso`) |
-| 4 | `celeste_azul` | Isla Celeste e Isla Azul | 6.000, con parada en la Isla Verde a los 3.000 | 5 notas de canción y 6 animales azules | Nota: 1 en 25 cada 100. Animales: fijos, uno cada 2.000, en orden | Escape de los duendecillos (`escape_duendecillos`) |
-| 5 | `isla_violeta` | La Isla Violeta | 5.000 | 3 perlas de calma | Perla: 1 en 150 cada 100. Concha violeta: 1 en 6 cada 50. **Canje:** 15 conchas → 1 perla | El bote escondido (`bote_escondido`) |
-| 6 | `ultima_travesia` | La última travesía | 2.000 | 10 olas superadas | Fijas: una cada 1.500 | La Isla Negra a la vista (`isla_negra_vista`) |
+| 1 | `hacia_isla_roja` | Hacia la Isla Roja | 3.000 (Muelle → Roja) | 20 peces para el delfín (se le entregan) | Pez: 1 en 7 cada 100 | Delfín amigo (`delfin_amigo`) |
+| 2 | `mapa_arcoiris` | El mapa de las Islas Arcoíris | — (sigue en la Roja) | 3 regalos para los Cape-Lobos y 5 rincones explorados | Regalo: 1 en 60 cada 100. Pez (común): 1 en 4 cada 100. **Canje:** 8 peces → 1 regalo. Rincones: fijos, uno cada 3.200, en orden | Mapa de las Islas Arcoíris (`mapa_islas`) |
+| 3 | `isla_naranja` | La Isla Naranja | 5.000 (Roja → Naranja) | 3 hongos luminosos para los enanos naranjas | 1 en 40 cada 100 | Los túneles iluminados (`tuneles_iluminados`) |
+| 4 | `isla_amarilla` | La Isla Amarilla | 7.000 (Naranja → Amarilla) | 3 huesitos perdidos de los esqueletos amarillos | 1 en 40 cada 100 | Una noche de descanso (`noche_descanso`) |
+| 5 | `isla_celeste` | La Isla Celeste | 20.000 (Amarilla → Verde 10.000, parada en la Isla Verde, Verde → Celeste 10.000) | 5 notas de canción para los duendecillos | 1 en 25 cada 100 | Escape de los duendecillos (`escape_duendecillos`) |
+| 6 | `isla_azul` | La Isla Azul | 5.000 (Celeste → Azul) | 6 animales azules vistos | Fijos, uno cada 2.000, en orden | Un paseo por la selva azul (`paseo_selva`) |
+| 7 | `isla_violeta` | La Isla Violeta | 7.000 (Azul → Violeta) | 3 perlas de calma | Perla: 1 en 150 cada 100. Concha violeta: 1 en 6 cada 50. **Canje:** 15 conchas → 1 perla | El bote escondido (`bote_escondido`) |
+| 8 | `ultima_travesia` | La última travesía | 2.000 (Violeta → Isla Negra) | 10 olas superadas | Fijas: una cada 1.500 | La Isla Negra a la vista (`isla_negra_vista`) |
 
-**Cambios respecto del punto de partida** (para llegar a la meta: unos 100.000 pasos y 8 de cada 10 partidas entre 90.000 y 110.000). Con los números originales, el promedio daba 94.908, pero 8 de cada 10 partidas quedaban entre 82.750 y 107.700: demasiado azar, sobre todo en las etapas 3, 4 y 5. Para que el capítulo sea más parejo, se bajó el azar y se alargaron los fijos:
+**Historia de los números.** Primero eran 6 etapas (Naranja y Amarilla juntas, Celeste y Azul juntas) y unos 100.000 pasos. Para llegar a esa meta se había bajado el azar y alargado los fijos:
 - "1 en N": pez 4 → 7; hongos y huesitos 50 → 40; notas 30 → 25; perla 100 → 150; concha 8 → 6.
 - Fijos: rincones cada 2.000 → 3.200; animales cada 1.300 → 2.000; olas cada 1.000 → 1.500.
 
+El 2 dic 2026, Iván sumó los tramos entre isla e isla. Cada isla pasó a ser su etapa, y el capítulo dura más (unos 150.000 pasos); lo que se junta quedó igual.
+
 ## Qué pasa en cada etapa
 
-1. **Hacia la Isla Roja:** un delfín acompaña al barco; se pescan peces para darle de comer y se hace amigo de viaje. Al llegar, los Cape-Lobos se asustan: hace muchísimo que no ven un barco con bandera pirata y confunden a Sofía con una Caperucita Pirata.
+1. **Hacia la Isla Roja:** se navega hasta la Isla Roja. Un delfín acompaña al barco; se pescan peces para darle de comer y se hace amigo de viaje. En la playa, los Cape-Lobos se asustan: hace muchísimo que no ven un barco con bandera pirata y confunden a Sofía con una Caperucita Pirata.
 2. **El mapa:** los Cape-Lobos dan el mapa de las Islas Arcoíris solo a quien se gana su confianza: hay que explorar la isla y llevarles regalos.
-3. **Islas Naranja y Amarilla:** dos pedidos a la vez. Los enanos naranjas (bajo tierra) necesitan hongos luminosos para sus túneles; los esqueletos amarillos perdieron huesitos jugando a la pelota. Al final, una noche de descanso.
-4. **Isla Celeste e Isla Azul:** en el camino, la parada en la Isla Verde, abandonada (un desierto con el muelle destruido). Los duendecillos bailarines de la Celeste de noche se quedan con los barcos: las notas de canción los entretienen. La Azul es una selva de animales azules.
-5. **Isla Violeta:** las sirenahadas, cómplices de Mututu, quieren romper el barco. Las perlas de calma y la Pluma del Rocanón las calman; la princesa sirenahada les da un bote escondido hace miles de años. La pluma vuelve a la mochila.
-6. **La última travesía:** estalla la tormenta; hay que mantenerse a flote. Llegan a la Isla Negra y el bote se hunde.
+3. **Isla Naranja:** los enanos naranjas (bajo tierra) necesitan hongos luminosos para sus túneles.
+4. **Isla Amarilla:** los esqueletos amarillos perdieron huesitos jugando a la pelota. Al final, una noche de descanso.
+5. **Isla Celeste:** un tramo largo, con la parada en la Isla Verde, abandonada (un desierto con el muelle destruido). Los duendecillos bailarines de la Celeste de noche se quedan con los barcos: las notas de canción los entretienen.
+6. **Isla Azul:** una selva de animales azules; exploración tranquila.
+7. **Isla Violeta:** las sirenahadas, cómplices de Mututu, quieren romper el barco. Las perlas de calma y la Pluma del Rocanón las calman; la princesa sirenahada les da un bote escondido hace miles de años. La pluma vuelve a la mochila.
+8. **La última travesía:** estalla la tormenta; hay que mantenerse a flote. Llegan a la Isla Negra y el bote se hunde.
 
 ## Cuánto dura (simulación de 1.000 partidas, 2 dic 2026)
 
-`dart run tool/simulate.dart cap2`. "Sin tienda" no entra nunca a la tienda; "comprando todo" compra apenas alcanzan las monedas. Los dos cobran el bono del día cada 4.500 pasos y **empiezan el capítulo sin monedas** (en el juego se llega con lo que sobró del capítulo 1, así que la tienda puede ayudar un poco más al principio).
+`dart run tool/simulate.dart cap2`. "Sin tienda" no entra nunca a la tienda; "comprando todo" compra apenas alcanzan las monedas. Los dos cobran el bono del día cada 4.500 pasos y **empiezan el capítulo sin monedas** (en el juego se llega con lo que sobró del capítulo 1).
 
 | # | Etapa | Sin tienda | Suerte (10%) | Mala suerte (90%) | Comprando todo | Ahorro |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hacia la Isla Roja | 13.444 | 10.300 | 16.600 | 10.210 | 24% |
-| 2 | El mapa de las Islas Arcoíris | 16.000 | 16.000 | 16.000 | 13.112 | 18% |
-| 3 | Islas Naranja y Amarilla | 18.558 | 11.800 | 25.900 | 14.357 | 23% |
-| 4 | Isla Celeste e Isla Azul | 19.847 | 18.000 | 24.500 | 18.289 | 8% |
-| 5 | La Isla Violeta | 15.570 | 12.200 | 19.200 | 9.614 | 38% |
-| 6 | La última travesía | 17.000 | 17.000 | 17.000 | 15.630 | 8% |
-| | **Capítulo completo** | **100.420** | **91.500** | **109.800** | **81.212** | **19%** |
+| 1 | Hacia la Isla Roja | 16.374 | 13.300 | 19.600 | 13.237 | 19% |
+| 2 | El mapa de las Islas Arcoíris | 16.000 | 16.000 | 16.000 | 13.138 | 18% |
+| 3 | La Isla Naranja | 16.487 | 9.500 | 24.400 | 12.738 | 23% |
+| 4 | La Isla Amarilla | 18.672 | 11.500 | 27.200 | 14.488 | 22% |
+| 5 | La Isla Celeste | 31.683 | 26.000 | 37.700 | 28.890 | 9% |
+| 6 | La Isla Azul | 17.000 | 17.000 | 17.000 | 16.728 | 2% |
+| 7 | La Isla Violeta | 17.475 | 14.000 | 20.950 | 11.493 | 34% |
+| 8 | La última travesía | 17.000 | 17.000 | 17.000 | 15.499 | 9% |
+| | **Capítulo completo** | **150.690** | **137.450** | **164.100** | **126.211** | **16%** |
 
-- Sin tienda: 22,3 días a 4.500 pasos; 8 de cada 10 partidas entre 91.500 y 109.800. Mínimo 80.800, máximo 125.600.
-- Comprando todo: 18,0 días (entre 75.800 y 86.850). Ahorro: 19.208 pasos, 4,3 días.
-- Monedas ganadas en el capítulo, sin tienda: 15.411 en promedio.
-- La tienda vende lo que falta de cada etapa con los mismos precios que el capítulo 1 (también rincones, animales y olas, a 1.200).
-- Test de balance: `test/data/chapter2_test.dart` (300 partidas: promedio entre 95.000 y 105.000, y al menos 75% entre 90.000 y 110.000).
+- Sin tienda: 33,5 días a 4.500 pasos; 8 de cada 10 partidas entre 137.450 y 164.100. Mínimo 125.400, máximo 188.550.
+- Comprando todo: 28,0 días (entre 117.950 y 133.950). Ahorro: 24.479 pasos, 5,4 días.
+- Monedas ganadas en el capítulo, sin tienda: 16.040 en promedio.
+- La tienda vende lo que falta de cada etapa con los mismos precios que el capítulo 1 (también rincones, animales y olas, a 1.200). No vende nada mientras se navega un tramo.
+- Test de balance: `test/data/chapter2_test.dart` (300 partidas: promedio entre 143.000 y 158.000, y al menos 75% entre 135.000 y 165.000).
 
 ## Personajes nuevos
 

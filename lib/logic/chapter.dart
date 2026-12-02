@@ -426,6 +426,7 @@ class Chapter {
     required this.shopkeeper,
     required this.shopBackground,
     this.coinsPerMiss = CoinRange.none,
+    this.startPoint,
   });
 
   /// Se guarda en el celular (`cap1`, `cap2`…): no cambiarlo sin migrar la
@@ -448,6 +449,10 @@ class Chapter {
 
   /// Ancho / alto del dibujo del mapa, para ubicar la cruz.
   final double mapAspectRatio;
+
+  /// De dónde sale Sofía en el mapa, si la primera etapa tiene tramo (el
+  /// Muelle, en el capítulo 2).
+  final MapPoint? startPoint;
 
   /// Fondo de los tramos de caminata (el mapa).
   final String walkingBackground;
