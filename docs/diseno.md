@@ -68,6 +68,11 @@ Cambios del 2 dic 2026 (versión 1.3.0, tanda B: el Capítulo 2):
 - Cada capítulo tiene sus frases de la tienda: el Lobo-Caballito de Mar tiene las suyas.
 - Lo nuevo del universo (islas, personajes, Caperucitas Piratas) está en `docs/universo.md`, **(a confirmar)**. `canon/` no se toca.
 
+Cambios del 2 dic 2026 (versión 1.3.0, tanda C: tienda estética):
+- La tienda (el Lobo en el capítulo 1, el Lobo-Caballito en el 2) tiene dos pestañas: **"Para la etapa"** (lo de antes, sin cambios) y **"Para Sofía"** (nueva). Ver "Tienda estética".
+- Colores de caperuza, canciones y estéticas (Navidad y Halloween). Se compran una vez, quedan para siempre y se eligen en la tienda y en "Mis pasos".
+- La partida sigue en la versión 8 (todavía no salió): suma `cosmetics`, que es opcional. Sin ese campo, se arranca con lo de siempre.
+
 ## Resumen
 
 El Capítulo 1 lleva a la jugadora de la casa de la abuelita hasta el barco, en unos 110.000 pasos reales repartidos en 8 etapas.
@@ -241,6 +246,25 @@ Todo lo conseguido en el capítulo, con la cantidad total (aunque se haya canjea
 - Fundido de 1,5 s al cambiar de tema; si el tema no cambia, no se reinicia. Volumen 50%.
 - Botón para silenciar en la pantalla del juego y "Silenciar música" en "Mis pasos" (la misma preferencia, guardada).
 - Se pausa en segundo plano o con la pantalla apagada. Con el celular en silencio no suena (en vibración, sí).
+
+## Tienda estética ("Para Sofía")
+
+Lo estético **no ayuda a avanzar**: solo cambia cómo se ve o se oye. Se compra una vez y queda para siempre en la partida. Se elige qué usar desde la tienda y desde "Mis pasos". Los datos están en `lib/data/juego.dart` y los textos en `textos.dart` ("TIENDA ESTÉTICA").
+
+- **Precios (provisorios):** caperuza 500, canción 600, estética 1.000.
+- **Colores de caperuza:** la de siempre es la lila (gratis). Hay 6 más, los del arcoíris, y cada uno aparece en la tienda al llegar a la isla de su color en el capítulo 2:
+  - roja: al terminar "Hacia la Isla Roja";
+  - naranja y amarilla: al llegar a las Islas Naranja y Amarilla;
+  - verde: al pasar por la parada de la Isla Verde;
+  - celeste y azul: al llegar a las Islas Celeste y Azul.
+
+  Antes de eso no se ven; la tienda solo dice que hay más.
+- **Dibujos por color:** todos los de Sofía con caperuza (de frente, saludando, de espaldas, caminando, preocupada) se generan con `python3 tool/caperuzas.py`. El script cambia el tono solo de la caperuza lila, conservando luces y sombras, y en las animaciones lo hace cuadro por cuadro. Solo cambian las manchas violetas grandes, así que la franja violeta de la remera queda igual. Para casos raros: máscara `arte/personajes/<id>_mascara.png`, o un dibujo hecho a mano `arte/personajes/<id>_<color>.*`, que reemplaza al generado. El juego usa el color elegido en todos lados donde aparece Sofía; sin caperuza (en el jardín) no cambia. Si falta un dibujo de un color, se ve el lila.
+- **Canciones:** reemplazan a "aventura" en las etapas tranquilas y sus caminatas. La de tensión, la de la portada y la del final no cambian. Salen de `shopSongs` (`juego.dart`), con su archivo en `assets/music/tienda/`. Si el archivo no está, no se ofrecen. Por ahora la lista está vacía.
+- **Estéticas:** cambian el color base de la app y suman un adorno encima. "Clásica" es la de siempre y es gratis; Navidad (rojo, con nieve que cae) y Halloween (naranja, con murciélagos) están siempre a la venta. Hay una sola activa a la vez.
+- **Quien atiende** comenta cada compra estética con una línea propia: el Lobo ("Les queda bien. No digo más.") y el Lobo-Caballito ("Se ve desde lejos en el mar.").
+
+**Precios y simulación** (`dart run tool/simulate.dart`, 2 dic 2026). Todo lo estético cuesta 5.000 monedas (6 caperuzas a 500 y 2 estéticas a 1.000; las canciones, cuando haya, a 600 cada una). Sin usar la tienda de la etapa, en el capítulo 1 se ganan unas 10.700 monedas y en el 2 unas 15.400: alcanza para todo más de 5 veces. **Propuesta, todavía sin aplicar:** caperuza 1.500, canción 1.500 y estética 3.000 (todo, unas 15.000 monedas). Así lo estético compite con la tienda de la etapa y es una meta de verdad.
 
 ## Más adelante
 

@@ -167,6 +167,14 @@ void main(List<String> arguments) {
     '${mean(buying.bought).toStringAsFixed(1)} (promedio).',
   );
 
+  final cosmetics = cosmeticCatalog.fold(0, (sum, c) => sum + c.price);
+  print(
+    '\n**Tienda "Para Sofía":** todo cuesta ${fmt(cosmetics)} monedas. Sin '
+    'tienda, en este capítulo se ganan ${fmt(mean(walking.coinsEarned))} '
+    '(alcanza para todo ${(mean(walking.coinsEarned) / cosmetics).toStringAsFixed(1)} '
+    'veces).',
+  );
+
   final saved = mean(walking.totals) - mean(buying.totals);
   print(
     '\n**Ahorro de quien compra todo:** ${fmt(saved)} pasos '

@@ -6,6 +6,7 @@ import '../data/juego.dart' show shopBulkCount;
 import '../data/textos.dart' as t;
 import '../data/textos.dart' show Strings;
 import '../logic/chapter_engine.dart';
+import '../logic/cosmetics.dart';
 import '../logic/shop.dart';
 import '../logic/story.dart';
 import 'coins.dart';
@@ -38,6 +39,9 @@ class _ShopScreenState extends State<ShopScreen> {
   late String _line = _greeting();
   var _saying = 0;
   var _buying = false;
+
+  /// Pestaña: false = "Para la etapa", true = "Para Sofía".
+  var _forSofia = false;
 
   StepController get _controller => widget.controller;
 
@@ -86,6 +90,30 @@ class _ShopScreenState extends State<ShopScreen> {
           : count > 1
           ? t.loboCompraVarias.replaceAll('{cantidad}', '$count')
           : _pick(t.loboCompra).replaceAll('{objeto}', offer.item.foundName),
+    );
+  }
+
+  /// Compra algo de "Para Sofía". Quien atiende lo comenta.
+  Future<void> _buyCosmetic(Cosmetic c) async {
+    if (_buying) return;
+    final coins = _controller.coins;
+    if (coins < c.price) {
+      setState(
+        () => _line = t.loboSinMonedas.replaceAll(
+          '{faltan}',
+          Strings.formatNumber(c.price - coins),
+        ),
+      );
+      return;
+    }
+    _buying = true;
+    final ok = await _controller.buyCosmetic(c.id);
+    _buying = false;
+    if (!mounted || !ok) return;
+    setState(
+      () =>
+          _line = _pick(_controller.engine.chapter.texto.tiendaEstetica)
+              .replaceAll('{objeto}', c.name),
     );
   }
 
@@ -144,7 +172,34 @@ class _ShopScreenState extends State<ShopScreen> {
                         size: 170,
                       ),
                     ),
-                    if (offers.isNotEmpty && stage != null) ...[
+                    const SizedBox(height: 12),
+                    SegmentedButton<bool>(
+                      key: const ValueKey('shop-tabs'),
+                      showSelectedIcon: false,
+                      style: SegmentedButton.styleFrom(
+                        backgroundColor: Theme.of(context).colorScheme.surface
+                            .withValues(alpha: 0.9),
+                      ),
+                      segments: const [
+                        ButtonSegment(
+                          value: false,
+                          icon: Icon(Icons.backpack),
+                          label: Text(t.tiendaParaLaEtapa),
+                        ),
+                        ButtonSegment(
+                          value: true,
+                          icon: Icon(Icons.auto_awesome),
+                          label: Text(t.tiendaParaSofia),
+                        ),
+                      ],
+                      selected: {_forSofia},
+                      onSelectionChanged: (s) =>
+                          setState(() => _forSofia = s.single),
+                    ),
+                    if (_forSofia) ...[
+                      const SizedBox(height: 12),
+                      _ForSofia(controller: _controller, onBuy: _buyCosmetic),
+                    ] else if (offers.isNotEmpty && stage != null) ...[
                       const SizedBox(height: 12),
                       Panel(
                         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -292,6 +347,101 @@ class _LoboSays extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Pestaña "Para Sofía": caperuzas, canciones y estéticas. Lo comprado se
+/// puede usar desde acá (y desde "Mis pasos").
+class _ForSofia extends StatelessWidget {
+  const _ForSofia({required this.controller, required this.onBuy});
+
+  final StepController controller;
+  final ValueChanged<Cosmetic> onBuy;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final shop = controller.cosmeticShop;
+    final game = controller.game;
+    final visible = shop.visible(game, controller.assets);
+    final capes = visible.whereType<CapeColor>().toList();
+    final songs = visible.whereType<ShopSong>().toList();
+    final looks = visible.whereType<Look>().toList();
+    final allCapes = shop.catalog.whereType<CapeColor>().length;
+
+    bool inUse(Cosmetic c) => switch (c) {
+      CapeColor() => shop.cape(game).id == c.id,
+      ShopSong() => shop.song(game)?.id == c.id,
+      Look() => shop.look(game).id == c.id,
+    };
+
+    Widget row(Cosmetic c, Widget leading) => ListTile(
+      key: ValueKey('cosmetic-${c.id}'),
+      leading: leading,
+      title: Text(c.name),
+      trailing: inUse(c)
+          ? const Chip(label: Text(t.tiendaEnUso))
+          : shop.isOwned(game, c)
+          ? OutlinedButton(
+              onPressed: () => controller.useCosmetic(c.id),
+              child: const Text(t.tiendaUsar),
+            )
+          : FilledButton.icon(
+              onPressed: () => onBuy(c),
+              style: controller.coins < c.price
+                  ? FilledButton.styleFrom(backgroundColor: Colors.grey)
+                  : null,
+              icon: const Icon(Icons.monetization_on, color: coinColor),
+              label: Text(Strings.shopPrice(c.price)),
+            ),
+    );
+
+    Widget section(String title, List<Widget> rows, [String? note]) => Panel(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            child: Text(title, style: text.titleMedium),
+          ),
+          ...rows,
+          if (note != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              child: Text(note, style: text.bodySmall),
+            ),
+        ],
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Panel(
+          padding: const EdgeInsets.all(12),
+          child: Text(
+            t.tiendaEsteticaAviso,
+            textAlign: TextAlign.center,
+            style: text.bodySmall,
+          ),
+        ),
+        const SizedBox(height: 12),
+        section(t.tiendaCaperuzas, [
+          for (final c in capes) row(c, CapeSwatch(color: Color(c.swatch))),
+        ], capes.length < allCapes ? t.tiendaCaperuzasPronto : null),
+        if (songs.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          section(t.tiendaCanciones, [
+            for (final s in songs) row(s, const Icon(Icons.music_note)),
+          ]),
+        ],
+        const SizedBox(height: 12),
+        section(t.tiendaEsteticas, [
+          for (final l in looks) row(l, CapeSwatch(color: Color(l.seed))),
+        ]),
+      ],
     );
   }
 }

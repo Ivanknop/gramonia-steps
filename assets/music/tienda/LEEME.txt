@@ -1,0 +1,4 @@
+Canciones de la tienda "Para Sofía" (loops .ogg, como los de assets/music/).
+Para sumar una: el loop sale de tool/make_loops.py (TRACKS), y la canción se
+agrega a shopSongs en lib/data/juego.dart. Si el archivo no está, la tienda
+no la ofrece.

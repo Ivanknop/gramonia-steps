@@ -2,9 +2,11 @@
 /// Las de cada capítulo van en su chapterN.dart. Más en docs/codigo.md.
 library;
 
+import '../logic/cosmetics.dart';
 import '../logic/music.dart';
 import '../logic/shop.dart';
 import '../logic/wallet.dart';
+import 'textos.dart' as t;
 
 /// Pasos que suma el botón de debug.
 const int debugStepBonus = 1000;
@@ -58,3 +60,116 @@ const shopPrices = ShopPrices([
 /// En la tienda, el botón "Comprar N" compra tantos de una vez. Aparece si
 /// faltan al menos esos.
 const shopBulkCount = 10;
+
+// ── Tienda estética ("Para Sofía") ──────────────────────────────────────
+// No ayuda a avanzar: solo cambia cómo se ve o se oye. Se compra una vez y
+// queda para siempre. Los id se guardan en el celular. Precios
+// provisorios: ver la simulación en docs/diseno.md.
+
+const capePrice = 500;
+const songPrice = 600;
+const lookPrice = 1000;
+
+/// Dibujos de Sofía con caperuza: tienen una versión por color,
+/// `<id>_<sufijo>.webp`, que arma tool/caperuzas.py (misma lista, SOFIA).
+const capeCharacters = {
+  'caperucita',
+  'caperucita_animada',
+  'caperucita_espalda',
+  'sofia_caminando',
+  'sofia_preocupada',
+};
+
+/// Colores de caperuza. Cada uno aparece en la tienda al llegar a la isla
+/// de su color, en el capítulo 2.
+const capeColors = [
+  CapeColor(
+    id: 'caperuza_lila',
+    name: t.caperuzaLila,
+    price: 0,
+    suffix: '',
+    swatch: 0xFFB39DDB,
+  ),
+  CapeColor(
+    id: 'caperuza_roja',
+    name: t.caperuzaRoja,
+    price: capePrice,
+    unlock: StageDoneUnlock('cap2', 'hacia_isla_roja'),
+    suffix: 'roja',
+    swatch: 0xFFD32F2F,
+  ),
+  CapeColor(
+    id: 'caperuza_naranja',
+    name: t.caperuzaNaranja,
+    price: capePrice,
+    unlock: ArrivedUnlock('cap2', 'naranja_amarilla'),
+    suffix: 'naranja',
+    swatch: 0xFFF57C00,
+  ),
+  CapeColor(
+    id: 'caperuza_amarilla',
+    name: t.caperuzaAmarilla,
+    price: capePrice,
+    unlock: ArrivedUnlock('cap2', 'naranja_amarilla'),
+    suffix: 'amarilla',
+    swatch: 0xFFFBC02D,
+  ),
+  CapeColor(
+    id: 'caperuza_verde',
+    name: t.caperuzaVerde,
+    price: capePrice,
+    unlock: StopUnlock('cap2', 'isla_verde'),
+    suffix: 'verde',
+    swatch: 0xFF43A047,
+  ),
+  CapeColor(
+    id: 'caperuza_celeste',
+    name: t.caperuzaCeleste,
+    price: capePrice,
+    unlock: ArrivedUnlock('cap2', 'celeste_azul'),
+    suffix: 'celeste',
+    swatch: 0xFF4FC3F7,
+  ),
+  CapeColor(
+    id: 'caperuza_azul',
+    name: t.caperuzaAzul,
+    price: capePrice,
+    unlock: ArrivedUnlock('cap2', 'celeste_azul'),
+    suffix: 'azul',
+    swatch: 0xFF3949AB,
+  ),
+];
+
+/// Canciones para las etapas tranquilas y sus caminatas (en vez de
+/// "aventura"). Archivos en assets/music/tienda/ (loops de
+/// tool/make_loops.py). Si el archivo no está, no se ofrece.
+/// Ejemplo: ShopSong(id: 'cancion_mar', name: t.cancionMar,
+/// price: songPrice, asset: 'assets/music/tienda/mar.ogg').
+const shopSongs = <ShopSong>[];
+
+/// Estéticas: colores de la app y un adorno encima. Una sola a la vez.
+const looks = [
+  Look(
+    id: 'estetica_clasica',
+    name: t.esteticaClasica,
+    price: 0,
+    seed: 0xFF009688,
+  ),
+  Look(
+    id: 'estetica_navidad',
+    name: t.esteticaNavidad,
+    price: lookPrice,
+    seed: 0xFFC62828,
+    decoration: LookDecoration.snow,
+  ),
+  Look(
+    id: 'estetica_halloween',
+    name: t.esteticaHalloween,
+    price: lookPrice,
+    seed: 0xFFEF6C00,
+    decoration: LookDecoration.bats,
+  ),
+];
+
+/// Todo lo de la tienda estética, en el orden en que se muestra.
+const cosmeticCatalog = <Cosmetic>[...capeColors, ...shopSongs, ...looks];

@@ -78,6 +78,8 @@ flutter:
     - assets/places/
     # Música en loop (tool/make_loops.py).
     - assets/music/
+    # Canciones de la tienda "Para Sofía" (lib/data/juego.dart, shopSongs).
+    - assets/music/tienda/
     # Licencias de las tipografías (se ven en Créditos → Licencias).
     - assets/fonts/Nunito/OFL.txt
     - assets/fonts/LuckiestGuy/LICENSE.txt

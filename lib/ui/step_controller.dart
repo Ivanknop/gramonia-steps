@@ -9,6 +9,7 @@ import '../logic/campaign.dart';
 import '../logic/chapter.dart';
 import '../logic/chapter_engine.dart';
 import '../logic/clock.dart';
+import '../logic/cosmetics.dart';
 import '../logic/game_save.dart';
 import '../logic/shop.dart';
 import '../logic/story.dart';
@@ -50,6 +51,8 @@ class StepController extends ChangeNotifier {
     this.dayCheckInterval = const Duration(minutes: 1),
     this.dailyBonus = dailyBonusCoins,
     this.prices = shopPrices,
+    this.catalog = cosmeticCatalog,
+    this.loadAssets,
   }) : random = random ?? Random(),
        historyStorage = historyStorage ?? MemoryStepHistoryStorage(),
        _game = GameSave.initial(campaign.first.id);
@@ -78,6 +81,61 @@ class StepController extends ChangeNotifier {
 
   /// La tienda del capítulo actual.
   Shop get shop => Shop(engine, prices);
+
+  /// Lo de la tienda "Para Sofía".
+  final List<Cosmetic> catalog;
+  CosmeticShop get cosmeticShop => CosmeticShop(catalog, campaign);
+
+  /// Lee la lista de archivos de la app (para saber qué canciones hay). Si
+  /// es nula (tests), no hay ninguno.
+  final Future<Set<String>> Function()? loadAssets;
+
+  Set<String> _assets = const {};
+
+  /// Archivos que trae la app.
+  Set<String> get assets => _assets;
+
+  /// Sufijo de los dibujos de Sofía según el color de la caperuza ('' =
+  /// lila).
+  String get capeSuffix => cosmeticShop.cape(_game).suffix;
+
+  /// La canción elegida para las etapas tranquilas, o null (aventura).
+  String? get songAsset => switch (cosmeticShop.song(_game)) {
+    final s? when _assets.contains(s.asset) => s.asset,
+    _ => null,
+  };
+
+  /// La estética en uso.
+  Look get look => cosmeticShop.look(_game);
+
+  /// Compra algo de "Para Sofía" y lo empieza a usar. Devuelve si se pudo.
+  Future<bool> buyCosmetic(String id) async {
+    if (_disposed) return false;
+    final next = cosmeticShop.buy(_game, id, _assets);
+    if (next == null) return false;
+    _game = next;
+    notifyListeners();
+    await _flush(); // Las monedas se guardan enseguida.
+    return true;
+  }
+
+  /// Empieza a usar algo ya comprado (o gratis).
+  void useCosmetic(String id) {
+    if (_disposed) return;
+    final next = cosmeticShop.select(_game, id);
+    if (next == null || next == _game) return;
+    _game = next;
+    notifyListeners();
+    _scheduleSave();
+  }
+
+  /// Vuelve a la música de siempre en las etapas tranquilas.
+  void useDefaultSong() {
+    if (_disposed || _game.cosmetics.song == null) return;
+    _game = cosmeticShop.defaultSong(_game);
+    notifyListeners();
+    _scheduleSave();
+  }
 
   /// Como mucho se guarda una vez por [saveDelay], para no escribir en cada paso.
   final Duration saveDelay;
@@ -165,6 +223,7 @@ class StepController extends ChangeNotifier {
   Future<void> start() async {
     final loaded = await storage.load();
     final days = await _loadHistory();
+    _assets = await _loadAssets();
     if (_disposed) return;
     _game = loaded;
     _loaded = true;
@@ -337,6 +396,15 @@ class StepController extends ChangeNotifier {
     _saveTimer = null;
     await storage.save(_game);
     await _saveHistory();
+  }
+
+  Future<Set<String>> _loadAssets() async {
+    try {
+      return await loadAssets?.call() ?? const {};
+    } catch (error) {
+      _log('no se pudo leer la lista de archivos: $error');
+      return const {};
+    }
   }
 
   Future<Map<String, int>> _loadHistory() async {

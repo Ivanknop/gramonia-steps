@@ -9,6 +9,8 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026, tanda B). M
 - **Fondos y mapa:** van directo a `assets/backgrounds/` como WebP, igual que los del capítulo 1 (verticales, como `walking.webp`, 768 × 1376).
 - Estilo: como dice `canon/estilo/visual.md` (skill `gramonia-arte`).
 - **Música:** el capítulo usa los temas de siempre (aventura en las etapas 1 a 4, tensión en la 5 y la 6). No falta ninguna.
+- **Canciones de la tienda "Para Sofía":** la lista (`shopSongs`, en `lib/data/juego.dart`) está vacía. Para cada canción nueva: el MP3 en `arte/musica/`, una línea en `TRACKS` de `tool/make_loops.py` con nombre `tienda/<nombre>` (sale a `assets/music/tienda/<nombre>.ogg`) y una entrada en `shopSongs`.
+- **Caperuzas de colores:** salen solas de los dibujos de Sofía (`python3 tool/caperuzas.py`). Si algún color no queda bien, se puede poner uno hecho a mano en `arte/personajes/<id>_<color>.jpeg` (por ejemplo, `caperucita_roja.jpeg`).
 
 ## Personajes
 

@@ -1,5 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/textos.dart' as t;
+import '../logic/cosmetics.dart';
+import 'widgets.dart';
+
 import '../logic/step_history.dart';
 import '../data/textos.dart';
 import 'music_controller.dart';
@@ -109,6 +113,7 @@ class _MyStepsScreenState extends State<MyStepsScreen> {
               StepBarChart(bars: bars, label: labels),
               const SizedBox(height: 24),
               Text(Strings.historySince, style: text.bodySmall),
+              _ForSofiaChoices(controller: widget.controller),
               if (widget.music case final music?) ...[
                 const Divider(height: 32),
                 ListenableBuilder(
@@ -208,6 +213,106 @@ class StepBarChart extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// "Para Sofía": elegir entre lo comprado en la tienda (caperuza, música de
+/// las etapas y estética). Si no hay nada para elegir, no se ve.
+class _ForSofiaChoices extends StatelessWidget {
+  const _ForSofiaChoices({required this.controller});
+
+  final StepController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final shop = controller.cosmeticShop;
+    final game = controller.game;
+    List<T> owned<T extends Cosmetic>() => [
+      for (final c in shop.catalog.whereType<T>())
+        if (shop.isOwned(game, c) &&
+            (c is! ShopSong || controller.assets.contains(c.asset)))
+          c,
+    ];
+    final capes = owned<CapeColor>();
+    final songs = owned<ShopSong>();
+    final looks = owned<Look>();
+    if (capes.length < 2 && songs.isEmpty && looks.length < 2) {
+      return const SizedBox.shrink();
+    }
+
+    Widget chooser(String title, List<Widget> chips) => Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: text.titleSmall),
+          const SizedBox(height: 4),
+          Wrap(spacing: 8, runSpacing: 4, children: chips),
+        ],
+      ),
+    );
+
+    Widget chip(
+      String id,
+      String label,
+      bool selected,
+      VoidCallback onTap, [
+      Color? color,
+    ]) => ChoiceChip(
+      key: ValueKey('choose-$id'),
+      avatar: color == null ? null : CapeSwatch(color: color, size: 18),
+      label: Text(label),
+      selected: selected,
+      onSelected: (_) => onTap(),
+    );
+
+    final song = shop.song(game);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Divider(height: 32),
+        Text(t.misPasosParaSofia, style: text.titleLarge),
+        if (capes.length > 1)
+          chooser(t.misPasosCaperuza, [
+            for (final c in capes)
+              chip(
+                c.id,
+                c.name,
+                shop.cape(game).id == c.id,
+                () => controller.useCosmetic(c.id),
+                Color(c.swatch),
+              ),
+          ]),
+        if (songs.isNotEmpty)
+          chooser(t.misPasosCancion, [
+            chip(
+              'aventura',
+              t.cancionAventura,
+              song == null,
+              controller.useDefaultSong,
+            ),
+            for (final s in songs)
+              chip(
+                s.id,
+                s.name,
+                song?.id == s.id,
+                () => controller.useCosmetic(s.id),
+              ),
+          ]),
+        if (looks.length > 1)
+          chooser(t.misPasosEstetica, [
+            for (final l in looks)
+              chip(
+                l.id,
+                l.name,
+                shop.look(game).id == l.id,
+                () => controller.useCosmetic(l.id),
+                Color(l.seed),
+              ),
+          ]),
+      ],
     );
   }
 }

@@ -109,8 +109,12 @@ def remove_specks(img: Image.Image) -> Image.Image:
 
 
 def convert_animated_character(src: Path, dst: Path, size: int) -> None:
+    convert_animated_frames(frames(src), dst, size)
+
+
+def convert_animated_frames(clips: list[tuple[Image.Image, int]], dst: Path,
+                            size: int) -> None:
     size = min(size, ANIM_SIZE)
-    clips = frames(src)
     cut = [remove_specks(remove_white(f)) for f, _ in clips]
     # Un solo recorte para todos los cuadros (la unión de los dibujos).
     alpha = np.max([np.asarray(f)[..., 3] for f in cut], axis=0)
@@ -137,7 +141,10 @@ def convert_place(src: Path, dst: Path) -> None:
 
 
 def convert(src: Path, dst: Path, size: int) -> None:
-    img = Image.open(src)
+    convert_image(Image.open(src), dst, size)
+
+
+def convert_image(img: Image.Image, dst: Path, size: int) -> None:
     img.thumbnail((WORK_SIZE, WORK_SIZE), Image.LANCZOS)
     result = fit_square(remove_white(img), size)
     with tempfile.NamedTemporaryFile(suffix='.png') as tmp:
@@ -160,6 +167,8 @@ def main() -> None:
         for src in sorted(src_dir.glob('*.jp*g')) + sorted(src_dir.glob('*.png')):
             if only and src.stem not in only:
                 continue
+            if src.stem.endswith('_mascara'):
+                continue  # Máscaras de tool/caperuzas.py: no son dibujos.
             dst = dst_dir / f'{src.stem}.webp'
             convert(src, dst, size)
             done(dst)

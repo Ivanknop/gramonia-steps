@@ -42,8 +42,10 @@ class MusicController extends ChangeNotifier {
   bool _ending = false;
   int _credits = 0;
 
-  /// Lo que está sonando (o pausado en segundo plano).
+  /// Lo que está sonando (o pausado en segundo plano), y su archivo (la
+  /// canción de la tienda puede reemplazar a "aventura").
   MusicTrack? _playing;
+  String? _playingAsset;
   bool _paused = false;
 
   /// Lo que está sonando ahora, para los tests.
@@ -125,13 +127,17 @@ class MusicController extends ChangeNotifier {
     if (_muted || _silent) {
       if (_playing != null) {
         _playing = null;
+        _playingAsset = null;
         _paused = false;
         await player.fadeOut(fade: fade);
       }
       return;
     }
     final wanted = _wanted;
-    if (wanted == _playing) {
+    final asset = wanted == MusicTrack.aventura
+        ? steps.songAsset ?? assets[wanted]!
+        : assets[wanted]!;
+    if (wanted == _playing && asset == _playingAsset) {
       if (_paused) {
         _paused = false;
         await player.resume();
@@ -139,8 +145,9 @@ class MusicController extends ChangeNotifier {
       return;
     }
     _playing = wanted;
+    _playingAsset = asset;
     _paused = false;
-    await player.play(assets[wanted]!, fade: fade);
+    await player.play(asset, fade: fade);
   }
 
   @override

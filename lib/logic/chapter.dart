@@ -63,6 +63,7 @@ class TextoCapitulo {
     required this.tienda,
     required this.tiendaCerrada,
     required this.tiendaDichos,
+    required this.tiendaEstetica,
     this.viaje = 'Caminando hasta',
   });
 
@@ -92,6 +93,10 @@ class TextoCapitulo {
 
   /// Lo que dice quien atiende la tienda al tocarlo (uno por vez).
   final List<String> tiendaDichos;
+
+  /// Lo que dice al vender algo de "Para Sofía" (uno al azar). `{objeto}`
+  /// es lo que se compró.
+  final List<String> tiendaEstetica;
 
   /// Cómo se viaja en los tramos: "Caminando hasta" o, en el mar,
   /// "Navegando hasta".

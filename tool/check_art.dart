@@ -7,6 +7,7 @@
 import 'dart:io';
 
 import 'package:rpg/data/capitulos.dart';
+import 'package:rpg/data/juego.dart';
 
 void main() {
   final wanted = <String, String>{};
@@ -37,6 +38,14 @@ void main() {
           stage.arrivalImage:
               '$cap: llegada a ${stage.place} (arte/lugares/${stage.id}.gif)',
     });
+  }
+
+  // Sofía con cada color de caperuza (tool/caperuzas.py).
+  for (final id in capeCharacters) {
+    for (final c in capeColors.where((c) => c.suffix.isNotEmpty)) {
+      wanted['assets/characters/${id}_${c.suffix}.webp'] =
+          'caperuza ${c.suffix}: $id (python3 tool/caperuzas.py)';
+    }
   }
 
   final present = <String>{

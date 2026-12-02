@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'data/juego.dart' show musicVolume;
+import 'data/juego.dart' show capeCharacters, musicVolume;
+import 'logic/cosmetics.dart';
+import 'services/asset_list.dart';
 import 'services/music_player.dart';
 import 'services/step_sensor.dart';
 import 'services/game_storage.dart';
@@ -11,7 +13,9 @@ import 'ui/game_flow.dart';
 import 'ui/music_controller.dart';
 import 'ui/notification_controller.dart';
 import 'ui/step_controller.dart';
+import 'ui/look_overlay.dart';
 import 'ui/theme.dart';
+import 'ui/widgets.dart';
 
 class GramoniaApp extends StatefulWidget {
   const GramoniaApp({
@@ -49,6 +53,7 @@ class _GramoniaAppState extends State<GramoniaApp> with WidgetsBindingObserver {
           sensor: const DeviceStepSensor(),
           storage: PrefsGameStorage(),
           historyStorage: SqliteStepHistoryStorage(),
+          loadAssets: loadAssetList,
         );
     _music =
         widget.music ??
@@ -102,16 +107,47 @@ class _GramoniaAppState extends State<GramoniaApp> with WidgetsBindingObserver {
     super.dispose();
   }
 
+  /// Un tema por color base, para no rearmarlo en cada paso.
+  final _themes = <int, ThemeData>{};
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: Strings.appTitle,
-      theme: gameTheme(),
-      home: GameFlow(
-        controller: _controller,
-        music: _music,
-        notifications: _notifications,
-      ),
+    return ListenableBuilder(
+      listenable: _controller,
+      builder: (context, _) {
+        final look = _controller.look;
+        return MaterialApp(
+          title: Strings.appTitle,
+          theme: _themes.putIfAbsent(
+            look.seed,
+            () => gameTheme(seed: Color(look.seed)),
+          ),
+          // El color de la caperuza y el adorno de la estética valen para
+          // todas las pantallas.
+          builder: (context, child) => CapeScope(
+            suffix: _controller.capeSuffix,
+            characters: capeCharacters,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ?child,
+                if (look.decoration != LookDecoration.none)
+                  LookOverlay(
+                    key: ValueKey(look.decoration),
+                    decoration: look.decoration,
+                  ),
+              ],
+            ),
+          ),
+          home: _home,
+        );
+      },
     );
   }
+
+  late final Widget _home = GameFlow(
+    controller: _controller,
+    music: _music,
+    notifications: _notifications,
+  );
 }

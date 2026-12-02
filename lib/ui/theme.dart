@@ -22,9 +22,9 @@ void registerFontLicenses() {
 }
 
 /// Tema de la app: colores y tipografías (incluidas en la app, sin
-/// conexión).
-ThemeData gameTheme() {
-  final base = ThemeData(colorSchemeSeed: Colors.teal, fontFamily: textFont);
+/// conexión). [seed] es el color base (cambia con la estética).
+ThemeData gameTheme({Color seed = Colors.teal}) {
+  final base = ThemeData(colorSchemeSeed: seed, fontFamily: textFont);
   final t = base.textTheme;
 
   // Luckiest Guy tiene un solo peso: sin negrita sintética.

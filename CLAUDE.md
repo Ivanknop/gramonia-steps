@@ -45,7 +45,8 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 - Los `id` de objetos y etapas y el número de etapa quedan guardados en el celular: no se cambian (ni se agregan etapas antes de otras) sin migrar la partida vieja en `lib/logic/game_save.dart`.
 - Ninguna actualización puede perder pasos, objetos, etapas, monedas ni historial. Si cambia lo que se guarda, subir `GameSave.version`, convertir la partida vieja en `GameSave.decode` y sumar un test que cargue una partida real de la versión anterior.
 - Monedas (1.2.0): una sola moneda, la de la billetera. Se ganan al fallar una tirada al azar, con el bono del día y con el bono de bienvenida para partidas de antes. Se gastan en la Tienda del Lobo, que vende lo que falta de la etapa actual, y en el botón "Comprar bien" del barco. No hay "monedas de oro". Los números y precios están en `lib/data/juego.dart` (el precio de los bienes, en `chapter1.dart`); la simulación calcula cuánto se ahorra quien compra todo.
-- Mejoras de la tienda y experiencia quedan para más adelante.
+- Tienda estética (1.3.0): pestaña "Para Sofía" con colores de caperuza (aparecen al llegar a cada Isla Arcoíris), canciones y estéticas. No ayuda a avanzar. Datos en `juego.dart`.
+- Mejoras de la tienda que ayuden a avanzar y experiencia quedan para más adelante.
 
 ## Plan de desarrollo
 
@@ -63,6 +64,7 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 - Simular el balance de un capítulo (1.000 partidas): `dart run tool/simulate.dart [cap1|cap2]` (sin capítulo, el 1)
 - Convertir dibujos de `arte/` a WebP: `python3 tool/convert_art.py` (el nombre del archivo es el `id`). Los GIF de `arte/personajes/` pasan a WebP animado; los de `arte/lugares/<id de etapa>.gif`, a pantallas de llegada. Se puede pasar solo algunos `id` para no convertir todo (los animados tardan).
 - Si un dibujo trae el fondo de cuadritos pintado (falsa transparencia): `python3 -I canon/tool/clean_checker.py entrada.jpeg arte/objetos/<id>.png` (la herramienta es del canon) y después `convert_art.py`. Revisarlo a ojo.
+- Dibujos de Sofía con cada color de caperuza (tienda "Para Sofía"): `python3 tool/caperuzas.py` (después de cambiar un dibujo de Sofía en `arte/personajes/`; se puede pasar solo algunos `id`).
 - Ver qué dibujos faltan o sobran: `dart run tool/check_art.dart`
 - Recortar los loops de música de `arte/musica/` a `assets/music/*.ogg`: `python3 tool/make_loops.py` (dónde empieza cada loop y qué archivo usa, en `TRACKS`).
 - APK de release: `flutter build apk --release --split-per-abi` (sale en `build/app/outputs/flutter-apk/`). Al release se sube `app-arm64-v8a-release.apk` (celulares de hoy). **Siempre con `--split-per-abi`:** le suma 2000 al código de versión del de arm64 (código 4 → 2004). Sin eso el código queda más chico que el de la versión instalada y Android no deja actualizar ("paquete no válido").

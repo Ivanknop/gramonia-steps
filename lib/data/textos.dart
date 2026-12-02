@@ -547,6 +547,13 @@ const loboSinEntrar = 'Entren primero. Las cosas de la etapa esperan adentro.';
 /// Después de que zarpa el barco.
 const loboFinal = 'El barco ya zarpó. Buen viaje. Cuando vuelvan, acá estoy.';
 
+/// Al vender algo de "Para Sofía" (uno al azar).
+const loboEstetica = [
+  '{objeto}. Les queda bien. No digo más.',
+  'Lindo. No ayuda a caminar, pero es lindo.',
+  'Para Sofía. Buena elección.',
+];
+
 // ── Cierre: después de que zarpa el barco ───────────────────────────────
 
 const cierre = ['El barco navega hacia la Isla Negra.', '¿Qué esconde Mututu?'];
@@ -577,6 +584,7 @@ const capitulo1 = TextoCapitulo(
   tienda: 'Tienda del Lobo',
   tiendaCerrada: loboFinal,
   tiendaDichos: loboDichos,
+  tiendaEstetica: loboEstetica,
 );
 
 // ── Personajes ──────────────────────────────────────────────────────────
@@ -893,6 +901,7 @@ const capitulo2 = TextoCapitulo(
   tienda: 'Tienda del Lobo-Caballito',
   tiendaCerrada: 'Ya llegaron. Yo me quedo en el mar. Suerte.',
   tiendaDichos: loboCaballitoDichos,
+  tiendaEstetica: loboCaballitoEstetica,
   viaje: 'Navegando hasta',
 );
 
@@ -918,6 +927,13 @@ const loboCaballitoDichos = [
   'Las olas traen cosas. Yo las guardo.',
   'Vendo. No nado lejos.',
   'Todos los caminos conducen al Árbol Mágico. Este es de agua.',
+];
+
+/// Al vender algo de "Para Sofía".
+const loboCaballitoEstetica = [
+  '{objeto}. Se ve desde lejos en el mar.',
+  'Las olas aplauden. Bueno, eso parece.',
+  'Bonito. Ahora, a navegar.',
 ];
 
 // ── Introducción: el barco zarpa ────────────────────────────────────────
@@ -1241,3 +1257,40 @@ const ola = TextoObjeto(
   conArticulo: 'una ola superada',
   mensaje: '¡Uff! Una ola menos. El bote sigue a flote.',
 );
+
+// ════ TIENDA ESTÉTICA ("Para Sofía") ════
+// REVISAR CON REGI (1.3.0): nombres provisorios.
+
+const tiendaParaLaEtapa = 'Para la etapa';
+const tiendaParaSofia = 'Para Sofía';
+const tiendaCaperuzas = 'Caperuzas';
+const tiendaCanciones = 'Canciones';
+const tiendaEsteticas = 'Estéticas';
+const tiendaEsteticaAviso =
+    'Esto no ayuda a avanzar: solo cambia cómo se ve o se oye. Se compra una '
+    'vez y queda para siempre.';
+const tiendaCaperuzasPronto =
+    'Hay más colores de caperuza: aparecen al llegar a cada Isla Arcoíris.';
+const tiendaUsar = 'Usar';
+const tiendaEnUso = 'En uso';
+
+const caperuzaLila = 'Caperuza lila';
+const caperuzaRoja = 'Caperuza roja';
+const caperuzaNaranja = 'Caperuza naranja';
+const caperuzaAmarilla = 'Caperuza amarilla';
+const caperuzaVerde = 'Caperuza verde';
+const caperuzaCeleste = 'Caperuza celeste';
+const caperuzaAzul = 'Caperuza azul';
+
+/// La música de siempre de las etapas tranquilas.
+const cancionAventura = 'Aventura (la de siempre)';
+
+const esteticaClasica = 'Clásica';
+const esteticaNavidad = 'Navidad';
+const esteticaHalloween = 'Halloween';
+
+/// En "Mis pasos".
+const misPasosParaSofia = 'Para Sofía';
+const misPasosCaperuza = 'Caperuza';
+const misPasosCancion = 'Música de las etapas';
+const misPasosEstetica = 'Estética';

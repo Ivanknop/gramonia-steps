@@ -30,6 +30,7 @@ const testTexto = TextoCapitulo(
   tienda: 'Tienda',
   tiendaCerrada: 'Cerrado',
   tiendaDichos: ['Hola'],
+  tiendaEstetica: ['{objeto}.'],
 );
 
 final testChapter = Chapter(
