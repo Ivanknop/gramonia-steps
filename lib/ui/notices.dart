@@ -62,11 +62,7 @@ class CoinMoment extends Moment {
 const maxFoundMoments = 3;
 
 /// Arma los momentos de un grupo de eventos, en el orden en que pasaron.
-///
-/// - Los objetos iguales de una misma etapa se juntan en un cartel (×N).
-/// - Los objetos sin aviso (gemas) no tienen cartel.
-/// - Si hay más de [maxFoundMoments] carteles, quedan primero los objetos
-///   que pide la etapa.
+/// Junta objetos iguales (×N) y prioriza los de la etapa (docs/codigo.md).
 List<Moment> momentsFor(Chapter chapter, List<ChapterEvent> events) {
   // Carteles agrupados por etapa y objeto, en orden de aparición.
   final groups = <(Stage, String), _Group>{};

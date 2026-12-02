@@ -1,0 +1,61 @@
+# Notas del código
+
+Explicaciones que antes estaban en comentarios largos del código. Los comentarios quedaron cortos (hasta 200 caracteres) y lo demás está acá.
+
+## Datos (`lib/data/`)
+
+### `chapter1.dart`
+
+- Son las cifras del Capítulo 1: para ajustar el juego, se cambian ahí.
+- Los textos están en `textos.dart` y las reglas, en `docs/diseno.md`. Si se cambian números, hay que repetir la simulación: `dart run tool/simulate.dart`.
+- Los `id` quedan guardados en el celular: no se cambian sin migrar la partida.
+- `test/data/chapter1_test.dart` revisa que todo lo que pide cada etapa tenga una forma de aparecer y que no falte ningún texto.
+- `maxStepsPerDay`: tope de pasos por cada día que pasó desde la última lectura del sensor. Si una lectura trae más que eso de golpe, se considera absurda: no se suma y se toma como base nueva. Como depende del tiempo, no se pierden pasos reales si la app pasa varios días sin abrirse.
+- Mapa de las caminatas: cada lugar es un punto de `assets/backgrounds/walking.webp`, medido como fracción del dibujo (x: 0 a la izquierda y 1 a la derecha; y: 0 arriba y 1 abajo). Mientras se camina, una cruz va de un lugar al otro según los pasos del tramo.
+
+### `textos.dart`
+
+- Están **todos** los textos visibles. Arriba, los de las pantallas (botones, avisos, "Mis pasos"); abajo, la historia del Capítulo 1 (personajes, etapas y objetos).
+- Estilo de los Cuentos de Gramonia: frases cortas, para chicas y chicos de primaria. A quien juega se le habla de "vos".
+- Género: en la presentación, quien juega elige chico, chica o "prefiero no decir". Todo lo que tiene género lleva sus tres variantes, `{chico|chica|neutro}`; por ejemplo, `lo damos {juntos|juntas|en equipo}`. La neutra es la de "prefiero no decir" y también la de quien todavía no respondió: nada de "lista/listo" ni "bienvenido/a". Cuando Sofía y quien juega van juntos, el plural sigue a quien juega (Sofía es chica: con un chico, "cansados"; con una chica, "cansadas").
+- Historia: cada línea es `Linea(quién habla, 'qué dice')`. Puede hablar `_sofia`, `_sofiaSinCaperuza`, `_sofiaPreocupada`, `_hada`, `_rocanon`, `_dragones`, `_papa`, `_jugador` (quien juega) o `_narracion` (sin personaje). Sofía habla desde la izquierda y los demás, desde la derecha. `{nombre}` se reemplaza por el nombre de quien juega.
+- Tienda del Lobo: como todos los Lobos de Gramonia, es guardián y habla poco. Este, además, junta cosas en su mochila y las cambia por monedas. Les habla a Sofía y a quien juega ("ustedes").
+- Capítulo 1: se puede cambiar cualquier texto entre comillas. Si un texto lleva una comilla simple adentro, se escribe `\'`. Los números (cuántas flores, cuántos pasos) están en `chapter1.dart`: si cambia un número allá, hay que revisar que el texto diga lo mismo.
+
+### `version.dart`
+
+Tiene que ser igual a la versión de `version:` en `pubspec.yaml` (lo que va antes del "+"). Si no, falla `test/data/version_test.dart`. Al subir la versión en `pubspec.yaml`, hay que cambiarla también ahí.
+
+## Lógica (`lib/logic/`)
+
+- `Spawn` (`chapter.dart`): si todos los `items` son objetos que pide la etapa, sale el primero que falte, y dejan de salir cuando no falta ninguno. Si son objetos comunes (la etapa no los pide), sale uno al azar y siguen saliendo.
+- `CoinSpawn`: cada `every` pasos se tira un número del 1 al `oneIn`; si sale 1, suma `coins` monedas. No es un objeto: no va a la bolsa ni tiene garantía, y si no sale, tampoco da las monedas de una tirada fallida. Sale mientras a la etapa le falte algo.
+- `ChapterEngine.mapPosition`: en un tramo de caminata, Sofía avanza en línea recta desde el lugar de la etapa anterior hasta el de esta, según los pasos del tramo. Durante la etapa está en su lugar, y después del final, en el último.
+- `ChapterProgress.fromJson`: las partidas guardadas antes de la bolsa no tienen `found` ni `unseen`. Lo conseguido arranca igual al inventario y no queda nada sin ver. Las de antes de la pantalla de llegada cuentan como que ya entraron.
+- `StepTracker.maxStepsFor`: el tope es `maxStepsPerDay` por cada día desde la lectura anterior (como mínimo, un día). En las partidas de antes no se sabe la hora de la última lectura: se cuenta desde el comienzo del día de los pasos guardados.
+- `NotificationSummary`: junta todo lo que pasó mientras el juego no estaba a la vista para mostrarlo en UNA sola notificación, que se va actualizando (nunca diez seguidas). Suena la primera vez y cada vez que se completa una etapa; si solo aparecen más objetos, se actualiza en silencio.
+
+### `game_save.dart`
+
+- `GameSave` es toda la partida guardada: pasos, progreso del capítulo y monedas. El historial de pasos por día se guarda aparte (`StepHistoryStorage`). Las reglas para no perder la partida están en el `CLAUDE.md`.
+- Versiones del formato guardado (no son las de la app):
+  - 3: etapas con inventario por cantidades (azar, fijos, canjes).
+  - 4: se sumó una etapa al principio (el paseo por el jardín).
+  - 5: el nido y el laberinto empiezan con un tramo de caminata. Es la de la app 1.0.0 y 1.1.0.
+  - 6: monedas, bono diario y bono de bienvenida (app 1.2.0). En la 1.2.0 también se suma `player.gender`, que es opcional: si falta, se pregunta.
+  - 7: una sola moneda. Las monedas de oro del barco dejan de ser un objeto: las que había en el inventario pasan a la billetera, 1 a 1. Se suma `player.notificationsAsked`.
+- `decode`: `source` es la partida guardada (en el formato actual o en el de la versión 2) y `legacySource`, la de la versión 1 (solo pasos), si existe. Si el progreso del capítulo falta, está roto o es de una versión vieja (con otras etapas y objetos), se reconstruye aplicando el total de pasos a las reglas actuales: así no se pierde lo caminado. Las partidas de antes de las monedas (versión 5 o anterior) reciben una sola vez el `welcomeBonus`, según los pasos ya caminados. Queda marcado en la billetera, así que al volver a abrir (o al reinstalar encima) no se cobra de nuevo. Las partidas nuevas no lo reciben.
+
+## Servicios y pantallas
+
+- `LocalSystemNotifier`, pedido de permiso: se pide con permission_handler, así que no depende de que el plugin de notificaciones haya arrancado (si le faltara el ícono, por ejemplo, igual se puede responder). En Android 12 o anterior no hay pedido: solo dice si las notificaciones de la app están activadas.
+- `DialogueView`: diálogo tipo historieta, con un globo por vez y el dibujo de quien habla al lado. Se toca para ver el globo siguiente, y al final aparece el botón (o `footer`, por ejemplo para escribir el nombre). Sofía habla desde la izquierda; los demás personajes y quien juega, desde la derecha. La narración va en un cuadro, sin dibujo.
+- `MusicController`: las pantallas le cuentan dónde está quien juega; el controlador elige el tema y le pide al reproductor que cambie (con fundido), pause o siga. Si el tema no cambia, no se reinicia. Si está silenciada (preferencia guardada) o el celular está en silencio, no suena. En segundo plano (o con la pantalla apagada) se pausa, y sigue al volver.
+- `momentsFor` (`notices.dart`): arma los momentos de un grupo de eventos, en el orden en que pasaron. Los objetos iguales de una misma etapa se juntan en un cartel (×N), y los objetos sin aviso (gemas) no tienen cartel. Si hay más de `maxFoundMoments` carteles, van primero los objetos que pide la etapa.
+- `NotificationController`: notificaciones del celular al conseguir objetos y al pasar de etapa, mientras el juego no está a la vista. Con el juego abierto ya están los avisos de adentro. Solo llegan si Android sigue entregando los pasos: si cierra la app (por ejemplo, por ahorro de batería), no hay pasos ni notificaciones hasta que se vuelve a abrir.
+- `PresentationScreen`: Sofía se presenta y pregunta, en orden, lo que todavía no sabe: el nombre, si quien juega es chico o chica, y si quiere avisos en el celular. Si el nombre ya se sabe (partidas de antes), saluda y pregunta solo lo que falta, una vez.
+
+## Herramientas (`tool/`)
+
+- `check_art.dart`: lista los dibujos que faltan (la app muestra un ícono genérico) y los que sobran (están en `assets/` pero ningún dato los usa). Aparte, muestra las animaciones y las pantallas de llegada que todavía no están; son opcionales, y sin ellas se ve el dibujo quieto o el fondo de la etapa.
+- `simulate.dart`: `dart run tool/simulate.dart [partidas] [semilla]`. Imprime tablas en Markdown para pegar en `docs/diseno.md`: una sin usar la Tienda del Lobo (pero usando el botón "Comprar bien" del barco, que es parte de la etapa) y otra comprando en la Tienda todo lo posible apenas alcanzan las monedas (con el bono del día, sin el de bienvenida).

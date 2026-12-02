@@ -12,9 +12,7 @@ class StepTracker {
   final int maxStepsPerDay;
 
   /// Cuántos pasos puede traer de golpe una lectura que llega en [now]:
-  /// [maxStepsPerDay] por cada día desde la lectura anterior (como mínimo,
-  /// un día). En las partidas de antes no se sabe la hora de la última
-  /// lectura: se cuenta desde el comienzo del día de los pasos guardados.
+  /// [maxStepsPerDay] por día desde la anterior (ver docs/codigo.md).
   int maxStepsFor(StepState state, DateTime now) {
     final since = state.lastReadingAt ?? _dayStart(state.todayDate);
     if (since == null) return maxStepsPerDay;

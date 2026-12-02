@@ -1,11 +1,5 @@
-// Compara los dibujos de assets/ con los que pide lib/data/chapter1.dart.
-//
-//     dart run tool/check_art.dart
-//
-// Lista los que faltan (la app muestra un ícono genérico) y los que sobran
-// (están en assets/ pero ningún dato los usa). Aparte, las animaciones y las
-// pantallas de llegada que todavía no están (son opcionales: sin ellas se ve
-// el dibujo quieto o el fondo de la etapa).
+// Compara los dibujos de assets/ con los que pide chapter1.dart.
+// Uso: dart run tool/check_art.dart (más en docs/codigo.md).
 
 // ignore_for_file: avoid_print
 

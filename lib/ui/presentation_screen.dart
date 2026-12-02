@@ -6,12 +6,8 @@ import '../logic/story.dart';
 import 'dialogue.dart';
 import 'step_controller.dart';
 
-/// Presentación: Sofía se presenta y pregunta lo que todavía no sabe, en
-/// orden: el nombre, si quien juega es chico o chica, y si quiere avisos en
-/// el celular.
-///
-/// Si el nombre ya se sabe (partidas de antes), Sofía saluda y pregunta solo
-/// lo que falta, una vez.
+/// Presentación: Sofía pregunta lo que todavía no sabe (nombre, chico o
+/// chica, avisos). En partidas de antes, solo lo que falta.
 class PresentationScreen extends StatefulWidget {
   const PresentationScreen({
     super.key,

@@ -1,8 +1,5 @@
-/// Versión de la app, la que se ve en la portada.
-///
-/// Tiene que ser igual a la de `version:` en pubspec.yaml (lo de antes del
-/// "+"). Si no, falla test/data/version_test.dart: al subir la versión en
-/// pubspec.yaml, cambiarla también acá.
+/// Versión de la app, la que se ve en la portada. Tiene que ser igual a la
+/// de pubspec.yaml (lo de antes del "+"): lo revisa version_test.dart.
 library;
 
 const appVersion = '1.2.1';

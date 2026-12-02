@@ -7,13 +7,8 @@ import 'step_state.dart';
 import 'story.dart';
 import 'wallet.dart';
 
-/// Toda la partida guardada en el celular: pasos, progreso del capítulo y
-/// monedas.
-///
-/// Ninguna actualización puede perder pasos, objetos ni etapas: si cambia lo
-/// que se guarda, subir [version] y convertir la partida vieja en [decode]
-/// (con un test que cargue una partida real de la versión anterior). El
-/// historial de pasos por día se guarda aparte (StepHistoryStorage).
+/// Toda la partida guardada: pasos, progreso del capítulo y monedas. Si
+/// cambia lo que se guarda, subir [version] y convertir en [decode], con test.
 class GameSave {
   const GameSave({
     required this.steps,
@@ -34,18 +29,8 @@ class GameSave {
       genero = null,
       notificationsAsked = false;
 
-  /// Versión del formato guardado (no es la versión de la app).
-  ///
-  /// - 3: etapas con inventario por cantidades (azar, fijos, canjes).
-  /// - 4: se sumó una etapa al principio (el paseo por el jardín).
-  /// - 5: el nido y el laberinto empiezan con un tramo de caminata.
-  ///   Es la de la app 1.0.0 y 1.1.0.
-  /// - 6: monedas, bono diario y bono de bienvenida (app 1.2.0). En la
-  ///   1.2.0 también se suma `player.gender`, opcional: si falta, se
-  ///   pregunta.
-  /// - 7: una sola moneda. Las monedas de oro del barco dejan de ser un
-  ///   objeto: las que había en el inventario pasan a la billetera, 1 a 1.
-  ///   Se suma `player.notificationsAsked`.
+  /// Versión del formato guardado (no es la de la app). Qué cambió en cada
+  /// una: docs/codigo.md.
   static const int version = 7;
 
   /// Ya no existe como objeto (versión 7): pasa a la billetera.
@@ -111,19 +96,8 @@ class GameSave {
     'wallet': wallet.toJson(),
   });
 
-  /// Lee la partida guardada.
-  ///
-  /// - [source] es la partida guardada (formato actual o el de la versión 2).
-  /// - [legacySource] es la partida de la versión 1 (solo pasos), si existe.
-  ///
-  /// Si el progreso del capítulo falta, está roto o es de una versión vieja
-  /// (que tenía otras etapas y objetos), se reconstruye aplicando el total de
-  /// pasos a las reglas actuales: así no se pierde lo caminado.
-  ///
-  /// Las partidas de antes de las monedas (versión 5 o anterior) reciben
-  /// una sola vez el [welcomeBonus], según los pasos ya caminados. Queda
-  /// marcado en la billetera: al volver a abrir (o reinstalar encima) no se
-  /// cobra de nuevo. Las partidas nuevas no lo reciben.
+  /// Lee la partida: [source] (actual o versión 2) y [legacySource] (versión
+  /// 1). Nunca pierde lo caminado (ver docs/codigo.md).
   static GameSave decode(
     String? source, {
     String? legacySource,

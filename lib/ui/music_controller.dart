@@ -7,15 +7,8 @@ import '../logic/music.dart';
 import '../services/music_player.dart';
 import 'step_controller.dart';
 
-/// Decide qué música suena y cuándo. Las pantallas le cuentan dónde está
-/// quien juega; el controlador elige el tema y le pide al reproductor que
-/// cambie (con fundido), pause o siga.
-///
-/// - Si el tema no cambia, no se reinicia.
-/// - Silenciada (preferencia guardada) o con el celular en modo silencio,
-///   no suena.
-/// - En segundo plano (o con la pantalla apagada) se pausa, y sigue al
-///   volver.
+/// Decide qué música suena y cuándo, según la pantalla. Respeta el silencio
+/// y se pausa en segundo plano (ver docs/codigo.md).
 class MusicController extends ChangeNotifier {
   MusicController({
     required this.player,

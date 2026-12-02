@@ -9,22 +9,20 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 ## Canon de Gramonia
 
 - Está en `canon/`, como submódulo del repo `gramonia-canon`, que comparten todos los juegos (hay otro juego que ya lo usa). Sus skills se enlazan en `.claude/skills/` con `bash canon/tool/enlazar-skills.sh` (el devcontainer lo hace solo).
-- Los cambios al canon se hacen dentro de `canon/` y van en commits del repo del canon, nunca mezclados con commits de este juego. No borrar ni renombrar archivos del canon sin revisar que el otro juego no los use.
 - Traer lo nuevo del canon: `git submodule update --remote canon`, y commit del submódulo en este repo.
 
 ## Stack y entorno
 
-- El stack común está en el canon (`canon/juegos.md`, sección Stack). Lo propio de este juego:
+- El stack común y sus reglas están en @canon/juegos.md (sección "Stack común"). Lo propio de este juego:
 - Distribución: APK compartido por link (releases de GitHub). Google Play queda para más adelante.
 
 ## Reglas
 
-- Textos: como dice el canon (`canon/estilo/escritura.md`, skill `gramonia-textos`). Los cuentos también están en `arte/cuentos/`. Código, nombres de variables y comentarios técnicos pueden ir en inglés. **Todos** los textos visibles van en `lib/data/textos.dart` (pantallas e historia), nunca sueltos en los widgets ni en `chapter1.dart`.
-- Las cifras del juego (pasos por etapa, objetos y sus umbrales, recompensas) y los `id` van en un solo archivo de datos: `lib/data/chapter1.dart`. Nunca se repiten en la lógica. Así se ajustan cambiando un número.
-- Trabajar en partes chicas que se puedan probar en el celular. Antes de terminar una tarea: `flutter analyze` y `flutter test` sin errores.
-- La lógica del juego (pasos → avance de etapa, objetos, recompensas) va en Dart puro, sin Flutter, con tests unitarios.
+- Textos: como dice el canon (`canon/estilo/escritura.md`, skill `gramonia-textos`). Los cuentos también están en `arte/cuentos/`. Código, nombres de variables y comentarios técnicos pueden ir en inglés. Los textos de la historia también van en `textos.dart`, nunca en `chapter1.dart`.
+- El archivo de datos es `lib/data/chapter1.dart` (pasos por etapa, objetos y sus umbrales, recompensas, `id`). Las cifras nunca se repiten en la lógica.
+- Trabajar en partes chicas que se puedan probar en el celular.
 - Mantener siempre un botón de debug "+1.000 pasos" (solo en builds de debug) para probar sin caminar.
-- Nunca subir al repo la keystore, `key.properties` ni `docs/keys`. Sin la keystore no se pueden publicar actualizaciones de la misma app.
+- Además de la keystore y `key.properties` (regla del canon), nunca subir `docs/keys`. Sin la keystore no se pueden publicar actualizaciones de la misma app.
 
 ## Pasos: trampas conocidas
 

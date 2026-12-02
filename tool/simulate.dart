@@ -1,12 +1,7 @@
 // Simula muchas partidas del Capítulo 1 con el motor real del juego.
-//
 // Uso: dart run tool/simulate.dart [partidas] [semilla]
-// Imprime tablas en Markdown para pegar en docs/diseno.md:
-// - sin usar la Tienda del Lobo (en el barco sí se usa el botón "Comprar
-//   bien", que es parte de la etapa);
-// - comprando en la Tienda del Lobo todo lo posible, apenas alcanzan las
-//   monedas (con el bono del día, sin el de bienvenida).
-// Es una herramienta de terminal: imprimir es lo que tiene que hacer.
+// Tablas para docs/diseno.md, sin tienda y comprando todo (docs/codigo.md).
+
 // ignore_for_file: avoid_print
 
 import 'dart:math';

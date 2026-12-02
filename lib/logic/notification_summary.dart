@@ -24,12 +24,8 @@ class GameNotification {
   String toString() => 'GameNotification($title, $lines, alert: $alert)';
 }
 
-/// Junta todo lo que pasó mientras el juego no estaba a la vista, para
-/// mostrarlo en UNA sola notificación que se va actualizando (nunca diez
-/// seguidas).
-///
-/// Suena la primera vez y cada vez que se completa una etapa. Si solo
-/// aparecen más objetos, se actualiza en silencio.
+/// Lo que pasó con el juego fuera de la vista, en UNA sola notificación que
+/// se actualiza. Suena la primera vez y al completar una etapa.
 class NotificationSummary {
   /// Objetos conseguidos (por id), en el orden en que aparecieron.
   final _items = <String, (ItemType, int)>{};

@@ -5,12 +5,8 @@ import '../logic/chapter.dart';
 import '../logic/story.dart';
 import 'widgets.dart';
 
-/// Diálogo tipo historieta: un globo por vez, con el dibujo de quien habla al
-/// lado. Se toca para ver el globo siguiente; al final aparece el botón (o
-/// [footer], por ejemplo para escribir el nombre).
-///
-/// Sofía habla desde la izquierda; los demás personajes y quien juega, desde
-/// la derecha. La narración va en un cuadro, sin dibujo.
+/// Diálogo tipo historieta: un globo por vez. Al final, el botón o
+/// [footer]. Sofía habla desde la izquierda; los demás, desde la derecha.
 class DialogueView extends StatefulWidget {
   const DialogueView({
     super.key,

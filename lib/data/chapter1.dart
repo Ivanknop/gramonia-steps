@@ -1,11 +1,6 @@
 /// Cifras del Capítulo 1. Para ajustar el juego, cambiar acá.
-///
-/// - Los textos están en lib/data/textos.dart.
-/// - Las reglas están en docs/diseno.md. Si se cambian números, repetir la
-///   simulación: `dart run tool/simulate.dart`.
-/// - Los `id` se guardan en el celular: no cambiarlos sin migrar la partida.
-/// - test/data/chapter1_test.dart verifica que todo lo que pide cada etapa
-///   tenga una forma de aparecer y que no falte ningún texto.
+/// Los `id` se guardan en el celular: no cambiarlos sin migrar la partida.
+/// Más en docs/codigo.md.
 library;
 
 import '../logic/chapter.dart';
@@ -17,10 +12,8 @@ import 'textos.dart' as t;
 /// Pasos que suma el botón de debug.
 const int debugStepBonus = 1000;
 
-/// Tope de pasos por día transcurrido desde la última lectura del sensor.
-/// Si una lectura trae más que eso de golpe, se considera absurda: no se suma
-/// y solo se toma como base nueva. Como depende del tiempo, no se pierden
-/// pasos reales si la app no se abre por varios días.
+/// Tope de pasos por día desde la última lectura del sensor. Una lectura con
+/// más que eso no se suma: queda como base nueva (ver docs/codigo.md).
 const int maxStepsPerDay = 30000;
 
 /// Archivo de cada tema (loops de tool/make_loops.py).
@@ -70,10 +63,9 @@ const goodsPrice = 20;
 const shopkeeper = 'lobo';
 const shopBackground = 'assets/backgrounds/tienda.webp';
 
-// ── Mapa de las caminatas ───────────────────────────────────────────────
-// Dónde queda cada lugar en assets/backgrounds/walking.webp, como fracción
-// del dibujo (x: 0 izquierda, 1 derecha; y: 0 arriba, 1 abajo). Mientras se
-// camina, una cruz va de un lugar al otro según los pasos del tramo.
+// ── Mapa de las caminatas ──
+// Cada lugar en walking.webp, como fracción del dibujo (x: 0 izquierda,
+// 1 derecha; y: 0 arriba, 1 abajo).
 
 /// Ancho / alto del dibujo del mapa (768 × 1376), para ubicar la cruz.
 const mapAspectRatio = 768 / 1376;

@@ -1,11 +1,8 @@
 /// Diálogos de la historia, tipo historieta.
 library;
 
-/// Una línea de diálogo: quién habla y qué dice.
-///
-/// [quien] es el id de un personaje del capítulo, o [jugador] (quien juega)
-/// o [narracion] (sin personaje). En el texto, `{nombre}` se reemplaza por el
-/// nombre de quien juega.
+/// Una línea de diálogo. [quien] es el id de un personaje, [jugador] o
+/// [narracion]. `{nombre}` se reemplaza por el nombre de quien juega.
 class Linea {
   const Linea(this.quien, this.texto);
 

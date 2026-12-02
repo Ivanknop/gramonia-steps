@@ -113,11 +113,8 @@ class Character {
       animation == null ? null : 'assets/characters/$animation.webp';
 }
 
-/// Cómo aparece un objeto mientras se camina.
-///
-/// Si todos los [items] son objetos que pide la etapa, sale el primero que
-/// falte, y deja de salir cuando ya no falta ninguno. Si son objetos comunes
-/// (no los pide la etapa), sale uno de ellos al azar y sigue saliendo.
+/// Cómo aparece un objeto mientras se camina: el primero que falte de la
+/// etapa o, si son comunes, uno al azar (ver docs/codigo.md).
 sealed class Spawn {
   const Spawn({required this.items, required this.every});
 
@@ -150,10 +147,8 @@ class FixedSpawn extends Spawn {
   const FixedSpawn({required super.items, required super.every});
 }
 
-/// Cada [every] pasos se tira un número del 1 al [oneIn]; si sale 1, suma
-/// [coins] monedas a la billetera. No es un objeto: no va a la bolsa, no
-/// tiene garantía y, si no sale, no da las monedas de la tirada fallida.
-/// Sale mientras a la etapa le falte algo.
+/// Cada [every] pasos, 1 en [oneIn] de sumar [coins] monedas. No es un
+/// objeto: no va a la bolsa ni tiene garantía.
 class CoinSpawn extends Spawn {
   const CoinSpawn({required super.every, required this.oneIn, this.coins = 1})
     : super(items: const []);

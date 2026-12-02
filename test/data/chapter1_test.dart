@@ -32,16 +32,16 @@ void main() {
     }
   });
 
-  test('el fondo de la Isla Negra existe', () {
-    expect(File(chapter1.islandBackground).existsSync(), isTrue);
-  });
-
-  test('el fondo de caminata existe y está declarado', () {
-    final path = chapter1.walkingBackground;
-    expect(File(path).existsSync(), isTrue);
-    final folder = path.substring(0, path.lastIndexOf('/') + 1);
-    expect(File('pubspec.yaml').readAsStringSync(), contains('- $folder'));
-  });
+  for (final (nombre, path) in [
+    ('de la Isla Negra', chapter1.islandBackground),
+    ('de caminata', chapter1.walkingBackground),
+  ]) {
+    test('el fondo $nombre existe y está declarado', () {
+      expect(File(path).existsSync(), isTrue, reason: path);
+      final folder = path.substring(0, path.lastIndexOf('/') + 1);
+      expect(File('pubspec.yaml').readAsStringSync(), contains('- $folder'));
+    });
+  }
 
   test('cada etapa tiene su lugar', () {
     expect(chapter1.stages.map((s) => s.place), [

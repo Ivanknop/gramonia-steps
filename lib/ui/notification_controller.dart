@@ -7,13 +7,8 @@ import '../logic/notification_summary.dart';
 import '../services/system_notifier.dart';
 import 'step_controller.dart';
 
-/// Notificaciones del celular al conseguir objetos y al pasar de etapa,
-/// mientras el juego no está a la vista (en segundo plano o con la pantalla
-/// apagada). Con el juego abierto ya están los avisos de adentro.
-///
-/// Solo llegan si Android sigue entregando los pasos: si cierra la app (por
-/// ejemplo, por ahorro de batería), no hay pasos ni notificaciones hasta
-/// que se vuelve a abrir.
+/// Notificaciones del celular con el juego fuera de la vista. Solo llegan si
+/// Android sigue entregando los pasos (ver docs/codigo.md).
 class NotificationController extends ChangeNotifier {
   NotificationController({
     required this.notifier,

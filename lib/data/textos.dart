@@ -1,19 +1,5 @@
-/// TODOS los textos visibles del juego, en un solo lugar, para revisarlos y
-/// corregirlos fácil.
-///
-/// - Arriba, los textos de las pantallas (botones, avisos, "Mis pasos").
-/// - Abajo, la historia del Capítulo 1: personajes, etapas y objetos.
-///
-/// Estilo (como los Cuentos de Gramonia): frases cortas, para chicas y
-/// chicos de primaria. A quien juega se le habla de "vos".
-///
-/// Género: en la presentación, quien juega elige chico, chica o "prefiero no
-/// decir". Todo lo que tenga género va con sus tres variantes:
-/// `{chico|chica|neutro}`, por ejemplo `lo damos {juntos|juntas|en equipo}`.
-/// La neutra es la de "prefiero no decir" (y la de quien todavía no
-/// respondió): nada de "lista/listo" ni "bienvenido/a". Cuando Sofía y quien
-/// juega van juntos, el plural sigue a quien juega (Sofía es chica: con un
-/// chico, "cansados"; con una chica, "cansadas").
+/// TODOS los textos visibles del juego. Lo que tiene género lleva tres
+/// variantes: `{chico|chica|neutro}`. Estilo y reglas en docs/codigo.md.
 library;
 
 import '../logic/chapter.dart';
@@ -227,12 +213,8 @@ abstract final class Strings {
   }
 }
 
-// ════════════════════════════════════════════════════════════════════════
-// REVISAR CON REGI (versión 1.2.1)
-//
-// Todos los textos que cambiaron en la 1.2.1, juntos. Más abajo, cada etapa
-// los usa por su nombre (por ejemplo, `revisarFloresHada`).
-// ════════════════════════════════════════════════════════════════════════
+// ════ REVISAR CON REGI (versión 1.2.1) ════
+// Los textos que cambiaron en la 1.2.1. Ver docs/pendientes.md.
 
 // ── Etapa 2: ahora son 10 flores lilas (antes, 15) ──────────────────────
 
@@ -286,15 +268,9 @@ const creditosIA =
     'Ilustraciones y música hechas con IA (Google Gemini), a partir de los '
     'cuentos.';
 
-// ════════════════════════════════════════════════════════════════════════
-// HISTORIA: presentación, introducción y diálogos.
-//
-// Cada línea es Linea(quién habla, 'qué dice'). Quién habla:
-// _sofia, _sofiaSinCaperuza, _sofiaPreocupada, _hada, _rocanon, _dragones, _papa,
-// _jugador (quien juega) o _narracion (sin personaje).
-// Sofía habla desde la izquierda; los demás, desde la derecha.
-// {nombre} se reemplaza por el nombre de quien juega.
-// ════════════════════════════════════════════════════════════════════════
+// ════ HISTORIA: presentación, introducción y diálogos ════
+// Cada línea es Linea(quién habla, 'qué dice'). {nombre} es el nombre de
+// quien juega. Quién puede hablar: ver docs/codigo.md.
 
 const _sofia = 'caperucita';
 const _sofiaSinCaperuza = 'caperucita_sin_caperuza';
@@ -520,10 +496,8 @@ const dialogoBarco = [
   Linea(_jugador, '¡Manos a la obra!'),
 ];
 
-// ── Tienda del Lobo ─────────────────────────────────────────────────────
-// Como todos los Lobos de Gramonia, es guardián y habla poco. Este además
-// junta cosas en su mochila y las cambia por monedas. Le habla a Sofía y a
-// quien juega ("ustedes"). {nombre} se reemplaza por el nombre.
+// ── Tienda del Lobo ──
+// Habla poco y les habla a Sofía y a quien juega ("ustedes").
 
 /// Al entrar a la tienda (uno al azar).
 const loboSaludos = [
@@ -587,14 +561,9 @@ const creditosLicencias = 'Ver las licencias';
 const creditosBlog = 'https://cuentosdegramonia.substack.com/';
 const creditosBlogBoton = 'Leer los cuentos';
 
-// ════════════════════════════════════════════════════════════════════════
-// CAPÍTULO 1: personajes, etapas, objetos y canjes.
-//
-// - Se puede cambiar cualquier texto entre comillas.
-// - Si un texto lleva comillas simples adentro, escribilas así: \'
-// - Los números (cuántas flores, cuántos pasos) están en chapter1.dart. Si
-//   cambiás un número allá, revisá que el texto de acá diga lo mismo.
-// ════════════════════════════════════════════════════════════════════════
+// ════ CAPÍTULO 1: personajes, etapas, objetos y canjes ════
+// Los números están en chapter1.dart: si cambian, revisar que el texto diga
+// lo mismo.
 
 const capitulo1 = 'Capítulo 1: La pluma del Rocanón';
 

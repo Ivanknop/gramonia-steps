@@ -53,10 +53,8 @@ class LocalSystemNotifier implements SystemNotifier {
         throw error;
       });
 
-  /// El permiso se pide con permission_handler: no depende de que el
-  /// plugin de notificaciones haya arrancado (si le faltara el ícono, por
-  /// ejemplo, igual se puede responder). En Android 12 o anterior no hay
-  /// pedido: dice si las notificaciones de la app están activadas.
+  /// Se pide con permission_handler, aparte del plugin de notificaciones.
+  /// En Android 12 o anterior solo dice si están activadas.
   @override
   Future<bool> requestPermission() async {
     final status = await Permission.notification.request();

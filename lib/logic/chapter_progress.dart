@@ -117,11 +117,8 @@ class ChapterProgress {
     'entered': entered,
   };
 
-  /// Lanza una excepción si el JSON no tiene la forma esperada.
-  ///
-  /// Las partidas guardadas antes de la bolsa no tienen `found` ni `unseen`:
-  /// lo conseguido arranca igual al inventario y no hay nada sin ver. Las
-  /// de antes de la pantalla de llegada cuentan como que ya entraron.
+  /// Lanza una excepción si el JSON no tiene la forma esperada. Acepta las
+  /// partidas de antes de la bolsa y de la llegada (ver docs/codigo.md).
   static ChapterProgress fromJson(Map<String, dynamic> json) {
     Map<String, int> ints(Object? value) => Map.unmodifiable(
       (value as Map<String, dynamic>).map((k, v) => MapEntry(k, v as int)),

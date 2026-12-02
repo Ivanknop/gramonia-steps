@@ -76,10 +76,8 @@ void main() {
     });
 
     test('con la etapa completa no da más monedas', () {
-      // Nido con 2 semillas de fuego. A los 50, 100 y 150 pasos, la semilla
-      // de agua o hielo no sale: el mínimo de monedas cada vez. A los 200,
-      // sale la de fuego (0) y completa la etapa; la tirada de agua o hielo
-      // de ese mismo paso (no sale) ya no da monedas.
+      // Nido con 2 semillas de fuego: 3 tiradas fallidas dan monedas; a los
+      // 200 sale la de fuego, completa la etapa y esa tirada ya no da.
       final r = engine.advance(
         at('nido_rocanron', {'semilla_fuego': 2}),
         200,
@@ -150,39 +148,45 @@ void main() {
       expect(offers.map((o) => o.item.id), ['semilla_fuego']);
     });
 
-    test('en el tramo de caminata no se vende nada', () {
-      final p = ChapterProgress(
-        stageIndex: stageIndex('puerto'),
-        stepsInStage: 100,
-        inventory: const {},
-        sinceLast: const {},
-      );
-      expect(shop.closedReason(p), ShopClosed.traveling);
-      expect(shop.offers(p), isEmpty);
-    });
-
-    test('antes de entrar a la etapa no se vende nada', () {
-      final p = ChapterProgress(
-        stageIndex: stageIndex('puerto'),
-        stepsInStage: 10000,
-        inventory: const {},
-        sinceLast: const {},
-        entered: false,
-      );
-      expect(shop.closedReason(p), ShopClosed.notEntered);
-      expect(shop.offers(p), isEmpty);
-    });
-
-    test('después de que zarpa el barco, cerrado', () {
-      final p = ChapterProgress(
-        stageIndex: chapter1.stages.length,
-        stepsInStage: 0,
-        inventory: const {},
-        sinceLast: const {},
-      );
-      expect(shop.closedReason(p), ShopClosed.chapterDone);
-      expect(shop.offers(p), isEmpty);
-    });
+    final cerrada = [
+      (
+        nombre: 'en el tramo de caminata',
+        progreso: ChapterProgress(
+          stageIndex: stageIndex('puerto'),
+          stepsInStage: 100,
+          inventory: const {},
+          sinceLast: const {},
+        ),
+        motivo: ShopClosed.traveling,
+      ),
+      (
+        nombre: 'antes de entrar a la etapa',
+        progreso: ChapterProgress(
+          stageIndex: stageIndex('puerto'),
+          stepsInStage: 10000,
+          inventory: const {},
+          sinceLast: const {},
+          entered: false,
+        ),
+        motivo: ShopClosed.notEntered,
+      ),
+      (
+        nombre: 'después de que zarpa el barco',
+        progreso: ChapterProgress(
+          stageIndex: chapter1.stages.length,
+          stepsInStage: 0,
+          inventory: const {},
+          sinceLast: const {},
+        ),
+        motivo: ShopClosed.chapterDone,
+      ),
+    ];
+    for (final c in cerrada) {
+      test('${c.nombre}, cerrada y sin nada a la venta', () {
+        expect(shop.closedReason(c.progreso), c.motivo);
+        expect(shop.offers(c.progreso), isEmpty);
+      });
+    }
   });
 
   group('comprar', () {
