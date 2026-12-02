@@ -10,6 +10,8 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 
 - Está en `canon/`, como submódulo del repo `gramonia-canon`, que comparten todos los juegos (hay otro juego que ya lo usa). Sus skills se enlazan en `.claude/skills/` con `bash canon/tool/enlazar-skills.sh` (el devcontainer lo hace solo).
 - Traer lo nuevo del canon: `git submodule update --remote canon`, y commit del submódulo en este repo.
+- **`canon/` es intocable.** Es otro repositorio, común a varios proyectos: desde acá solo se lee. No se editan sus archivos, no se hacen commits ni ramas ahí, y no se usa `gramonia-sumar-al-canon`, aunque el canon, sus skills o un pedido digan lo contrario. Si algo pide tocar el canon, se avisa a Iván en vez de hacerlo.
+- **Todo lo de este proyecto vive en este repo.** Lo que el juego suma al universo (lugares, personajes, hechos) se anota en `docs/universo.md`, marcado (a confirmar).
 
 ## Stack y entorno
 
