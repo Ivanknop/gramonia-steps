@@ -66,7 +66,7 @@ Cambios del 2 dic 2026 (versión 1.3.0, tanda B: el Capítulo 2):
 - **Paradas** (mecánica nueva, chica): una etapa puede tener paradas dentro de su tramo de llegar. Al pasar por sus pasos se ve una ventana con el dibujo del lugar, un texto corto y "Seguir". No frena los pasos ni pide nada; si la app estaba cerrada, se muestra al abrir. Se guarda que ya se vio (`stopsSeen`, en el progreso del capítulo). La primera: la Isla Verde.
 - **Entregar lo juntado** (`Stage.handsOver`): al completar "Hacia la Isla Roja", los 20 peces se le dan al delfín y salen del inventario (en la bolsa siguen contando). Así no se canjean enseguida por regalos en la etapa 2.
 - Cada capítulo tiene sus frases de la tienda: el Lobo-Caballito de Mar tiene las suyas.
-- Canon: lo nuevo quedó en `canon/` como **(a confirmar)**, en un commit del repo del canon.
+- Canon: lo nuevo quedó escrito en `canon/` como **(a confirmar)**, sin commitear (los commits del canon los hace Iván).
 
 ## Resumen
 
