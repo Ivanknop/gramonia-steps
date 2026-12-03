@@ -21,24 +21,6 @@ class AlwaysUnlocked extends Unlock {
   bool isMet(GameSave game, Campaign campaign) => true;
 }
 
-/// Al terminar la etapa [stageId] del capítulo [chapterId].
-class StageDoneUnlock extends Unlock {
-  const StageDoneUnlock(this.chapterId, this.stageId);
-  final String chapterId;
-  final String stageId;
-
-  @override
-  bool isMet(GameSave game, Campaign campaign) {
-    final p = game.progressOf(chapterId);
-    if (p == null) return false;
-    final i = campaign
-        .chapter(chapterId)
-        .stages
-        .indexWhere((s) => s.id == stageId);
-    return p.stageIndex > i;
-  }
-}
-
 /// Al llegar al lugar de la etapa [stageId] (terminó su tramo).
 class ArrivedUnlock extends Unlock {
   const ArrivedUnlock(this.chapterId, this.stageId);
