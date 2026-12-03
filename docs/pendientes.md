@@ -88,14 +88,16 @@ Todo está en `lib/data/textos.dart`:
 
 ### Dibujos y música que faltan
 
-Lista completa, con nombres de archivo, en `docs/objetos-cap2.md`. `dart run tool/check_art.dart` muestra 48 que faltan; el juego anda igual, con placeholders.
+Los originales de `arte/` no se suben a git (`.gitignore`): no borrarlos. Los fondos del capítulo 1 están en `arte/fondos/`.
 
-- **9 personajes:** Sofía en el barco (`sofia_barco`, para los tramos), delfín, Cape-Lobos, enanos, esqueletos, duendecillos, sirenahadas, princesa sirenahada y Lobo-Caballito.
-- **Objetos y recompensas del capítulo 2:** 19 objetos y 8 recompensas.
-- **Fondos:** el mapa del capítulo 2, la intro y el cierre, 8 fondos de etapa y la tienda en el mar.
+Lista completa, con nombres de archivo, en `docs/objetos-cap2.md` (✅ = ya está), y prompts para Gemini en `docs/prompts-arte-cap2.md`. `dart run tool/check_art.dart` muestra 38 que faltan (3 dic 2026); el juego anda igual, con placeholders.
+
+- **Ya están:** las monedas (piedrita y caracola), el pez, el regalo y los 5 rincones de la Isla Roja, el mapa de las islas, el hongo luminoso, el delfín (personaje y recompensa, mismo dibujo) y `barco_zarpa`. El pez tiene otro estilo (plano): quizás conviene rehacerlo.
+- **8 personajes:** Sofía en el barco (`sofia_barco`, para los tramos), Cape-Lobos, enanos, esqueletos, duendecillos, sirenahadas, princesa sirenahada y Lobo-Caballito.
+- **Objetos y recompensas del capítulo 2:** 11 objetos (huesito, nota, 6 animales azules, concha, perla, ola) y 6 recompensas (túneles, noche de descanso, escape, paseo por la selva, bote, Isla Negra a la vista).
+- **Fondos:** la portada y el mapa del capítulo 2, la intro y el cierre, 8 fondos de etapa y la tienda en el mar.
 - **La parada de la Isla Verde:** `arte/lugares/isla_verde.gif`.
 - **Opcionales:** las llegadas a cada isla (`arte/lugares/<id de etapa>.gif`).
-- **Del capítulo 1 sigue faltando** `barco_zarpa` (recompensa del barco).
 - **Al tener el mapa del capítulo 2,** medir los puntos de cada isla y del Muelle en `lib/data/chapter2.dart` (hoy son provisorios).
 - **Canciones de la tienda:** la lista `shopSongs` está vacía. Cómo sumar una: `docs/objetos-cap2.md` y `assets/music/tienda/LEEME.txt`.
 - **Si cambia un dibujo de Sofía,** volver a correr `python3 tool/caperuzas.py`. Los animados tardan unos 7 minutos.

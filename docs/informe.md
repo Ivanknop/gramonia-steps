@@ -231,7 +231,7 @@ flowchart LR
   - `python3 tool/convert_art.py <ids>` los pasa a WebP con transparencia. Los GIF salen animados.
   - `dart run tool/check_art.dart` lista los que faltan.
   - **Moneda de oro (tanda C):** se sacó `assets/items/moneda_oro.webp`. El original sigue en `arte/objetos/moneda_oro.jpeg`: si se corre `convert_art.py` sin ids, vuelve a aparecer el WebP (y `check_art.dart` lo marca como sobrante).
-  - **Lobo y tienda (1.2.0):** `arte/personajes/lobo.jpeg` y `lobo_animado.gif` (con `convert_art.py`), y `arte/tienda.jpeg` → `assets/backgrounds/tienda.webp` (con `cwebp`, a mano).
+  - **Lobo y tienda (1.2.0):** `arte/personajes/lobo.jpeg` y `lobo_animado.gif` (con `convert_art.py`), y `arte/fondos/tienda.jpeg` → `assets/backgrounds/tienda.webp` (con `cwebp`, a mano).
   - **Faltan 3 recompensas:** salida a la costa, tormenta calmada y barco zarpa. En su lugar se ve un ícono genérico. El ramo de flores amarillas y la pluma del Rocanón llegaron el 24 nov.
   - Las imágenes de lugar para las llegadas son opcionales: sin ellas se ve el fondo de la etapa.
 - **Música:** los originales están en `arte/musica/` y los loops se arman con `python3 tool/make_loops.py`.

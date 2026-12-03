@@ -2,7 +2,7 @@
 
 Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, una por isla). Mientras no estén, el juego muestra un ícono genérico (objetos y personajes) o un fondo oscuro (fondos y mapa): no se rompe nada. `dart run tool/check_art.dart` los lista en "Faltan".
 
-- **Prompts para Gemini:** en `docs/prompts-arte-cap2.md`.
+- **Prompts para Gemini:** en `docs/prompts-arte-cap2.md`. ✅ = ya está en el juego.
 - **Nombres de archivo:** cada dibujo se llama como su `id`.
 - **Objetos y recompensas:** `arte/objetos/<id>.jpeg` → `python3 tool/convert_art.py` → `assets/items/<id>.webp`.
 - **Personajes:** `arte/personajes/<id>.jpeg` (o `.gif`, animado) → `assets/characters/<id>.webp`.
@@ -18,7 +18,7 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, u
 | Archivo | Quién | Notas |
 | --- | --- | --- |
 | `arte/personajes/sofia_barco.jpeg` (o `.gif`) | Sofía en el barco | Se ve en los tramos de navegación, en lugar de Sofía caminando. Con la caperuza lila, para que después salga de cada color (ver la nota en `chapter2.dart`). |
-| `arte/personajes/delfin.jpeg` | El delfín | Acompaña al barco. Amigable, juguetón. |
+| ✅ `arte/personajes/delfin.jpeg` | El delfín | Acompaña al barco. Amigable, juguetón. |
 | `arte/personajes/capelobos.jpeg` | Los Cape-Lobos de la Isla Roja | Nadie sabe si son Caperucitas disfrazadas de lobos o lobos disfrazados de Caperucitas. Asustadizos. |
 | `arte/personajes/enanos_naranjas.jpeg` | Enanos naranjas | Viven bajo tierra, en túneles. |
 | `arte/personajes/esqueletos_amarillos.jpeg` | Esqueletos amarillos | Simpáticos, juegan a la pelota ("clac, clac"). Nada de miedo. |
@@ -33,26 +33,26 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, u
 
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
-| `arte/objetos/pez.jpeg` | Pez | Hay que juntar 20 para el delfín; después, en el mar, se juntan para alimentarlo |
-| `arte/objetos/delfin_amigo.jpeg` | Delfín amigo | Recompensa |
+| ✅ `arte/objetos/pez.jpeg` | Pez | Hay que juntar 20 para el delfín; después, en el mar, se juntan para alimentarlo |
+| ✅ `arte/objetos/delfin_amigo.jpeg` | Delfín amigo | Recompensa |
 
 ### 2. El mapa de las Islas Arcoíris
 
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
-| `arte/objetos/regalo_capelobos.jpeg` | Regalo para los Cape-Lobos | Hay que juntar 3 (envuelto en hojas de palmera) |
-| `arte/objetos/rincon_playa.jpeg` | La playa roja | Rincón explorado |
-| `arte/objetos/rincon_cueva.jpeg` | La cueva de los ecos | Rincón explorado |
-| `arte/objetos/rincon_volcan.jpeg` | El volcán dormido | Rincón explorado |
-| `arte/objetos/rincon_palmeras.jpeg` | El bosque de palmeras | Rincón explorado |
-| `arte/objetos/rincon_mirador.jpeg` | El mirador | Rincón explorado |
-| `arte/objetos/mapa_islas.jpeg` | Mapa de las Islas Arcoíris | Recompensa |
+| ✅ `arte/objetos/regalo_capelobos.jpeg` | Regalo para los Cape-Lobos | Hay que juntar 3 (envuelto en hojas de palmera) |
+| ✅ `arte/objetos/rincon_playa.jpeg` | La playa roja | Rincón explorado |
+| ✅ `arte/objetos/rincon_cueva.jpeg` | La cueva de los ecos | Rincón explorado |
+| ✅ `arte/objetos/rincon_volcan.jpeg` | El volcán dormido | Rincón explorado |
+| ✅ `arte/objetos/rincon_palmeras.jpeg` | El bosque de palmeras | Rincón explorado |
+| ✅ `arte/objetos/rincon_mirador.jpeg` | El mirador | Rincón explorado |
+| ✅ `arte/objetos/mapa_islas.jpeg` | Mapa de las Islas Arcoíris | Recompensa |
 
 ### 3. La Isla Naranja
 
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
-| `arte/objetos/hongo_luminoso.jpeg` | Hongo luminoso | Hay que juntar 3 |
+| ✅ `arte/objetos/hongo_luminoso.jpeg` | Hongo luminoso | Hay que juntar 3 |
 | `arte/objetos/tuneles_iluminados.jpeg` | Los túneles iluminados | Recompensa |
 
 ### 4. La Isla Amarilla
@@ -105,8 +105,8 @@ Al terminar cada tramo se ve la pantalla de llegada con el fondo de la etapa. Si
 
 | Archivo | Qué es |
 | --- | --- |
-| `arte/objetos/piedrita.jpeg` | La moneda del capítulo 1: una piedrita de color (o un puñadito de colores). Se ve chiquita, al lado del saldo: que se lea bien en 24 px. |
-| `arte/objetos/caracola.jpeg` | La moneda en el mar (capítulo 2): una caracola. Igual de chiquita. |
+| ✅ `arte/objetos/piedrita.jpeg` | La moneda del capítulo 1: una piedrita de color (o un puñadito de colores). Se ve chiquita, al lado del saldo: que se lea bien en 24 px. |
+| ✅ `arte/objetos/caracola.jpeg` | La moneda en el mar (capítulo 2): una caracola. Igual de chiquita. |
 
 Se convierten con `python3 tool/convert_art.py` a `assets/items/`. Mientras no estén, se ve el ícono de moneda de siempre.
 
