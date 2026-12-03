@@ -135,6 +135,45 @@ class ChapterEngine {
       ? p
       : p.copyWith(stopsSeen: Set.unmodifiable({...p.stopsSeen, id}));
 
+  /// Quien acompaña en la etapa actual (el delfín), o null.
+  Companion? companionIn(ChapterProgress p) => _companionAt(p.stageIndex);
+
+  Companion? _companionAt(int stageIndex) {
+    final c = chapter.companion;
+    if (c == null || stageIndex >= chapter.stages.length) return null;
+    return stageIndex >= c.fromStage ? c : null;
+  }
+
+  /// Se puede alimentar a quien acompaña: viajando, con suficientes
+  /// objetos.
+  bool canFeed(ChapterProgress p) {
+    final c = companionIn(p);
+    return c != null && isTraveling(p) && p.count(c.item) >= c.feedCount;
+  }
+
+  /// "Alimentar": gasta los objetos y adelanta el tramo (hasta llegar; lo
+  /// que sobra no pasa a la etapa). No son pasos caminados: no hay tiradas.
+  ChapterAdvance feed(ChapterProgress p) {
+    if (!canFeed(p)) return ChapterAdvance(p, const []);
+    final c = companionIn(p)!;
+    final stage = currentStage(p)!;
+    final run = _Run(p);
+    run.inventory[c.item] = run.inventory[c.item]! - c.feedCount;
+    _travel(stage, run, min(c.boostSteps, stage.travelSteps - run.inStage));
+    return ChapterAdvance(run.toProgress(), List.unmodifiable(run.events));
+  }
+
+  /// Avanza [take] pasos del tramo, con las paradas y la llegada.
+  void _travel(Stage stage, _Run run, int take) {
+    for (final stop in stage.stops) {
+      if (run.inStage < stop.at && stop.at <= run.inStage + take) {
+        run.events.add(StopReached(stage, stop));
+      }
+    }
+    run.inStage += take;
+    if (run.inStage == stage.travelSteps) run.events.add(Arrived(stage));
+  }
+
   /// Ya se entró a la etapa (después de "Entrar" y del diálogo).
   ChapterProgress enter(ChapterProgress p) =>
       needsEntering(p) ? p.copyWith(entered: true) : p;
@@ -195,17 +234,21 @@ class ChapterEngine {
       }
       if (remaining == 0) break;
 
-      // Tramo de "llegar": no aparece nada.
+      // Tramo de "llegar": solo junta quien acompaña (sin monedas).
       if (run.inStage < stage.travelSteps) {
-        final take = min(stage.travelSteps - run.inStage, remaining);
-        for (final stop in stage.stops) {
-          if (run.inStage < stop.at && stop.at <= run.inStage + take) {
-            run.events.add(StopReached(stage, stop));
-          }
+        final companion = _companionAt(run.stageIndex);
+        var take = min(stage.travelSteps - run.inStage, remaining);
+        if (companion != null) {
+          final every = companion.spawn.every;
+          take = min(take, (run.inStage ~/ every + 1) * every - run.inStage);
         }
-        run.inStage += take;
+        _travel(stage, run, take);
         remaining -= take;
-        if (run.inStage == stage.travelSteps) run.events.add(Arrived(stage));
+        if (companion != null &&
+            run.inStage % companion.spawn.every == 0 &&
+            _companionRolls(companion.spawn, run, random)) {
+          _give(stage, companion.item, run);
+        }
         continue;
       }
 
@@ -287,6 +330,15 @@ class ChapterEngine {
         }
         return hit;
     }
+  }
+
+  /// Tirada de quien acompaña: con garantía, pero sin monedas.
+  bool _companionRolls(RandomSpawn spawn, _Run run, Random random) {
+    final since = (run.sinceLast[spawn.key] ?? 0) + spawn.every;
+    final hit =
+        random.nextInt(spawn.oneIn) == 0 || since >= spawn.guaranteeSteps;
+    run.sinceLast[spawn.key] = hit ? 0 : since;
+    return hit;
   }
 
   String _pick(

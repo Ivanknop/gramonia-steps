@@ -211,6 +211,24 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _openShop() => ShopScreen.open(context, widget.controller);
 
+  /// "Alimentar" al delfín: avisa cuánto adelantó el barco.
+  Future<void> _feed(Companion companion) async {
+    if (!await widget.controller.feedCompanion() || !mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            Strings.companion(
+              companion.fedMessage,
+              companion.feedCount,
+              companion.boostSteps,
+            ),
+          ),
+        ),
+      );
+  }
+
   /// Botón "Comprar bien" del barco. Si no alcanza, avisa cuántas monedas
   /// faltan. Si alcanza, el bien aparece con su cartel y vuela a la bolsa.
   Future<void> _buyGood(Offer offer) async {
@@ -318,6 +336,16 @@ class _HomeScreenState extends State<HomeScreen> {
                           stage: stage,
                           progress: chapter,
                         ),
+                        if (traveling)
+                          if (engine.companionIn(chapter) case final c?) ...[
+                            const SizedBox(height: 12),
+                            _CompanionCard(
+                              engine: engine,
+                              companion: c,
+                              progress: chapter,
+                              onFeed: _feed,
+                            ),
+                          ],
                         // Durante el viaje no aparece nada: no hace falta.
                         if (!traveling) ...[
                           const SizedBox(height: 12),
@@ -720,6 +748,70 @@ class _StageCard extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// En los tramos, quien acompaña (el delfín): cuántos peces hay y el botón
+/// para alimentarlo.
+class _CompanionCard extends StatelessWidget {
+  const _CompanionCard({
+    required this.engine,
+    required this.companion,
+    required this.progress,
+    required this.onFeed,
+  });
+
+  final ChapterEngine engine;
+  final Companion companion;
+  final ChapterProgress progress;
+  final void Function(Companion) onFeed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = companion;
+    final item = engine.chapter.item(c.item);
+    final have = progress.count(c.item);
+    String fill(String text) =>
+        Strings.companion(text, c.feedCount, c.boostSteps);
+    return Panel(
+      key: const ValueKey('companion-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            GameImage.of(engine.chapter.character(c.character), size: 72),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(fill(c.line)),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      GameImage(item.image, size: 32),
+                      const SizedBox(width: 6),
+                      Text(
+                        Strings.countOf(have, c.feedCount),
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  FilledButton(
+                    key: const ValueKey('companion-feed'),
+                    onPressed: engine.canFeed(progress)
+                        ? () => onFeed(c)
+                        : null,
+                    child: Text(fill(c.feedLabel)),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

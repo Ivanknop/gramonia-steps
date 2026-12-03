@@ -61,22 +61,31 @@ class Purchase {
 }
 
 /// Tienda del Lobo: vende de a uno los objetos que pide la etapa actual y
-/// faltan, o solo el [Stage.shopItem] si la etapa tiene uno.
+/// faltan, o solo el [Stage.shopItem] si la etapa tiene uno. Si alguien
+/// acompaña (el delfín), también su comida, aun viajando.
 class Shop {
   const Shop(this.engine, this.prices);
 
   final ChapterEngine engine;
   final ShopPrices prices;
 
-  ShopClosed? closedReason(ChapterProgress p) {
+  ShopClosed? closedReason(ChapterProgress p) =>
+      _companionOffer(p) != null ? null : _stageClosed(p);
+
+  ShopClosed? _stageClosed(ChapterProgress p) {
     if (engine.isFinished(p)) return ShopClosed.chapterDone;
     if (engine.isTraveling(p)) return ShopClosed.traveling;
     if (engine.needsEntering(p)) return ShopClosed.notEntered;
     return null;
   }
 
-  List<Offer> offers(ChapterProgress p) {
-    if (closedReason(p) != null) return const [];
+  List<Offer> offers(ChapterProgress p) => [
+    ..._stageOffers(p),
+    ?_companionOffer(p),
+  ];
+
+  List<Offer> _stageOffers(ChapterProgress p) {
+    if (_stageClosed(p) != null) return const [];
     final stage = engine.currentStage(p)!;
     if (stage.shopItem case final sold?) {
       return [
@@ -96,6 +105,20 @@ class Shop {
             missing: r.count - p.count(r.item),
           ),
     ];
+  }
+
+  /// La comida de quien acompaña. "Faltan": para la próxima vez que se lo
+  /// pueda alimentar.
+  Offer? _companionOffer(ChapterProgress p) {
+    final c = engine.companionIn(p);
+    if (c == null) return null;
+    // Si la etapa también lo pide, ya está entre lo de la etapa.
+    if (engine.currentStage(p)!.isRequired(c.item)) return null;
+    return Offer(
+      item: engine.chapter.item(c.item),
+      price: c.price,
+      missing: max(1, c.feedCount - p.count(c.item)),
+    );
   }
 
   /// Cuántos faltan de [item] para el próximo canje que lo usa (1 si no hay).

@@ -39,6 +39,7 @@ class Result {
   final coinsEarned = <int>[];
   final coinsSpent = <int>[];
   final bought = <int>[];
+  final fed = <int>[];
 }
 
 void play(Random random, Result out, {required bool buy}) {
@@ -49,6 +50,7 @@ void play(Random random, Result out, {required bool buy}) {
   var earned = 0;
   var spent = 0;
   var bought = 0;
+  var fed = 0;
   var mission = MissionState.initial;
   var day = DateTime(2027);
   var dayStart = 0;
@@ -99,7 +101,14 @@ void play(Random random, Result out, {required bool buy}) {
     // "Entrar").
     p = engine.enter(p);
     while (true) {
-      final offer = buy ? shop.offers(p).firstOrNull : shop.nextGood(p);
+      // La comida de quien acompaña se compra solo en el mar (donde sirve).
+      final food = engine.companionIn(p)?.item;
+      final offer = buy
+          ? shop
+                .offers(p)
+                .where((o) => o.item.id != food || engine.isTraveling(p))
+                .firstOrNull
+          : shop.nextGood(p);
       if (offer == null || coins < offer.price) break;
       final stage = p.stageIndex;
       final purchase = shop.buy(p, coins, offer.item.id, random)!;
@@ -109,11 +118,19 @@ void play(Random random, Result out, {required bool buy}) {
       bought++;
       record(stage);
     }
+    // Se alimenta a quien acompaña apenas se puede.
+    while (engine.canFeed(p)) {
+      final stage = p.stageIndex;
+      p = engine.feed(p).progress;
+      fed++;
+      record(stage);
+    }
   }
   out.totals.add(total);
   out.coinsEarned.add(earned);
   out.coinsSpent.add(spent);
   out.bought.add(bought);
+  out.fed.add(fed);
 }
 
 String fmt(num n) {
@@ -199,6 +216,13 @@ void main(List<String> arguments) {
     '\nMonedas ganadas en el capítulo (promedio): '
     '${fmt(mean(walking.coinsEarned))}.\n',
   );
+  if (chapter.companion != null) {
+    print(
+      'Veces que se alimenta a quien acompaña (promedio): '
+      '${mean(walking.fed).toStringAsFixed(1)} caminando, '
+      '${mean(buying.fed).toStringAsFixed(1)} comprando todo.\n',
+    );
+  }
 
   print('### Comprando todo lo posible en la Tienda del Lobo\n');
   table(buying);

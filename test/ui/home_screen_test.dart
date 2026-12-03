@@ -559,7 +559,7 @@ void main() {
     tester,
   ) async {
     final i = chapter2.stages.indexWhere((s) => s.id == 'isla_celeste');
-    storage.saved = saveAt(i, 9500, const {}, chapterId: chapter2.id);
+    storage.saved = saveAt(i, 19500, const {}, chapterId: chapter2.id);
     await show(tester);
     await tester.pumpAndSettle();
     expect(
@@ -568,21 +568,71 @@ void main() {
     );
     await tapText(tester, Strings.debugAdd(debugStepBonus));
     await tester.pumpAndSettle();
+    // En el mar el delfín junta peces: sus carteles van primero.
+    for (var i = 0; i < 30; i++) {
+      final found = find.byType(FoundItemOverlay).hitTestable();
+      if (found.evaluate().isEmpty) break;
+      await tester.tap(found.first);
+      await tester.pump(FoundItemOverlay.flyDuration);
+      await tester.pumpAndSettle();
+    }
     expect(find.byType(StopOverlay), findsOneWidget);
     expect(find.text(t.paradaIslaVerde.texto), findsOneWidget);
     // Los pasos siguieron contando.
-    expect(controller.game.chapter.stepsInStage, 10500);
+    expect(controller.game.chapter.stepsInStage, 20500);
     await tester.tap(find.text(Strings.stopButton));
     await tester.pumpAndSettle();
     expect(find.byType(StopOverlay), findsNothing);
     expect(controller.game.chapter.stopsSeen, {'isla_verde'});
   });
 
+  testWidgets('en el mar, el delfín: con 19 peces todavía no se puede', (
+    tester,
+  ) async {
+    final i = chapter2.stages.indexWhere((s) => s.id == 'isla_naranja');
+    storage.saved = saveAt(i, 100, {'pez': 19}, chapterId: chapter2.id);
+    await show(tester);
+    await tester.pumpAndSettle();
+    final feed = find.byKey(const ValueKey('companion-feed'));
+    await tester.scrollUntilVisible(feed, 200);
+    expect(find.text(Strings.countOf(19, 20)), findsOneWidget);
+    expect(tester.widget<FilledButton>(feed).onPressed, isNull);
+  });
+
+  testWidgets('en el mar, con 20 peces, "Alimentar" adelanta el barco', (
+    tester,
+  ) async {
+    final c = chapter2.companion!;
+    final i = chapter2.stages.indexWhere((s) => s.id == 'isla_naranja');
+    storage.saved = saveAt(i, 100, {'pez': 20}, chapterId: chapter2.id);
+    await show(tester);
+    await tester.pumpAndSettle();
+    final feed = find.byKey(const ValueKey('companion-feed'));
+    await tester.scrollUntilVisible(feed, 200);
+    await tester.tap(feed);
+    await tester.pumpAndSettle();
+    expect(controller.game.chapter.stepsInStage, 100 + c.boostSteps);
+    expect(controller.game.chapter.count('pez'), 0);
+    expect(
+      find.text(Strings.companion(c.fedMessage, c.feedCount, c.boostSteps)),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('en una isla no está la tarjeta del delfín', (tester) async {
+    final i = chapter2.stages.indexWhere((s) => s.id == 'isla_naranja');
+    final travel = chapter2.stages[i].travelSteps;
+    storage.saved = saveAt(i, travel, {'pez': 40}, chapterId: chapter2.id);
+    await show(tester);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('companion-card')), findsNothing);
+  });
+
   testWidgets('si la app estaba cerrada, la parada se ve al abrir', (
     tester,
   ) async {
     final i = chapter2.stages.indexWhere((s) => s.id == 'isla_celeste');
-    storage.saved = saveAt(i, 12000, const {}, chapterId: chapter2.id);
+    storage.saved = saveAt(i, 22000, const {}, chapterId: chapter2.id);
     await show(tester);
     await tester.pumpAndSettle();
     expect(find.byType(StopOverlay), findsOneWidget);

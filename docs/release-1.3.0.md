@@ -6,9 +6,11 @@
 - Cuando el barco zarpa del Muelle, empieza el capítulo 2. Sofía y vos navegan rumbo a la Isla Negra, pasando por las **Islas Arcoíris**.
 - **En el mar, tus pasos empujan el barco:** cada paso que das, avanzamos un poquito.
 - Ocho etapas nuevas, una por isla, con un tramo de navegación entre isla e isla. Hay que alimentar a un delfín, ganarse la confianza de los Cape-Lobos, ayudar a los enanos naranjas y a los esqueletos amarillos, escaparse de los duendecillos bailarines, calmar a las sirenahadas… y aguantar la tormenta de Mututu.
+- **El delfín te acompaña:** después de ayudarlo, nada junto al barco. En el mar junta peces y, con 20, podés darle de comer: empuja el barco y llegás 1.000 pasos antes. Los peces también se compran en la tienda.
 - En el camino hay una parada en la **Isla Verde**. No hace falta hacer nada: los pasos siguen contando.
-- La tienda en el mar la atiende el **Lobo-Caballito de Mar**. Vende lo que falta para cada etapa.
-- Es más largo que el primero: unas 5 semanas caminando 4.500 pasos por día.
+- La tienda en el mar la atiende el **Lobo-Caballito de Mar**. Vende lo que falta para cada etapa y peces para el delfín.
+- Es más largo que el primero: unas 6 semanas caminando 4.500 pasos por día.
+- Tiene su propia portada.
 
 ### 🎨 Tienda "Para Sofía"
 - La tienda ahora tiene dos pestañas: **"Para la etapa"** (como siempre) y **"Para Sofía"**.
@@ -24,7 +26,7 @@
 - Si tenés los avisos activados, el celular te avisa cuando la cumplís.
 
 ### ✨ Otras mejoras
-- La bolsa muestra el capítulo en el que estás. Con un botón, podés mirar lo que juntaste en el capítulo 1.
+- La bolsa muestra el capítulo en el que estás. Con un botón, podés mirar lo que juntaste en el capítulo 1 y volver a ver su final.
 - Cuando completás una etapa, la siguiente empieza de cero. Los pasos que sobran no se pierden: siguen en tu total y en Mis pasos.
 
 ## Si ya venías jugando (1.2.x)

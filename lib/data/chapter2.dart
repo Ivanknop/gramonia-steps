@@ -57,6 +57,20 @@ const chapter2 = Chapter(
   shopkeeper: 'lobo_caballito',
   shopBackground: 'assets/backgrounds/tienda_mar.webp',
   coinsPerMiss: missCoins,
+  // Después de ayudarlo, el delfín acompaña al barco. En los tramos junta
+  // peces (1 en 4 cada 100 pasos); con 20, "Alimentar" adelanta 1.000 pasos
+  // del tramo. En la tienda, 300 cada pez.
+  companion: Companion(
+    character: 'delfin',
+    fromStage: 1,
+    spawn: RandomSpawn(items: ['pez'], every: 100, oneIn: 4),
+    feedCount: 20,
+    boostSteps: 1000,
+    price: 300,
+    line: t.delfinAcompana,
+    feedLabel: t.delfinAlimentar,
+    fedMessage: t.delfinEmpuja,
+  ),
   characters: [
     // Sofía saluda en los diálogos.
     Character(id: 'caperucita', name: t.sofia, animation: 'caperucita_animada'),
@@ -113,13 +127,13 @@ const chapter2 = Chapter(
       introCharacter: 'delfin',
       completeCharacter: 'delfin',
       background: 'assets/backgrounds/cap2_stage_1.webp',
-      // Del Muelle a la Isla Roja.
+      // Del Muelle a la Isla Roja (todavía sin el delfín).
       travelSteps: 3000,
       requirements: [Requirement('pez', 20)],
       spawns: [
         RandomSpawn(items: ['pez'], every: 100, oneIn: 7),
       ],
-      // Los peces son para el delfín: no quedan para el canje de la etapa 2.
+      // Los peces de la etapa son para el delfín: se los come.
       handsOver: true,
       reward: Reward(id: 'delfin_amigo', name: t.recompensaDelfin),
     ),
@@ -140,18 +154,8 @@ const chapter2 = Chapter(
         Requirement('rincon_mirador'),
       ],
       spawns: [
-        RandomSpawn(items: ['regalo_capelobos'], every: 100, oneIn: 60),
-        // Los peces siguen saliendo, como comunes.
-        RandomSpawn(items: ['pez'], every: 100, oneIn: 4),
+        RandomSpawn(items: ['regalo_capelobos'], every: 100, oneIn: 40),
         FixedSpawn(items: _rincones, every: 3200),
-      ],
-      exchanges: [
-        Exchange(
-          inputs: ['pez'],
-          count: 8,
-          outputs: ['regalo_capelobos'],
-          message: t.canjePeces,
-        ),
       ],
       reward: Reward(id: 'mapa_islas', name: t.recompensaMapa),
     ),
@@ -163,7 +167,7 @@ const chapter2 = Chapter(
       introCharacter: 'enanos_naranjas',
       completeCharacter: 'enanos_naranjas',
       background: 'assets/backgrounds/cap2_stage_3.webp',
-      travelSteps: 5000,
+      travelSteps: 10000,
       requirements: [Requirement('hongo_luminoso', 3)],
       spawns: [
         RandomSpawn(items: ['hongo_luminoso'], every: 100, oneIn: 40),
@@ -178,7 +182,7 @@ const chapter2 = Chapter(
       introCharacter: 'esqueletos_amarillos',
       completeCharacter: 'esqueletos_amarillos',
       background: 'assets/backgrounds/cap2_stage_4.webp',
-      travelSteps: 7000,
+      travelSteps: 14000,
       requirements: [Requirement('huesito', 3)],
       spawns: [
         RandomSpawn(items: ['huesito'], every: 100, oneIn: 40),
@@ -193,9 +197,9 @@ const chapter2 = Chapter(
       introCharacter: 'duendecillos',
       completeCharacter: 'duendecillos',
       background: 'assets/backgrounds/cap2_stage_5.webp',
-      // Amarilla → Verde (10.000) y Verde → Celeste (10.000).
-      travelSteps: 20000,
-      stops: [Stop(id: 'isla_verde', at: 10000, texto: t.paradaIslaVerde)],
+      // Amarilla → Verde (20.000) y Verde → Celeste (20.000).
+      travelSteps: 40000,
+      stops: [Stop(id: 'isla_verde', at: 20000, texto: t.paradaIslaVerde)],
       requirements: [Requirement('nota_cancion', 5)],
       spawns: [
         RandomSpawn(items: ['nota_cancion'], every: 100, oneIn: 25),
@@ -210,7 +214,7 @@ const chapter2 = Chapter(
       introCharacter: 'caperucita',
       completeCharacter: 'caperucita',
       background: 'assets/backgrounds/cap2_stage_6.webp',
-      travelSteps: 5000,
+      travelSteps: 10000,
       requirements: [
         Requirement('mono_azul'),
         Requirement('tucan_azul'),
@@ -231,7 +235,7 @@ const chapter2 = Chapter(
       introCharacter: 'sirenahadas',
       completeCharacter: 'princesa_sirenahada',
       background: 'assets/backgrounds/cap2_stage_7.webp',
-      travelSteps: 7000,
+      travelSteps: 14000,
       requirements: [Requirement('perla_calma', 3)],
       spawns: [
         RandomSpawn(items: ['perla_calma'], every: 100, oneIn: 150),
@@ -256,7 +260,7 @@ const chapter2 = Chapter(
       introCharacter: 'sofia_preocupada',
       completeCharacter: 'caperucita',
       background: 'assets/backgrounds/cap2_stage_8.webp',
-      travelSteps: 2000,
+      travelSteps: 4000,
       requirements: [Requirement('ola', 10)],
       spawns: [
         FixedSpawn(items: ['ola'], every: 1500),

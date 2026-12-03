@@ -81,12 +81,96 @@ void main() {
     ]);
   });
 
+  group('el delfín', () {
+    final c = chapter2.companion!;
+    final naranja = chapter2.stages.indexWhere((s) => s.id == 'isla_naranja');
+    final celeste = chapter2.stages.indexWhere((s) => s.id == 'isla_celeste');
+
+    ChapterProgress at(int stage, int steps, [int peces = 0]) =>
+        ChapterProgress(
+          stageIndex: stage,
+          stepsInStage: steps,
+          inventory: {'pez': peces},
+          sinceLast: const {},
+          entered: true,
+        );
+
+    test('acompaña después de ayudarlo: desde la etapa 2', () {
+      expect(c.character, 'delfin');
+      expect(c.item, 'pez');
+      expect(engine.companionIn(at(0, 0)), isNull);
+      expect(engine.companionIn(at(1, 0)), same(c));
+      expect(engine.companionIn(at(chapter2.stages.length, 0)), isNull);
+    });
+
+    test('en el mar junta peces, sin monedas; antes de ayudarlo, no', () {
+      // Con suerte total sale uno cada 100 pasos.
+      final sea = engine.advance(at(naranja, 0), 1000, FixedRandom(0));
+      expect(sea.progress.count('pez'), 10);
+      expect(sea.coins, 0);
+      final first = engine.advance(engine.start(), 1000, FixedRandom(0));
+      expect(first.progress.count('pez'), 0);
+    });
+
+    test('en las islas no salen peces', () {
+      final travel = chapter2.stages[naranja].travelSteps;
+      final island = engine.advance(
+        at(naranja, travel, 5),
+        2000,
+        FixedRandom(1),
+      );
+      expect(island.progress.count('pez'), 5);
+    });
+
+    test('con 20 peces, en el mar, adelanta 1.000 pasos', () {
+      expect(engine.canFeed(at(naranja, 100, 19)), isFalse);
+      final p = at(naranja, 100, 23);
+      expect(engine.canFeed(p), isTrue);
+      final fed = engine.feed(p);
+      expect(fed.progress.stepsInStage, 1100);
+      expect(fed.progress.count('pez'), 3);
+      expect(fed.events, isEmpty);
+    });
+
+    test('en una isla no se lo puede alimentar', () {
+      final travel = chapter2.stages[naranja].travelSteps;
+      final p = at(naranja, travel, 40);
+      expect(engine.canFeed(p), isFalse);
+      expect(engine.feed(p).progress, same(p));
+    });
+
+    test('cerca de la isla llega, sin pasar a la etapa; y pasa paradas', () {
+      final travel = chapter2.stages[naranja].travelSteps;
+      final near = engine.feed(at(naranja, travel - 300, 20));
+      expect(near.progress.stepsInStage, travel);
+      expect(near.events.single, isA<Arrived>());
+      final verde = chapter2.stages[celeste].stops.single.at;
+      final stop = engine.feed(at(celeste, verde - 500, 20));
+      expect(stop.events.single, isA<StopReached>());
+    });
+
+    test('la tienda vende peces en el mar, a 300', () {
+      const shop = Shop(engine, shopPrices);
+      final p = at(naranja, 100, 15);
+      expect(shop.closedReason(p), isNull);
+      final offer = shop.offers(p).single;
+      expect(offer.item.id, 'pez');
+      expect(offer.price, c.price);
+      expect(offer.missing, 5);
+      final bought = shop.buy(p, 1000, 'pez', FixedRandom(1))!;
+      expect(bought.progress.count('pez'), 16);
+      expect(bought.price, 300);
+      // Antes de ayudar al delfín, viajando, la tienda está cerrada.
+      expect(shop.closedReason(at(0, 100)), ShopClosed.traveling);
+    });
+  });
+
   test('la Isla Verde es una parada a mitad del tramo a la Isla Celeste', () {
     final stage = chapter2.stages.firstWhere((s) => s.id == 'isla_celeste');
     final stop = stage.stops.single;
     expect(stop.id, 'isla_verde');
-    expect(stop.at, 10000);
-    expect(stage.travelSteps, 20000);
+    expect(stop.at, 20000);
+    expect(stage.travelSteps, 40000);
     expect(stop.texto.lugar, 'Isla Verde');
     for (final s in chapter2.stages) {
       for (final st in s.stops) {
@@ -204,7 +288,7 @@ void main() {
     expect(engine.isFinished(r.progress), isTrue);
   });
 
-  test('los peces se entregan al delfín: no sirven para el canje', () {
+  test('los peces de la primera etapa se entregan al delfín', () {
     var p = engine.start();
     // El tramo hasta la Isla Roja y, con todo a favor, 20 peces en 2.000
     // pasos.
@@ -217,23 +301,30 @@ void main() {
     expect(p.count('regalo_capelobos'), 0);
   });
 
-  test('balance: 300 partidas promedian unos 150.000 pasos, '
-      'casi todas entre 135.000 y 165.000', () {
+  test('balance: alimentando al delfín apenas se puede, 300 partidas '
+      'promedian unos 188.000 pasos, casi todas entre 172.000 y 202.000', () {
     final random = Random(2026);
     final totals = <int>[];
+    var fed = 0;
     for (var game = 0; game < 300; game++) {
       var p = engine.start();
       var steps = 0;
       while (!engine.isFinished(p)) {
         p = engine.enter(engine.advance(p, 50, random).progress);
+        while (engine.canFeed(p)) {
+          p = engine.feed(p).progress;
+          fed++;
+        }
         steps += 50;
       }
       totals.add(steps);
     }
     final average = totals.reduce((a, b) => a + b) / totals.length;
-    expect(average, inInclusiveRange(143000, 158000));
-    final inside = totals.where((s) => s >= 135000 && s <= 165000).length;
+    expect(average, inInclusiveRange(180000, 195000));
+    final inside = totals.where((s) => s >= 172000 && s <= 202000).length;
     expect(inside / totals.length, greaterThanOrEqualTo(0.75));
+    // Unas 10 veces por partida.
+    expect(fed / totals.length, inInclusiveRange(8, 12));
   });
 
   test('la tienda del mar vende lo que pide cada etapa', () {
@@ -250,6 +341,8 @@ void main() {
       final sold = shop.offers(p).map((o) => o.item.id).toSet();
       expect(sold, {
         for (final r in stage.requirements) r.item,
+        // Desde que acompaña, los peces del delfín.
+        if (i >= 1) 'pez',
       }, reason: stage.id);
       // Y comprando todo, la etapa se completa.
       var q = p;
@@ -270,12 +363,13 @@ void main() {
       {
         'hacia_isla_roja': 3000,
         'mapa_arcoiris': 0,
-        'isla_naranja': 5000,
-        'isla_amarilla': 7000,
-        'isla_celeste': 20000,
-        'isla_azul': 5000,
-        'isla_violeta': 7000,
-        'ultima_travesia': 2000,
+        // Al doble desde que el delfín ayuda a navegar.
+        'isla_naranja': 10000,
+        'isla_amarilla': 14000,
+        'isla_celeste': 40000,
+        'isla_azul': 10000,
+        'isla_violeta': 14000,
+        'ultima_travesia': 4000,
       },
     );
   });

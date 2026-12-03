@@ -339,26 +339,38 @@ Diseño del 2 dic 2026 (Iván). Textos provisorios: "REVISAR CON REGI (cap. 2)" 
 - **La Pluma del Rocanón sigue siendo para Mututu:** en la Isla Violeta ayuda a calmar a las sirenahadas, pero Sofía se la queda.
 - **Final:** después de la tormenta, el bote se hunde frente al muelle de la Isla Negra. "Continuará..." y créditos.
 - Mismas mecánicas que el capítulo 1 (azar con garantía 3×, fijos, canjes, tramos de llegar, monedas por tirada fallida), más las **paradas** y **entregar lo juntado** (ver "Cambios").
-- 8 etapas, unos **126.000 pasos** en promedio (unas 4 semanas a 4.500 por día; simulación del 3 dic 2026). Música: aventura en las etapas 1 a 6, tensión en la 7 y la 8. Tienda: el Lobo-Caballito de Mar.
+- **El delfín:** después de ayudarlo (etapa 1), acompaña al barco. En los tramos de navegación junta peces y, con 20, "Alimentar" adelanta el barco 1.000 pasos (ver "El delfín").
+- 8 etapas, unos **188.000 pasos** en promedio, alimentando al delfín cada vez que se puede (unas 6 semanas a 4.500 por día; simulación del 3 dic 2026). Música: aventura en las etapas 1 a 6, tensión en la 7 y la 8. Tienda: el Lobo-Caballito de Mar.
 
 ## Etapas
 
 | # | id | Etapa | Navegar | Qué hay que juntar | Cómo aparecen | Recompensa |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `hacia_isla_roja` | Hacia la Isla Roja | 3.000 (Muelle → Roja) | 20 peces para el delfín (se le entregan) | Pez: 1 en 7 cada 100 | Delfín amigo (`delfin_amigo`) |
-| 2 | `mapa_arcoiris` | El mapa de las Islas Arcoíris | — (sigue en la Roja) | 3 regalos para los Cape-Lobos y 5 rincones explorados | Regalo: 1 en 60 cada 100. Pez (común): 1 en 4 cada 100. **Canje:** 8 peces → 1 regalo. Rincones: fijos, uno cada 3.200, en orden | Mapa de las Islas Arcoíris (`mapa_islas`) |
-| 3 | `isla_naranja` | La Isla Naranja | 5.000 (Roja → Naranja) | 3 hongos luminosos para los enanos naranjas | 1 en 40 cada 100 | Los túneles iluminados (`tuneles_iluminados`) |
-| 4 | `isla_amarilla` | La Isla Amarilla | 7.000 (Naranja → Amarilla) | 3 huesitos perdidos de los esqueletos amarillos | 1 en 40 cada 100 | Una noche de descanso (`noche_descanso`) |
-| 5 | `isla_celeste` | La Isla Celeste | 20.000 (Amarilla → Verde 10.000, parada en la Isla Verde, Verde → Celeste 10.000) | 5 notas de canción para los duendecillos | 1 en 25 cada 100 | Escape de los duendecillos (`escape_duendecillos`) |
-| 6 | `isla_azul` | La Isla Azul | 5.000 (Celeste → Azul) | 6 animales azules vistos | Fijos, uno cada 2.000, en orden | Un paseo por la selva azul (`paseo_selva`) |
-| 7 | `isla_violeta` | La Isla Violeta | 7.000 (Azul → Violeta) | 3 perlas de calma | Perla: 1 en 150 cada 100. Concha violeta: 1 en 6 cada 50. **Canje:** 15 conchas → 1 perla | El bote escondido (`bote_escondido`) |
-| 8 | `ultima_travesia` | La última travesía | 2.000 (Violeta → Isla Negra) | 10 olas superadas | Fijas: una cada 1.500 | La Isla Negra a la vista (`isla_negra_vista`) |
+| 2 | `mapa_arcoiris` | El mapa de las Islas Arcoíris | — (sigue en la Roja) | 3 regalos para los Cape-Lobos y 5 rincones explorados | Regalo: 1 en 40 cada 100. Rincones: fijos, uno cada 3.200, en orden | Mapa de las Islas Arcoíris (`mapa_islas`) |
+| 3 | `isla_naranja` | La Isla Naranja | 10.000 (Roja → Naranja) | 3 hongos luminosos para los enanos naranjas | 1 en 40 cada 100 | Los túneles iluminados (`tuneles_iluminados`) |
+| 4 | `isla_amarilla` | La Isla Amarilla | 14.000 (Naranja → Amarilla) | 3 huesitos perdidos de los esqueletos amarillos | 1 en 40 cada 100 | Una noche de descanso (`noche_descanso`) |
+| 5 | `isla_celeste` | La Isla Celeste | 40.000 (Amarilla → Verde 20.000, parada en la Isla Verde, Verde → Celeste 20.000) | 5 notas de canción para los duendecillos | 1 en 25 cada 100 | Escape de los duendecillos (`escape_duendecillos`) |
+| 6 | `isla_azul` | La Isla Azul | 10.000 (Celeste → Azul) | 6 animales azules vistos | Fijos, uno cada 2.000, en orden | Un paseo por la selva azul (`paseo_selva`) |
+| 7 | `isla_violeta` | La Isla Violeta | 14.000 (Azul → Violeta) | 3 perlas de calma | Perla: 1 en 150 cada 100. Concha violeta: 1 en 6 cada 50. **Canje:** 15 conchas → 1 perla | El bote escondido (`bote_escondido`) |
+| 8 | `ultima_travesia` | La última travesía | 4.000 (Violeta → Isla Negra) | 10 olas superadas | Fijas: una cada 1.500 | La Isla Negra a la vista (`isla_negra_vista`) |
 
 **Historia de los números.** Primero eran 6 etapas (Naranja y Amarilla juntas, Celeste y Azul juntas) y unos 100.000 pasos. Para llegar a esa meta se había bajado el azar y alargado los fijos:
 - "1 en N": pez 4 → 7; hongos y huesitos 50 → 40; notas 30 → 25; perla 100 → 150; concha 8 → 6.
 - Fijos: rincones cada 2.000 → 3.200; animales cada 1.300 → 2.000; olas cada 1.000 → 1.500.
 
 El 2 dic 2026, Iván sumó los tramos entre isla e isla. Cada isla pasó a ser su etapa, y el capítulo dura más (unos 150.000 pasos); lo que se junta quedó igual.
+
+El 3 dic 2026, Iván sumó el delfín que acompaña y ayuda a navegar. Los tramos se duplicaron (menos el primero, todavía sin el delfín) y el capítulo pasó a unos 188.000 pasos. En la Isla Roja ya no salen peces (solo en el mar): se sacó el canje de 8 peces por un regalo y el regalo pasó de 1 en 60 a 1 en 40.
+
+## El delfín
+
+- Acompaña desde la etapa 2, después de darle los 20 peces de la etapa 1.
+- **Peces, solo en el mar:** en los tramos de navegación, 1 en 4 cada 100 pasos (con la garantía de siempre, 3×). En las islas no salen. Las tiradas fallidas en el mar no dan monedas (como en todo tramo).
+- **Alimentar:** solo en un tramo (en el barco, no en las islas). Con 20 peces, el botón "Darle 20 peces" de la tarjeta del delfín los gasta y adelanta el barco 1.000 pasos. Si faltan menos de 1.000 para llegar, llega (lo que sobra no pasa a la isla). No son pasos caminados: no suman a "Mis pasos" ni tiran objetos.
+- **Tienda:** desde que acompaña, el Lobo-Caballito vende peces a 300, también en el mar (cuando no vende nada más). "Faltan" cuenta los que faltan para la próxima vez que se lo puede alimentar.
+- Caminando sin tienda se lo alimenta unas 10 veces por capítulo (unos 10.000 pasos menos).
+- Cifras en `chapter2.dart` (`companion`), textos en `textos.dart` ("El delfín en los tramos del mar").
 
 ## Qué pasa en cada etapa
 
@@ -371,29 +383,31 @@ El 2 dic 2026, Iván sumó los tramos entre isla e isla. Cada isla pasó a ser s
 7. **Isla Violeta:** las sirenahadas, cómplices de Mututu, quieren romper el barco. Las perlas de calma y la Pluma del Rocanón las calman; la princesa sirenahada les da un bote escondido hace miles de años. La pluma vuelve a la mochila.
 8. **La última travesía:** estalla la tormenta; hay que mantenerse a flote. Llegan a la Isla Negra y el bote se hunde.
 
-## Cuánto dura (simulación de 1.000 partidas, 2 dic 2026)
+## Cuánto dura (simulación de 1.000 partidas, 3 dic 2026)
 
-`dart run tool/simulate.dart cap2`. "Sin tienda" no entra nunca a la tienda; "comprando todo" compra apenas alcanzan las monedas. Los dos cobran el bono del día cada 4.500 pasos y **empiezan el capítulo sin monedas** (en el juego se llega con lo que sobró del capítulo 1).
+`dart run tool/simulate.dart cap2`. "Sin tienda" no entra nunca a la tienda; "comprando todo" compra apenas alcanzan las monedas (los peces, solo en el mar). Los dos alimentan al delfín apenas pueden, cobran el bono del día cada 4.500 pasos y **empiezan el capítulo sin monedas** (en el juego se llega con lo que sobró del capítulo 1).
 
 | # | Etapa | Sin tienda | Suerte (10%) | Mala suerte (90%) | Comprando todo | Ahorro |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hacia la Isla Roja | 16.374 | 13.300 | 19.600 | 13.237 | 19% |
-| 2 | El mapa de las Islas Arcoíris | 16.000 | 16.000 | 16.000 | 13.138 | 18% |
-| 3 | La Isla Naranja | 16.487 | 9.500 | 24.400 | 12.738 | 23% |
-| 4 | La Isla Amarilla | 18.672 | 11.500 | 27.200 | 14.488 | 22% |
-| 5 | La Isla Celeste | 31.683 | 26.000 | 37.700 | 28.890 | 9% |
-| 6 | La Isla Azul | 17.000 | 17.000 | 17.000 | 16.728 | 2% |
-| 7 | La Isla Violeta | 17.475 | 14.000 | 20.950 | 11.493 | 34% |
-| 8 | La última travesía | 17.000 | 17.000 | 17.000 | 15.499 | 9% |
-| | **Capítulo completo** | **150.690** | **137.450** | **164.100** | **126.211** | **16%** |
+| 1 | Hacia la Isla Roja | 16.346 | 13.100 | 19.800 | 13.280 | 19% |
+| 2 | El mapa de las Islas Arcoíris | 16.762 | 16.000 | 19.400 | 15.841 | 5% |
+| 3 | La Isla Naranja | 20.631 | 13.700 | 28.500 | 17.269 | 16% |
+| 4 | La Isla Amarilla | 24.171 | 16.900 | 33.000 | 20.631 | 15% |
+| 5 | La Isla Celeste | 47.251 | 41.400 | 53.800 | 44.870 | 5% |
+| 6 | La Isla Azul | 20.906 | 20.300 | 21.000 | 20.849 | 0% |
+| 7 | La Isla Violeta | 22.902 | 19.400 | 26.550 | 17.466 | 24% |
+| 8 | La última travesía | 18.577 | 18.000 | 19.000 | 18.223 | 2% |
+| | **Capítulo completo** | **187.547** | **174.400** | **201.850** | **168.429** | **10%** |
 
-- Sin tienda: 33,5 días a 4.500 pasos; 8 de cada 10 partidas entre 137.450 y 164.100. Mínimo 125.400, máximo 188.550.
-- Comprando todo: 28,0 días (entre 117.950 y 133.950). Ahorro: 24.479 pasos, 5,4 días.
-- Monedas ganadas en el capítulo, sin tienda: 16.040 en promedio.
-- La tienda vende lo que falta de cada etapa con los mismos precios que el capítulo 1 (también rincones, animales y olas, a 1.200). No vende nada mientras se navega un tramo.
-- Test de balance: `test/data/chapter2_test.dart` (300 partidas: promedio entre 143.000 y 158.000, y al menos 75% entre 135.000 y 165.000).
+- Sin tienda: 41,7 días a 4.500 pasos; 8 de cada 10 partidas entre 174.400 y 201.850. Mínimo 161.000, máximo 229.800.
+- Comprando todo: 37,4 días (entre 161.300 y 176.400). Ahorro: 19.118 pasos, 4,2 días.
+- Al delfín se lo alimenta unas 10 veces por capítulo (10,2 sin tienda, 10,5 comprando todo).
+- Monedas ganadas en el capítulo, sin tienda: 15.348 en promedio.
+- Con misiones (`--misiones`, 8.000 pasos por día): 187.452 sin tienda (23,4 días); comprando todo ahorra 11%.
+- La tienda vende lo que falta de cada etapa con los mismos precios que el capítulo 1 (también rincones, animales y olas, a 1.200). Mientras se navega, solo peces para el delfín.
+- Test de balance: `test/data/chapter2_test.dart` (300 partidas alimentando al delfín: promedio entre 180.000 y 195.000, y al menos 75% entre 172.000 y 202.000).
 
 ## Personajes nuevos
 
-Delfín (`delfin`), Cape-Lobos (`capelobos`), enanos naranjas (`enanos_naranjas`), esqueletos amarillos (`esqueletos_amarillos`), duendecillos bailarines (`duendecillos`), sirenahadas (`sirenahadas`), princesa sirenahada (`princesa_sirenahada`) y el Lobo-Caballito de Mar (`lobo_caballito`), que atiende la tienda en el mar. En los tramos sigue Sofía de espaldas. Los dibujos que faltan están en `docs/objetos-cap2.md`.
+Delfín (`delfin`), Cape-Lobos (`capelobos`), enanos naranjas (`enanos_naranjas`), esqueletos amarillos (`esqueletos_amarillos`), duendecillos bailarines (`duendecillos`), sirenahadas (`sirenahadas`), princesa sirenahada (`princesa_sirenahada`) y el Lobo-Caballito de Mar (`lobo_caballito`), que atiende la tienda en el mar. En los tramos se ve a Sofía en el barco (`sofia_barco`). Los dibujos que faltan están en `docs/objetos-cap2.md`.
 

@@ -42,6 +42,9 @@ Todo en `main`, con commits, **sin push**. Pasan `flutter analyze` y los 451 tes
   - [ ] Se conservan los pasos, la etapa, la bolsa, las monedas y el historial.
   - [ ] Con "+10.000" llegar al barco: se ve "Continuará...", los créditos, el título del capítulo 2 y su intro.
   - [ ] Recorrer el capítulo 2 completo: tramos, la parada de la Isla Verde, los diálogos, la tienda del Lobo-Caballito y el final.
+  - [ ] La portada del capítulo 2 (la del juego y la del título).
+  - [ ] El delfín: peces en el mar, "Alimentar" y peces en la tienda mientras se navega.
+  - [ ] "Ver el final" en la bolsa.
   - [ ] Bolsa con los dos capítulos.
   - [ ] Tienda "Para Sofía":
     - [ ] Las caperuzas aparecen al llegar a cada isla.
@@ -100,7 +103,8 @@ Lista completa, con nombres de archivo, en `docs/objetos-cap2.md`. `dart run too
 ### Decidido (3 dic 2026)
 
 - **Peces:** quedan a 300, porque también hay que conseguirlos caminando.
-- **Largo del capítulo 2:** se deja como está (rincones cada 3.200, animales cada 2.000, olas cada 1.500). Promedio de la simulación: unos 126.000 pasos.
+- **Largo del capítulo 2:** los fijos quedan como están (rincones cada 3.200, animales cada 2.000, olas cada 1.500).
+- **El delfín (3 dic):** acompaña desde la etapa 2. En el mar junta peces (1 en 4 cada 100, solo en los tramos); con 20, "Alimentar" adelanta 1.000 pasos. Peces a 300 en la tienda, también en el mar. Los tramos se duplicaron: el capítulo dura unos 188.000 pasos (6 semanas a 4.500 por día). En la Isla Roja ya no hay canje de peces. Textos nuevos para revisar con Regi: "El delfín en los tramos del mar" en `textos.dart`.
 - **Tramos del mar:** Sofía en el barco. Falta el dibujo; mientras, se ve el ícono genérico.
 - **"Ver el final" en la bolsa:** hecho, para cada capítulo terminado.
 

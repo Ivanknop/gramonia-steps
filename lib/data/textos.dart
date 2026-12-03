@@ -84,6 +84,11 @@ abstract final class Strings {
   static String reward(String reward) => 'Recompensa: $reward';
   static const goalsTitle = 'Para juntar';
   static String countOf(int have, int need) => '$have / $need';
+
+  /// Textos de quien acompaña (el delfín), con sus cifras.
+  static String companion(String text, int count, int steps) => text
+      .replaceAll('{peces}', '$count')
+      .replaceAll('{pasos}', formatNumber(steps));
   static String stepsToNext(int steps) =>
       steps == 1 ? 'Falta 1 paso' : 'Faltan ${formatNumber(steps)} pasos';
   static const appearsRandomly = 'Aparece al azar';
@@ -1086,9 +1091,13 @@ const rinconMirador = TextoObjeto(
   mensaje: 'Desde acá arriba se ven todas las Islas Arcoíris.',
 );
 
-/// Canje de la etapa 2.
-const canjePeces =
-    'Envolvemos 8 peces en una hoja de palmera. ¡Listo: {objeto}!';
+// ── El delfín en los tramos del mar (desde la etapa 2) ───────────────────
+// {peces} y {pasos} salen de chapter2.dart.
+
+const delfinAcompana =
+    'El delfín nada junto al barco. Con {peces} peces, te empuja más rápido.';
+const delfinAlimentar = 'Darle {peces} peces';
+const delfinEmpuja = '¡Ñam! El delfín empuja el barco: {pasos} pasos menos.';
 
 // ── Etapa 3: La Isla Naranja ────────────────────────────────────────────
 

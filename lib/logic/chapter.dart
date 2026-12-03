@@ -265,6 +265,44 @@ class ShopItem {
   final int price;
 }
 
+/// Alguien que acompaña a Sofía desde que termina la etapa [fromStage]
+/// (el delfín, en el capítulo 2). En los tramos de viaje junta [spawn]; con
+/// [feedCount] de esos objetos, "Alimentar" adelanta [boostSteps] pasos del
+/// tramo. Los objetos también se compran en la tienda a [price].
+class Companion {
+  const Companion({
+    required this.character,
+    required this.fromStage,
+    required this.spawn,
+    required this.feedCount,
+    required this.boostSteps,
+    required this.price,
+    required this.line,
+    required this.feedLabel,
+    required this.fedMessage,
+  });
+
+  /// Personaje (por id).
+  final String character;
+
+  /// Índice de la primera etapa en la que acompaña.
+  final int fromStage;
+
+  /// Lo que sale en los tramos (un solo objeto).
+  final RandomSpawn spawn;
+  final int feedCount;
+  final int boostSteps;
+  final int price;
+
+  /// Textos (de textos.dart), con {peces} y {pasos}: lo que se ve en el
+  /// tramo, el botón y el aviso al alimentarlo.
+  final String line;
+  final String feedLabel;
+  final String fedMessage;
+
+  String get item => spawn.items.single;
+}
+
 /// Al juntar [count] objetos de [inputs], se cambian solos por el primero que
 /// falte de [outputs].
 class Exchange {
@@ -428,6 +466,7 @@ class Chapter {
     this.coinsPerMiss = CoinRange.none,
     this.startPoint,
     this.cover,
+    this.companion,
   });
 
   /// Se guarda en el celular (`cap1`, `cap2`…): no cambiarlo sin migrar la
@@ -465,6 +504,9 @@ class Chapter {
   /// nombre del capítulo) y en el cartel del título, al empezarlo. Null:
   /// la portada es el mapa, con la cruz (capítulo 1).
   final String? cover;
+
+  /// Quien acompaña en los tramos y ayuda a viajar más rápido, o null.
+  final Companion? companion;
 
   /// Personaje (por id) que se ve mientras se camina hasta un lugar.
   final String walkingCharacter;

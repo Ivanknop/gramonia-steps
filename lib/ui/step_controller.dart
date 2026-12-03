@@ -363,6 +363,20 @@ class StepController extends ChangeNotifier {
     return purchase;
   }
 
+  /// "Alimentar" a quien acompaña (el delfín): adelanta el tramo. Devuelve
+  /// false si no se puede (no viaja o le faltan peces).
+  Future<bool> feedCompanion() async {
+    if (_disposed || !engine.canFeed(_game.chapter)) return false;
+    final fed = engine.feed(_game.chapter);
+    _game = _game.copyWith(chapter: fed.progress);
+    if (fed.events.isNotEmpty) {
+      _events.add(ChapterEvents(engine.chapter, fed.events));
+    }
+    notifyListeners();
+    await _flush();
+    return true;
+  }
+
   /// Al abrir la bolsa, el número de objetos nuevos vuelve a 0.
   void markBagSeen() {
     if (_disposed || _game.chapter.unseen == 0) return;
