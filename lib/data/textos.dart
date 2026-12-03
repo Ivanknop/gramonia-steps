@@ -248,6 +248,20 @@ abstract final class Strings {
   static const lastSevenDays = 'Últimos 7 días';
   static String lastMonths(int count) => 'Últimos $count meses';
 
+  /// "Del 9 al 15 de noviembre" o "Del 28 de octubre al 3 de noviembre".
+  static String dayRange(DateTime from, DateTime to) => from.month == to.month
+      ? 'Del ${from.day} al ${to.day} de ${monthName(to.month)}'
+      : 'Del ${from.day} de ${monthName(from.month)} al ${to.day} de '
+            '${monthName(to.month)}';
+
+  /// "De junio a noviembre de 2026" o "De octubre de 2025 a marzo de 2026".
+  static String monthRange(DateTime from, DateTime to) => from.year == to.year
+      ? 'De ${monthName(from.month)} a ${monthName(to.month)} de ${to.year}'
+      : 'De ${monthName(from.month)} de ${from.year} a '
+            '${monthName(to.month)} de ${to.year}';
+  static const historyBack = 'Ver antes';
+  static const historyForward = 'Ver después';
+
   /// 12345 → "12.345".
   static String formatNumber(int n) {
     final digits = n.abs().toString();

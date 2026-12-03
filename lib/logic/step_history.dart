@@ -31,6 +31,12 @@ class StepHistory {
 
   int stepsOn(DateTime day) => _days[dateKey(day)] ?? 0;
 
+  /// Si hay días guardados antes de [day] (para poder mirar más atrás).
+  bool hasBefore(DateTime day) {
+    final key = dateKey(day);
+    return _days.keys.any((d) => d.compareTo(key) < 0);
+  }
+
   /// Guarda los pasos de un día (reemplaza lo que había).
   void set(String date, int steps) => _days[date] = steps;
 

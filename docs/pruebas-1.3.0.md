@@ -69,8 +69,9 @@ Probado el 3 dic con el APK de las 18:24, que todavía no traía esto:
 - [ ] El botón de atrás del celular, desde el juego, la intro o la presentación, también va a la portada. En la portada, sale de la app.
 - [ ] Si había carteles o una ventana de fin de etapa esperando, siguen ahí al volver.
 
-### Reiniciar el juego
+### Reiniciar el juego (solo en la app de debug)
 
+- [ ] En la app de release **no** aparece.
 - [ ] Abajo de todo en "Mis pasos": "Reiniciar el juego". Pregunta antes; con "No, seguir jugando" no pasa nada.
 - [ ] Con "Sí, borrar todo": va a la portada, y al empezar aparece la presentación de Sofía, en el capítulo 1, con 0 pasos y sin historial.
 - [ ] Después de reiniciar, caminar un poco: se suman solo los pasos nuevos (no los de antes del reinicio).
@@ -96,6 +97,10 @@ Probado el 3 dic con el APK de las 18:24, que todavía no traía esto:
 - [ ] El aviso del premio al cumplirla.
 - [ ] La racha en la tarjeta y en "Mis pasos"; al día siguiente sube, y si un día no se cumple, vuelve a 0.
 - [ ] Cada 7 días seguidos, la misión especial de 6.000 (esta lleva una semana: dejarla corriendo con la app de release).
+
+### Mis pasos
+
+- [ ] Con ‹ se ven las semanas, meses o grupos de 6 meses anteriores, hasta el primer día guardado; › vuelve. Al cambiar de pestaña vuelve al presente.
 
 ### Bolsa
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'credits_screen.dart';
@@ -156,7 +157,8 @@ class _GameFlowState extends State<GameFlow> {
                       music: widget.music,
                       notifications: widget.notifications,
                       onTitle: () => _go(FlowScreen.title),
-                      onReset: _afterReset,
+                      // Solo en la app de prueba: en la de verdad, nunca.
+                      onReset: kDebugMode ? _afterReset : null,
                     ),
                   ),
                 ),

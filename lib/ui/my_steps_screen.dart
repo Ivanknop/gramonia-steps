@@ -41,6 +41,9 @@ class MyStepsScreen extends StatefulWidget {
 class _MyStepsScreenState extends State<MyStepsScreen> {
   var _period = StepPeriod.week;
 
+  /// Cuántos períodos hacia atrás se mira (0 = el actual).
+  var _back = 0;
+
   /// Pregunta antes de borrar todo.
   Future<void> _confirmReset() async {
     final ok = await showDialog<bool>(
@@ -99,25 +102,50 @@ class _MyStepsScreenState extends State<MyStepsScreen> {
         builder: (context, _) {
           final history = widget.controller.history;
           final today = widget.controller.clock.now();
+          // Cuántas semanas, meses o grupos de meses hacia atrás.
+          final back = _back;
           final (title, bars, labels) = switch (_period) {
-            StepPeriod.week => (
-              Strings.lastSevenDays,
-              history.week(today),
-              (StepBar b) =>
-                  '${Strings.weekdayShort(b.start.weekday)}\n'
-                  '${b.start.day}',
-            ),
-            StepPeriod.month => (
-              Strings.monthTitle(today.month, today.year),
-              history.monthByWeeks(today),
-              (StepBar b) => Strings.weekOfMonth((b.start.day - 1) ~/ 7 + 1),
-            ),
-            StepPeriod.months => (
-              Strings.lastMonths(StepHistory.monthsShown),
-              history.months(today),
-              (StepBar b) => Strings.monthShort(b.start.month),
-            ),
+            StepPeriod.week => () {
+              final end = DateTime(
+                today.year,
+                today.month,
+                today.day - 7 * back,
+              );
+              final bars = history.week(end);
+              return (
+                back == 0
+                    ? Strings.lastSevenDays
+                    : Strings.dayRange(bars.first.start, bars.last.start),
+                bars,
+                (StepBar b) =>
+                    '${Strings.weekdayShort(b.start.weekday)}\n'
+                    '${b.start.day}',
+              );
+            }(),
+            StepPeriod.month => () {
+              final month = DateTime(today.year, today.month - back);
+              return (
+                Strings.monthTitle(month.month, month.year),
+                history.monthByWeeks(month),
+                (StepBar b) => Strings.weekOfMonth((b.start.day - 1) ~/ 7 + 1),
+              );
+            }(),
+            StepPeriod.months => () {
+              final last = DateTime(
+                today.year,
+                today.month - StepHistory.monthsShown * back,
+              );
+              final bars = history.months(last);
+              return (
+                back == 0
+                    ? Strings.lastMonths(StepHistory.monthsShown)
+                    : Strings.monthRange(bars.first.start, bars.last.start),
+                bars,
+                (StepBar b) => Strings.monthShort(b.start.month),
+              );
+            }(),
           };
+          final canGoBack = history.hasBefore(bars.first.start);
           final total = bars.fold(0, (sum, b) => sum + b.steps);
           return ListView(
             padding: const EdgeInsets.all(16),
@@ -138,11 +166,40 @@ class _MyStepsScreenState extends State<MyStepsScreen> {
                   ),
                 ],
                 selected: {_period},
-                onSelectionChanged: (s) => setState(() => _period = s.first),
+                onSelectionChanged: (s) => setState(() {
+                  _period = s.first;
+                  _back = 0;
+                }),
               ),
               const SizedBox(height: 24),
-              Text(title, style: text.titleLarge),
-              Text(Strings.periodTotal(total), style: text.bodyLarge),
+              Row(
+                children: [
+                  IconButton(
+                    key: const ValueKey('history-back'),
+                    tooltip: Strings.historyBack,
+                    onPressed: canGoBack ? () => setState(() => _back++) : null,
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: text.titleLarge,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  IconButton(
+                    key: const ValueKey('history-forward'),
+                    tooltip: Strings.historyForward,
+                    onPressed: _back > 0 ? () => setState(() => _back--) : null,
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
+              ),
+              Text(
+                Strings.periodTotal(total),
+                style: text.bodyLarge,
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 16),
               StepBarChart(bars: bars, label: labels),
               const SizedBox(height: 24),
