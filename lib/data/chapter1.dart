@@ -1,7 +1,5 @@
-/// Cifras del Capítulo 1. Para ajustar el juego, cambiar acá (lo común a
-/// todos los capítulos está en juego.dart).
-/// Los `id` se guardan en el celular: no cambiarlos sin migrar la partida.
-/// Más en docs/codigo.md.
+/// Cifras del Capítulo 1 (lo común, en juego.dart). Los `id` se guardan en
+/// el celular: no cambiarlos sin migrar la partida. Más en docs/codigo.md.
 library;
 
 import '../logic/chapter.dart';

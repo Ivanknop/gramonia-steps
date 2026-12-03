@@ -912,9 +912,8 @@ const compraBien =
     'El vendedor del puerto cuenta tus piedritas y te da: {objeto}.';
 
 // ════ CAPÍTULO 2: Hacia la Isla Negra ════
-// REVISAR CON REGI (cap. 2): todos los textos de esta sección son
-// provisorios. Los números están en chapter2.dart: si cambian, revisar que
-// el texto diga lo mismo. En este capítulo los pasos empujan el barco.
+// REVISAR CON REGI (cap. 2): textos provisorios. Si cambian las cifras de
+// chapter2.dart, revisar que el texto diga lo mismo.
 
 const _delfin = 'delfin';
 const _capelobos = 'capelobos';

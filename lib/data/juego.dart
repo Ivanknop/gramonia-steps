@@ -63,9 +63,8 @@ const shopPrices = ShopPrices([
 const shopBulkCount = 10;
 
 // ── Tienda estética ("Para Sofía") ──────────────────────────────────────
-// No ayuda a avanzar: solo cambia cómo se ve o se oye. Se compra una vez y
-// queda para siempre. Los id se guardan en el celular. Precios
-// provisorios: ver la simulación en docs/diseno.md.
+// No ayuda a avanzar. Los id se guardan en el celular. Reglas y precios en
+// docs/diseno.md ("Tienda estética").
 
 const capePrice = 1500;
 const songPrice = 1500;
@@ -141,11 +140,9 @@ const capeColors = [
   ),
 ];
 
-/// Canciones para las etapas tranquilas y sus caminatas (en vez de
-/// "aventura"). Archivos en assets/music/tienda/ (loops de
-/// tool/make_loops.py). Si el archivo no está, no se ofrece.
-/// Ejemplo: ShopSong(id: 'cancion_mar', name: t.cancionMar,
-/// price: songPrice, asset: 'assets/music/tienda/mar.ogg').
+/// Canciones para las etapas tranquilas (en vez de "aventura"), en
+/// assets/music/tienda/. Si el archivo no está, no se ofrece. Cómo sumar
+/// una: docs/objetos-cap2.md.
 const shopSongs = <ShopSong>[];
 
 /// Estéticas: colores de la app y un adorno encima. Una sola a la vez.

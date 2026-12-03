@@ -289,10 +289,9 @@ class ShopItem {
   final int price;
 }
 
-/// Alguien que acompaña a Sofía desde que termina la etapa [fromStage]
-/// (el delfín, en el capítulo 2). En los tramos de viaje junta [spawn]; con
-/// [feedCount] de esos objetos, "Alimentar" adelanta [boostSteps] pasos del
-/// tramo. Los objetos también se compran en la tienda a [price].
+/// Quien acompaña desde la etapa [fromStage] (el delfín). En los tramos
+/// junta [spawn]; con [feedCount], "Alimentar" adelanta [boostSteps] pasos.
+/// En la tienda, a [price].
 class Companion {
   const Companion({
     required this.character,

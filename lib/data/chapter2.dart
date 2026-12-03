@@ -1,8 +1,5 @@
-/// Cifras del Capítulo 2: Hacia la Isla Negra (8 etapas, una por isla, con
-/// un tramo de navegación entre isla e isla). Para ajustar el juego,
-/// cambiar acá (lo común a todos los capítulos está en juego.dart).
-/// Los `id` se guardan en el celular: no cambiarlos sin migrar la partida.
-/// En este capítulo los pasos empujan el barco (docs/diseno.md).
+/// Cifras del Capítulo 2 (lo común, en juego.dart). Los `id` se guardan en
+/// el celular: no cambiarlos sin migrar la partida. Más en docs/diseno.md.
 library;
 
 import '../logic/chapter.dart';
@@ -12,8 +9,7 @@ import 'textos.dart' as t;
 
 // ── Mapa de las caminatas ──
 // Cada lugar en mapa_cap2.webp, como fracción del dibujo (x: 0 izquierda,
-// 1 derecha; y: 0 arriba, 1 abajo). Provisorios hasta que esté el dibujo:
-// el Muelle abajo y la Isla Negra arriba.
+// y: 0 arriba). Provisorios hasta que esté el mapa (docs/pendientes.md).
 
 const _muelle = MapPoint(0.5, 0.95); // Punto de partida (no es etapa).
 const _islaRoja = MapPoint(0.25, 0.82);

@@ -1,8 +1,5 @@
-// Simula muchas partidas de un capítulo con el motor real del juego.
-// Uso: dart run tool/simulate.dart [capítulo] [--misiones] [partidas] [semilla]
-// (capítulo: cap1, cap2…; sin capítulo, cap1). Con --misiones, cada día son
-// 8.000 pasos y se cumple la misión del día todos los días.
-// Tablas para docs/diseno.md, sin tienda y comprando todo (docs/codigo.md).
+// Simula partidas de un capítulo con el motor real (docs/codigo.md).
+// Uso: dart run tool/simulate.dart [cap1|cap2] [--misiones] [partidas] [semilla]
 
 // ignore_for_file: avoid_print
 
