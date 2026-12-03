@@ -110,10 +110,11 @@ abstract final class Strings {
   static const tapToContinue = 'Tocá para seguir';
   static const closeNotice = 'Cerrar el aviso';
 
-  // Etapa del barco: comprar bienes con monedas.
-  static String buyGood(int price) => 'Comprar bien (${coins(price)})';
-  static String coinsMissing(int n) =>
-      n == 1 ? 'Te falta 1 moneda.' : 'Te faltan ${formatNumber(n)} monedas.';
+  // Etapa del barco: comprar bienes con piedritas.
+  static String buyGood(TextoMoneda m, int price) =>
+      'Comprar bien (${coins(m, price)})';
+  static String coinsMissing(TextoMoneda m, int n) =>
+      'Te ${n == 1 ? 'falta' : 'faltan'} ${coins(m, n)}.';
 
   // Fin de etapa.
   static const stageDoneTitle = '¡Etapa completada!';
@@ -141,18 +142,19 @@ abstract final class Strings {
   static String rewardOf(int number, String stage) =>
       'Recompensa de la etapa $number: $stage.';
   static const close = 'Cerrar';
-  static const bagCoins = 'Monedas';
 
-  // Monedas.
-  /// "1 moneda", "1.234 monedas".
-  static String coins(int n) =>
-      n == 1 ? '1 moneda' : '${formatNumber(n)} monedas';
-  static String coinBalance(int n) => 'Tenés ${coins(n)}';
-  static const coinsTooltip = 'Monedas (abre la Tienda del Lobo)';
-  static String dailyBonus(int n) => '¡Bono del día: ${coins(n)}!';
-  static String welcomeBonus(int n) =>
-      '¡Gracias por jugar desde el principio! Recibiste ${coins(n)} para '
-      'la Tienda del Lobo';
+  // Monedas: se llaman distinto en cada capítulo (piedritas, caracolas).
+  /// "1 piedrita", "1.234 piedritas".
+  static String coins(TextoMoneda m, int n) =>
+      n == 1 ? '1 ${m.singular}' : '${formatNumber(n)} ${m.plural}';
+  static String coinBalance(TextoMoneda m, int n) => 'Tenés ${coins(m, n)}';
+  static String coinsTooltip(TextoMoneda m, String tienda) =>
+      '${m.titulo} (abre la $tienda)';
+  static String dailyBonus(TextoMoneda m, int n) =>
+      '¡Bono del día: ${coins(m, n)}!';
+  static String welcomeBonus(TextoMoneda m, int n, String tienda) =>
+      '¡Gracias por jugar desde el principio! Recibiste ${coins(m, n)} para '
+      'la $tienda';
   static const coinNoticeButton = '¡Genial!';
 
   // Misión del día y racha (REVISAR CON REGI, 1.3.0).
@@ -162,20 +164,22 @@ abstract final class Strings {
       'Caminá ${formatNumber(steps)} pasos hoy';
   static String missionProgress(int have, int need) =>
       '${formatNumber(have > need ? need : have)} de ${formatNumber(need)} pasos';
-  static String missionPrize(int n) => 'Premio: ${coins(n)}';
-  static String missionDone(int n) => '¡Cumplida! Ganaste ${coins(n)}.';
+  static String missionPrize(TextoMoneda m, int n) => 'Premio: ${coins(m, n)}';
+  static String missionDone(TextoMoneda m, int n) =>
+      '¡Cumplida! Ganaste ${coins(m, n)}.';
   static String streak(int days) =>
       days == 1 ? 'Racha: 1 día' : 'Racha: $days días';
   static String streakToBig(int days) => days == 1
       ? 'Mañana toca la misión especial.'
       : 'Faltan $days días para la misión especial.';
-  static String missionReward(int n) =>
-      '¡Misión del día cumplida! Ganaste ${coins(n)}.';
-  static String bigMissionReward(int n) =>
-      '¡Una semana entera de misiones! ¡Misión especial cumplida: ${coins(n)}!';
+  static String missionReward(TextoMoneda m, int n) =>
+      '¡Misión del día cumplida! Ganaste ${coins(m, n)}.';
+  static String bigMissionReward(TextoMoneda m, int n) =>
+      '¡Una semana entera de misiones! ¡Misión especial cumplida: '
+      '${coins(m, n)}!';
   static const missionNotification = '¡Misión del día cumplida!';
-  static const coinsHowTo =
-      'Las monedas aparecen caminando, cuando no sale ningún objeto.';
+  static String coinsHowTo(TextoMoneda m) =>
+      'Las ${m.plural} aparecen caminando, cuando no sale ningún objeto.';
 
   // Tienda del Lobo.
   static const shopEnter = 'Entrar a la tienda';
@@ -526,7 +530,7 @@ const dialogoBarco = [
   ),
   Linea(
     _sofia,
-    'Con nuestras monedas, el vendedor del puerto nos vende lo que falte.',
+    'Con nuestras piedritas, el vendedor del puerto nos vende lo que falte.',
   ),
   Linea(_jugador, '¡Manos a la obra!'),
 ];
@@ -535,7 +539,8 @@ const dialogoBarco = [
 // Habla poco y les habla a Sofía y a quien juega ("ustedes").
 
 /// Al entrar a la tienda, cuando hay algo para vender.
-const loboVende = 'Puedo ayudarte con unas pocas monedas a cambio.';
+/// {monedas}: piedritas o caracolas, según el capítulo.
+const loboVende = 'Puedo ayudarte con unas pocas {monedas} a cambio.';
 
 /// Al tocar al Lobo (uno por vez, en orden).
 const loboDichos = [
@@ -543,7 +548,7 @@ const loboDichos = [
       'en el centro.',
   'Cada lugar de Gramonia tiene su Lobo. Yo cuido esta tienda.',
   'Los anteojos son para leer mapas. Y precios.',
-  'Las monedas aparecen caminando. Como casi todo.',
+  'Las piedritas aparecen caminando. Como casi todo.',
   'Comprar ayuda. Caminar ayuda más.',
   'No explico mucho. Vendo.',
 ];
@@ -562,9 +567,8 @@ const loboCompraVarias = '{cantidad} de una vez. Trato hecho.';
 /// Con la compra se completó la etapa.
 const loboEtapaCompleta = '¡Ya tienen todo! Vayan. El camino espera.';
 
-/// No alcanzan las monedas. {faltan} es cuántas faltan.
-const loboSinMonedas =
-    'Faltan {faltan} monedas. Caminen un poco y vuelvan. Acá estoy.';
+/// No alcanzan las monedas. {faltan} es cuántas faltan ("300 caracolas").
+const loboSinMonedas = 'Faltan {faltan}. Caminen un poco y vuelvan. Acá estoy.';
 
 /// En el tramo de caminata: no hay nada para la etapa todavía.
 const loboViajando =
@@ -604,7 +608,12 @@ const creditosBlogBoton = 'Leer los cuentos';
 // Los números están en chapter1.dart: si cambian, revisar que el texto diga
 // lo mismo.
 
+// ── Monedas: una sola billetera; en cada capítulo se llama distinto ─────
+const piedritas = TextoMoneda(singular: 'piedrita', plural: 'piedritas');
+const caracolas = TextoMoneda(singular: 'caracola', plural: 'caracolas');
+
 const capitulo1 = TextoCapitulo(
+  moneda: piedritas,
   numero: 'Capítulo 1',
   titulo: 'La pluma del Rocanón',
   intro: introduccion,
@@ -869,7 +878,7 @@ const barco = TextoEtapa(
       'tranquilo y brillante.',
   tarjeta:
       'Arreglá el barco: madera, clavos, cuerdas, bandera pirata y ancla. '
-      'Con monedas, el vendedor del puerto te da lo que falte.',
+      'Con piedritas, el vendedor del puerto te da lo que falte.',
   alTerminar:
       'El barco está listo. Suben las velas y flamea la bandera pirata. ¡El '
       'barco zarpa hacia la Isla Negra!',
@@ -904,7 +913,7 @@ const ancla = TextoObjeto(
 
 /// Al comprar un bien con el botón de la etapa.
 const compraBien =
-    'El vendedor del puerto cuenta tus monedas y te da: {objeto}.';
+    'El vendedor del puerto cuenta tus piedritas y te da: {objeto}.';
 
 // ════ CAPÍTULO 2: Hacia la Isla Negra ════
 // REVISAR CON REGI (cap. 2): todos los textos de esta sección son
@@ -919,6 +928,7 @@ const _duendecillos = 'duendecillos';
 const _sirenahadas = 'sirenahadas';
 
 const capitulo2 = TextoCapitulo(
+  moneda: caracolas,
   numero: 'Capítulo 2',
   titulo: 'Hacia la Isla Negra',
   intro: introduccion2,
@@ -952,7 +962,7 @@ const loboCaballito = 'Lobo-Caballito de Mar';
 const loboCaballitoDichos = [
   'Cada lugar tiene su Lobo. El mar también.',
   'Sí, tengo cola de caballito de mar. No pregunten.',
-  'Los pasos empujan el barco. Las monedas, no.',
+  'Los pasos empujan el barco. Las caracolas, no.',
   'Las olas traen cosas. Yo las guardo.',
   'Vendo. No nado lejos.',
   'Todos los caminos conducen al Árbol Mágico. Este es de agua.',

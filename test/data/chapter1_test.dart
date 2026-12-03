@@ -114,7 +114,13 @@ void main() {
           t.loboFinal,
         ]);
     // Después de elegir la variante, solo pueden quedar estas marcas.
-    const marcas = {'{nombre}', '{objeto}', '{faltan}', '{cantidad}'};
+    const marcas = {
+      '{nombre}',
+      '{objeto}',
+      '{faltan}',
+      '{cantidad}',
+      '{monedas}',
+    };
     for (final texto in all) {
       for (final genero in [...Genero.values, null]) {
         final listo = conGenero(texto, genero);

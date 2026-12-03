@@ -234,7 +234,7 @@ class ChapterEngine {
       }
       if (remaining == 0) break;
 
-      // Tramo de "llegar": solo junta quien acompaña (sin monedas).
+      // Tramo de "llegar": solo junta quien acompaña (y, si no sale, monedas).
       if (run.inStage < stage.travelSteps) {
         final companion = _companionAt(run.stageIndex);
         var take = min(stage.travelSteps - run.inStage, remaining);
@@ -332,12 +332,14 @@ class ChapterEngine {
     }
   }
 
-  /// Tirada de quien acompaña: con garantía, pero sin monedas.
+  /// Tirada de quien acompaña, con garantía. Si no sale, monedas (las
+  /// caracolas del mar), como en las etapas.
   bool _companionRolls(RandomSpawn spawn, _Run run, Random random) {
     final since = (run.sinceLast[spawn.key] ?? 0) + spawn.every;
     final hit =
         random.nextInt(spawn.oneIn) == 0 || since >= spawn.guaranteeSteps;
     run.sinceLast[spawn.key] = hit ? 0 : since;
+    if (!hit) run.coins += chapter.coinsPerMiss.roll(random);
     return hit;
   }
 

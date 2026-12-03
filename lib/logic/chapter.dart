@@ -6,6 +6,21 @@ import 'music.dart';
 import 'story.dart';
 import 'wallet.dart';
 
+/// Nombre de la moneda del capítulo (piedritas, caracolas). Es la misma
+/// billetera en todos: cambia solo cómo se llama.
+class TextoMoneda {
+  const TextoMoneda({required this.singular, required this.plural});
+
+  /// "piedrita".
+  final String singular;
+
+  /// "piedritas".
+  final String plural;
+
+  /// "Piedritas" (títulos).
+  String get titulo => plural[0].toUpperCase() + plural.substring(1);
+}
+
 /// Textos de un objeto (se escriben en lib/data/textos.dart).
 class TextoObjeto {
   const TextoObjeto({
@@ -64,8 +79,12 @@ class TextoCapitulo {
     required this.tiendaCerrada,
     required this.tiendaDichos,
     required this.tiendaEstetica,
+    required this.moneda,
     this.viaje = 'Caminando hasta',
   });
+
+  /// Cómo se llama la moneda en este capítulo.
+  final TextoMoneda moneda;
 
   /// "Capítulo 1" (en la bolsa y en la pantalla de título).
   final String numero;
@@ -463,6 +482,7 @@ class Chapter {
     required this.walkingCharacter,
     required this.shopkeeper,
     required this.shopBackground,
+    required this.currencyImage,
     this.coinsPerMiss = CoinRange.none,
     this.startPoint,
     this.cover,
@@ -482,6 +502,9 @@ class Chapter {
   final List<ItemType> items;
   final List<Stage> stages;
   final List<Character> characters;
+
+  /// Dibujo de la moneda del capítulo (piedrita, caracola).
+  final String currencyImage;
 
   /// Personaje (por id) que atiende la tienda, y su fondo.
   final String shopkeeper;

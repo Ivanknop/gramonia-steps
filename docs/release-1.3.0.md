@@ -12,6 +12,10 @@
 - Es más largo que el primero: unas 6 semanas caminando 4.500 pasos por día.
 - Tiene su propia portada.
 
+### 🪨 Piedritas y caracolas
+- Las monedas ahora son **piedritas de colores**. En el mar, **caracolas**. Es lo mismo: lo que tenías sigue sirviendo.
+- En el mar, cuando no sale un pez, a veces sale una caracola.
+
 ### 🎨 Tienda "Para Sofía"
 - La tienda ahora tiene dos pestañas: **"Para la etapa"** (como siempre) y **"Para Sofía"**.
 - **Caperuzas de colores:** roja, naranja, amarilla, verde, celeste y azul. Cada color aparece cuando llegás a la isla de ese color. Sofía la usa en todos lados.
@@ -19,7 +23,7 @@
 - Lo de "Para Sofía" no ayuda a avanzar: es solo para que se vea lindo. Se compra una vez y queda para siempre. Lo elegís en la tienda o en **Mis pasos**.
 
 ### 🔥 Misión del día y racha
-- Cada día hay una misión: **"Caminá N pasos hoy"** (entre 2.000 y 4.000). Si la cumplís, ganás monedas.
+- Cada día hay una misión: **"Caminá N pasos hoy"** (entre 2.000 y 4.000). Si la cumplís, ganás piedritas (o caracolas, en el mar).
 - Cuentan todos los pasos del día, aunque no hayas abierto el juego.
 - Cada día seguido con la misión cumplida suma a tu **racha**. Si un día no la cumplís, la racha vuelve a cero.
 - **Cada 7 días seguidos**, una misión especial de 6.000 pasos, con un premio grande y festejo.
@@ -30,7 +34,7 @@
 - Cuando completás una etapa, la siguiente empieza de cero. Los pasos que sobran no se pierden: siguen en tu total y en Mis pasos.
 
 ## Si ya venías jugando (1.2.x)
-- **Instalá encima:** se conservan tus pasos, tu etapa, tu bolsa, tus monedas y tu historial.
+- **Instalá encima:** se conservan tus pasos, tu etapa, tu bolsa, tus monedas (ahora piedritas) y tu historial.
 - Si ya habías zarpado, al abrir vas a ver el comienzo del capítulo 2. Los pasos que caminaste después de zarpar siguen en tu total, pero el capítulo 2 empieza de cero.
 
 ## Para que cuente bien los pasos

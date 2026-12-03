@@ -140,10 +140,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.byType(CoinNoticeOverlay), findsOneWidget);
     expect(
-      find.text(Strings.missionReward(todayMission.coins)),
+      find.text(Strings.missionReward(piedritas, todayMission.coins)),
       findsOneWidget,
     );
-    expect(find.text(Strings.missionDone(todayMission.coins)), findsOneWidget);
+    expect(
+      find.text(Strings.missionDone(piedritas, todayMission.coins)),
+      findsOneWidget,
+    );
     expect(find.text(Strings.streak(1)), findsOneWidget);
   });
 
@@ -164,7 +167,7 @@ void main() {
       ),
     );
     expect(find.byKey(const ValueKey('big-mission')), findsOneWidget);
-    expect(find.text(Strings.bigMissionReward(200)), findsOneWidget);
+    expect(find.text(Strings.bigMissionReward(piedritas, 200)), findsOneWidget);
     await tester.pump(const Duration(seconds: 7));
   });
 

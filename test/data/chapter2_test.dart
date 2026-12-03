@@ -16,6 +16,16 @@ import '../fakes/fake_random.dart';
 void main() {
   const engine = ChapterEngine(chapter2);
 
+  test('la moneda: piedritas en tierra, caracolas en el mar', () {
+    expect(chapter1.texto.moneda.plural, 'piedritas');
+    expect(chapter2.texto.moneda.plural, 'caracolas');
+    expect(chapter2.texto.moneda.titulo, 'Caracolas');
+    expect(chapter1.currencyImage, 'assets/items/piedrita.webp');
+    expect(chapter2.currencyImage, 'assets/items/caracola.webp');
+    expect(t.Strings.coins(t.caracolas, 1), '1 caracola');
+    expect(t.Strings.coins(t.piedritas, 1500), '1.500 piedritas');
+  });
+
   test('el capítulo 2 tiene portada propia; el 1, el mapa', () {
     expect(chapter2.cover, 'assets/backgrounds/portada_cap2.webp');
     expect(chapter1.cover, isNull);
@@ -103,13 +113,23 @@ void main() {
       expect(engine.companionIn(at(chapter2.stages.length, 0)), isNull);
     });
 
-    test('en el mar junta peces, sin monedas; antes de ayudarlo, no', () {
+    test('en el mar junta peces; antes de ayudarlo, no', () {
       // Con suerte total sale uno cada 100 pasos.
       final sea = engine.advance(at(naranja, 0), 1000, FixedRandom(0));
       expect(sea.progress.count('pez'), 10);
       expect(sea.coins, 0);
       final first = engine.advance(engine.start(), 1000, FixedRandom(0));
       expect(first.progress.count('pez'), 0);
+    });
+
+    test('si no sale el pez, caracolas (como en las etapas)', () {
+      // Sin suerte: 10 tiradas fallidas, antes de la garantía (1.200).
+      final sea = engine.advance(at(naranja, 0), 1000, FixedRandom(1));
+      expect(sea.progress.count('pez'), 0);
+      expect(sea.coins, greaterThanOrEqualTo(10 * missCoins.min));
+      // Antes de ayudar al delfín, en el tramo no sale nada.
+      final first = engine.advance(engine.start(), 1000, FixedRandom(1));
+      expect(first.coins, 0);
     });
 
     test('en las islas no salen peces', () {

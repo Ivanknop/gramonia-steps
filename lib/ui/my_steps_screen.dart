@@ -132,7 +132,10 @@ class _MyStepsScreenState extends State<MyStepsScreen> {
                 if (widget.controller.mission case final m?)
                   Text(
                     m.done
-                        ? Strings.missionDone(m.coins)
+                        ? Strings.missionDone(
+                            widget.controller.engine.chapter.texto.moneda,
+                            m.coins,
+                          )
                         : Strings.missionGoal(m.steps),
                     style: text.bodyMedium,
                   ),

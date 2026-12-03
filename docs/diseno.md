@@ -126,6 +126,8 @@ Las mismas reglas sirven para todos los objetos. Solo cambian el objeto y sus n�
 
 ## Monedas y Tienda del Lobo
 
+**Desde la 1.3.0 (3 dic 2026), la moneda se llama distinto en cada capítulo:** piedritas de colores en el capítulo 1 y caracolas en el mar (capítulo 2). Es una sola billetera: lo que sobra del capítulo 1 sigue sirviendo en el mar, ya como caracolas. Cada capítulo tiene su nombre (`TextoCapitulo.moneda`, en `textos.dart`) y su dibujo (`Chapter.currencyImage`: `piedrita.webp` y `caracola.webp`, que todavía faltan; mientras, el ícono de siempre). Abajo dice "monedas" por la historia.
+
 Los números están en `lib/data/juego.dart` (sección "Monedas y Tienda del Lobo"); el precio de los bienes del barco, en `chapter1.dart`.
 
 - **Al caminar:** en cada tirada al azar en la que no sale el objeto, entre 6 y 25 monedas (antes 13 a 51; se bajó el 24 nov 2026 para que la tienda ayude menos). Los objetos fijos y los tramos de caminata no dan monedas. Cuando la etapa ya tiene todo lo que pide, no da más monedas.
@@ -366,7 +368,7 @@ El 3 dic 2026, Iván sumó el delfín que acompaña y ayuda a navegar. Los tramo
 ## El delfín
 
 - Acompaña desde la etapa 2, después de darle los 20 peces de la etapa 1.
-- **Peces, solo en el mar:** en los tramos de navegación, 1 en 4 cada 100 pasos (con la garantía de siempre, 3×). En las islas no salen. Las tiradas fallidas en el mar no dan monedas (como en todo tramo).
+- **Peces, solo en el mar:** en los tramos de navegación, 1 en 4 cada 100 pasos (con la garantía de siempre, 3×). En las islas no salen. Cuando no sale el pez, caracolas (6 a 25, como en las etapas). Es el único tramo que da monedas.
 - **Alimentar:** solo en un tramo (en el barco, no en las islas). Con 20 peces, el botón "Darle 20 peces" de la tarjeta del delfín los gasta y adelanta el barco 1.000 pasos. Si faltan menos de 1.000 para llegar, llega (lo que sobra no pasa a la isla). No son pasos caminados: no suman a "Mis pasos" ni tiran objetos.
 - **Tienda:** desde que acompaña, el Lobo-Caballito vende peces a 300, también en el mar (cuando no vende nada más). "Faltan" cuenta los que faltan para la próxima vez que se lo puede alimentar.
 - Caminando sin tienda se lo alimenta unas 10 veces por capítulo (unos 10.000 pasos menos).
@@ -402,7 +404,7 @@ El 3 dic 2026, Iván sumó el delfín que acompaña y ayuda a navegar. Los tramo
 - Sin tienda: 41,7 días a 4.500 pasos; 8 de cada 10 partidas entre 174.400 y 201.850. Mínimo 161.000, máximo 229.800.
 - Comprando todo: 37,4 días (entre 161.300 y 176.400). Ahorro: 19.118 pasos, 4,2 días.
 - Al delfín se lo alimenta unas 10 veces por capítulo (10,2 sin tienda, 10,5 comprando todo).
-- Monedas ganadas en el capítulo, sin tienda: 15.348 en promedio.
+- Caracolas ganadas en el capítulo, sin tienda: 24.690 en promedio (15.348 antes de que salieran en el mar). Comprando todo, ahorro de 11% (21.171 pasos); con misiones, 12%.
 - Con misiones (`--misiones`, 8.000 pasos por día): 187.452 sin tienda (23,4 días); comprando todo ahorra 11%.
 - La tienda vende lo que falta de cada etapa con los mismos precios que el capítulo 1 (también rincones, animales y olas, a 1.200). Mientras se navega, solo peces para el delfín.
 - Test de balance: `test/data/chapter2_test.dart` (300 partidas alimentando al delfín: promedio entre 180.000 y 195.000, y al menos 75% entre 172.000 y 202.000).

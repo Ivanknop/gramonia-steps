@@ -29,6 +29,7 @@ void main() {
       chapter.islandBackground: '$cap: fondo de la introducción y el cierre',
       ?chapter.cover: '$cap: portada',
       chapter.shopBackground: '$cap: fondo de la tienda',
+      chapter.currencyImage: '$cap: moneda (${chapter.texto.moneda.plural})',
     });
     optional.addAll({
       for (final c in chapter.characters)

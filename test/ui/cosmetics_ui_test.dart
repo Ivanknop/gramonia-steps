@@ -119,7 +119,10 @@ void main() {
       ),
     );
     expect(find.byKey(const ValueKey('shop-tabs')), findsOneWidget);
-    expect(find.text(Strings.coinsHowTo), findsOneWidget);
+    expect(
+      find.text(Strings.coinsHowTo(c.engine.chapter.texto.moneda)),
+      findsOneWidget,
+    );
     await tester.tap(find.text(t.tiendaParaSofia));
     await tester.pumpAndSettle();
     expect(find.text(t.tiendaEsteticaAviso), findsOneWidget);

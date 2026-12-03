@@ -38,6 +38,7 @@ const chapter1 = Chapter(
   walkingCharacter: 'caperucita_espalda',
   // Atiende la Tienda del Lobo.
   shopkeeper: 'lobo',
+  currencyImage: 'assets/items/piedrita.webp',
   shopBackground: 'assets/backgrounds/tienda.webp',
   coinsPerMiss: missCoins,
   characters: [

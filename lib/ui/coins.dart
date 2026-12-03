@@ -11,10 +11,36 @@ import 'widgets.dart';
 /// Color de las monedas.
 const coinColor = Color(0xFFF2B705);
 
+/// El dibujo de la moneda del capítulo (piedrita, caracola). Mientras no
+/// esté el dibujo, el ícono de siempre.
+class CoinIcon extends StatelessWidget {
+  const CoinIcon({super.key, required this.chapter, this.size = 24});
+
+  final Chapter chapter;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    chapter.currencyImage,
+    width: size,
+    height: size,
+    fit: BoxFit.contain,
+    errorBuilder: (_, _, _) =>
+        Icon(Icons.monetization_on, color: coinColor, size: size),
+  );
+}
+
 /// Saldo de monedas, en una pastilla. Si tiene [onTap], es un botón.
 class CoinChip extends StatelessWidget {
-  const CoinChip({super.key, required this.coins, this.onTap});
+  const CoinChip({
+    super.key,
+    required this.chapter,
+    required this.coins,
+    this.onTap,
+  });
 
+  /// El capítulo actual: cómo se llama la moneda y su dibujo.
+  final Chapter chapter;
   final int coins;
   final VoidCallback? onTap;
 
@@ -30,13 +56,18 @@ class CoinChip extends StatelessWidget {
         customBorder: const StadiumBorder(),
         onTap: onTap,
         child: Tooltip(
-          message: onTap == null ? Strings.bagCoins : Strings.coinsTooltip,
+          message: onTap == null
+              ? chapter.texto.moneda.titulo
+              : Strings.coinsTooltip(
+                  chapter.texto.moneda,
+                  chapter.texto.tienda,
+                ),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.monetization_on, color: coinColor, size: 30),
+                CoinIcon(chapter: chapter, size: 30),
                 const SizedBox(width: 6),
                 Text(
                   Strings.formatNumber(coins),
@@ -102,6 +133,7 @@ class _CoinNoticeOverlayState extends State<CoinNoticeOverlay> {
     final notice = widget.notice;
     final welcome = notice.kind == CoinNoticeKind.welcome;
     final big = notice.kind == CoinNoticeKind.bigMission;
+    final moneda = widget.chapter.texto.moneda;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _close,
@@ -133,28 +165,32 @@ class _CoinNoticeOverlayState extends State<CoinNoticeOverlay> {
                             color: coinColor,
                             size: 110,
                           )
-                        else
-                          Icon(
-                            notice.kind == CoinNoticeKind.mission
-                                ? Icons.directions_walk
-                                : Icons.monetization_on,
+                        else if (notice.kind == CoinNoticeKind.mission)
+                          const Icon(
+                            Icons.directions_walk,
                             color: coinColor,
                             size: 96,
-                          ),
+                          )
+                        else
+                          CoinIcon(chapter: widget.chapter, size: 96),
                         const SizedBox(height: 12),
                         Text(
                           switch (notice.kind) {
                             CoinNoticeKind.welcome => Strings.welcomeBonus(
+                              moneda,
                               notice.amount,
+                              widget.chapter.texto.tienda,
                             ),
                             CoinNoticeKind.daily => Strings.dailyBonus(
+                              moneda,
                               notice.amount,
                             ),
                             CoinNoticeKind.mission => Strings.missionReward(
+                              moneda,
                               notice.amount,
                             ),
                             CoinNoticeKind.bigMission =>
-                              Strings.bigMissionReward(notice.amount),
+                              Strings.bigMissionReward(moneda, notice.amount),
                           },
                           textAlign: TextAlign.center,
                           style: text.headlineSmall,

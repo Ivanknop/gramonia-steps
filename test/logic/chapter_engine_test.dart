@@ -31,6 +31,7 @@ const testTexto = TextoCapitulo(
   tiendaCerrada: 'Cerrado',
   tiendaDichos: ['Hola'],
   tiendaEstetica: ['{objeto}.'],
+  moneda: TextoMoneda(singular: 'moneda', plural: 'monedas'),
 );
 
 final testChapter = Chapter(
@@ -39,6 +40,7 @@ final testChapter = Chapter(
   mapAspectRatio: 1,
   shopkeeper: 'nena',
   shopBackground: 'test',
+  currencyImage: 'test',
   walkingBackground: 'test',
   islandBackground: 'test',
   walkingCharacter: 'nena',
@@ -407,6 +409,7 @@ void main() {
         mapAspectRatio: 1,
         shopkeeper: 'nena',
         shopBackground: 'test',
+        currencyImage: 'test',
         walkingBackground: 'test',
         islandBackground: 'test',
         walkingCharacter: 'nena',
@@ -536,6 +539,7 @@ void main() {
       mapAspectRatio: 1,
       shopkeeper: 'nena',
       shopBackground: 'test',
+      currencyImage: 'test',
       walkingBackground: 'test',
       islandBackground: 'test',
       walkingCharacter: 'nena',

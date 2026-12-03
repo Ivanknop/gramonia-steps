@@ -187,13 +187,13 @@ void main() {
       tester,
     ) async {
       final c = await showHome(tester);
-      expect(find.text('¡Bono del día: 35 monedas!'), findsOneWidget);
+      expect(find.text('¡Bono del día: 35 piedritas!'), findsOneWidget);
       await tester.tap(find.text(Strings.coinNoticeButton));
       await tester.pumpAndSettle();
       expect(find.byType(CoinNoticeOverlay), findsNothing);
       expect(c.coinNotices, isEmpty);
       expect(balance(tester), '35');
-      expect(find.text(Strings.coinBalance(35)), findsOneWidget);
+      expect(find.text(Strings.coinBalance(t.piedritas, 35)), findsOneWidget);
     });
 
     testWidgets('el aviso de monedas se cierra solo a los 6 segundos', (
@@ -233,14 +233,14 @@ void main() {
       final c = await showHome(tester);
       expect(
         find.text(
-          '¡Gracias por jugar desde el principio! Recibiste 480 monedas '
+          '¡Gracias por jugar desde el principio! Recibiste 480 piedritas '
           'para la Tienda del Lobo',
         ),
         findsOneWidget,
       );
       await tester.tap(find.text(Strings.coinNoticeButton));
       await tester.pumpAndSettle();
-      expect(find.text('¡Bono del día: 35 monedas!'), findsOneWidget);
+      expect(find.text('¡Bono del día: 35 piedritas!'), findsOneWidget);
       await tester.tap(find.text(Strings.coinNoticeButton));
       await tester.pumpAndSettle();
       // 12.345 pasos → 24 × 20 = 480.
@@ -254,7 +254,7 @@ void main() {
       await tester.tap(find.byType(BagButton));
       await tester.pumpAndSettle();
       expect(find.byType(BagScreen), findsOneWidget);
-      expect(find.text(Strings.bagCoins), findsOneWidget);
+      expect(find.text(t.piedritas.titulo), findsOneWidget);
       expect(balance(tester), '4.321');
     });
 
@@ -291,7 +291,7 @@ void main() {
       saveAt('casa_abuelita', 700, {'flor_lila': 7});
       final c = await showShop(tester);
       expect(
-        find.text('Puedo ayudarte con unas pocas monedas a cambio.'),
+        find.text('Puedo ayudarte con unas pocas piedritas a cambio.'),
         findsOneWidget,
       );
       expect(find.text(t.florLila.nombre), findsOneWidget);
@@ -334,7 +334,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(c.coins, 1000);
       expect(
-        find.text(t.loboSinMonedas.replaceAll('{faltan}', '200')),
+        find.text(t.loboSinMonedas.replaceAll('{faltan}', '200 piedritas')),
         findsOneWidget,
       );
     });
@@ -391,8 +391,11 @@ void main() {
       final c = await showHome(tester, daily: CoinRange.none);
       final button = find.byKey(const ValueKey('buy-good'));
       await tester.scrollUntilVisible(button, 200);
-      expect(find.text(Strings.buyGood(goodsPrice)), findsOneWidget);
-      expect(find.text('Comprar bien (20 monedas)'), findsOneWidget);
+      expect(
+        find.text(Strings.buyGood(t.piedritas, goodsPrice)),
+        findsOneWidget,
+      );
+      expect(find.text('Comprar bien (20 piedritas)'), findsOneWidget);
 
       await tester.tap(button);
       await tester.pump();
@@ -414,8 +417,11 @@ void main() {
       await tester.scrollUntilVisible(button, 200);
       await tester.tap(button);
       await tester.pump();
-      expect(find.text(Strings.coinsMissing(goodsPrice - 5)), findsOneWidget);
-      expect(find.text('Te faltan 15 monedas.'), findsOneWidget);
+      expect(
+        find.text(Strings.coinsMissing(t.piedritas, goodsPrice - 5)),
+        findsOneWidget,
+      );
+      expect(find.text('Te faltan 15 piedritas.'), findsOneWidget);
       expect(c.coins, 5);
     });
 

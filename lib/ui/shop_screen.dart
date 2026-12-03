@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/juego.dart' show shopBulkCount;
 import '../data/textos.dart' as t;
 import '../data/textos.dart' show Strings;
+import '../logic/chapter.dart' show TextoMoneda;
 import '../logic/chapter_engine.dart';
 import '../logic/cosmetics.dart';
 import '../logic/shop.dart';
@@ -50,7 +51,9 @@ class _ShopScreenState extends State<ShopScreen> {
   /// Lo primero que dice: por qué está cerrada, o que puede vender.
   String _greeting() =>
       _closedLine(_controller.shop.closedReason(_controller.game.chapter)) ??
-      t.loboVende;
+      t.loboVende.replaceAll('{monedas}', _moneda.plural);
+
+  TextoMoneda get _moneda => _controller.engine.chapter.texto.moneda;
 
   String? _closedLine(ShopClosed? reason) => switch (reason) {
     null => null,
@@ -74,7 +77,7 @@ class _ShopScreenState extends State<ShopScreen> {
       setState(
         () => _line = t.loboSinMonedas.replaceAll(
           '{faltan}',
-          Strings.formatNumber(total - coins),
+          Strings.coins(_moneda, total - coins),
         ),
       );
       return;
@@ -101,7 +104,7 @@ class _ShopScreenState extends State<ShopScreen> {
       setState(
         () => _line = t.loboSinMonedas.replaceAll(
           '{faltan}',
-          Strings.formatNumber(c.price - coins),
+          Strings.coins(_moneda, c.price - coins),
         ),
       );
       return;
@@ -132,7 +135,10 @@ class _ShopScreenState extends State<ShopScreen> {
             listenable: _controller,
             builder: (context, _) => Padding(
               padding: const EdgeInsets.only(right: 12),
-              child: CoinChip(coins: _controller.coins),
+              child: CoinChip(
+                chapter: _controller.engine.chapter,
+                coins: _controller.coins,
+              ),
             ),
           ),
         ],
@@ -229,9 +235,8 @@ class _ShopScreenState extends State<ShopScreen> {
                                         ),
                                         onPressed: () =>
                                             _buy(offer, shopBulkCount),
-                                        icon: const Icon(
-                                          Icons.monetization_on,
-                                          color: coinColor,
+                                        icon: CoinIcon(
+                                          chapter: _controller.engine.chapter,
                                         ),
                                         label: Text(
                                           Strings.shopBuyMany(
@@ -250,9 +255,8 @@ class _ShopScreenState extends State<ShopScreen> {
                                           backgroundColor: Colors.grey,
                                         )
                                       : null,
-                                  icon: const Icon(
-                                    Icons.monetization_on,
-                                    color: coinColor,
+                                  icon: CoinIcon(
+                                    chapter: _controller.engine.chapter,
                                   ),
                                   label: Text(Strings.shopPrice(offer.price)),
                                 ),
@@ -265,7 +269,7 @@ class _ShopScreenState extends State<ShopScreen> {
                     Panel(
                       padding: const EdgeInsets.all(12),
                       child: Text(
-                        Strings.coinsHowTo,
+                        Strings.coinsHowTo(_moneda),
                         textAlign: TextAlign.center,
                         style: text.bodySmall,
                       ),
@@ -392,7 +396,7 @@ class _ForSofia extends StatelessWidget {
               style: controller.coins < c.price
                   ? FilledButton.styleFrom(backgroundColor: Colors.grey)
                   : null,
-              icon: const Icon(Icons.monetization_on, color: coinColor),
+              icon: CoinIcon(chapter: controller.engine.chapter),
               label: Text(Strings.shopPrice(c.price)),
             ),
     );

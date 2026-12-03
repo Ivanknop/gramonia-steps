@@ -55,6 +55,7 @@ const chapter2 = Chapter(
   walkingCharacter: 'sofia_barco',
   // El Lobo-Caballito de Mar atiende la tienda en el mar.
   shopkeeper: 'lobo_caballito',
+  currencyImage: 'assets/items/caracola.webp',
   shopBackground: 'assets/backgrounds/tienda_mar.webp',
   coinsPerMiss: missCoins,
   // Después de ayudarlo, el delfín acompaña al barco. En los tramos junta

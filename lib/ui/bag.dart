@@ -144,9 +144,15 @@ class _BagScreenState extends State<BagScreen> {
                 sliver: SliverToBoxAdapter(
                   child: Row(
                     children: [
-                      Text(Strings.bagCoins, style: text.titleLarge),
+                      Text(
+                        controller.engine.chapter.texto.moneda.titulo,
+                        style: text.titleLarge,
+                      ),
                       const Spacer(),
-                      CoinChip(coins: controller.coins),
+                      CoinChip(
+                        chapter: controller.engine.chapter,
+                        coins: controller.coins,
+                      ),
                     ],
                   ),
                 ),

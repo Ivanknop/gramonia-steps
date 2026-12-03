@@ -238,7 +238,14 @@ class _HomeScreenState extends State<HomeScreen> {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(content: Text(Strings.coinsMissing(offer.price - coins))),
+          SnackBar(
+            content: Text(
+              Strings.coinsMissing(
+                controller.engine.chapter.texto.moneda,
+                offer.price - coins,
+              ),
+            ),
+          ),
         );
       return;
     }
@@ -320,6 +327,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           todaySteps: controller.state.todaySteps,
                           streak: controller.streak,
                           bigEvery: missionRules.bigEvery,
+                          moneda: engine.chapter.texto.moneda,
                         ),
                       ],
                       const SizedBox(height: 12),
@@ -396,7 +404,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   alignment: Alignment.topLeft,
                   child: Padding(
                     padding: const EdgeInsets.all(20),
-                    child: CoinChip(coins: controller.coins, onTap: _openShop),
+                    child: CoinChip(
+                      chapter: engine.chapter,
+                      coins: controller.coins,
+                      onTap: _openShop,
+                    ),
                   ),
                 ),
               ),
@@ -584,8 +596,11 @@ class MissionCard extends StatelessWidget {
     required this.todaySteps,
     required this.streak,
     required this.bigEvery,
+    required this.moneda,
   });
 
+  /// Cómo se llama la moneda del capítulo (para el premio).
+  final TextoMoneda moneda;
   final DailyMission mission;
   final int todaySteps;
   final int streak;
@@ -641,9 +656,9 @@ class MissionCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               mission.done
-                  ? Strings.missionDone(mission.coins)
+                  ? Strings.missionDone(moneda, mission.coins)
                   : '${Strings.missionProgress(todaySteps, mission.steps)} · '
-                        '${Strings.missionPrize(mission.coins)}',
+                        '${Strings.missionPrize(moneda, mission.coins)}',
             ),
             if (!mission.big)
               Text(Strings.streakToBig(_daysToBig), style: text.bodySmall),
@@ -922,8 +937,10 @@ class _GoalsCard extends StatelessWidget {
                 child: FilledButton.icon(
                   key: const ValueKey('buy-good'),
                   onPressed: () => onBuyGood(good),
-                  icon: const Icon(Icons.monetization_on, color: coinColor),
-                  label: Text(Strings.buyGood(good.price)),
+                  icon: CoinIcon(chapter: engine.chapter),
+                  label: Text(
+                    Strings.buyGood(engine.chapter.texto.moneda, good.price),
+                  ),
                 ),
               ),
           ],
@@ -1027,9 +1044,13 @@ class _ShopCard extends StatelessWidget {
           title: Text(engine.chapter.texto.tienda, style: text.titleMedium),
           subtitle: Row(
             children: [
-              const Icon(Icons.monetization_on, color: coinColor, size: 18),
+              CoinIcon(chapter: engine.chapter, size: 18),
               const SizedBox(width: 4),
-              Flexible(child: Text(Strings.coinBalance(coins))),
+              Flexible(
+                child: Text(
+                  Strings.coinBalance(engine.chapter.texto.moneda, coins),
+                ),
+              ),
             ],
           ),
           trailing: const Icon(Icons.storefront),

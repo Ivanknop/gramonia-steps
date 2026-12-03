@@ -104,6 +104,7 @@ Lista completa, con nombres de archivo, en `docs/objetos-cap2.md`. `dart run too
 
 - **Peces:** quedan a 300, porque también hay que conseguirlos caminando.
 - **Largo del capítulo 2:** los fijos quedan como están (rincones cada 3.200, animales cada 2.000, olas cada 1.500).
+- **Piedritas y caracolas (3 dic):** las monedas se llaman piedritas (capítulo 1) y caracolas (mar). Misma billetera. En el mar, las caracolas salen al fallar el pez. Faltan los dibujos `piedrita` y `caracola`.
 - **El delfín (3 dic):** acompaña desde la etapa 2. En el mar junta peces (1 en 4 cada 100, solo en los tramos); con 20, "Alimentar" adelanta 1.000 pasos. Peces a 300 en la tienda, también en el mar. Los tramos se duplicaron: el capítulo dura unos 188.000 pasos (6 semanas a 4.500 por día). En la Isla Roja ya no hay canje de peces. Textos nuevos para revisar con Regi: "El delfín en los tramos del mar" en `textos.dart`.
 - **Tramos del mar:** Sofía en el barco. Falta el dibujo; mientras, se ve el ícono genérico.
 - **"Ver el final" en la bolsa:** hecho, para cada capítulo terminado.

@@ -100,6 +100,15 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, u
 
 Al terminar cada tramo se ve la pantalla de llegada con el fondo de la etapa. Si hay un dibujo o GIF propio del lugar, va encima: `arte/lugares/<id de etapa>.gif` → `assets/places/<id>.webp` (`hacia_isla_roja`, `isla_naranja`, `isla_amarilla`, `isla_celeste`, `isla_azul`, `isla_violeta`, `ultima_travesia`).
 
+## Monedas
+
+| Archivo | Qué es |
+| --- | --- |
+| `arte/objetos/piedrita.jpeg` | La moneda del capítulo 1: una piedrita de color (o un puñadito de colores). Se ve chiquita, al lado del saldo: que se lea bien en 24 px. |
+| `arte/objetos/caracola.jpeg` | La moneda en el mar (capítulo 2): una caracola. Igual de chiquita. |
+
+Se convierten con `python3 tool/convert_art.py` a `assets/items/`. Mientras no estén, se ve el ícono de moneda de siempre.
+
 ## Fondos y mapa
 
 | Archivo | Qué es |
