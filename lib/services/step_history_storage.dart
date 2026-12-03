@@ -7,6 +7,9 @@ abstract interface class StepHistoryStorage {
 
   /// Guarda (o reemplaza) los pasos de varios días.
   Future<void> save(Map<String, int> days);
+
+  /// Borra todos los días (al reiniciar el juego).
+  Future<void> clear();
 }
 
 /// Base de datos local (SQLite) en el celular.
@@ -46,6 +49,9 @@ class SqliteStepHistoryStorage implements StepHistoryStorage {
     }
     await batch.commit(noResult: true);
   }
+
+  @override
+  Future<void> clear() async => (await _open()).delete(_table);
 }
 
 /// Guarda en memoria (se pierde al cerrar la app). Para los tests.
@@ -64,4 +70,7 @@ class MemoryStepHistoryStorage implements StepHistoryStorage {
     this.days.addAll(days);
     saveCount++;
   }
+
+  @override
+  Future<void> clear() async => days.clear();
 }

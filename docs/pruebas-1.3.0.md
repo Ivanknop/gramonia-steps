@@ -69,6 +69,12 @@ Probado el 3 dic con el APK de las 18:24, que todavía no traía esto:
 - [ ] El botón de atrás del celular, desde el juego, la intro o la presentación, también va a la portada. En la portada, sale de la app.
 - [ ] Si había carteles o una ventana de fin de etapa esperando, siguen ahí al volver.
 
+### Reiniciar el juego
+
+- [ ] Abajo de todo en "Mis pasos": "Reiniciar el juego". Pregunta antes; con "No, seguir jugando" no pasa nada.
+- [ ] Con "Sí, borrar todo": va a la portada, y al empezar aparece la presentación de Sofía, en el capítulo 1, con 0 pasos y sin historial.
+- [ ] Después de reiniciar, caminar un poco: se suman solo los pasos nuevos (no los de antes del reinicio).
+
 ### Tiendas
 
 - [x] **Tienda del Lobo-Caballito** (pestaña "Para la etapa"): vende lo que falta de la etapa y peces mientras se navega; "Comprar 10".

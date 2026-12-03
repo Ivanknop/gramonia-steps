@@ -192,6 +192,39 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    testWidgets('"Reiniciar el juego" pregunta, borra todo y va a la portada', (
+      tester,
+    ) async {
+      final controller = started();
+      await tester.pumpWidget(GramoniaApp(controller: controller));
+      await tester.pump();
+      await resume(tester);
+      await tester.tap(find.text(Strings.tabSteps));
+      await tester.pumpAndSettle();
+      final button = find.byKey(const ValueKey('reset-button'));
+      await tester.scrollUntilVisible(button, 300);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(find.text(Strings.resetTitle), findsOneWidget);
+
+      // "No": no pasa nada.
+      await tester.tap(find.text(Strings.resetCancel));
+      await tester.pumpAndSettle();
+      expect(controller.playerName, 'Regi');
+
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('reset-confirm')));
+      await tester.pumpAndSettle();
+      expect(controller.playerName, isNull);
+      expect(find.byType(TitleScreen), findsOneWidget);
+      // Como la primera vez: "Empezar" y la presentación de Sofía.
+      await tester.tap(find.text(Strings.startButton));
+      await tester.pumpAndSettle();
+      expect(find.byType(PresentationScreen), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets('con el botón de atrás, desde la intro', (tester) async {
       await tester.pumpWidget(
         GramoniaApp(controller: started(introSeen: false)),

@@ -19,9 +19,14 @@ class MyStepsScreen extends StatefulWidget {
     required this.controller,
     this.music,
     this.notifications,
+    this.onReset,
   });
 
   final StepController controller;
+
+  /// Después de reiniciar el juego (vuelve a la portada). Si es nulo
+  /// (tests), no se ve el botón.
+  final VoidCallback? onReset;
 
   /// Si es nulo (tests), no se ve la opción de silenciar.
   final MusicController? music;
@@ -35,6 +40,35 @@ class MyStepsScreen extends StatefulWidget {
 
 class _MyStepsScreenState extends State<MyStepsScreen> {
   var _period = StepPeriod.week;
+
+  /// Pregunta antes de borrar todo.
+  Future<void> _confirmReset() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.warning_amber, size: 40),
+        title: const Text(Strings.resetTitle, textAlign: TextAlign.center),
+        content: const Text(Strings.resetText, textAlign: TextAlign.center),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text(Strings.resetCancel),
+          ),
+          TextButton(
+            key: const ValueKey('reset-confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
+            ),
+            child: const Text(Strings.resetConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    await widget.controller.reset();
+    widget.onReset?.call();
+  }
 
   /// Al activarlos se pide el permiso. Si se niega, un aviso con el botón
   /// para ir a los ajustes.
@@ -169,6 +203,21 @@ class _MyStepsScreenState extends State<MyStepsScreen> {
                     onChanged: (on) => _setNotifications(notifications, on),
                   ),
                 ),
+              if (widget.onReset != null) ...[
+                const Divider(height: 32),
+                Center(
+                  child: OutlinedButton.icon(
+                    key: const ValueKey('reset-button'),
+                    onPressed: _confirmReset,
+                    icon: const Icon(Icons.restart_alt),
+                    label: const Text(Strings.resetButton),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
             ],
           );
         },

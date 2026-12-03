@@ -212,6 +212,16 @@ abstract final class Strings {
   static const tabSteps = 'Mis pasos';
   static const tabTitle = 'Portada';
 
+  // Reiniciar el juego (en "Mis pasos").
+  static const resetButton = 'Reiniciar el juego';
+  static const resetTitle = '¿Reiniciar el juego?';
+  static const resetText =
+      'Se borra todo: los pasos, las etapas, la bolsa, lo que juntaste y el '
+      'historial. Se vuelve a empezar desde el capítulo 1. No se puede '
+      'deshacer.';
+  static const resetCancel = 'No, seguir jugando';
+  static const resetConfirm = 'Sí, borrar todo';
+
   // Mis pasos.
   static const historyTitle = 'Mis pasos';
   static const periodWeek = 'Semana';

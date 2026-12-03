@@ -259,4 +259,39 @@ void main() {
     await c.addDebugSteps(1000);
     expect(storage.saved.introSeen, isTrue);
   });
+
+  test(
+    'reiniciar borra todo y no suma los pasos de antes del sensor',
+    () async {
+      history = MemoryStepHistoryStorage({'2026-11-21': 4000});
+      c = make();
+      await c.start();
+      sensor.emit(1000);
+      await settle();
+      sensor.emit(1500);
+      await settle();
+      c.setPlayerName('Regi');
+      c.markIntroSeen();
+      await c.addDebugSteps(30000);
+      expect(c.game.chapter.stageIndex, greaterThan(0));
+
+      await c.reset();
+      expect(c.state.totalSteps, 0);
+      expect(c.state.todaySteps, 0);
+      expect(c.game.chapterId, 'cap1');
+      expect(c.game.chapter.stageIndex, 0);
+      expect(c.game.chapter.inventory, isEmpty);
+      expect(c.playerName, isNull);
+      expect(c.game.introSeen, isFalse);
+      expect(c.history.days, isEmpty);
+      expect(history.days, isEmpty);
+      expect(storage.saved.steps.totalSteps, 0);
+      expect(storage.saved.playerName, isNull);
+
+      // La lectura del sensor sigue de base: solo suman los pasos nuevos.
+      sensor.emit(1600);
+      await settle();
+      expect(c.state.totalSteps, 100);
+    },
+  );
 }

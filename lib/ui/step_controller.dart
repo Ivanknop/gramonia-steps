@@ -285,6 +285,35 @@ class StepController extends ChangeNotifier {
     await _applyPermission(await sensor.requestPermission());
   }
 
+  /// Botón "Reiniciar el juego" de "Mis pasos": borra la partida y el
+  /// historial y vuelve al capítulo 1. La última lectura del sensor queda
+  /// como base, para que no se sumen de golpe los pasos de antes.
+  Future<void> reset() async {
+    _saveTimer?.cancel();
+    _saveTimer = null;
+    final old = state;
+    _game = GameSave.initial(campaign.first.id).copyWith(
+      steps: StepState(
+        lastReading: old.lastReading,
+        lastReadingAt: old.lastReadingAt,
+        totalSteps: 0,
+        todaySteps: 0,
+        todayDate: old.todayDate,
+      ),
+    );
+    _history = StepHistory();
+    _unsavedDays.clear();
+    try {
+      await historyStorage.clear();
+    } catch (error) {
+      _log('no se pudo borrar el historial: $error');
+    }
+    _claimDailyBonus();
+    _checkMission();
+    notifyListeners();
+    await storage.save(_game);
+  }
+
   /// Botón "Dar permiso" / "Abrir ajustes".
   Future<void> askPermission() async {
     if (_status == StepStatus.permissionBlocked) {

@@ -71,6 +71,13 @@ class _GameFlowState extends State<GameFlow> {
     _go(ask ? FlowScreen.presentation : _afterName());
   }
 
+  /// Se reinició el juego: el de antes se cierra (con sus avisos en cola) y
+  /// se vuelve a la portada, como la primera vez.
+  void _afterReset() {
+    setState(() => _gameOpen = false);
+    _go(FlowScreen.title);
+  }
+
   /// Con el juego abierto, la introducción de un capítulo nuevo la muestra
   /// el juego (después del cierre del anterior).
   FlowScreen _afterName() => _gameOpen || widget.controller.game.introSeen
@@ -149,6 +156,7 @@ class _GameFlowState extends State<GameFlow> {
                       music: widget.music,
                       notifications: widget.notifications,
                       onTitle: () => _go(FlowScreen.title),
+                      onReset: _afterReset,
                     ),
                   ),
                 ),

@@ -15,6 +15,7 @@ class MainScreen extends StatefulWidget {
     this.music,
     this.notifications,
     this.onTitle,
+    this.onReset,
   });
 
   final StepController controller;
@@ -23,6 +24,9 @@ class MainScreen extends StatefulWidget {
 
   /// Volver a la portada (no es una pestaña).
   final VoidCallback? onTitle;
+
+  /// Después de reiniciar el juego desde "Mis pasos".
+  final VoidCallback? onReset;
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -44,6 +48,7 @@ class _MainScreenState extends State<MainScreen> {
             controller: widget.controller,
             music: widget.music,
             notifications: widget.notifications,
+            onReset: widget.onReset,
           ),
         ],
       ),
