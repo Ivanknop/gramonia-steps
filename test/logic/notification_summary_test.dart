@@ -29,6 +29,27 @@ void main() {
     expect(n.lines, ['Flor lila ×7', 'Semilla de agua ×2']);
   });
 
+  test('un canje cuenta lo que se consiguió, como un objeto', () {
+    final violeta = chapter2.stages.firstWhere((s) => s.id == 'isla_violeta');
+    final canje = violeta.exchanges.single;
+    final perla = chapter2.item('perla_calma');
+    final s = NotificationSummary()
+      ..add(chapter2, [ExchangeMade(violeta, canje, perla)]);
+    final n = s.build();
+    expect(n.title, '¡Encontraste ${perla.foundName}!');
+    expect(n.lines, [perla.name]);
+  });
+
+  test('pasar por una parada del tramo queda en la notificación', () {
+    final celeste = chapter2.stages.firstWhere((s) => s.id == 'isla_celeste');
+    final verde = celeste.stops.single;
+    final s = NotificationSummary()
+      ..add(chapter2, [StopReached(celeste, verde)]);
+    final n = s.build();
+    expect(n.title, 'Pasaste por la Isla Verde');
+    expect(n.lines, ['Pasaste por la Isla Verde']);
+  });
+
   test('las gemas no avisan', () {
     final s = NotificationSummary()..add(chapter1, [ItemFound(casa, gema)]);
     expect(s.isEmpty, isTrue);

@@ -589,6 +589,18 @@ void main() {
       expect((json['player'] as Map)['introsSeen'], ['cap1']);
     });
 
+    test('en el capítulo 2 sin su progreso: el capítulo 2 empieza de 0', () {
+      final game = decode(v7Zarpado);
+      final json = jsonDecode(game.encode()) as Map<String, dynamic>;
+      (json['chapters'] as Map).remove('cap2');
+      final read = decode(jsonEncode(json));
+      expect(read.chapterId, 'cap2');
+      expect(read.chapter, capitulos.engine('cap2').start());
+      // Lo del capítulo 1 queda.
+      expect(read.progressOf('cap1'), game.progressOf('cap1'));
+      expect(read.steps, game.steps);
+    });
+
     test('un capítulo que no existe se ignora', () {
       final game = decode(v7Zarpado).copyWith(
         chapter: const ChapterProgress(
