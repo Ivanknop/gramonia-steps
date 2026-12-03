@@ -90,7 +90,7 @@ Todo está en `lib/data/textos.dart`:
 
 Los originales de `arte/` no se suben a git (`.gitignore`): no borrarlos. Los fondos del capítulo 1 están en `arte/fondos/`.
 
-Lista completa, con nombres de archivo, en `docs/objetos-cap2.md` (✅ = ya está), y prompts para Gemini en `docs/prompts-arte-cap2.md`. `dart run tool/check_art.dart` muestra 28 que faltan (3 dic 2026); el juego anda igual, con placeholders.
+Lista completa, con nombres de archivo, en `docs/objetos-cap2.md` (✅ = ya está), y prompts para Gemini en `docs/prompts-arte-cap2.md`. `dart run tool/check_art.dart` muestra 26 que faltan (3 dic 2026); el juego anda igual, con placeholders.
 
 - **Portada del capítulo 2 (3 dic):** `arte/fondos/portada_cap2_original.webp` venía de raphael.app, chica (480 × 864) y con marca de agua: se recortó abajo y se agrandó (`portada_cap2.png`). Si se puede, una versión más grande y sin marca. En la portada, el título pasa a "Navegando por Gramonia" (`TextoCapitulo.nombreJuego`, revisar con Regi). ¿Los créditos dicen solo Gemini?
 - **Tanda del 3 dic (tarde):** fondos del mapa, intro/cierre, etapa 1 y tienda del mar; concha violeta, nota (tenía falsa transparencia) y un pez nuevo. Puntos del mapa medidos; la cruz pasa por la Isla Verde (`Stop.mapPoint`).
@@ -99,11 +99,11 @@ Lista completa, con nombres de archivo, en `docs/objetos-cap2.md` (✅ = ya est�
   - **Estilo:** la concha, la nota y el pez son de dibujo plano, no de lápiz de color como el resto.
   - **En el fondo de la tienda del mar ya hay un lobo** atendiendo (con sombrero, sin cola de caballito de mar), y adelante se dibuja el Lobo-Caballito: se verían dos. Revisarlo en el celular.
 - **Tanda del 3 dic (noche):** fondos de las etapas 4 (esqueletos jugando a la pelota en la playa) y 8 (la tormenta), y la perla de calma. La perla venía con fondo rosa: se sacó con un script aparte (también la sombra de abajo); el original quedó en `arte/descartes/perla_fondo_rosa.jpeg`. Es de dibujo plano, como la concha. `arte/hueso.png` sigue sin usarse (ver arriba).
+- **Tanda del 3 dic (noche, 2):** fondo de la etapa 7 (la laguna violeta) y la parada de la Isla Verde (`arte/lugares/isla_verde.jpeg`, convertida directo con `cwebp` para no perder colores). En `docs/prompts-arte-cap2.md` quedan solo los que faltan y los que conviene rehacer (🔁).
 - **Ya están:** las monedas (piedrita y caracola), el pez, el regalo y los 5 rincones de la Isla Roja, el mapa de las islas, el hongo luminoso, el delfín (personaje y recompensa, mismo dibujo) y `barco_zarpa`. El pez tiene otro estilo (plano): quizás conviene rehacerlo.
 - **8 personajes:** Sofía en el barco (`sofia_barco`, para los tramos), Cape-Lobos, enanos, esqueletos, duendecillos, sirenahadas, princesa sirenahada y Lobo-Caballito.
 - **Objetos y recompensas del capítulo 2:** 11 objetos (huesito, nota, 6 animales azules, concha, perla, ola) y 6 recompensas (túneles, noche de descanso, escape, paseo por la selva, bote, Isla Negra a la vista).
 - **Fondos:** el mapa del capítulo 2, la intro y el cierre, 8 fondos de etapa y la tienda en el mar.
-- **La parada de la Isla Verde:** `arte/lugares/isla_verde.gif`.
 - **Opcionales:** las llegadas a cada isla (`arte/lugares/<id de etapa>.gif`).
 - **Canciones de la tienda:** la lista `shopSongs` está vacía. Cómo sumar una: `docs/objetos-cap2.md` y `assets/music/tienda/LEEME.txt`.
 - **Si cambia un dibujo de Sofía,** volver a correr `python3 tool/caperuzas.py`. Los animados tardan unos 7 minutos.

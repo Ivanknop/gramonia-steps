@@ -6,7 +6,7 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, u
 - **Nombres de archivo:** cada dibujo se llama como su `id`.
 - **Objetos y recompensas:** `arte/objetos/<id>.jpeg` → `python3 tool/convert_art.py` → `assets/items/<id>.webp`.
 - **Personajes:** `arte/personajes/<id>.jpeg` (o `.gif`, animado) → `assets/characters/<id>.webp`.
-- **Parada de la Isla Verde:** `arte/lugares/isla_verde.gif` (puede ser un GIF de un solo cuadro) → `assets/places/isla_verde.webp`.
+- **Parada de la Isla Verde:** `arte/lugares/isla_verde.gif` → `assets/places/isla_verde.webp`. Si es una imagen quieta, mejor directo del JPEG con `cwebp -q 82` (como los fondos): el GIF la deja en 256 colores.
 - **Fondos y mapa:** van directo a `assets/backgrounds/` como WebP, igual que los del capítulo 1 (verticales, como `walking.webp`, 768 × 1376).
 - Estilo: como dice `canon/estilo/visual.md` (skill `gramonia-arte`).
 - **Música:** el capítulo usa los temas de siempre (aventura en las etapas 1 a 4, tensión en la 5 y la 6). No falta ninguna.
@@ -66,7 +66,7 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, u
 
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
-| `arte/lugares/isla_verde.gif` | Isla Verde | Parada en el tramo: isla desierta con el muelle destruido |
+| ✅ `arte/lugares/isla_verde.jpeg` | Isla Verde | Parada en el tramo: isla desierta con el muelle destruido |
 | ✅ `arte/objetos/nota_cancion.jpeg` | Nota de canción | Hay que juntar 5 |
 | `arte/objetos/escape_duendecillos.jpeg` | Escape de los duendecillos | Recompensa |
 
@@ -123,6 +123,6 @@ Se convierten con `python3 tool/convert_art.py` a `assets/items/`. Mientras no e
 | ✅ `assets/backgrounds/cap2_stage_4.webp` | Etapa 4: la Isla Amarilla. |
 | `assets/backgrounds/cap2_stage_5.webp` | Etapa 5: la Isla Celeste, con duendecillos. |
 | `assets/backgrounds/cap2_stage_6.webp` | Etapa 6: la selva de la Isla Azul. |
-| `assets/backgrounds/cap2_stage_7.webp` | Etapa 7: la Isla Violeta, con sirenahadas. |
+| ✅ `assets/backgrounds/cap2_stage_7.webp` | Etapa 7: la Isla Violeta, con sirenahadas. |
 | ✅ `assets/backgrounds/cap2_stage_8.webp` | Etapa 8: la tormenta, el bote entre olas. |
 | ✅ `assets/backgrounds/tienda_mar.webp` | La tienda del Lobo-Caballito, en el mar. |
