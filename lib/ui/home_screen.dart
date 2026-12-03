@@ -242,7 +242,8 @@ class _HomeScreenState extends State<HomeScreen> {
     widget.controller.markBagSeen();
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => BagScreen(controller: widget.controller),
+        builder: (_) =>
+            BagScreen(controller: widget.controller, music: widget.music),
       ),
     );
   }

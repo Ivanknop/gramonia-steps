@@ -49,7 +49,8 @@ const chapter2 = Chapter(
   startPoint: _muelle,
   // El barco en el mar, con la Isla Negra a lo lejos (intro y cierre).
   islandBackground: 'assets/backgrounds/cap2_isla_negra.webp',
-  walkingCharacter: 'caperucita_espalda',
+  // En los tramos, Sofía en el barco (los pasos lo empujan).
+  walkingCharacter: 'sofia_barco',
   // El Lobo-Caballito de Mar atiende la tienda en el mar.
   shopkeeper: 'lobo_caballito',
   shopBackground: 'assets/backgrounds/tienda_mar.webp',
@@ -58,12 +59,10 @@ const chapter2 = Chapter(
     // Sofía saluda en los diálogos.
     Character(id: 'caperucita', name: t.sofia, animation: 'caperucita_animada'),
     Character(id: 'sofia_preocupada', name: t.sofia),
-    // Sofía en los tramos (el barco avanza con los pasos).
-    Character(
-      id: 'caperucita_espalda',
-      name: t.sofia,
-      animation: 'sofia_caminando',
-    ),
+    // Sofía en el barco, en los tramos de navegación. Si el dibujo es un
+    // GIF, sumar `animation: 'sofia_barco'`. Con caperuza: sumarlo también a
+    // capeCharacters (juego.dart) y a SOFIA (tool/caperuzas.py).
+    Character(id: 'sofia_barco', name: t.sofia),
     Character(id: 'delfin', name: t.delfin),
     Character(id: 'capelobos', name: t.capelobos),
     Character(id: 'enanos_naranjas', name: t.enanosNaranjas),

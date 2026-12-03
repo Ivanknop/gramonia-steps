@@ -15,6 +15,13 @@ import '../fakes/fake_random.dart';
 void main() {
   const engine = ChapterEngine(chapter2);
 
+  test('en los tramos del mar se ve a Sofía en el barco', () {
+    final sofia = chapter2.character(chapter2.walkingCharacter);
+    expect(sofia.id, 'sofia_barco');
+    // Los diálogos reconocen a Sofía por el nombre del que navega.
+    expect(sofia.name, chapter2.character('caperucita').name);
+  });
+
   test('8 etapas, una por isla, de la Roja a la Isla Negra', () {
     expect(chapter2.id, 'cap2');
     expect(chapter2.stages.map((s) => s.id), [

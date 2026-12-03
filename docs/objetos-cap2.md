@@ -16,6 +16,7 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, u
 
 | Archivo | Quién | Notas |
 | --- | --- | --- |
+| `arte/personajes/sofia_barco.jpeg` (o `.gif`) | Sofía en el barco | Se ve en los tramos de navegación, en lugar de Sofía caminando. Con la caperuza lila, para que después salga de cada color (ver la nota en `chapter2.dart`). |
 | `arte/personajes/delfin.jpeg` | El delfín | Acompaña al barco. Amigable, juguetón. |
 | `arte/personajes/capelobos.jpeg` | Los Cape-Lobos de la Isla Roja | Nadie sabe si son Caperucitas disfrazadas de lobos o lobos disfrazados de Caperucitas. Asustadizos. |
 | `arte/personajes/enanos_naranjas.jpeg` | Enanos naranjas | Viven bajo tierra, en túneles. |

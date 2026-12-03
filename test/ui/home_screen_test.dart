@@ -885,6 +885,8 @@ void main() {
     expect(find.text(chapter2.item('pez').name), findsOneWidget);
     expect(find.text(Strings.noRewardsYet), findsOneWidget);
     expect(find.text('Ancla'), findsNothing);
+    // Sin terminar, no hay final para ver.
+    expect(find.byKey(const ValueKey('bag-ending')), findsNothing);
 
     // El capítulo 1: lo que se juntó y todas sus recompensas.
     await tester.tap(find.text(chapter1.texto.numero));
@@ -892,6 +894,20 @@ void main() {
     expect(find.text('Ancla'), findsOneWidget);
     expect(find.text(chapter2.item('pez').name), findsNothing);
     expect(find.text(chapter1.stages.first.reward.name), findsOneWidget);
+
+    // Terminado: se puede volver a ver su final, y se vuelve a la bolsa.
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('bag-ending')),
+      200,
+    );
+    await tester.tap(find.byKey(const ValueKey('bag-ending')));
+    await tester.pumpAndSettle();
+    expect(find.byType(EndingScreen), findsOneWidget);
+    expect(find.text(chapter1.texto.cierre.first), findsOneWidget);
+    await tester.tap(find.text(Strings.backButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(EndingScreen), findsNothing);
+    expect(find.text(Strings.bagTitle), findsOneWidget);
   });
 
   testWidgets('con un solo capítulo, la bolsa no muestra los botones', (

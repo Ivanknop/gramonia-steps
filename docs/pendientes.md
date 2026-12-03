@@ -26,13 +26,14 @@ Textos nuevos en `lib/data/textos.dart`:
 
 ### Qué está hecho
 
-Todo en `main`, con commits, **sin push**. Pasan `flutter analyze` y los 450 tests.
+Todo en `main`, con commits, **sin push**. Pasan `flutter analyze` y los 451 tests.
 
 - **Tanda A (`ddc057f`):** varios capítulos. Partida versión 8, migración desde la 7 y bolsa con los capítulos anteriores. Los pasos que sobran al completar una etapa o un capítulo ya no pasan a lo siguiente.
 - **Tanda B (`2b950fc`):** el Capítulo 2 completo, con paradas en los tramos (la Isla Verde) y la entrega de lo juntado (los peces al delfín).
 - **Tanda C (`540da45`, precios en `2ed239b`):** tienda "Para Sofía", con caperuzas de colores, canciones y estéticas.
 - **Tanda D (`0787240`):** misión del día y racha.
 - **Después (`e4dfea1`):** tramos de navegación entre isla e isla. El capítulo 2 pasa a 8 etapas y unos 150.000 pasos.
+- **Después (3 dic):** en los tramos del mar se ve a Sofía en el barco (`sofia_barco`, falta el dibujo), y en la bolsa, "Ver el final" para los capítulos terminados.
 - **Reglas:** `canon/` es intocable (`f2fd794`), y lo nuevo del universo va en `docs/universo.md`.
 
 ### Antes de publicar la 1.3.0
@@ -86,7 +87,7 @@ Todo está en `lib/data/textos.dart`:
 
 Lista completa, con nombres de archivo, en `docs/objetos-cap2.md`. `dart run tool/check_art.dart` muestra 48 que faltan; el juego anda igual, con placeholders.
 
-- **8 personajes:** delfín, Cape-Lobos, enanos, esqueletos, duendecillos, sirenahadas, princesa sirenahada y Lobo-Caballito.
+- **9 personajes:** Sofía en el barco (`sofia_barco`, para los tramos), delfín, Cape-Lobos, enanos, esqueletos, duendecillos, sirenahadas, princesa sirenahada y Lobo-Caballito.
 - **Objetos y recompensas del capítulo 2:** 19 objetos y 8 recompensas.
 - **Fondos:** el mapa del capítulo 2, la intro y el cierre, 8 fondos de etapa y la tienda en el mar.
 - **La parada de la Isla Verde:** `arte/lugares/isla_verde.gif`.
@@ -96,13 +97,16 @@ Lista completa, con nombres de archivo, en `docs/objetos-cap2.md`. `dart run too
 - **Canciones de la tienda:** la lista `shopSongs` está vacía. Cómo sumar una: `docs/objetos-cap2.md` y `assets/music/tienda/LEEME.txt`.
 - **Si cambia un dibujo de Sofía,** volver a correr `python3 tool/caperuzas.py`. Los animados tardan unos 7 minutos.
 
+### Decidido (3 dic 2026)
+
+- **Peces:** quedan a 300, porque también hay que conseguirlos caminando.
+- **Largo del capítulo 2:** se deja como está (rincones cada 3.200, animales cada 2.000, olas cada 1.500). Promedio de la simulación: unos 126.000 pasos.
+- **Tramos del mar:** Sofía en el barco. Falta el dibujo; mientras, se ve el ícono genérico.
+- **"Ver el final" en la bolsa:** hecho, para cada capítulo terminado.
+
 ### Decisiones abiertas
 
-- **Precio de los peces:** en la tienda del mar van a 300 cada uno (la etapa pide 20, y lo que se pide de a 10 o más cuesta 300). Completar la etapa comprando cuesta 6.000. Lo pregunté y no quedó respondido.
-- **Números del capítulo 2:** para la meta original de 100.000 se habían alargado los fijos. Los rincones van cada 3.200, los animales cada 2.000 y las olas cada 1.500. Con los tramos nuevos, el capítulo dura unos 150.000. ¿Se dejan así o se vuelven a los números del pedido (2.000, 1.300 y 1.000)?
-- **En los tramos del mar se ve a Sofía de espaldas.** ¿Mejor el barco?
 - **Sofía caminando (GIF) con caperuza roja tira a rosado,** porque el dibujo original es más claro. Si molesta, se puede pintar a mano: `arte/personajes/sofia_caminando_roja.*`.
 - **Peso del APK:** los dibujos de colores suman unos 8 MB. Se puede bajar la calidad de los animados.
 - **Créditos:** no cambiaron (son generales). ¿Hace falta sumar algo del capítulo 2?
-- **Si la app se cierra justo después de zarpar** (antes de ver el "Continuará..."), al abrir se va directo al título del capítulo 2 y el final del capítulo 1 no se vuelve a ver. Los créditos siguen en la portada. ¿Agregar "Ver el final" en la bolsa, para los capítulos terminados?
 - **Partidas de prueba en el capítulo 2 de antes del cambio de etapas** (solo celulares de desarrollo): los `id` cambiaron y quedan en la etapa con el mismo número.

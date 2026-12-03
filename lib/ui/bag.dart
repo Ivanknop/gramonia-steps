@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../logic/chapter.dart';
 import '../data/textos.dart';
 import 'coins.dart';
+import 'credits_screen.dart';
+import 'ending.dart';
+import 'music_controller.dart';
 import 'step_controller.dart';
 import 'widgets.dart';
 
@@ -77,11 +80,13 @@ class BagButtonState extends State<BagButton>
 }
 
 /// Todo lo conseguido en el capítulo, con su cantidad, y las recompensas.
-/// Si hay capítulos anteriores, se pueden mirar también.
+/// Si hay capítulos anteriores, se pueden mirar también, y volver a ver su
+/// final.
 class BagScreen extends StatefulWidget {
-  const BagScreen({super.key, required this.controller});
+  const BagScreen({super.key, required this.controller, this.music});
 
   final StepController controller;
+  final MusicController? music;
 
   @override
   State<BagScreen> createState() => _BagScreenState();
@@ -171,6 +176,20 @@ class _BagScreenState extends State<BagScreen> {
                       onTap: () => _showReward(context, chapter, i),
                     ),
                 ]),
+              if (engine.isFinished(progress))
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: Center(
+                      child: FilledButton.icon(
+                        key: const ValueKey('bag-ending'),
+                        onPressed: () => _showEnding(context, chapter),
+                        icon: const Icon(Icons.auto_stories),
+                        label: const Text(Strings.seeEnding),
+                      ),
+                    ),
+                  ),
+                ),
               const SliverPadding(padding: EdgeInsets.only(bottom: 24)),
             ],
           );
@@ -199,6 +218,24 @@ class _BagScreenState extends State<BagScreen> {
       children: tiles,
     ),
   );
+
+  /// El cierre del capítulo, como al terminarlo.
+  void _showEnding(BuildContext context, Chapter chapter) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => EndingScreen(
+          background: chapter.islandBackground,
+          lines: chapter.texto.cierre,
+          onBack: () => Navigator.of(context).pop(),
+          onCredits: () => CreditsScreen.show(
+            context,
+            chapter.walkingBackground,
+            music: widget.music,
+          ),
+        ),
+      ),
+    );
+  }
 
   void _showItem(BuildContext context, Chapter chapter, ItemType item) {
     final where = chapter.stageWhereFound(item.id);
