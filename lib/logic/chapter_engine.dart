@@ -202,10 +202,8 @@ class ChapterEngine {
     entered: !chapter.stages.first.hasEntrance,
   );
 
-  /// Suma [steps] al capítulo. Recorre tirada por tirada, en orden. Al
-  /// completar una etapa, los pasos que sobran no pasan a la siguiente
-  /// (quedan en el total y en "Mis pasos"): la etapa nueva empieza de 0.
-  /// Después del final, los pasos ya no cambian nada.
+  /// Suma [steps] al capítulo, tirada por tirada. Al completar una etapa,
+  /// los pasos que sobran no pasan a la siguiente (van a [ChapterAdvance.unused]).
   ChapterAdvance advance(ChapterProgress p, int steps, Random random) {
     final run = _Run(p);
     var remaining = max(0, steps);
@@ -246,7 +244,7 @@ class ChapterEngine {
         remaining -= take;
         if (companion != null &&
             run.inStage % companion.spawn.every == 0 &&
-            _companionRolls(companion.spawn, run, random)) {
+            _rolls(stage, companion.spawn, run, random)) {
           _give(stage, companion.item, run);
         }
         continue;
@@ -330,17 +328,6 @@ class ChapterEngine {
         }
         return hit;
     }
-  }
-
-  /// Tirada de quien acompaña, con garantía. Si no sale, monedas (las
-  /// caracolas del mar), como en las etapas.
-  bool _companionRolls(RandomSpawn spawn, _Run run, Random random) {
-    final since = (run.sinceLast[spawn.key] ?? 0) + spawn.every;
-    final hit =
-        random.nextInt(spawn.oneIn) == 0 || since >= spawn.guaranteeSteps;
-    run.sinceLast[spawn.key] = hit ? 0 : since;
-    if (!hit) run.coins += chapter.coinsPerMiss.roll(random);
-    return hit;
   }
 
   String _pick(
