@@ -38,24 +38,7 @@ Todo en `main`, con commits, **sin push**. Pasan `flutter analyze` y los 451 tes
 
 ### Antes de publicar la 1.3.0
 
-- [ ] Probar en el celular, instalando encima de una partida real de la 1.2.1:
-  - [ ] Se conservan los pasos, la etapa, la bolsa, las monedas y el historial.
-  - [ ] Con "+10.000" llegar al barco: se ve "Continuará...", los créditos, el título del capítulo 2 y su intro.
-  - [ ] Recorrer el capítulo 2 completo: tramos, la parada de la Isla Verde, los diálogos, la tienda del Lobo-Caballito y el final.
-  - [ ] La portada del capítulo 2 (la del juego y la del título).
-  - [ ] El delfín: peces en el mar, "Alimentar" y peces en la tienda mientras se navega.
-  - [ ] "Ver el final" en la bolsa.
-  - [ ] Bolsa con los dos capítulos.
-  - [ ] Tienda "Para Sofía":
-    - [ ] Las caperuzas aparecen al llegar a cada isla.
-    - [ ] Sofía con otro color en los diálogos, en la caminata y preocupada.
-    - [ ] Navidad (con nieve) y Halloween (con murciélagos).
-    - [ ] Elegir lo comprado desde "Mis pasos".
-  - [ ] Misión del día:
-    - [ ] Se cumple con los pasos de antes de abrir la app.
-    - [ ] El aviso del premio.
-    - [ ] La racha en la tarjeta y en "Mis pasos".
-    - [ ] La notificación con la app en segundo plano.
+- [ ] Probar en el celular: lista completa en `docs/pruebas-1.3.0.md`.
 - [ ] Revisar con Regi los textos provisorios (ver abajo).
 - [ ] Revisar las notas de la release: `docs/release-1.3.0.md`.
 - [ ] Push.
