@@ -339,7 +339,7 @@ Diseño del 2 dic 2026 (Iván). Textos provisorios: "REVISAR CON REGI (cap. 2)" 
 - **La Pluma del Rocanón sigue siendo para Mututu:** en la Isla Violeta ayuda a calmar a las sirenahadas, pero Sofía se la queda.
 - **Final:** después de la tormenta, el bote se hunde frente al muelle de la Isla Negra. "Continuará..." y créditos.
 - Mismas mecánicas que el capítulo 1 (azar con garantía 3×, fijos, canjes, tramos de llegar, monedas por tirada fallida), más las **paradas** y **entregar lo juntado** (ver "Cambios").
-- 8 etapas, unos **150.000 pasos** (unas 5 semanas a 4.500 por día). Música: aventura en las etapas 1 a 6, tensión en la 7 y la 8. Tienda: el Lobo-Caballito de Mar.
+- 8 etapas, unos **126.000 pasos** en promedio (unas 4 semanas a 4.500 por día; simulación del 3 dic 2026). Música: aventura en las etapas 1 a 6, tensión en la 7 y la 8. Tienda: el Lobo-Caballito de Mar.
 
 ## Etapas
 
