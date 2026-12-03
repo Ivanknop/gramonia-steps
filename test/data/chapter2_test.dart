@@ -32,9 +32,9 @@ void main() {
     expect(chapter1.cover, isNull);
   });
 
-  test('en los tramos del mar se ve a Sofía en el barco', () {
+  test('en los tramos del mar se ve el barco navegando', () {
     final sofia = chapter2.character(chapter2.walkingCharacter);
-    expect(sofia.id, 'sofia_barco');
+    expect(sofia.id, 'barco_navega');
     // Los diálogos reconocen a Sofía por el nombre del que navega.
     expect(sofia.name, chapter2.character('caperucita').name);
   });
@@ -348,9 +348,26 @@ void main() {
     expect(fed / totals.length, inInclusiveRange(8, 12));
   });
 
+  test('en la tormenta la tienda no abre, ni para los peces', () {
+    const shop = Shop(engine, shopPrices);
+    final last = chapter2.stages.length - 1;
+    expect(chapter2.stages[last].id, 'ultima_travesia');
+    for (final steps in [100, chapter2.stages[last].travelSteps]) {
+      final p = ChapterProgress(
+        stageIndex: last,
+        stepsInStage: steps,
+        inventory: const {'pez': 5},
+        sinceLast: const {},
+      );
+      expect(shop.closedReason(p), ShopClosed.stage);
+      expect(shop.offers(p), isEmpty);
+    }
+  });
+
   test('la tienda del mar vende lo que pide cada etapa', () {
     const shop = Shop(engine, shopPrices);
     for (final (i, stage) in chapter2.stages.indexed) {
+      if (stage.shopClosed != null) continue; // La tormenta: test de arriba.
       // Ya llegados y adentro de la etapa, sin nada juntado.
       final p = ChapterProgress(
         stageIndex: i,

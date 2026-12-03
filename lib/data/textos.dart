@@ -210,6 +210,7 @@ abstract final class Strings {
   // Pestañas.
   static const tabGame = 'Juego';
   static const tabSteps = 'Mis pasos';
+  static const tabTitle = 'Portada';
 
   // Mis pasos.
   static const historyTitle = 'Mis pasos';
@@ -965,6 +966,10 @@ const loboCaballitoDichos = [
   'Todos los caminos conducen al Árbol Mágico. Este es de agua.',
 ];
 
+/// En la tormenta (etapa 8) la tienda no vende nada.
+const loboCaballitoTormenta =
+    'Con esta tormenta no abro. Las olas se pasan caminando.';
+
 /// Al vender algo de "Para Sofía".
 const loboCaballitoEstetica = [
   '{objeto}. Se ve desde lejos en el mar.',
@@ -1042,8 +1047,9 @@ const mapaArcoiris = TextoEtapa(
       'regalos y explorá 5 rincones de la isla. 8 peces se cambian por un '
       'regalo.',
   alTerminar:
-      'Los Cape-Lobos se sacan las orejas de lobo y sonríen. ¡Nos dan el '
-      'mapa de las Islas Arcoíris!',
+      'Los Cape-Lobos se ríen y nos agradecen. Nos dan un pergamino viejo: '
+      '"Esto les va a servir en el viaje por las islas". ¡Es el mapa de las '
+      'Islas Arcoíris!',
 );
 const recompensaMapa = 'Mapa de las Islas Arcoíris';
 
@@ -1113,8 +1119,9 @@ const islaNaranja = TextoEtapa(
   lugar: 'Isla Naranja',
   articulo: 'la',
   camino:
-      'Con el mapa, sabemos el camino: la próxima es la Isla Naranja. Cada '
-      'paso empuja el barco.',
+      'Desde la orilla, los Cape-Lobos gritan: "¡Vuelvan pronto, y con más '
+      'amigos!". Con el mapa, sabemos el camino: la próxima es la Isla '
+      'Naranja. Cada paso empuja el barco.',
   tarjeta:
       'Los enanos naranjas viven bajo tierra. Necesitan 3 hongos luminosos '
       'para alumbrar sus túneles.',
@@ -1150,8 +1157,8 @@ const islaAmarilla = TextoEtapa(
       'Cada paso empuja el barco.',
   tarjeta: 'Los esqueletos amarillos perdieron 3 huesitos. ¡Busquémoslos!',
   alTerminar:
-      'Los esqueletos bailan con sus huesitos: clac, clac. Esta noche '
-      'dormimos en la playa, bajo las plumas del Rocanón.',
+      'Los esqueletos bailan con sus huesitos: clac, clac. Nos ofrecen un '
+      'refugio para descansar y recuperar energía. Mañana seguimos viaje.',
 );
 const recompensaDescanso = 'Una noche de descanso';
 
@@ -1187,7 +1194,8 @@ const recompensaEscape = 'Escape de los duendecillos';
 const paradaIslaVerde = TextoParada(
   lugar: 'Isla Verde',
   texto:
-      'La Isla Verde está vacía. Es un desierto, y su muelle está roto. Hace '
+      'La Isla Verde está vacía. Es un desierto, y su muelle está roto. A lo '
+      'lejos hay un cartel de piedra con letras que no entendemos. Hace '
       'mucho que nadie vive acá. Seguimos navegando.',
 );
 
@@ -1224,7 +1232,10 @@ const islaAzul = TextoEtapa(
       'La selva de la Isla Azul está llena de animales azules. ¡Encontrá 6!',
   alTerminar:
       'Monos, tucanes, ranas, un jaguar, una mariposa y una tortuga. ¡Todos '
-      'azules! Qué paseo tan lindo.',
+      'azules! Los animales nos cuentan que hace muchos años, en la Isla '
+      'Verde, vivía un pueblo muy sabio. Ya nadie sabe nada de ellos. Desde '
+      'que no navegan barcos por el Mar Arcoíris, las islas están '
+      'desconectadas.',
 );
 const recompensaSelva = 'Un paseo por la selva azul';
 
@@ -1278,9 +1289,12 @@ const islaVioleta = TextoEtapa(
       'Las sirenahadas quieren romper el barco. Juntá 3 perlas de calma. 15 '
       'conchas violetas se cambian por una perla.',
   alTerminar:
-      'Las perlas brillan, y la Pluma del Rocanón también. Las sirenahadas '
-      'se calman. La princesa nos regala un bote escondido hace miles de '
-      'años. La pluma vuelve a la mochila: es para Mututu.',
+      'Las perlas brillan, y las sirenahadas se calman. La princesa se acerca '
+      'y nos pide disculpas. Hace muchísimos años le juraron amistad eterna '
+      'a Mututu, y no quieren traicionarlo. Pero algo le dice que tiene que '
+      'confiar en vos. Nos regala un bote que tenía escondido. Tiene algo '
+      'escrito, con letras que no entendemos: ¡son las mismas del cartel de '
+      'la Isla Verde!',
 );
 const recompensaBote = 'El bote escondido';
 
@@ -1319,7 +1333,9 @@ const ultimaTravesia = TextoEtapa(
   camino:
       'Estalla la tormenta de Mututu. El bote salta y salta. ¡Cada paso nos '
       'mantiene a flote!',
-  tarjeta: 'La tormenta sacude el bote. Superá 10 olas, una cada 1.500 pasos.',
+  tarjeta:
+      'La tormenta sacude el bote. Superá 10 olas, una cada 1.500 pasos. Con '
+      'esta tormenta, no se puede ir a la tienda.',
   alTerminar:
       '¡La última ola! Ahí está el muelle de la Isla Negra… y el bote hace '
       'glu, glu. ¡Se hunde! Llegamos con lo justo.',

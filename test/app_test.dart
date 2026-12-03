@@ -153,6 +153,61 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  group('siempre se puede volver a la portada', () {
+    StepController started({bool introSeen = true}) {
+      final storage = FakeStorage();
+      storage.saved = storage.saved.copyWith(
+        playerName: 'Regi',
+        introSeen: introSeen,
+        genero: Genero.chica,
+        notificationsAsked: true,
+      );
+      return StepController(sensor: FakeSensor(), storage: storage);
+    }
+
+    Future<void> resume(WidgetTester tester) async {
+      await tester.tap(find.text(Strings.resumeButton));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('con el botón "Portada", y se vuelve al juego', (tester) async {
+      await tester.pumpWidget(GramoniaApp(controller: started()));
+      await tester.pump();
+      await resume(tester);
+      expect(find.text(Strings.todayLabel), findsOneWidget);
+
+      await tester.tap(find.text(Strings.tabTitle));
+      await tester.pumpAndSettle();
+      expect(find.byType(TitleScreen), findsOneWidget);
+      expect(find.text(Strings.todayLabel), findsNothing);
+
+      await resume(tester);
+      expect(find.byType(TitleScreen), findsNothing);
+      expect(find.text(Strings.todayLabel), findsOneWidget);
+
+      // El de atrás del celular, también.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(TitleScreen), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('con el botón de atrás, desde la intro', (tester) async {
+      await tester.pumpWidget(
+        GramoniaApp(controller: started(introSeen: false)),
+      );
+      await tester.pump();
+      await resume(tester);
+      expect(find.byType(IntroScreen), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(TitleScreen), findsOneWidget);
+      expect(find.byType(IntroScreen), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+
   testWidgets('con nombre pero sin la intro vista, se ve la intro', (
     tester,
   ) async {

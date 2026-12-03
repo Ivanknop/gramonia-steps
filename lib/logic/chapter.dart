@@ -397,6 +397,7 @@ class Stage {
     this.exchanges = const [],
     this.coinPurchase,
     this.shopItem,
+    this.shopClosed,
     required this.reward,
     required this.background,
     required this.introCharacter,
@@ -458,6 +459,11 @@ class Stage {
 
   /// Si está, la tienda vende solo esto en la etapa (las gemas del canje).
   final ShopItem? shopItem;
+
+  /// Si está, la tienda no vende nada en esta etapa, ni siquiera en su
+  /// tramo ni la comida de quien acompaña (la tormenta). Es lo que dice
+  /// quien atiende.
+  final String? shopClosed;
   final Reward reward;
   String get completeMessage => texto.alTerminar;
 

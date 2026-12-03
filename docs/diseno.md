@@ -385,31 +385,30 @@ El 3 dic 2026, Iván sumó el delfín que acompaña y ayuda a navegar. Los tramo
 7. **Isla Violeta:** las sirenahadas, cómplices de Mututu, quieren romper el barco. Las perlas de calma y la Pluma del Rocanón las calman; la princesa sirenahada les da un bote escondido hace miles de años. La pluma vuelve a la mochila.
 8. **La última travesía:** estalla la tormenta; hay que mantenerse a flote. Llegan a la Isla Negra y el bote se hunde.
 
-## Cuánto dura (simulación de 1.000 partidas, 3 dic 2026)
+## Cuánto dura (simulación de 1.000 partidas, 3 dic 2026, con la tienda cerrada en la tormenta)
 
 `dart run tool/simulate.dart cap2`. "Sin tienda" no entra nunca a la tienda; "comprando todo" compra apenas alcanzan las monedas (los peces, solo en el mar). Los dos alimentan al delfín apenas pueden, cobran el bono del día cada 4.500 pasos y **empiezan el capítulo sin monedas** (en el juego se llega con lo que sobró del capítulo 1).
 
 | # | Etapa | Sin tienda | Suerte (10%) | Mala suerte (90%) | Comprando todo | Ahorro |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hacia la Isla Roja | 16.346 | 13.100 | 19.800 | 13.280 | 19% |
-| 2 | El mapa de las Islas Arcoíris | 16.762 | 16.000 | 19.400 | 15.841 | 5% |
-| 3 | La Isla Naranja | 20.631 | 13.700 | 28.500 | 17.269 | 16% |
-| 4 | La Isla Amarilla | 24.171 | 16.900 | 33.000 | 20.631 | 15% |
-| 5 | La Isla Celeste | 47.251 | 41.400 | 53.800 | 44.870 | 5% |
-| 6 | La Isla Azul | 20.906 | 20.300 | 21.000 | 20.849 | 0% |
-| 7 | La Isla Violeta | 22.902 | 19.400 | 26.550 | 17.466 | 24% |
-| 8 | La última travesía | 18.577 | 18.000 | 19.000 | 18.223 | 2% |
-| | **Capítulo completo** | **187.547** | **174.400** | **201.850** | **168.429** | **10%** |
+| 1 | Hacia la Isla Roja | 16.505 | 13.400 | 20.000 | 13.151 | 20% |
+| 2 | El mapa de las Islas Arcoíris | 16.769 | 16.000 | 19.000 | 15.827 | 6% |
+| 3 | La Isla Naranja | 20.248 | 13.600 | 27.900 | 17.225 | 15% |
+| 4 | La Isla Amarilla | 24.216 | 17.500 | 31.800 | 20.457 | 16% |
+| 5 | La Isla Celeste | 47.424 | 41.600 | 53.200 | 44.425 | 6% |
+| 6 | La Isla Azul | 20.904 | 20.200 | 21.000 | 20.682 | 1% |
+| 7 | La Isla Violeta | 22.723 | 18.900 | 26.500 | 17.268 | 24% |
+| 8 | La última travesía | 18.614 | 18.000 | 19.000 | 18.609 | 0% |
+| | **Capítulo completo** | **187.404** | **174.700** | **201.150** | **167.644** | **11%** |
 
-- Sin tienda: 41,7 días a 4.500 pasos; 8 de cada 10 partidas entre 174.400 y 201.850. Mínimo 161.000, máximo 229.800.
-- Comprando todo: 37,4 días (entre 161.300 y 176.400). Ahorro: 19.118 pasos, 4,2 días.
-- Al delfín se lo alimenta unas 10 veces por capítulo (10,2 sin tienda, 10,5 comprando todo).
-- Caracolas ganadas en el capítulo, sin tienda: 24.690 en promedio (15.348 antes de que salieran en el mar). Comprando todo, ahorro de 11% (21.171 pasos); con misiones, 12%.
-- Con misiones (`--misiones`, 8.000 pasos por día): 187.452 sin tienda (23,4 días); comprando todo ahorra 11%.
-- La tienda vende lo que falta de cada etapa con los mismos precios que el capítulo 1 (también rincones, animales y olas, a 1.200). Mientras se navega, solo peces para el delfín.
+- Sin tienda: 41,6 días a 4.500 pasos; 8 de cada 10 partidas entre 174.700 y 201.150. Mínimo 161.500, máximo 222.450.
+- Comprando todo: 37,3 días (entre 159.850 y 175.750). Ahorro: 19.760 pasos, 4,4 días.
+- Al delfín se lo alimenta unas 10 veces por capítulo (10,2 sin tienda, 11,8 comprando todo).
+- Caracolas ganadas en el capítulo, sin tienda: 24.690 en promedio. Comprando todo, ahorro de 11%; con misiones (`--misiones`, 8.000 pasos por día), también 11% (20.039 pasos).
+- La tienda vende lo que falta de cada etapa con los mismos precios que el capítulo 1 (también rincones y animales, a 1.200). Mientras se navega, solo peces para el delfín. **En la tormenta (etapa 8) no abre** (`Stage.shopClosed`): las olas se pasan caminando, y tampoco hay peces.
 - Test de balance: `test/data/chapter2_test.dart` (300 partidas alimentando al delfín: promedio entre 180.000 y 195.000, y al menos 75% entre 172.000 y 202.000).
 
 ## Personajes nuevos
 
-Delfín (`delfin`), Cape-Lobos (`capelobos`), enanos naranjas (`enanos_naranjas`), esqueletos amarillos (`esqueletos_amarillos`), duendecillos bailarines (`duendecillos`), sirenahadas (`sirenahadas`), princesa sirenahada (`princesa_sirenahada`) y el Lobo-Caballito de Mar (`lobo_caballito`), que atiende la tienda en el mar. En los tramos se ve a Sofía en el barco (`sofia_barco`). Los dibujos que faltan están en `docs/objetos-cap2.md`.
+Delfín (`delfin`), Cape-Lobos (`capelobos`), enanos naranjas (`enanos_naranjas`), esqueletos amarillos (`esqueletos_amarillos`), duendecillos bailarines (`duendecillos`), sirenahadas (`sirenahadas`), princesa sirenahada (`princesa_sirenahada`) y el Lobo-Caballito de Mar (`lobo_caballito`), que atiende la tienda en el mar. En los tramos se ve el barco navegando (`barco_navega`). Los dibujos que faltan están en `docs/objetos-cap2.md`.
 

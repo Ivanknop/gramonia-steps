@@ -22,11 +22,10 @@ Un prompt por dibujo, listo para copiar. Cada uno ya trae el estilo. Solo están
 
 ---
 
-## Personajes (8)
+## Personajes (7)
 
 | Archivo | Prompt |
 | --- | --- |
-| `arte/personajes/sofia_barco.jpeg` | Una nena de unos 8 años, pelo rubio con una trenza, caperuza lila con capucha, chaleco de explorador marrón claro, remera de colores arcoíris, parada en la cubierta de un barco de madera chico con dos mástiles, velas crema y bandera violeta con una mariposa, navegando sobre olas suaves. Se ve el barco entero de costado y a ella sonriendo, mirando hacia adelante. Ilustración de cuento infantil, estilo cartoon tierno, contorno marrón oscuro, textura suave de lápiz de color, colores cálidos, fondo blanco liso, sin texto. La caperuza tiene que ser bien lila (después se cambia de color). |
 | `arte/personajes/capelobos.jpeg` | Tres criaturas tiernas y un poco asustadizas que nadie sabe si son Caperucitas disfrazadas de lobos o lobos disfrazados de Caperucitas: chiquitos, con orejas de lobo y colita peluda, y caperuzas rojas con capucha. Se esconden uno detrás del otro, espiando con curiosidad. Ilustración de cuento infantil, estilo cartoon tierno, contorno marrón oscuro, textura suave de lápiz de color, colores cálidos, cuerpo entero, fondo blanco liso, sin texto. |
 | `arte/personajes/enanos_naranjas.jpeg` | Tres enanos chiquitos de piel y barba naranjas, con gorros puntiagudos naranjas y cascos de minero con farolito, que viven bajo tierra. Simpáticos y trabajadores, uno sostiene una pala chica. Ilustración de cuento infantil, estilo cartoon tierno, contorno marrón oscuro, textura suave de lápiz de color, colores cálidos, cuerpo entero, fondo blanco liso, sin texto. |
 | `arte/personajes/esqueletos_amarillos.jpeg` | Dos esqueletitos amarillos, simpáticos y nada de miedo, con caras sonrientes y redondas, jugando a la pelota. Parecen de juguete. Ilustración de cuento infantil, estilo cartoon tierno, contorno marrón oscuro, textura suave de lápiz de color, colores cálidos y alegres, cuerpo entero, fondo blanco liso, sin texto. |
@@ -56,7 +55,7 @@ Todos con el mismo final: *"Estilo cuento infantil, cartoon, contorno oscuro gru
 | Archivo | Prompt |
 | --- | --- |
 | `arte/objetos/huesito.jpeg` | Ícono de un huesito amarillo de dibujo animado, simpático, con un brillo. *(+ final)* |
-| `arte/objetos/noche_descanso.jpeg` | Escena chica: una mantita y una almohada sobre la arena amarilla, bajo un cielo de noche con estrellas y una fogata chiquita. *(+ final)* |
+| `arte/objetos/noche_descanso.jpeg` | Escena chica: un refugio chiquito hecho con palos y hojas de palmera sobre la arena amarilla, con una mantita, una almohada y una fogata chiquita, bajo un cielo de noche con estrellas. *(+ final)* |
 
 ### 5. La Isla Celeste
 

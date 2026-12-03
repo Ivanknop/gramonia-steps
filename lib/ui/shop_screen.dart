@@ -60,6 +60,8 @@ class _ShopScreenState extends State<ShopScreen> {
     ShopClosed.traveling => t.loboViajando,
     ShopClosed.notEntered => t.loboSinEntrar,
     ShopClosed.chapterDone => _controller.engine.chapter.texto.tiendaCerrada,
+    ShopClosed.stage =>
+      _controller.engine.currentStage(_controller.game.chapter)!.shopClosed!,
   };
 
   /// Tocar a quien atiende: dice otra cosa.

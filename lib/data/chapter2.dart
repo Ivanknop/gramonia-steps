@@ -48,8 +48,8 @@ const chapter2 = Chapter(
   islandBackground: 'assets/backgrounds/cap2_isla_negra.webp',
   // Portada del capítulo (la del juego y la del título).
   cover: 'assets/backgrounds/portada_cap2.webp',
-  // En los tramos, Sofía en el barco (los pasos lo empujan).
-  walkingCharacter: 'sofia_barco',
+  // En los tramos, el barco navegando (los pasos lo empujan).
+  walkingCharacter: 'barco_navega',
   // El Lobo-Caballito de Mar atiende la tienda en el mar.
   shopkeeper: 'lobo_caballito',
   currencyImage: 'assets/items/caracola.webp',
@@ -73,10 +73,10 @@ const chapter2 = Chapter(
     // Sofía saluda en los diálogos.
     Character(id: 'caperucita', name: t.sofia, animation: 'caperucita_animada'),
     Character(id: 'sofia_preocupada', name: t.sofia),
-    // Sofía en el barco, en los tramos de navegación. Si el dibujo es un
-    // GIF, sumar `animation: 'sofia_barco'`. Con caperuza: sumarlo también a
-    // capeCharacters (juego.dart) y a SOFIA (tool/caperuzas.py).
-    Character(id: 'sofia_barco', name: t.sofia),
+    // El barco navegando, en los tramos. Lleva el nombre de Sofía porque los
+    // diálogos reconocen a Sofía por el nombre de quien camina. No se ve a
+    // Sofía: la caperuza de la tienda no lo cambia.
+    Character(id: 'barco_navega', name: t.sofia),
     Character(id: 'delfin', name: t.delfin),
     Character(id: 'capelobos', name: t.capelobos),
     Character(id: 'enanos_naranjas', name: t.enanosNaranjas),
@@ -266,6 +266,8 @@ const chapter2 = Chapter(
       completeCharacter: 'caperucita',
       background: 'assets/backgrounds/cap2_stage_8.webp',
       travelSteps: 4000,
+      // En la tormenta no se puede ir a la tienda: las olas, caminando.
+      shopClosed: t.loboCaballitoTormenta,
       requirements: [Requirement('ola', 10)],
       spawns: [
         FixedSpawn(items: ['ola'], every: 1500),

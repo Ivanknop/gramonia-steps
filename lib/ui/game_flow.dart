@@ -15,7 +15,11 @@ enum FlowScreen { title, presentation, intro, game }
 
 /// Ordena las pantallas grandes: portada → presentación (si todavía no se
 /// sabe el nombre de quien juega) → introducción del capítulo actual (una
-/// sola vez) → juego.
+/// sola vez) → juego. Desde cualquiera se vuelve a la portada (botón
+/// "Portada" o el de atrás del celular).
+///
+/// Una vez abierto, el juego queda debajo de la portada sin cerrarse: así no
+/// se pierden los avisos que estaban en cola.
 class GameFlow extends StatefulWidget {
   const GameFlow({
     super.key,
@@ -35,8 +39,14 @@ class GameFlow extends StatefulWidget {
 class _GameFlowState extends State<GameFlow> {
   var _screen = FlowScreen.title;
 
+  /// Si el juego ya se abrió (queda vivo debajo de las otras pantallas).
+  var _gameOpen = false;
+
   void _go(FlowScreen next) {
-    setState(() => _screen = next);
+    setState(() {
+      _screen = next;
+      if (next == FlowScreen.game) _gameOpen = true;
+    });
     widget.music?.setScene(switch (next) {
       FlowScreen.title => MusicScene.title,
       FlowScreen.presentation => MusicScene.presentation,
@@ -61,8 +71,11 @@ class _GameFlowState extends State<GameFlow> {
     _go(ask ? FlowScreen.presentation : _afterName());
   }
 
-  FlowScreen _afterName() =>
-      widget.controller.game.introSeen ? FlowScreen.game : FlowScreen.intro;
+  /// Con el juego abierto, la introducción de un capítulo nuevo la muestra
+  /// el juego (después del cierre del anterior).
+  FlowScreen _afterName() => _gameOpen || widget.controller.game.introSeen
+      ? FlowScreen.game
+      : FlowScreen.intro;
 
   void _introDone() {
     widget.controller.markIntroSeen();
@@ -76,7 +89,8 @@ class _GameFlowState extends State<GameFlow> {
       listenable: controller,
       builder: (context, _) {
         final chapter = controller.engine.chapter;
-        return AnimatedSwitcher(
+        final inGame = _screen == FlowScreen.game;
+        final front = AnimatedSwitcher(
           duration: const Duration(milliseconds: 500),
           child: switch (_screen) {
             FlowScreen.title => TitleScreen(
@@ -110,13 +124,37 @@ class _GameFlowState extends State<GameFlow> {
               controller: controller,
               onDone: _introDone,
             ),
-            FlowScreen.game => MainScreen(
-              key: const ValueKey(FlowScreen.game),
-              controller: controller,
-              music: widget.music,
-              notifications: widget.notifications,
+            FlowScreen.game => const SizedBox.shrink(
+              key: ValueKey(FlowScreen.game),
             ),
           },
+        );
+        return PopScope(
+          // Atrás, desde cualquier pantalla: a la portada. En la portada,
+          // sale de la app.
+          canPop: _screen == FlowScreen.title,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) _go(FlowScreen.title);
+          },
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              if (_gameOpen)
+                Offstage(
+                  offstage: !inGame,
+                  child: TickerMode(
+                    enabled: inGame,
+                    child: MainScreen(
+                      controller: controller,
+                      music: widget.music,
+                      notifications: widget.notifications,
+                      onTitle: () => _go(FlowScreen.title),
+                    ),
+                  ),
+                ),
+              front,
+            ],
+          ),
         );
       },
     );

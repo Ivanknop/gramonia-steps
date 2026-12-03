@@ -44,16 +44,22 @@ En cada una mirar: el fondo, el diálogo al llegar (personaje y textos), la tarj
 - [ ] **5. La Isla Celeste:** tramo de 40.000 con la **parada de la Isla Verde** (se ve el dibujo, la cruz pasa por ese punto del mapa y los pasos siguen contando), duendecillos, notas.
 - [ ] **6. La Isla Azul:** tramo de 10.000, los 6 animales azules, recompensa del paseo por la selva.
 - [ ] **7. La Isla Violeta:** tramo de 14.000, sirenahadas y princesa, conchas que se canjean (15 → 1 perla), 3 perlas.
-- [ ] **8. La última travesía:** tramo de 4.000, la tormenta, olas, "La Isla Negra a la vista".
+- [ ] **8. La última travesía:** tramo de 4.000, la tormenta, olas, "La Isla Negra a la vista". La tienda no abre (ni en el tramo ni para los peces), y el Lobo-Caballito dice por qué.
 - [ ] El cierre: "El bote se hundió… ¿Dónde estará Mututu?" y los créditos.
 
 ### En el mar
 
-- [ ] En los tramos se ve Sofía en el barco y el mapa con la cruz avanzando.
+- [ ] En los tramos se ve el barco navegando y el mapa con la cruz avanzando.
 - [ ] Al llegar a cada isla, la pantalla de llegada.
 - [ ] Los pasos que sobran al completar una etapa no pasan a la siguiente (empieza de 0), pero siguen en el total.
 - [ ] **El delfín** (desde la etapa 2): junta peces en el mar; con 20, "Alimentar" adelanta el tramo 1.000 pasos.
 - [ ] Cuando no sale un pez, a veces sale una caracola.
+
+### Portada
+
+- [ ] Desde el juego y desde "Mis pasos", el botón "Portada" (abajo) lleva a la portada, y "Seguir caminando" vuelve donde estaba.
+- [ ] El botón de atrás del celular, desde el juego, la intro o la presentación, también va a la portada. En la portada, sale de la app.
+- [ ] Si había carteles o una ventana de fin de etapa esperando, siguen ahí al volver.
 
 ### Tiendas
 

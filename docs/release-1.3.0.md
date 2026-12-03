@@ -31,6 +31,7 @@
 
 ### ✨ Otras mejoras
 - La bolsa muestra el capítulo en el que estás. Con un botón, podés mirar lo que juntaste en el capítulo 1 y volver a ver su final.
+- Desde el juego podés volver a la portada cuando quieras: con el botón **Portada** de abajo o con el de atrás del celular.
 - Cuando completás una etapa, la siguiente empieza de cero. Los pasos que sobran no se pierden: siguen en tu total y en Mis pasos.
 
 ## Si ya venías jugando (1.2.x)

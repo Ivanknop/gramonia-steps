@@ -33,7 +33,7 @@ Todo en `main`, con commits, **sin push**. Pasan `flutter analyze` y los 451 tes
 - **Tanda C (`540da45`, precios en `2ed239b`):** tienda "Para Sofía", con caperuzas de colores, canciones y estéticas.
 - **Tanda D (`0787240`):** misión del día y racha.
 - **Después (`e4dfea1`):** tramos de navegación entre isla e isla. El capítulo 2 pasa a 8 etapas y unos 150.000 pasos.
-- **Después (3 dic):** en los tramos del mar se ve a Sofía en el barco (`sofia_barco`, falta el dibujo), y en la bolsa, "Ver el final" para los capítulos terminados.
+- **Después (3 dic):** en los tramos del mar se ve el barco navegando (`barco_navega`), y en la bolsa, "Ver el final" para los capítulos terminados.
 - **Reglas:** `canon/` es intocable (`f2fd794`), y lo nuevo del universo va en `docs/universo.md`.
 
 ### Antes de publicar la 1.3.0
@@ -58,6 +58,8 @@ Todo está en `lib/data/textos.dart`:
   - el cierre ("El bote se hundió… ¿Dónde estará Mututu?");
   - lo que dice el Lobo-Caballito.
   - Prestar atención a lo nuevo: el diálogo de la Isla Azul, y las recompensas "Los túneles iluminados" y "Un paseo por la selva azul".
+  - Textos de Iván del 3 dic (noche), ya puestos: el pergamino y la despedida de los Cape-Lobos (fin de la etapa 2 y tramo a la Isla Naranja), el refugio de los esqueletos, el cartel de piedra de la Isla Verde, el pueblo sabio que cuentan los animales de la Isla Azul (con "Mar Arcoíris", nombre nuevo), las disculpas de la princesa sirenahada y las letras del bote. En la tormenta la tienda no abre ("Con esta tormenta no abro. Las olas se pasan caminando.", `loboCaballitoTormenta`).
+  - Se sacó del final de la Isla Violeta que la Pluma del Rocanón brilla con las perlas: ¿va en otro lado?
 - **Qué piden los enanos y los esqueletos:** hongos luminosos y huesitos perdidos (provisorio).
 - **Universo nuevo**, en `docs/universo.md`, todo (a confirmar):
   - las 7 islas;
@@ -84,7 +86,7 @@ Lista completa, con nombres de archivo, en `docs/objetos-cap2.md` (✅ = ya est�
 - **Tanda del 3 dic (noche):** fondos de las etapas 4 (esqueletos jugando a la pelota en la playa) y 8 (la tormenta), y la perla de calma. La perla venía con fondo rosa: se sacó con un script aparte (también la sombra de abajo); el original quedó en `arte/descartes/perla_fondo_rosa.jpeg`. Es de dibujo plano, como la concha. `arte/hueso.png` sigue sin usarse (ver arriba).
 - **Tanda del 3 dic (noche, 2):** fondo de la etapa 7 (la laguna violeta) y la parada de la Isla Verde (`arte/lugares/isla_verde.jpeg`, convertida directo con `cwebp` para no perder colores). En `docs/prompts-arte-cap2.md` quedan solo los que faltan y los que conviene rehacer (🔁).
 - **Ya están:** las monedas (piedrita y caracola), el pez, el regalo y los 5 rincones de la Isla Roja, el mapa de las islas, el hongo luminoso, el delfín (personaje y recompensa, mismo dibujo) y `barco_zarpa`. El pez tiene otro estilo (plano): quizás conviene rehacerlo.
-- **8 personajes:** Sofía en el barco (`sofia_barco`, para los tramos), Cape-Lobos, enanos, esqueletos, duendecillos, sirenahadas, princesa sirenahada y Lobo-Caballito.
+- **7 personajes:** Cape-Lobos, enanos, esqueletos, duendecillos, sirenahadas, princesa sirenahada y Lobo-Caballito.
 - **Objetos y recompensas del capítulo 2:** 11 objetos (huesito, nota, 6 animales azules, concha, perla, ola) y 6 recompensas (túneles, noche de descanso, escape, paseo por la selva, bote, Isla Negra a la vista).
 - **Fondos:** el mapa del capítulo 2, la intro y el cierre, 8 fondos de etapa y la tienda en el mar.
 - **Opcionales:** las llegadas a cada isla (`arte/lugares/<id de etapa>.gif`).
