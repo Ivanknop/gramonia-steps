@@ -69,7 +69,7 @@ class TitleScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(24, 48, 24, 40),
               child: Column(
                 children: [
-                  const GameLogo(text: Strings.titleLogo),
+                  GameLogo(text: chapter?.nombreJuego ?? Strings.titleLogo),
                   const SizedBox(height: 12),
                   Text(
                     Strings.titleSubtitle,
@@ -83,7 +83,7 @@ class TitleScreen extends StatelessWidget {
                   if (chapter case final c?) ...[
                     const SizedBox(height: 24),
                     OutlinedText(
-                      Strings.chapterLabel(c.numero, c.titulo),
+                      c.nombre,
                       key: const ValueKey('title-chapter'),
                       style: text.headlineSmall!.copyWith(color: Colors.white),
                     ),

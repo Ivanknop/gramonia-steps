@@ -132,7 +132,7 @@ Todos con el mismo final: *"Ilustración vertical de cuento infantil para celula
 
 | Archivo | Prompt |
 | --- | --- |
-| `assets/backgrounds/portada_cap2.webp` | Portada: un barco de madera chico con dos mástiles, velas crema y bandera violeta con una mariposa, navegando hacia el horizonte; un delfín salta a su lado. Al fondo, siete islas de los colores del arcoíris y, muy lejos, una isla oscura bajo nubes. Atardecer. Dejar cielo libre arriba para el título. *(+ final, pero acá sí pueden verse el barco y el delfín)* |
+| ✅ `assets/backgrounds/portada_cap2.webp` | Portada: un barco de madera chico con dos mástiles, velas crema y bandera violeta con una mariposa, navegando hacia el horizonte; un delfín salta a su lado. Al fondo, siete islas de los colores del arcoíris y, muy lejos, una isla oscura bajo nubes. Atardecer. Dejar cielo libre arriba para el título. *(+ final, pero acá sí pueden verse el barco y el delfín)* |
 | `assets/backgrounds/mapa_cap2.webp` | Mapa ilustrado del mar, visto desde arriba, como mapa de tesoro de cuento: abajo un muelle con un pueblito; subiendo en zigzag, siete islas, una de cada color del arcoíris (roja, naranja, amarilla, verde desierta, celeste, azul con selva, violeta); arriba de todo, una isla negra bajo nubes grises. Mar azul con olitas, sin caminos dibujados. *(+ final)* |
 | `assets/backgrounds/cap2_isla_negra.webp` | Mar abierto visto desde la proa de un barco de madera; a lo lejos, una isla negra y misteriosa bajo nubes oscuras de tormenta. Misterioso pero no de terror. *(+ final)* |
 | `assets/backgrounds/cap2_stage_1.webp` | Mar abierto y calmo al atardecer, con aletas de delfín asomando entre olas suaves y una isla roja a lo lejos. *(+ final)* |

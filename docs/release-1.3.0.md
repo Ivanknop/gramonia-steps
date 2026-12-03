@@ -10,7 +10,7 @@
 - En el camino hay una parada en la **Isla Verde**. No hace falta hacer nada: los pasos siguen contando.
 - La tienda en el mar la atiende el **Lobo-Caballito de Mar**. Vende lo que falta para cada etapa y peces para el delfín.
 - Es más largo que el primero: unas 6 semanas caminando 4.500 pasos por día.
-- Tiene su propia portada.
+- Tiene su propia portada: en el mar, el juego se llama **Navegando por Gramonia**.
 
 ### 🪨 Piedritas y caracolas
 - Las monedas ahora son **piedritas de colores**. En el mar, **caracolas**. Es lo mismo: lo que tenías sigue sirviendo.

@@ -81,7 +81,12 @@ class TextoCapitulo {
     required this.tiendaEstetica,
     required this.moneda,
     this.viaje = 'Caminando hasta',
+    this.nombreJuego,
   });
+
+  /// El título grande de la portada en este capítulo ("Navegando por
+  /// Gramonia"). Null: el de siempre.
+  final String? nombreJuego;
 
   /// Cómo se llama la moneda en este capítulo.
   final TextoMoneda moneda;

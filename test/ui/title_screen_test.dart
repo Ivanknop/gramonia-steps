@@ -35,6 +35,10 @@ void main() {
   testWidgets('en el capítulo 1, sin nombre de capítulo', (tester) async {
     await show(tester, null);
     expect(find.byKey(const ValueKey('title-chapter')), findsNothing);
+    expect(
+      tester.widget<GameLogo>(find.byType(GameLogo)).text,
+      Strings.titleLogo,
+    );
   });
 
   testWidgets('con portada propia (capítulo 2), el nombre del capítulo', (
@@ -55,7 +59,12 @@ void main() {
       tester
           .widget<OutlinedText>(find.byKey(const ValueKey('title-chapter')))
           .text,
-      Strings.chapterLabel('Capítulo 2', 'Hacia la Isla Negra'),
+      'Capítulo 2: Hacia la Isla Negra',
+    );
+    // En el mar, el juego se llama distinto.
+    expect(
+      tester.widget<GameLogo>(find.byType(GameLogo)).text,
+      'Navegando por Gramonia',
     );
     expect(cross, findsNothing);
   });
