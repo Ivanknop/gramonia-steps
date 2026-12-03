@@ -29,31 +29,39 @@ Antes de instalar, anotar o sacar captura de: pasos totales, etapa, bolsa, moned
 
 - [ ] Partida nueva: nombre, género, intro.
 - [ ] Con "+10.000" llegar hasta que el barco zarpa.
-- [ ] Al zarpar: "Continuará...", créditos, título del capítulo 2 (con su portada) e intro.
-- [ ] La portada del juego pasa a "Navegando por Gramonia" con la portada del capítulo 2.
-- [ ] Las monedas ahora se llaman caracolas y son las mismas.
+- [x] Al zarpar: "Continuará...", créditos, título del capítulo 2 (con su portada) e intro.
+- [x] La portada del juego pasa a "Navegando por Gramonia" con la portada del capítulo 2.
+- [x] Las monedas ahora se llaman caracolas y son las mismas.
 
 ### Capítulo 2, etapa por etapa
 
 En cada una mirar: el fondo, el diálogo al llegar (personaje y textos), la tarjeta con lo que hay que juntar, que los objetos salgan, la recompensa y el texto de fin de etapa.
 
-- [ ] **1. Hacia la Isla Roja:** tramo corto (3.000), peces para el delfín, entrega de los peces, recompensa "delfín amigo".
-- [ ] **2. El mapa de las Islas Arcoíris:** Cape-Lobos, regalo, los 5 rincones de la Isla Roja, recompensa del mapa.
-- [ ] **3. La Isla Naranja:** tramo de 10.000, enanos naranjas, hongos luminosos.
-- [ ] **4. La Isla Amarilla:** tramo de 14.000, esqueletos, huesitos.
-- [ ] **5. La Isla Celeste:** tramo de 40.000 con la **parada de la Isla Verde** (se ve el dibujo, la cruz pasa por ese punto del mapa y los pasos siguen contando), duendecillos, notas.
-- [ ] **6. La Isla Azul:** tramo de 10.000, los 6 animales azules, recompensa del paseo por la selva.
-- [ ] **7. La Isla Violeta:** tramo de 14.000, sirenahadas y princesa, conchas que se canjean (15 → 1 perla), 3 perlas.
-- [ ] **8. La última travesía:** tramo de 4.000, la tormenta, olas, "La Isla Negra a la vista". La tienda no abre (ni en el tramo ni para los peces), y el Lobo-Caballito dice por qué.
-- [ ] El cierre: "El bote se hundió… ¿Dónde estará Mututu?" y los créditos.
+- [x] **1. Hacia la Isla Roja:** tramo corto (3.000), peces para el delfín, entrega de los peces, recompensa "delfín amigo".
+- [x] **2. El mapa de las Islas Arcoíris:** Cape-Lobos, regalo, los 5 rincones de la Isla Roja, recompensa del mapa.
+- [x] **3. La Isla Naranja:** tramo de 10.000, enanos naranjas, hongos luminosos.
+- [x] **4. La Isla Amarilla:** tramo de 14.000, esqueletos, huesitos.
+- [x] **5. La Isla Celeste:** tramo de 40.000 con la **parada de la Isla Verde** (se ve el dibujo, la cruz pasa por ese punto del mapa y los pasos siguen contando), duendecillos, notas.
+- [x] **6. La Isla Azul:** tramo de 10.000, los 6 animales azules, recompensa del paseo por la selva.
+- [x] **7. La Isla Violeta:** tramo de 14.000, sirenahadas y princesa, conchas que se canjean (15 → 1 perla), 3 perlas.
+- [x] **8. La última travesía:** tramo de 4.000, la tormenta, olas, "La Isla Negra a la vista".
+- [x] El cierre: "El bote se hundió… ¿Dónde estará Mututu?" y los créditos.
 
 ### En el mar
 
-- [ ] En los tramos se ve el barco navegando y el mapa con la cruz avanzando.
-- [ ] Al llegar a cada isla, la pantalla de llegada.
-- [ ] Los pasos que sobran al completar una etapa no pasan a la siguiente (empieza de 0), pero siguen en el total.
-- [ ] **El delfín** (desde la etapa 2): junta peces en el mar; con 20, "Alimentar" adelanta el tramo 1.000 pasos.
-- [ ] Cuando no sale un pez, a veces sale una caracola.
+- [x] En los tramos, el mapa con la cruz avanzando.
+- [x] Al llegar a cada isla, la pantalla de llegada.
+- [x] Los pasos que sobran al completar una etapa no pasan a la siguiente (empieza de 0), pero siguen en el total.
+- [x] **El delfín** (desde la etapa 2): junta peces en el mar; con 20, "Alimentar" adelanta el tramo 1.000 pasos.
+- [x] Cuando no sale un pez, a veces sale una caracola.
+
+### Lo nuevo del 3 dic (noche): probar con un APK nuevo
+
+Probado el 3 dic con el APK de las 18:24, que todavía no traía esto:
+
+- [ ] Los textos nuevos: el pergamino y la despedida de los Cape-Lobos, el refugio de los esqueletos, el cartel de la Isla Verde, el pueblo sabio (Isla Azul) y las disculpas de la princesa con las letras del bote.
+- [ ] En la tormenta (etapa 8) la tienda no abre, ni en el tramo ni para los peces, y el Lobo-Caballito dice por qué.
+- [ ] En los tramos se ve el barco navegando.
 
 ### Portada
 
@@ -63,10 +71,10 @@ En cada una mirar: el fondo, el diálogo al llegar (personaje y textos), la tarj
 
 ### Tiendas
 
-- [ ] **Tienda del Lobo-Caballito** (pestaña "Para la etapa"): vende lo que falta de la etapa y peces mientras se navega; "Comprar 10".
+- [x] **Tienda del Lobo-Caballito** (pestaña "Para la etapa"): vende lo que falta de la etapa y peces mientras se navega; "Comprar 10".
 - [ ] **Pestaña "Para Sofía":**
   - [ ] Cada caperuza aparece al llegar a la isla de su color.
-  - [ ] Con otra caperuza, Sofía cambia en los diálogos, en la caminata, preocupada y en el barco.
+  - [ ] Con otra caperuza, Sofía cambia en los diálogos, en la caminata y preocupada (en el barco no se la ve).
   - [ ] Navidad (con nieve) y Halloween (con murciélagos) cambian los colores.
   - [ ] Canciones.
   - [ ] Lo comprado se puede elegir desde "Mis pasos".
