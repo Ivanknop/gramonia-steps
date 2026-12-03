@@ -87,7 +87,7 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, u
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
 | ✅ `arte/objetos/concha_violeta.jpeg` | Concha violeta | Común: 15 se canjean por una perla |
-| `arte/objetos/perla_calma.jpeg` | Perla de calma | Hay que juntar 3 |
+| ✅ `arte/objetos/perla_calma.jpeg` | Perla de calma | Hay que juntar 3 |
 | `arte/objetos/bote_escondido.jpeg` | El bote escondido | Recompensa |
 
 ### 8. La última travesía
@@ -120,9 +120,9 @@ Se convierten con `python3 tool/convert_art.py` a `assets/items/`. Mientras no e
 | ✅ `assets/backgrounds/cap2_stage_1.webp` | Etapa 1: el barco en el mar, con el delfín al lado y la Isla Roja cerca. |
 | `assets/backgrounds/cap2_stage_2.webp` | Etapa 2: la Isla Roja. |
 | `assets/backgrounds/cap2_stage_3.webp` | Etapa 3: la Isla Naranja (túneles). |
-| `assets/backgrounds/cap2_stage_4.webp` | Etapa 4: la Isla Amarilla. |
+| ✅ `assets/backgrounds/cap2_stage_4.webp` | Etapa 4: la Isla Amarilla. |
 | `assets/backgrounds/cap2_stage_5.webp` | Etapa 5: la Isla Celeste, con duendecillos. |
 | `assets/backgrounds/cap2_stage_6.webp` | Etapa 6: la selva de la Isla Azul. |
 | `assets/backgrounds/cap2_stage_7.webp` | Etapa 7: la Isla Violeta, con sirenahadas. |
-| `assets/backgrounds/cap2_stage_8.webp` | Etapa 8: la tormenta, el bote entre olas. |
+| ✅ `assets/backgrounds/cap2_stage_8.webp` | Etapa 8: la tormenta, el bote entre olas. |
 | ✅ `assets/backgrounds/tienda_mar.webp` | La tienda del Lobo-Caballito, en el mar. |

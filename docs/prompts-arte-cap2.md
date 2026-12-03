@@ -138,9 +138,9 @@ Todos con el mismo final: *"Ilustración vertical de cuento infantil para celula
 | ✅ `assets/backgrounds/cap2_stage_1.webp` | Mar abierto y calmo al atardecer, con aletas de delfín asomando entre olas suaves y una isla roja a lo lejos. *(+ final)* |
 | `assets/backgrounds/cap2_stage_2.webp` | La Isla Roja: playa de arena roja, palmeras, una cueva en las rocas rojas, un volcán dormido y un mirador de madera arriba de un acantilado. *(+ final)* |
 | `assets/backgrounds/cap2_stage_3.webp` | La Isla Naranja: colinas naranjas con entradas redondas a túneles bajo tierra, iluminadas con hongos que brillan. *(+ final)* |
-| `assets/backgrounds/cap2_stage_4.webp` | La Isla Amarilla: playa de arena amarilla con una canchita de pelota hecha con palitos y caracolas. Tarde soleada. *(+ final)* |
+| ✅ `assets/backgrounds/cap2_stage_4.webp` | La Isla Amarilla: playa de arena amarilla con una canchita de pelota hecha con palitos y caracolas. Tarde soleada. *(+ final)* |
 | `assets/backgrounds/cap2_stage_5.webp` | La Isla Celeste de noche: casitas hechas con barcos viejos dados vuelta, faroles y notas musicales flotando en el aire. *(+ final)* |
 | `assets/backgrounds/cap2_stage_6.webp` | La Isla Azul: una selva preciosa de plantas, flores y lianas azules, con luz que entra entre las hojas. *(+ final)* |
 | `assets/backgrounds/cap2_stage_7.webp` | La Isla Violeta: una laguna de agua violeta con rocas, perlas y caracolas, y una cueva marina. *(+ final)* |
-| `assets/backgrounds/cap2_stage_8.webp` | Mar en tormenta: olas grandes, nubes oscuras y lluvia, pero con un poco de luz entre las nubes (emocionante, no de terror). *(+ final)* |
+| ✅ `assets/backgrounds/cap2_stage_8.webp` | Mar en tormenta: olas grandes, nubes oscuras y lluvia, pero con un poco de luz entre las nubes (emocionante, no de terror). *(+ final)* |
 | ✅ `assets/backgrounds/tienda_mar.webp` | Una tiendita flotante en el mar, sobre una balsa de madera, con un toldo a rayas, estantes con frascos, redes, caracolas y faroles. *(+ final)* |
