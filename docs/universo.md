@@ -10,11 +10,11 @@
 | --- | --- | --- | --- |
 | **Islas Arcoíris** | islas | Siete islas, cada una de un color: Roja, Naranja, Amarilla, Verde, Celeste, Azul y Violeta. Hace mucho que nadie navega hasta ellas. | — |
 | **Isla Roja** | isla | Viven los Cape-Lobos. Playa de arena roja, cueva de los ecos, un volcán dormido, palmeras y un mirador. | `hacia_isla_roja`, `mapa_arcoiris` |
-| **Isla Naranja** | isla | Los enanos naranjas viven bajo tierra, en túneles alumbrados por hongos luminosos. | `naranja_amarilla` |
-| **Isla Amarilla** | isla | Al lado de la Naranja. Viven los esqueletos amarillos. | `naranja_amarilla` |
+| **Isla Naranja** | isla | Los enanos naranjas viven bajo tierra, en túneles alumbrados por hongos luminosos. | `isla_naranja` |
+| **Isla Amarilla** | isla | Al lado de la Naranja. Viven los esqueletos amarillos. | `isla_amarilla` |
 | **Isla Verde** | isla desierta | Abandonada: es un desierto y su muelle está destruido. | parada `isla_verde` |
-| **Isla Celeste** | isla | Viven los duendecillos bailarines. | `celeste_azul` |
-| **Isla Azul** | selva | Selva preciosa llena de animales salvajes azules. | `celeste_azul` |
+| **Isla Celeste** | isla | Viven los duendecillos bailarines. | `isla_celeste` |
+| **Isla Azul** | selva | Selva preciosa llena de animales salvajes azules. | `isla_azul` |
 | **Isla Violeta** | isla | Viven las sirenahadas y su princesa. Ahí estuvo escondido un bote durante miles de años. | `isla_violeta` |
 
 ### Personajes

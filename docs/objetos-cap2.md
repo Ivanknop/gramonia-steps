@@ -2,6 +2,7 @@
 
 Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, una por isla). Mientras no estén, el juego muestra un ícono genérico (objetos y personajes) o un fondo oscuro (fondos y mapa): no se rompe nada. `dart run tool/check_art.dart` los lista en "Faltan".
 
+- **Prompts para Gemini:** en `docs/prompts-arte-cap2.md`.
 - **Nombres de archivo:** cada dibujo se llama como su `id`.
 - **Objetos y recompensas:** `arte/objetos/<id>.jpeg` → `python3 tool/convert_art.py` → `assets/items/<id>.webp`.
 - **Personajes:** `arte/personajes/<id>.jpeg` (o `.gif`, animado) → `assets/characters/<id>.webp`.
