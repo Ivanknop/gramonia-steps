@@ -49,6 +49,8 @@ const chapter2 = Chapter(
   startPoint: _muelle,
   // El barco en el mar, con la Isla Negra a lo lejos (intro y cierre).
   islandBackground: 'assets/backgrounds/cap2_isla_negra.webp',
+  // Portada del capítulo (la del juego y la del título).
+  cover: 'assets/backgrounds/portada_cap2.webp',
   // En los tramos, Sofía en el barco (los pasos lo empujan).
   walkingCharacter: 'sofia_barco',
   // El Lobo-Caballito de Mar atiende la tienda en el mar.

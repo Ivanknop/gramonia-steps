@@ -16,10 +16,15 @@ class TitleScreen extends StatelessWidget {
     required this.onStart,
     this.onCredits,
     this.marker,
+    this.chapter,
   });
 
-  /// El mapa del capítulo actual.
+  /// El mapa del capítulo actual, o su portada.
   final String background;
+
+  /// Debajo del título, el capítulo ("Capítulo 2: Hacia la Isla Negra").
+  /// Null: no se muestra (el capítulo 1).
+  final TextoCapitulo? chapter;
 
   /// Ancho / alto del mapa, para ubicar la cruz.
   final double mapAspectRatio;
@@ -75,6 +80,14 @@ class TitleScreen extends StatelessWidget {
                       shadows: GameLogo.shadows,
                     ),
                   ),
+                  if (chapter case final c?) ...[
+                    const SizedBox(height: 24),
+                    OutlinedText(
+                      Strings.chapterLabel(c.numero, c.titulo),
+                      key: const ValueKey('title-chapter'),
+                      style: text.headlineSmall!.copyWith(color: Colors.white),
+                    ),
+                  ],
                   const Spacer(),
                   FilledButton(
                     onPressed: onStart,

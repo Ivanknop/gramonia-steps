@@ -107,7 +107,7 @@ class ChapterTitleCard extends StatelessWidget {
       children: [
         const DarkFallback(),
         Image.asset(
-          chapter.islandBackground,
+          chapter.cover ?? chapter.islandBackground,
           fit: BoxFit.cover,
           errorBuilder: (_, _, _) => const DarkFallback(),
         ),

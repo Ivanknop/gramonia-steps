@@ -74,46 +74,51 @@ class _GameFlowState extends State<GameFlow> {
     final controller = widget.controller;
     return ListenableBuilder(
       listenable: controller,
-      builder: (context, _) => AnimatedSwitcher(
-        duration: const Duration(milliseconds: 500),
-        child: switch (_screen) {
-          FlowScreen.title => TitleScreen(
-            key: const ValueKey(FlowScreen.title),
-            background: controller.engine.chapter.walkingBackground,
-            mapAspectRatio: controller.engine.chapter.mapAspectRatio,
-            started: controller.hasStarted,
-            marker: controller.hasStarted
-                ? controller.engine.mapPosition(controller.game.chapter)
-                : null,
-            onStart: _start,
-            onCredits: () => CreditsScreen.show(
-              context,
-              controller.engine.chapter.walkingBackground,
-              music: widget.music,
+      builder: (context, _) {
+        final chapter = controller.engine.chapter;
+        return AnimatedSwitcher(
+          duration: const Duration(milliseconds: 500),
+          child: switch (_screen) {
+            FlowScreen.title => TitleScreen(
+              key: const ValueKey(FlowScreen.title),
+              background: chapter.cover ?? chapter.walkingBackground,
+              mapAspectRatio: chapter.mapAspectRatio,
+              started: controller.hasStarted,
+              // Sobre el mapa, la cruz; con portada propia, el capítulo.
+              marker: controller.hasStarted && chapter.cover == null
+                  ? controller.engine.mapPosition(controller.game.chapter)
+                  : null,
+              chapter: chapter.cover == null ? null : chapter.texto,
+              onStart: _start,
+              onCredits: () => CreditsScreen.show(
+                context,
+                controller.engine.chapter.walkingBackground,
+                music: widget.music,
+              ),
             ),
-          ),
-          FlowScreen.presentation => PresentationScreen(
-            key: const ValueKey(FlowScreen.presentation),
-            controller: controller,
-            enableNotifications: switch (widget.notifications) {
-              final n? => () => n.setEnabled(true),
-              null => null,
-            },
-            onDone: () => _go(_afterName()),
-          ),
-          FlowScreen.intro => IntroScreen(
-            key: const ValueKey(FlowScreen.intro),
-            controller: controller,
-            onDone: _introDone,
-          ),
-          FlowScreen.game => MainScreen(
-            key: const ValueKey(FlowScreen.game),
-            controller: controller,
-            music: widget.music,
-            notifications: widget.notifications,
-          ),
-        },
-      ),
+            FlowScreen.presentation => PresentationScreen(
+              key: const ValueKey(FlowScreen.presentation),
+              controller: controller,
+              enableNotifications: switch (widget.notifications) {
+                final n? => () => n.setEnabled(true),
+                null => null,
+              },
+              onDone: () => _go(_afterName()),
+            ),
+            FlowScreen.intro => IntroScreen(
+              key: const ValueKey(FlowScreen.intro),
+              controller: controller,
+              onDone: _introDone,
+            ),
+            FlowScreen.game => MainScreen(
+              key: const ValueKey(FlowScreen.game),
+              controller: controller,
+              music: widget.music,
+              notifications: widget.notifications,
+            ),
+          },
+        );
+      },
     );
   }
 }

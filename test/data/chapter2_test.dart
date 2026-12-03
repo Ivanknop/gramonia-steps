@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:rpg/data/chapter1.dart';
 import 'package:rpg/data/chapter2.dart';
 import 'package:rpg/data/juego.dart';
 import 'package:rpg/data/textos.dart' as t;
@@ -14,6 +15,11 @@ import '../fakes/fake_random.dart';
 
 void main() {
   const engine = ChapterEngine(chapter2);
+
+  test('el capítulo 2 tiene portada propia; el 1, el mapa', () {
+    expect(chapter2.cover, 'assets/backgrounds/portada_cap2.webp');
+    expect(chapter1.cover, isNull);
+  });
 
   test('en los tramos del mar se ve a Sofía en el barco', () {
     final sofia = chapter2.character(chapter2.walkingCharacter);

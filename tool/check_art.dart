@@ -27,6 +27,7 @@ void main() {
           stop.image: '$cap: parada ${stop.id} (en el tramo de ${stage.id})',
       chapter.walkingBackground: '$cap: mapa de las caminatas',
       chapter.islandBackground: '$cap: fondo de la introducción y el cierre',
+      ?chapter.cover: '$cap: portada',
       chapter.shopBackground: '$cap: fondo de la tienda',
     });
     optional.addAll({

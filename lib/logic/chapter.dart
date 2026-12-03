@@ -427,6 +427,7 @@ class Chapter {
     required this.shopBackground,
     this.coinsPerMiss = CoinRange.none,
     this.startPoint,
+    this.cover,
   });
 
   /// Se guarda en el celular (`cap1`, `cap2`…): no cambiarlo sin migrar la
@@ -459,6 +460,11 @@ class Chapter {
 
   /// Fondo de la introducción y del cierre del capítulo.
   final String islandBackground;
+
+  /// Portada propia del capítulo: se ve en la portada del juego (con el
+  /// nombre del capítulo) y en el cartel del título, al empezarlo. Null:
+  /// la portada es el mapa, con la cruz (capítulo 1).
+  final String? cover;
 
   /// Personaje (por id) que se ve mientras se camina hasta un lugar.
   final String walkingCharacter;

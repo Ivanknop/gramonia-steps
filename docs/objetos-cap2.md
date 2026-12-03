@@ -104,6 +104,7 @@ Al terminar cada tramo se ve la pantalla de llegada con el fondo de la etapa. Si
 
 | Archivo | Qué es |
 | --- | --- |
+| `assets/backgrounds/portada_cap2.webp` | Portada del capítulo 2: se ve en la portada del juego (con "Capítulo 2: Hacia la Isla Negra" debajo del título) y en el cartel del título al empezar el capítulo. Vertical. Por ejemplo, el barco con Sofía y el delfín, con las Islas Arcoíris de fondo. |
 | `assets/backgrounds/mapa_cap2.webp` | Mapa de las caminatas del capítulo 2: el Muelle abajo, las siete Islas Arcoíris (Roja, Naranja, Amarilla, Verde, Celeste, Azul, Violeta) y la Isla Negra arriba. Los puntos de la cruz están en `chapter2.dart` y son provisorios: hay que medirlos cuando esté el dibujo. |
 | `assets/backgrounds/cap2_isla_negra.webp` | Introducción y cierre: el barco en el mar con la Isla Negra a lo lejos. |
 | `assets/backgrounds/cap2_stage_1.webp` | Etapa 1: el barco en el mar, con el delfín al lado y la Isla Roja cerca. |

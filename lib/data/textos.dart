@@ -19,6 +19,10 @@ abstract final class Strings {
   // Portada.
   static const titleLogo = 'Caminando por Gramonia';
   static const titleSubtitle = 'Basado en los Cuentos de Gramonia';
+
+  /// En la portada, desde el capítulo 2.
+  static String chapterLabel(String numero, String titulo) =>
+      '$numero: $titulo';
   static const startButton = 'Empezar';
   static const resumeButton = 'Seguir caminando';
 
