@@ -27,13 +27,10 @@ void main() {
     expect(cross, findsOneWidget);
   });
 
-  testWidgets('antes de empezar, sin cruz', (tester) async {
+  testWidgets('antes de empezar, sin cruz; en el capítulo 1, sin nombre de '
+      'capítulo', (tester) async {
     await show(tester, null);
     expect(cross, findsNothing);
-  });
-
-  testWidgets('en el capítulo 1, sin nombre de capítulo', (tester) async {
-    await show(tester, null);
     expect(find.byKey(const ValueKey('title-chapter')), findsNothing);
     expect(
       tester.widget<GameLogo>(find.byType(GameLogo)).text,

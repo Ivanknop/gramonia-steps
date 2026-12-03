@@ -137,12 +137,25 @@ void main() {
       expect(offers.every((o) => o.price == 1200 && o.missing == 1), isTrue);
     });
 
-    test('flores lilas: 300 cada una, con cuántas faltan', () {
-      final offer = shop.offers(at('casa_abuelita', {'flor_lila': 4})).single;
-      expect(offer.item.id, 'flor_lila');
-      expect(offer.price, 300);
-      expect(offer.missing, 6);
-    });
+    // En la montaña dragón, solo gemas, con cuántas faltan para el canje.
+    final unoSolo = [
+      (
+        etapa: 'casa_abuelita',
+        tiene: 'flor_lila',
+        n: 4,
+        precio: 300,
+        faltan: 6,
+      ),
+      (etapa: 'montana_dragon', tiene: 'gema', n: 30, precio: 50, faltan: 70),
+    ];
+    for (final c in unoSolo) {
+      test('${c.etapa}: ${c.tiene} a ${c.precio}, faltan ${c.faltan}', () {
+        final offer = shop.offers(at(c.etapa, {c.tiene: c.n})).single;
+        expect(offer.item.id, c.tiene);
+        expect(offer.price, c.precio);
+        expect(offer.missing, c.faltan);
+      });
+    }
 
     test('los objetos comunes no se venden', () {
       final offers = shop.offers(at('nido_rocanron'));
@@ -191,13 +204,6 @@ void main() {
   });
 
   group('montaña dragón: el Lobo vende gemas', () {
-    test('solo gemas, a 50, con cuántas faltan para el canje', () {
-      final offer = shop.offers(at('montana_dragon', {'gema': 30})).single;
-      expect(offer.item.id, 'gema');
-      expect(offer.price, 50);
-      expect(offer.missing, 70);
-    });
-
     test('las ofrendas no se venden', () {
       expect(
         shop.buy(at('montana_dragon'), 9999, 'piedra_fuego', Random(1)),
