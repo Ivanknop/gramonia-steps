@@ -10,6 +10,7 @@
 
 Saca el fondo blanco solo en la zona clara que toca el borde (lo blanco de
 adentro del dibujo queda), y deja el brillo de alrededor semitransparente.
+Los PNG que ya traen transparencia se usan tal cual.
 En los personajes animados el fondo se saca cuadro por cuadro, y todos los
 cuadros se recortan igual para que el dibujo no salte. Los lugares quedan con
 su fondo (ocupan toda la pantalla).
@@ -144,9 +145,18 @@ def convert(src: Path, dst: Path, size: int) -> None:
     convert_image(Image.open(src), dst, size)
 
 
+def has_transparency(img: Image.Image) -> bool:
+    """Si el dibujo ya viene sin fondo (PNG con transparencia de verdad)."""
+    if img.mode not in ('RGBA', 'LA', 'PA') and 'transparency' not in img.info:
+        return False
+    return np.asarray(img.convert('RGBA'))[..., 3].min() < 255
+
+
 def convert_image(img: Image.Image, dst: Path, size: int) -> None:
     img.thumbnail((WORK_SIZE, WORK_SIZE), Image.LANCZOS)
-    result = fit_square(remove_white(img), size)
+    # Con transparencia propia se usa tal cual; si no, se saca el blanco.
+    clean = img.convert('RGBA') if has_transparency(img) else remove_white(img)
+    result = fit_square(clean, size)
     with tempfile.NamedTemporaryFile(suffix='.png') as tmp:
         result.save(tmp.name)
         subprocess.run(
