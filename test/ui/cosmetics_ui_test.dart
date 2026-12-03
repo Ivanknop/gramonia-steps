@@ -80,6 +80,7 @@ void main() {
   Future<StepController> make({
     List<Cosmetic>? catalog,
     bool start = true,
+    bool open = true,
   }) async {
     final c = StepController(
       sensor: FakeSensor(),
@@ -88,6 +89,7 @@ void main() {
       random: FixedRandom(0),
       saveDelay: Duration.zero,
       catalog: catalog ?? cosmeticCatalog,
+      forSofiaOpen: open,
       loadAssets: () async => {song.asset},
     );
     if (start) await c.start();
@@ -107,6 +109,27 @@ void main() {
     await tester.pumpAndSettle();
     return c;
   }
+
+  testWidgets(
+    'cerrada (como ahora), no se ve ni en la tienda ni en Mis pasos',
+    (tester) async {
+      expect(forSofiaShopOpen, isFalse);
+      tall(tester);
+      atIslaRoja();
+      final c = await make(open: false);
+      addTearDown(c.dispose);
+      await c.buyCosmetic('caperuza_roja'); // Una partida que ya compró algo.
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ShopScreen(controller: c, random: FixedRandom(0)),
+        ),
+      );
+      expect(find.byKey(const ValueKey('shop-tabs')), findsNothing);
+      expect(find.text(t.tiendaParaSofia), findsNothing);
+      await tester.pumpWidget(MaterialApp(home: MyStepsScreen(controller: c)));
+      expect(find.text(t.misPasosParaSofia), findsNothing);
+    },
+  );
 
   testWidgets('"Para la etapa" sigue igual; "Para Sofía", lo estético', (
     tester,

@@ -181,29 +181,30 @@ class _ShopScreenState extends State<ShopScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    SegmentedButton<bool>(
-                      key: const ValueKey('shop-tabs'),
-                      showSelectedIcon: false,
-                      style: SegmentedButton.styleFrom(
-                        backgroundColor: Theme.of(context).colorScheme.surface
-                            .withValues(alpha: 0.9),
+                    if (_controller.forSofiaOpen)
+                      SegmentedButton<bool>(
+                        key: const ValueKey('shop-tabs'),
+                        showSelectedIcon: false,
+                        style: SegmentedButton.styleFrom(
+                          backgroundColor: Theme.of(context).colorScheme.surface
+                              .withValues(alpha: 0.9),
+                        ),
+                        segments: const [
+                          ButtonSegment(
+                            value: false,
+                            icon: Icon(Icons.backpack),
+                            label: Text(t.tiendaParaLaEtapa),
+                          ),
+                          ButtonSegment(
+                            value: true,
+                            icon: Icon(Icons.auto_awesome),
+                            label: Text(t.tiendaParaSofia),
+                          ),
+                        ],
+                        selected: {_forSofia},
+                        onSelectionChanged: (s) =>
+                            setState(() => _forSofia = s.single),
                       ),
-                      segments: const [
-                        ButtonSegment(
-                          value: false,
-                          icon: Icon(Icons.backpack),
-                          label: Text(t.tiendaParaLaEtapa),
-                        ),
-                        ButtonSegment(
-                          value: true,
-                          icon: Icon(Icons.auto_awesome),
-                          label: Text(t.tiendaParaSofia),
-                        ),
-                      ],
-                      selected: {_forSofia},
-                      onSelectionChanged: (s) =>
-                          setState(() => _forSofia = s.single),
-                    ),
                     if (_forSofia) ...[
                       const SizedBox(height: 12),
                       _ForSofia(controller: _controller, onBuy: _buyCosmetic),

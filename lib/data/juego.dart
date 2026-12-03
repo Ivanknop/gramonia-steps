@@ -172,6 +172,10 @@ const looks = [
 /// Todo lo de la tienda estética, en el orden en que se muestra.
 const cosmeticCatalog = <Cosmetic>[...capeColors, ...shopSongs, ...looks];
 
+/// Si se ve la pestaña "Para Sofía" de la tienda (y lo comprado en "Mis
+/// pasos"). Desactivada por ahora (Iván, 3 dic 2026).
+const forSofiaShopOpen = false;
+
 // ── Misión del día y racha ──────────────────────────────────────────────
 // Premios provisorios: ver la simulación en docs/diseno.md.
 

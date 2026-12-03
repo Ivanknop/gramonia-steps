@@ -30,7 +30,15 @@ Todo en `main`, con commits, **sin push**. Pasan `flutter analyze` y los 451 tes
 
 - **Tanda A (`ddc057f`):** varios capítulos. Partida versión 8, migración desde la 7 y bolsa con los capítulos anteriores. Los pasos que sobran al completar una etapa o un capítulo ya no pasan a lo siguiente.
 - **Tanda B (`2b950fc`):** el Capítulo 2 completo, con paradas en los tramos (la Isla Verde) y la entrega de lo juntado (los peces al delfín).
-- **Tanda C (`540da45`, precios en `2ed239b`):** tienda "Para Sofía", con caperuzas de colores, canciones y estéticas.
+- **Tanda C (`540da45`, precios en `2ed239b`):** tienda "Para Sofía", con caperuzas de colores, canciones y estéticas. **Desactivada el 3 dic** (`forSofiaShopOpen = false` en `juego.dart`): no se ve la pestaña ni la sección de "Mis pasos". El código, los datos y los tests siguen. Para volver a abrirla: ponerla en `true`, devolver a `docs/release-1.3.0.md` el texto de abajo y probar lo de `docs/pruebas-1.3.0.md`.
+
+  Texto para las notas de la release, cuando vuelva:
+
+  ### 🎨 Tienda "Para Sofía"
+  - La tienda ahora tiene dos pestañas: **"Para la etapa"** (como siempre) y **"Para Sofía"**.
+  - **Caperuzas de colores:** roja, naranja, amarilla, verde, celeste y azul. Cada color aparece cuando llegás a la isla de ese color. Sofía la usa en todos lados.
+  - **Estéticas:** Navidad (con nieve) y Halloween (con murciélagos). Cambian los colores del juego.
+  - Lo de "Para Sofía" no ayuda a avanzar: es solo para que se vea lindo. Se compra una vez y queda para siempre. Lo elegís en la tienda o en **Mis pasos**.
 - **Tanda D (`0787240`):** misión del día y racha.
 - **Después (`e4dfea1`):** tramos de navegación entre isla e isla. El capítulo 2 pasa a 8 etapas y unos 150.000 pasos.
 - **Después (3 dic):** en los tramos del mar se ve el barco navegando (`barco_navega`), y en la bolsa, "Ver el final" para los capítulos terminados.

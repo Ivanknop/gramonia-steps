@@ -16,12 +16,6 @@
 - Las monedas ahora son **piedritas de colores**. En el mar, **caracolas**. Es lo mismo: lo que tenías sigue sirviendo.
 - En el mar, cuando no sale un pez, a veces sale una caracola.
 
-### 🎨 Tienda "Para Sofía"
-- La tienda ahora tiene dos pestañas: **"Para la etapa"** (como siempre) y **"Para Sofía"**.
-- **Caperuzas de colores:** roja, naranja, amarilla, verde, celeste y azul. Cada color aparece cuando llegás a la isla de ese color. Sofía la usa en todos lados.
-- **Estéticas:** Navidad (con nieve) y Halloween (con murciélagos). Cambian los colores del juego.
-- Lo de "Para Sofía" no ayuda a avanzar: es solo para que se vea lindo. Se compra una vez y queda para siempre. Lo elegís en la tienda o en **Mis pasos**.
-
 ### 🔥 Misión del día y racha
 - Cada día hay una misión: **"Caminá N pasos hoy"** (entre 2.000 y 4.000). Si la cumplís, ganás piedritas (o caracolas, en el mar).
 - Cuentan todos los pasos del día, aunque no hayas abierto el juego.

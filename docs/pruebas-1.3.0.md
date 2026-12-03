@@ -72,7 +72,10 @@ Probado el 3 dic con el APK de las 18:24, que todavía no traía esto:
 ### Tiendas
 
 - [x] **Tienda del Lobo-Caballito** (pestaña "Para la etapa"): vende lo que falta de la etapa y peces mientras se navega; "Comprar 10".
-- [ ] **Pestaña "Para Sofía":**
+- **Pestaña "Para Sofía": desactivada por ahora** (`forSofiaShopOpen`). Probar que no aparece en la tienda ni en "Mis pasos":
+  - [ ] La tienda no tiene pestañas: se ve directamente lo de la etapa.
+  - [ ] En "Mis pasos" no está la sección "Para Sofía".
+- Cuando se vuelva a abrir:
   - [ ] Cada caperuza aparece al llegar a la isla de su color.
   - [ ] Con otra caperuza, Sofía cambia en los diálogos, en la caminata y preocupada (en el barco no se la ve).
   - [ ] Navidad (con nieve) y Halloween (con murciélagos) cambian los colores.

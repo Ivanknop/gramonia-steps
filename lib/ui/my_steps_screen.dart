@@ -140,7 +140,8 @@ class _MyStepsScreenState extends State<MyStepsScreen> {
                     style: text.bodyMedium,
                   ),
               ],
-              _ForSofiaChoices(controller: widget.controller),
+              if (widget.controller.forSofiaOpen)
+                _ForSofiaChoices(controller: widget.controller),
               if (widget.music case final music?) ...[
                 const Divider(height: 32),
                 ListenableBuilder(

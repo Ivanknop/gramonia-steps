@@ -53,6 +53,7 @@ class StepController extends ChangeNotifier {
     this.dailyBonus = dailyBonusCoins,
     this.prices = shopPrices,
     this.catalog = cosmeticCatalog,
+    this.forSofiaOpen = forSofiaShopOpen,
     this.loadAssets,
     this.missions = const MissionEngine(missionRules),
   }) : random = random ?? Random(),
@@ -125,6 +126,9 @@ class StepController extends ChangeNotifier {
 
   /// Lo de la tienda "Para Sofía".
   final List<Cosmetic> catalog;
+
+  /// Si la tienda "Para Sofía" está abierta ([forSofiaShopOpen]).
+  final bool forSofiaOpen;
   CosmeticShop get cosmeticShop => CosmeticShop(catalog, campaign);
 
   /// Lee la lista de archivos de la app (para saber qué canciones hay). Si

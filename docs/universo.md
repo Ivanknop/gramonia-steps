@@ -1,6 +1,6 @@
 # Lo que este juego suma al universo de Gramonia
 
-`canon/` es otro repositorio, común a varios juegos, y no se toca desde acá. Lo que inventa Caminando por Gramonia queda anotado en este archivo. Todo está **(a confirmar)** por Iván y Regi.
+`canon/` es otro repositorio, común a varios juegos, y no se toca desde acá. Lo que inventa Caminando por Gramonia queda anotado en este archivo. Todo está **(a confirmar)** por Iván y Regi. Para pasarlo al universo, todo junto (con lo del capítulo 1 que ya está en el canon): `docs/glosario-caminando.md`.
 
 ## Capítulo 2: Hacia la Isla Negra (1.3.0)
 
