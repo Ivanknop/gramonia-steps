@@ -3,9 +3,9 @@
 Hay dos apps distintas, y cada una sirve para probar cosas distintas:
 
 - **App de release** ("Gramonia Steps"): es la que usa la gente. Se instala encima de la 1.2.1 y usa la partida real. No tiene botones de debug.
-  `flutter build apk --release --split-per-abi` → `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`
+  `bash tool/build_apk.sh release` → `apk/app-gramonia-steps-1.3.0-release.apk`
 - **App de debug** ("Gramonia Steps DEV"): es otra app, que queda al lado de la de release y tiene su propia partida, que empieza de cero. Tiene los botones "+1.000 pasos" y "+10.000 pasos".
-  `flutter run` (la instala sola), o `flutter build apk --debug` → `build/app/outputs/flutter-apk/app-debug.apk`
+  `flutter run` (la instala sola), o `bash tool/build_apk.sh debug` → `apk/app-gramonia-steps-debug.apk`
 
 La app de debug **no sirve para probar la actualización**: nunca ve la partida real.
 
@@ -13,7 +13,7 @@ La app de debug **no sirve para probar la actualización**: nunca ve la partida 
 
 Antes de instalar, anotar o sacar captura de: pasos totales, etapa, bolsa, monedas e historial de "Mis pasos".
 
-- [ ] Se instala encima sin desinstalar (si dice "paquete no válido", el APK no se armó con `--split-per-abi`).
+- [ ] Se instala encima sin desinstalar (si dice "paquete no válido", el APK no se armó con `tool/build_apk.sh`).
 - [ ] Se conservan los pasos totales y los de hoy.
 - [ ] Se conserva la etapa y su progreso.
 - [ ] Se conserva la bolsa.

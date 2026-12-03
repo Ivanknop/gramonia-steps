@@ -41,5 +41,5 @@
 En algunos celulares (Xiaomi, Samsung) conviene sacar el juego del ahorro de batería: Ajustes → Apps → Gramonia → Batería → Sin restricciones. Así los pasos y los avisos llegan aunque no tengas el juego abierto.
 
 ## Qué archivo bajar
-- **gramonia-1.3.0.apk:** para casi todos los celulares de los últimos años (64 bits).
-- Si no se instala, probá con **gramonia-1.3.0-32bits.apk** (celulares más viejos).
+- **app-gramonia-steps-1.3.0-release.apk:** para casi todos los celulares de los últimos años (64 bits).
+- Si no se instala, probá con **app-gramonia-steps-1.3.0-release-32bits.apk** (celulares más viejos).

@@ -42,7 +42,7 @@ Todo en `main`, con commits, **sin push**. Pasan `flutter analyze` y los 451 tes
 - [ ] Revisar con Regi los textos provisorios (ver abajo).
 - [ ] Revisar las notas de la release: `docs/release-1.3.0.md`.
 - [ ] Push.
-- [ ] APK: `flutter build apk --release --split-per-abi`. La versión ya es 1.3.0+5, así que el arm64 queda con código 2005. Subir `app-arm64-v8a-release.apk` a la release de GitHub.
+- [ ] APK: `bash tool/build_apk.sh release`. La versión ya es 1.3.0+5, así que el de 64 bits queda con código 2005. Subir los dos de `apk/` a la release de GitHub.
 - [ ] **Después de publicar,** la partida versión 8 queda fija. Cualquier cambio a lo que se guarda (incluidos `cosmetics`, `mission` y los `id` de etapas y objetos del capítulo 2) va a necesitar la versión 9, con migración y test. Hasta publicar, los `id` del capítulo 2 se pueden cambiar sin migrar.
 
 ### Revisar con Regi (1.3.0)

@@ -19,3 +19,6 @@ arte/
 .claude/skills/
 coverage/
 __pycache__/
+
+# APKs armados con tool/build_apk.sh
+/apk/
