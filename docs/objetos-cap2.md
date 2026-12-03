@@ -32,7 +32,7 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, u
 
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
-| `arte/objetos/pez.jpeg` | Pez | Hay que juntar 20 (y común en la etapa 2) |
+| `arte/objetos/pez.jpeg` | Pez | Hay que juntar 20 para el delfín; después, en el mar, se juntan para alimentarlo |
 | `arte/objetos/delfin_amigo.jpeg` | Delfín amigo | Recompensa |
 
 ### 2. El mapa de las Islas Arcoíris
