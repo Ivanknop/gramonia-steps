@@ -142,7 +142,12 @@ class TextoParada {
 /// [at] pasos, se ve su dibujo y un texto corto. No frena los pasos ni pide
 /// nada, y no es una etapa.
 class Stop {
-  const Stop({required this.id, required this.at, required this.texto});
+  const Stop({
+    required this.id,
+    required this.at,
+    required this.texto,
+    this.mapPoint,
+  });
 
   /// Se guarda en el celular (que ya se vio): no cambiarlo sin migrar.
   final String id;
@@ -150,6 +155,9 @@ class Stop {
   /// Pasos del tramo en los que se pasa por la parada.
   final int at;
   final TextoParada texto;
+
+  /// Dónde queda en el mapa: la cruz pasa por acá. Null: en línea recta.
+  final MapPoint? mapPoint;
 
   /// Dibujo del lugar.
   String get image => 'assets/places/$id.webp';

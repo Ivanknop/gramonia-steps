@@ -90,7 +90,7 @@ Todos con el mismo final: *"Estilo cuento infantil, cartoon, contorno oscuro gru
 
 | Archivo | Prompt |
 | --- | --- |
-| `arte/objetos/nota_cancion.jpeg` | Ícono de una nota musical celeste brillante, con un moñito. *(+ final)* |
+| ✅ `arte/objetos/nota_cancion.jpeg` | Ícono de una nota musical celeste brillante, con un moñito. *(+ final)* |
 | `arte/objetos/escape_duendecillos.jpeg` | Escena chica: un barco de madera chico se aleja de noche de una isla celeste, con duendecillos dormidos en la playa y notas musicales en el aire. *(+ final)* |
 
 ### 6. La Isla Azul
@@ -109,7 +109,7 @@ Todos con el mismo final: *"Estilo cuento infantil, cartoon, contorno oscuro gru
 
 | Archivo | Prompt |
 | --- | --- |
-| `arte/objetos/concha_violeta.jpeg` | Ícono de una concha marina violeta, abierta en abanico. *(+ final)* Formas simples: se ve muchas veces y chico. |
+| ✅ `arte/objetos/concha_violeta.jpeg` | Ícono de una concha marina violeta, abierta en abanico. *(+ final)* Formas simples: se ve muchas veces y chico. |
 | `arte/objetos/perla_calma.jpeg` | Ícono de una perla grande blanca y lila, con un brillo suave y tranquilo, dentro de una concha abierta. *(+ final)* |
 | `arte/objetos/bote_escondido.jpeg` | Escena chica: un bote de madera antiguo, cubierto de algas y caracolas, escondido en una cueva marina violeta. *(+ final)* |
 
@@ -133,9 +133,9 @@ Todos con el mismo final: *"Ilustración vertical de cuento infantil para celula
 | Archivo | Prompt |
 | --- | --- |
 | ✅ `assets/backgrounds/portada_cap2.webp` | Portada: un barco de madera chico con dos mástiles, velas crema y bandera violeta con una mariposa, navegando hacia el horizonte; un delfín salta a su lado. Al fondo, siete islas de los colores del arcoíris y, muy lejos, una isla oscura bajo nubes. Atardecer. Dejar cielo libre arriba para el título. *(+ final, pero acá sí pueden verse el barco y el delfín)* |
-| `assets/backgrounds/mapa_cap2.webp` | Mapa ilustrado del mar, visto desde arriba, como mapa de tesoro de cuento: abajo un muelle con un pueblito; subiendo en zigzag, siete islas, una de cada color del arcoíris (roja, naranja, amarilla, verde desierta, celeste, azul con selva, violeta); arriba de todo, una isla negra bajo nubes grises. Mar azul con olitas, sin caminos dibujados. *(+ final)* |
-| `assets/backgrounds/cap2_isla_negra.webp` | Mar abierto visto desde la proa de un barco de madera; a lo lejos, una isla negra y misteriosa bajo nubes oscuras de tormenta. Misterioso pero no de terror. *(+ final)* |
-| `assets/backgrounds/cap2_stage_1.webp` | Mar abierto y calmo al atardecer, con aletas de delfín asomando entre olas suaves y una isla roja a lo lejos. *(+ final)* |
+| ✅ `assets/backgrounds/mapa_cap2.webp` | Mapa ilustrado del mar, visto desde arriba, como mapa de tesoro de cuento: abajo un muelle con un pueblito; subiendo en zigzag, siete islas, una de cada color del arcoíris (roja, naranja, amarilla, verde desierta, celeste, azul con selva, violeta); arriba de todo, una isla negra bajo nubes grises. Mar azul con olitas, sin caminos dibujados. *(+ final)* |
+| ✅ `assets/backgrounds/cap2_isla_negra.webp` | Mar abierto visto desde la proa de un barco de madera; a lo lejos, una isla negra y misteriosa bajo nubes oscuras de tormenta. Misterioso pero no de terror. *(+ final)* |
+| ✅ `assets/backgrounds/cap2_stage_1.webp` | Mar abierto y calmo al atardecer, con aletas de delfín asomando entre olas suaves y una isla roja a lo lejos. *(+ final)* |
 | `assets/backgrounds/cap2_stage_2.webp` | La Isla Roja: playa de arena roja, palmeras, una cueva en las rocas rojas, un volcán dormido y un mirador de madera arriba de un acantilado. *(+ final)* |
 | `assets/backgrounds/cap2_stage_3.webp` | La Isla Naranja: colinas naranjas con entradas redondas a túneles bajo tierra, iluminadas con hongos que brillan. *(+ final)* |
 | `assets/backgrounds/cap2_stage_4.webp` | La Isla Amarilla: playa de arena amarilla con una canchita de pelota hecha con palitos y caracolas. Tarde soleada. *(+ final)* |
@@ -143,4 +143,4 @@ Todos con el mismo final: *"Ilustración vertical de cuento infantil para celula
 | `assets/backgrounds/cap2_stage_6.webp` | La Isla Azul: una selva preciosa de plantas, flores y lianas azules, con luz que entra entre las hojas. *(+ final)* |
 | `assets/backgrounds/cap2_stage_7.webp` | La Isla Violeta: una laguna de agua violeta con rocas, perlas y caracolas, y una cueva marina. *(+ final)* |
 | `assets/backgrounds/cap2_stage_8.webp` | Mar en tormenta: olas grandes, nubes oscuras y lluvia, pero con un poco de luz entre las nubes (emocionante, no de terror). *(+ final)* |
-| `assets/backgrounds/tienda_mar.webp` | Una tiendita flotante en el mar, sobre una balsa de madera, con un toldo a rayas, estantes con frascos, redes, caracolas y faroles. *(+ final)* |
+| ✅ `assets/backgrounds/tienda_mar.webp` | Una tiendita flotante en el mar, sobre una balsa de madera, con un toldo a rayas, estantes con frascos, redes, caracolas y faroles. *(+ final)* |

@@ -103,7 +103,17 @@ class ChapterEngine {
         ? chapter.startPoint
         : chapter.stages[p.stageIndex - 1].mapPoint;
     if (from == null) return to;
-    return from.lerp(to, p.stepsInStage / stage.travelSteps);
+    // Pasa por las paradas que tienen punto: un tramo recto entre cada una.
+    final path = [
+      (0, from),
+      for (final stop in stage.stops)
+        if (stop.mapPoint case final point?) (stop.at, point),
+      (stage.travelSteps, to),
+    ];
+    final i = path.lastIndexWhere((e) => e.$1 <= p.stepsInStage);
+    final (startAt, start) = path[i];
+    final (endAt, end) = path[i + 1];
+    return start.lerp(end, (p.stepsInStage - startAt) / (endAt - startAt));
   }
 
   /// Terminó el tramo de "llegar" (si hay) y todavía no se entró a la

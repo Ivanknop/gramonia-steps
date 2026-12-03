@@ -9,16 +9,17 @@ import 'textos.dart' as t;
 
 // ── Mapa de las caminatas ──
 // Cada lugar en mapa_cap2.webp, como fracción del dibujo (x: 0 izquierda,
-// y: 0 arriba). Provisorios hasta que esté el mapa (docs/pendientes.md).
+// y: 0 arriba). Medidos sobre el mapa del 3 dic 2026.
 
-const _muelle = MapPoint(0.5, 0.95); // Punto de partida (no es etapa).
-const _islaRoja = MapPoint(0.25, 0.82);
-const _islaNaranja = MapPoint(0.7, 0.72);
-const _islaAmarilla = MapPoint(0.3, 0.62);
-const _islaCeleste = MapPoint(0.3, 0.42);
-const _islaAzul = MapPoint(0.72, 0.36);
-const _islaVioleta = MapPoint(0.3, 0.24);
-const _islaNegra = MapPoint(0.55, 0.08);
+const _muelle = MapPoint(0.6, 0.92); // Punto de partida (no es etapa).
+const _islaRoja = MapPoint(0.3, 0.79);
+const _islaNaranja = MapPoint(0.73, 0.7);
+const _islaAmarilla = MapPoint(0.3, 0.61);
+const _islaVerde = MapPoint(0.72, 0.51); // Parada, no es etapa.
+const _islaCeleste = MapPoint(0.28, 0.43);
+const _islaAzul = MapPoint(0.73, 0.32);
+const _islaVioleta = MapPoint(0.27, 0.23);
+const _islaNegra = MapPoint(0.63, 0.14);
 
 const _rincones = [
   'rincon_playa',
@@ -41,7 +42,7 @@ const chapter2 = Chapter(
   texto: t.capitulo2,
   walkingBackground: 'assets/backgrounds/mapa_cap2.webp',
   // Ancho / alto del dibujo del mapa (como el del capítulo 1).
-  mapAspectRatio: 768 / 1376,
+  mapAspectRatio: 756 / 1344,
   startPoint: _muelle,
   // El barco en el mar, con la Isla Negra a lo lejos (intro y cierre).
   islandBackground: 'assets/backgrounds/cap2_isla_negra.webp',
@@ -196,7 +197,14 @@ const chapter2 = Chapter(
       background: 'assets/backgrounds/cap2_stage_5.webp',
       // Amarilla → Verde (20.000) y Verde → Celeste (20.000).
       travelSteps: 40000,
-      stops: [Stop(id: 'isla_verde', at: 20000, texto: t.paradaIslaVerde)],
+      stops: [
+        Stop(
+          id: 'isla_verde',
+          at: 20000,
+          texto: t.paradaIslaVerde,
+          mapPoint: _islaVerde,
+        ),
+      ],
       requirements: [Requirement('nota_cancion', 5)],
       spawns: [
         RandomSpawn(items: ['nota_cancion'], every: 100, oneIn: 25),

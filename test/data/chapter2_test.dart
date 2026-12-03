@@ -6,6 +6,7 @@ import 'package:rpg/data/juego.dart';
 import 'package:rpg/data/textos.dart' as t;
 import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/shop.dart';
+import 'package:rpg/logic/chapter.dart';
 import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/logic/music.dart';
 import 'package:rpg/logic/story.dart';
@@ -392,6 +393,26 @@ void main() {
         'ultima_travesia': 4000,
       },
     );
+  });
+
+  test('hacia la Isla Celeste, la cruz pasa por la Isla Verde', () {
+    final i = chapter2.stages.indexWhere((s) => s.id == 'isla_celeste');
+    final amarilla = chapter2.stages[i - 1].mapPoint!;
+    final celeste = chapter2.stages[i].mapPoint!;
+    final verde = chapter2.stages[i].stops.single.mapPoint!;
+    MapPoint at(int steps) => engine.mapPosition(
+      ChapterProgress(
+        stageIndex: i,
+        stepsInStage: steps,
+        inventory: const {},
+        sinceLast: const {},
+      ),
+    )!;
+    expect(at(0), amarilla);
+    expect(at(10000), amarilla.lerp(verde, 0.5));
+    expect(at(20000), verde);
+    expect(at(30000), verde.lerp(celeste, 0.5));
+    expect(at(40000), celeste);
   });
 
   test('en el primer tramo, la cruz sale del Muelle', () {

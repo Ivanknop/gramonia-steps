@@ -67,7 +67,7 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, u
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
 | `arte/lugares/isla_verde.gif` | Isla Verde | Parada en el tramo: isla desierta con el muelle destruido |
-| `arte/objetos/nota_cancion.jpeg` | Nota de canción | Hay que juntar 5 |
+| ✅ `arte/objetos/nota_cancion.jpeg` | Nota de canción | Hay que juntar 5 |
 | `arte/objetos/escape_duendecillos.jpeg` | Escape de los duendecillos | Recompensa |
 
 ### 6. La Isla Azul
@@ -86,7 +86,7 @@ Lista sacada de `lib/data/chapter2.dart` (actualizada el 2 dic 2026: 8 etapas, u
 
 | Archivo | Nombre | Rol |
 | --- | --- | --- |
-| `arte/objetos/concha_violeta.jpeg` | Concha violeta | Común: 15 se canjean por una perla |
+| ✅ `arte/objetos/concha_violeta.jpeg` | Concha violeta | Común: 15 se canjean por una perla |
 | `arte/objetos/perla_calma.jpeg` | Perla de calma | Hay que juntar 3 |
 | `arte/objetos/bote_escondido.jpeg` | El bote escondido | Recompensa |
 
@@ -115,9 +115,9 @@ Se convierten con `python3 tool/convert_art.py` a `assets/items/`. Mientras no e
 | Archivo | Qué es |
 | --- | --- |
 | ✅ `assets/backgrounds/portada_cap2.webp` | Portada del capítulo 2: se ve en la portada del juego (con "Capítulo 2: Hacia la Isla Negra" debajo del título) y en el cartel del título al empezar el capítulo. Vertical. Por ejemplo, el barco con Sofía y el delfín, con las Islas Arcoíris de fondo. |
-| `assets/backgrounds/mapa_cap2.webp` | Mapa de las caminatas del capítulo 2: el Muelle abajo, las siete Islas Arcoíris (Roja, Naranja, Amarilla, Verde, Celeste, Azul, Violeta) y la Isla Negra arriba. Los puntos de la cruz están en `chapter2.dart` y son provisorios: hay que medirlos cuando esté el dibujo. |
-| `assets/backgrounds/cap2_isla_negra.webp` | Introducción y cierre: el barco en el mar con la Isla Negra a lo lejos. |
-| `assets/backgrounds/cap2_stage_1.webp` | Etapa 1: el barco en el mar, con el delfín al lado y la Isla Roja cerca. |
+| ✅ `assets/backgrounds/mapa_cap2.webp` | Mapa de las caminatas del capítulo 2: el Muelle abajo, las siete Islas Arcoíris (Roja, Naranja, Amarilla, Verde, Celeste, Azul, Violeta) y la Isla Negra arriba. Los puntos de la cruz están en `chapter2.dart` y son provisorios: hay que medirlos cuando esté el dibujo. |
+| ✅ `assets/backgrounds/cap2_isla_negra.webp` | Introducción y cierre: el barco en el mar con la Isla Negra a lo lejos. |
+| ✅ `assets/backgrounds/cap2_stage_1.webp` | Etapa 1: el barco en el mar, con el delfín al lado y la Isla Roja cerca. |
 | `assets/backgrounds/cap2_stage_2.webp` | Etapa 2: la Isla Roja. |
 | `assets/backgrounds/cap2_stage_3.webp` | Etapa 3: la Isla Naranja (túneles). |
 | `assets/backgrounds/cap2_stage_4.webp` | Etapa 4: la Isla Amarilla. |
@@ -125,4 +125,4 @@ Se convierten con `python3 tool/convert_art.py` a `assets/items/`. Mientras no e
 | `assets/backgrounds/cap2_stage_6.webp` | Etapa 6: la selva de la Isla Azul. |
 | `assets/backgrounds/cap2_stage_7.webp` | Etapa 7: la Isla Violeta, con sirenahadas. |
 | `assets/backgrounds/cap2_stage_8.webp` | Etapa 8: la tormenta, el bote entre olas. |
-| `assets/backgrounds/tienda_mar.webp` | La tienda del Lobo-Caballito, en el mar. |
+| ✅ `assets/backgrounds/tienda_mar.webp` | La tienda del Lobo-Caballito, en el mar. |
