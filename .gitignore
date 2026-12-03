@@ -17,3 +17,5 @@ docs/keys
 arte/
 # Enlaces a las skills del canon: los crea canon/tool/enlazar-skills.sh.
 .claude/skills/
+coverage/
+__pycache__/
