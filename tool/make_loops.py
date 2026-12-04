@@ -29,13 +29,23 @@ MAX_LEN = 60.0
 XFADE = 0.2  # Segundos de fundido cruzado en la unión.
 BITRATE = '96k'
 
+SHOP_MAX_LEN = 45.0  # Las canciones de la tienda, cortas: pesan poco.
+
 # nombre en assets → (archivo en arte/musica, desde qué segundo puede
-# empezar el loop).
+# empezar el loop[, duración máxima]).
 TRACKS = {
     'intro': ('Walking_for_Gramonia.mp3', 11.0),
     'final': ('Tales_at_Twilight.mp3', 0.0),
     'aventura': ('Path_Through_the_Ferns.mp3', 0.0),
     'tension': ('Across_The_Dragon_Peaks.mp3', 0.0),
+    # Canciones de la tienda "Para Sofía" (shopSongs en juego.dart).
+    'tienda/campo_de_flores': ('campo_de_flores.mp3', 0.0, SHOP_MAX_LEN),
+    'tienda/mar_en_calma': ('mar_en_calma.mp3', 0.0, SHOP_MAX_LEN),
+    'tienda/nana_de_las_estrellas': (
+        'nana_de_las_estrellas.mp3', 0.0, SHOP_MAX_LEN),
+    'tienda/paso_valiente': ('paso_valiente.mp3', 0.0, SHOP_MAX_LEN),
+    'tienda/atardecer_en_el_muelle': (
+        'atardecer_en_el_muelle.mp3', 0.0, SHOP_MAX_LEN),
 }
 
 # Análisis.
@@ -113,7 +123,8 @@ def similarity(spec: np.ndarray, a: int, b: int, length: int) -> float:
     return float(np.dot(x, y) / (np.linalg.norm(x) * np.linalg.norm(y)))
 
 
-def best_loop(audio: np.ndarray, min_start: float) -> dict:
+def best_loop(audio: np.ndarray, min_start: float,
+              max_len: float = MAX_LEN) -> dict:
     mono = audio.mean(axis=1)
     spec = spectrogram(mono)
     env = onsets(spec)
@@ -130,7 +141,7 @@ def best_loop(audio: np.ndarray, min_start: float) -> dict:
     for s in starts:
         for e in bars:
             length = (e - s) / fps
-            if not MIN_LEN <= length <= MAX_LEN:
+            if not MIN_LEN <= length <= max_len:
                 continue
             if int(e) + compare >= len(spec):
                 continue
@@ -170,12 +181,13 @@ def encode(loop: np.ndarray, dst: Path) -> None:
 def main() -> None:
     only = set(sys.argv[1:])  # Opcional: solo estos nombres.
     DST.mkdir(parents=True, exist_ok=True)
-    for name, (file, min_start) in TRACKS.items():
+    for name, (file, min_start, *rest) in TRACKS.items():
         if only and name not in only:
             continue
         audio = decode(SRC / file)
-        loop = best_loop(audio, min_start)
+        loop = best_loop(audio, min_start, *rest)
         dst = DST / f'{name}.ogg'
+        dst.parent.mkdir(parents=True, exist_ok=True)
         encode(render(audio, loop['start'], loop['end']), dst)
         print(
             f'{dst.relative_to(ROOT)}: {file}, {loop["bpm"]:.0f} pulsos/min, '

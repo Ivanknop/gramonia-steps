@@ -144,7 +144,38 @@ const capeColors = [
 /// Canciones para las etapas tranquilas (en vez de "aventura"), en
 /// assets/music/tienda/. Si el archivo no está, no se ofrece. Cómo sumar
 /// una: assets/music/tienda/LEEME.txt.
-const shopSongs = <ShopSong>[];
+const shopSongs = <ShopSong>[
+  ShopSong(
+    id: 'cancion_campo_de_flores',
+    name: t.cancionCampoDeFlores,
+    price: songPrice,
+    asset: 'assets/music/tienda/campo_de_flores.ogg',
+  ),
+  ShopSong(
+    id: 'cancion_mar_en_calma',
+    name: t.cancionMarEnCalma,
+    price: songPrice,
+    asset: 'assets/music/tienda/mar_en_calma.ogg',
+  ),
+  ShopSong(
+    id: 'cancion_nana_de_las_estrellas',
+    name: t.cancionNanaDeLasEstrellas,
+    price: songPrice,
+    asset: 'assets/music/tienda/nana_de_las_estrellas.ogg',
+  ),
+  ShopSong(
+    id: 'cancion_paso_valiente',
+    name: t.cancionPasoValiente,
+    price: songPrice,
+    asset: 'assets/music/tienda/paso_valiente.ogg',
+  ),
+  ShopSong(
+    id: 'cancion_atardecer_en_el_muelle',
+    name: t.cancionAtardecerEnElMuelle,
+    price: songPrice,
+    asset: 'assets/music/tienda/atardecer_en_el_muelle.ogg',
+  ),
+];
 
 /// Estéticas: colores de la app y un adorno encima. Una sola a la vez.
 const looks = [

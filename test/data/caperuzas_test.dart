@@ -41,6 +41,7 @@ void main() {
     expect(ids.toSet(), hasLength(ids.length));
     for (final song in shopSongs) {
       expect(song.asset, startsWith('assets/music/tienda/'));
+      expect(File(song.asset).existsSync(), isTrue, reason: song.asset);
     }
   });
 }

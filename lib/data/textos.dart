@@ -1426,6 +1426,13 @@ const caperuzaAzul = 'Caperuza azul';
 /// La música de siempre de las etapas tranquilas.
 const cancionAventura = 'Aventura (la de siempre)';
 
+// Canciones de la tienda (REVISAR CON REGI, 1.3.1).
+const cancionCampoDeFlores = 'Campo de flores';
+const cancionMarEnCalma = 'Mar en calma';
+const cancionNanaDeLasEstrellas = 'Nana de las estrellas';
+const cancionPasoValiente = 'Paso valiente';
+const cancionAtardecerEnElMuelle = 'Atardecer en el muelle';
+
 const esteticaClasica = 'Clásica';
 const esteticaNavidad = 'Navidad';
 const esteticaHalloween = 'Halloween';
