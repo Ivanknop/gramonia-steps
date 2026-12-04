@@ -43,6 +43,8 @@ SOFIA = [
     'caperucita_espalda',
     'sofia_caminando',
     'sofia_preocupada',
+    'sofia_frente',  # Caminando de frente (quieta: el primer cuadro).
+    'sofia_caminando_frente',
     'barco_navega',  # Sofía en el barco (capítulo 2); la bandera, con máscara.
 ]
 

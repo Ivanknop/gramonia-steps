@@ -83,6 +83,8 @@ const capeCharacters = {
   'caperucita_espalda',
   'sofia_caminando',
   'sofia_preocupada',
+  'sofia_frente',
+  'sofia_caminando_frente',
   'barco_navega', // Sofía en el barco (capítulo 2).
 };
 

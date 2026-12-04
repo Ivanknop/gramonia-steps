@@ -69,6 +69,12 @@ const chapter1 = Chapter(
       name: t.sofia,
       animation: 'sofia_caminando',
     ),
+    // Sofía caminando de frente, en los tramos hasta el Muelle.
+    Character(
+      id: 'sofia_frente',
+      name: t.sofia,
+      animation: 'sofia_caminando_frente',
+    ),
     Character(
       id: 'hada_madrina',
       name: t.hadaMadrina,
@@ -290,6 +296,8 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'puerto',
+      // Hasta el Muelle, Sofía camina de frente.
+      walkingCharacter: 'sofia_frente',
       missions: [
         MissionTemplate(
           id: 'mision_marinero_redes',
@@ -423,6 +431,8 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'barco',
+      // Hasta el Muelle, Sofía camina de frente.
+      walkingCharacter: 'sofia_frente',
       missions: [
         MissionTemplate(
           id: 'mision_marinero_sogas',

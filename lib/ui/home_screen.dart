@@ -712,7 +712,7 @@ class _StageCard extends StatelessWidget {
                 GameImage.of(
                   engine.chapter.character(
                     traveling
-                        ? engine.chapter.walkingCharacter
+                        ? engine.chapter.walkerFor(stage)
                         : stage.introCharacter,
                   ),
                   size: 88,

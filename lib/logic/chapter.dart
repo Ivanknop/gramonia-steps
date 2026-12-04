@@ -411,6 +411,7 @@ class Stage {
     required this.completeCharacter,
     this.mapPoint,
     this.missions = const [],
+    this.walkingCharacter,
   });
 
   /// Se guarda en el celular: no cambiarlo sin migrar la partida.
@@ -453,6 +454,10 @@ class Stage {
 
   /// Tramo de viaje al principio de la etapa: no aparece ningún objeto.
   final int travelSteps;
+
+  /// Quién se ve en el tramo de esta etapa, si no es el de siempre
+  /// ([Chapter.walkingCharacter]): por ejemplo, Sofía de frente.
+  final String? walkingCharacter;
 
   /// Paradas dentro del tramo de viaje, en orden.
   final List<Stop> stops;
@@ -567,6 +572,9 @@ class Chapter {
 
   /// Personaje (por id) que se ve mientras se camina hasta un lugar.
   final String walkingCharacter;
+
+  /// Quién se ve en el tramo hasta [stage]: el suyo o el de siempre.
+  String walkerFor(Stage stage) => stage.walkingCharacter ?? walkingCharacter;
 
   Character character(String id) => characters.firstWhere(
     (c) => c.id == id,

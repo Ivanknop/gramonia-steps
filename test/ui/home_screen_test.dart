@@ -788,26 +788,41 @@ void main() {
     expect(gameImage('assets/characters/rocanon.webp'), findsOneWidget);
   });
 
-  testWidgets('durante la caminata se ve a Caperucita de espaldas', (
-    tester,
+  /// En el tramo de la etapa [stage], se ve [still] y se anima [animated].
+  Future<void> expectWalker(
+    WidgetTester tester,
+    int stage,
+    String still,
+    String animated,
   ) async {
-    storage.saved = saveAt(4, 3200, const {});
+    storage.saved = saveAt(stage, 3200, const {});
     await show(tester);
-    final walking = tester.widget<GameImage>(
-      gameImage('assets/characters/caperucita_espalda.webp'),
-    );
-    // Caminando, la animación de Sofía caminando.
-    expect(walking.animated, 'assets/characters/sofia_caminando.webp');
+    final walking = tester.widget<GameImage>(gameImage(still));
+    expect(walking.animated, animated);
     await tester.runAsync(() => Future<void>.delayed(Durations.long2));
     await tester.pump();
-    expect(
-      assetImage('assets/characters/sofia_caminando.webp'),
-      findsOneWidget,
-    );
+    expect(assetImage(animated), findsOneWidget);
     // Cargó la animación: el dibujo quieto no hizo falta.
-    expect(
-      assetImage('assets/characters/caperucita_espalda.webp'),
-      findsNothing,
+    expect(assetImage(still), findsNothing);
+  }
+
+  testWidgets('subiendo a la Montaña Dragón, Sofía va de espaldas', (
+    tester,
+  ) async {
+    await expectWalker(
+      tester,
+      5,
+      'assets/characters/caperucita_espalda.webp',
+      'assets/characters/sofia_caminando.webp',
+    );
+  });
+
+  testWidgets('hasta el Muelle, Sofía camina de frente', (tester) async {
+    await expectWalker(
+      tester,
+      4,
+      'assets/characters/sofia_frente.webp',
+      'assets/characters/sofia_caminando_frente.webp',
     );
   });
 

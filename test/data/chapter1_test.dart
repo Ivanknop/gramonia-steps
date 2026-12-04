@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/juego.dart';
 import 'package:rpg/data/textos.dart' as t;
 import 'package:rpg/logic/chapter.dart';
 import 'package:rpg/logic/story.dart';
@@ -64,6 +65,24 @@ void main() {
       }
     }
   });
+
+  test(
+    'hasta el Muelle, Sofía camina de frente; a la montaña, de espaldas',
+    () {
+      Stage stage(String id) => chapter1.stages.firstWhere((s) => s.id == id);
+      expect(chapter1.walkerFor(stage('puerto')), 'sofia_frente');
+      expect(chapter1.walkerFor(stage('barco')), 'sofia_frente');
+      expect(chapter1.walkerFor(stage('montana_dragon')), 'caperucita_espalda');
+      for (final s in chapter1.stages) {
+        final walker = chapter1.character(chapter1.walkerFor(s));
+        expect(File(walker.image).existsSync(), isTrue, reason: walker.image);
+        expect(walker.animation, isNotNull, reason: s.id);
+        // Los dibujos de Sofía caminando cambian con la caperuza.
+        expect(capeCharacters, contains(walker.id));
+        expect(capeCharacters, contains(walker.animation));
+      }
+    },
+  );
 
   test('las animaciones de los diálogos y la caminata existen', () {
     expect(chapter1.character(chapter1.walkingCharacter).animation, isNotNull);
