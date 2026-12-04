@@ -45,6 +45,7 @@ class TextoEtapa {
     required this.lugar,
     this.articulo = '',
     this.camino = '',
+    this.llegada,
     required this.tarjeta,
     required this.alTerminar,
   });
@@ -59,6 +60,11 @@ class TextoEtapa {
 
   /// Texto durante el tramo de caminata (si la etapa tiene).
   final String camino;
+
+  /// Título de la pantalla de llegada (y de la notificación), si no es
+  /// "Llegaste a …": por ejemplo, cuando el tramo termina antes de
+  /// llegar de verdad.
+  final String? llegada;
 
   /// Recordatorio de qué hay que juntar, en la tarjeta de la etapa.
   final String tarjeta;

@@ -22,7 +22,7 @@ abstract final class Strings {
   static const startButton = 'Empezar';
   static const resumeButton = 'Seguir caminando';
 
-  /// Abajo de la portada: "v1.2.1".
+  /// Abajo de la portada: "v1.3.0".
   static String versionLabel(String version) => 'v$version';
 
   // Diálogos.
@@ -68,6 +68,10 @@ abstract final class Strings {
   /// En la notificación, al pasar por una parada del tramo.
   static String passedBy(String place) => 'Pasaste por la $place';
   static const stopButton = 'Seguir';
+
+  /// Título de la pantalla de llegada: el de la etapa, o "Llegaste a …".
+  static String arrivalTitle(TextoEtapa texto) =>
+      texto.llegada ?? arrivedAt(texto.lugar, texto.articulo);
 
   /// "Llegaste al Muelle", "Llegaste a la Montaña Dragón".
   static String arrivedAt(String place, [String article = '']) =>
@@ -1354,9 +1358,10 @@ const ultimaTravesia = TextoEtapa(
   nombre: 'La última travesía',
   lugar: 'Isla Negra',
   articulo: 'la',
+  llegada: 'Hacia la Isla Negra',
   camino:
-      'Estalla la tormenta de Mututu. El bote salta y salta. ¡Cada paso nos '
-      'mantiene a flote!',
+      'Remamos en el bote de la princesa, hacia la Isla Negra. A lo lejos se '
+      'juntan nubes oscuras. Cada paso es un golpe de remo.',
   tarjeta:
       'La tormenta sacude el bote. Superá 10 olas, una cada 1.500 pasos. Con '
       'esta tormenta, no se puede ir a la tienda.',

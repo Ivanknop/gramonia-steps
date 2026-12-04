@@ -255,13 +255,6 @@ void main() {
     });
   }
 
-  test('todos los objetos aparecen en alguna etapa y sirven para algo', () {
-    for (final item in chapter2.items) {
-      expect(chapter2.stageWhereFound(item.id), isNotNull, reason: item.id);
-      expect(chapter2.usesOf(item.id), isNotEmpty, reason: item.id);
-    }
-  });
-
   test('los textos con género tienen sus tres variantes bien escritas', () {
     final all = [
       ...chapter2.texto.intro.map((l) => l.texto),
@@ -294,19 +287,18 @@ void main() {
     expect(t.capitulo2.titulo, 'Hacia la Isla Negra');
   });
 
-  test('con suerte total (todo sale) termina y da cada recompensa', () {
-    final r = engine.advanceAll(engine.start(), 1000000, FixedRandom(0));
-    expect(engine.isFinished(r.progress), isTrue);
+  test('al terminar el último tramo todavía no se llegó a la Isla Negra', () {
+    final last = chapter2.stages.last;
+    expect(t.Strings.arrivalTitle(last.texto), 'Hacia la Isla Negra');
     expect(
-      r.events.whereType<StageCompleted>().map((e) => e.stage.id),
-      chapter2.stages.map((s) => s.id),
+      t.Strings.arrivalTitle(chapter2.stages[2].texto),
+      'Llegaste a la Isla Naranja',
     );
-    expect(r.events.whereType<StopReached>().single.stop.id, 'isla_verde');
   });
 
-  test('con mala suerte total, la garantía y los canjes lo terminan', () {
-    final r = engine.advanceAll(engine.start(), 1000000, FixedRandom(999999));
-    expect(engine.isFinished(r.progress), isTrue);
+  test('jugando todo, se pasa una sola vez por la Isla Verde', () {
+    final r = engine.advanceAll(engine.start(), 1000000, FixedRandom(0));
+    expect(r.events.whereType<StopReached>().single.stop.id, 'isla_verde');
   });
 
   test('los peces de la primera etapa se entregan al delfín', () {

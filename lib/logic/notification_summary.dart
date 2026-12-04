@@ -56,7 +56,7 @@ class NotificationSummary {
         case StopReached(:final stop):
           _milestones.add(Strings.passedBy(stop.texto.lugar));
         case Arrived(:final stage):
-          _milestones.add(Strings.arrivedAt(stage.place, stage.placeArticle));
+          _milestones.add(Strings.arrivalTitle(stage.texto));
         case StageCompleted(:final stage):
           _stages++;
           _lastStage = stage;

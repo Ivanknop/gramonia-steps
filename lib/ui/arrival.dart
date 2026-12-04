@@ -41,7 +41,7 @@ class ArrivalScreen extends StatelessWidget {
             child: Column(
               children: [
                 OutlinedText(
-                  Strings.arrivedAt(stage.place, stage.placeArticle),
+                  Strings.arrivalTitle(stage.texto),
                   style: text.displaySmall!.copyWith(color: Colors.white),
                 ),
                 const Spacer(),
