@@ -41,7 +41,8 @@ class GameSave {
       mission = MissionState.initial;
 
   /// Versión del formato guardado (no es la de la app). Qué cambió en cada
-  /// una: docs/codigo.md.
+  /// una: docs/codigo.md. Al subirla, sumar una partida guardada de la nueva
+  /// en test/fixtures/partidas/.
   static const int version = 8;
 
   /// Ya no existe como objeto (versión 7): pasa a la billetera.
@@ -50,6 +51,11 @@ class GameSave {
   /// Versión en la que llegaron las monedas. Las partidas de antes reciben
   /// el bono de bienvenida.
   static const int _coinsSince = 6;
+
+  /// Desde esta versión se guarda un progreso por capítulo (`chapters` y
+  /// `chapterId`). Toda versión igual o mayor los lee: subir [version] nunca
+  /// borra el capítulo en el que se estaba.
+  static const int _chaptersSince = 8;
 
   /// Etapas que se agregaron al principio del capítulo en la versión 4.
   static const int _stagesAddedInV4 = 1;
@@ -226,8 +232,8 @@ class GameSave {
       );
       // También opcional: las de antes de las misiones arrancan sin racha.
       mission = _tryParse(() => MissionState.fromJson(_map(json['mission'])));
-      if (json['version'] == version) {
-        // Versión 8: un progreso por capítulo.
+      if (savedVersion is int && savedVersion >= _chaptersSince) {
+        // Desde la versión 8: un progreso por capítulo.
         final saved = _tryParse(() => _map(json['chapters'])) ?? const {};
         for (final e in saved.entries) {
           if (!campaign.contains(e.key)) continue;

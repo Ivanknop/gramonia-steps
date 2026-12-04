@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:rpg/data/capitulos.dart';
@@ -619,6 +620,77 @@ void main() {
       expect(read.chapterId, 'cap2');
       expect(read.chapter, game.chapter);
       expect(read.progressOf('cap1'), game.progressOf('cap1'));
+    });
+  });
+
+  // Partidas reales guardadas por cada versión, desde la 8. Al subir
+  // GameSave.version, sumar la nueva (vN.json, guardada por la app nueva):
+  // estos tests fallan hasta que esté.
+  group('partidas guardadas de cada versión (test/fixtures/partidas)', () {
+    final dir = Directory('test/fixtures/partidas');
+    final files = {
+      for (final f in dir.listSync().whereType<File>())
+        if (f.path.endsWith('.json'))
+          f.uri.pathSegments.last: f.readAsStringSync(),
+    };
+
+    Map<String, dynamic> withVersion(String source, int version) =>
+        (jsonDecode(source) as Map<String, dynamic>)..['version'] = version;
+
+    test('hay una de cada versión desde la 8 hasta la actual', () {
+      final versions = {
+        for (final source in files.values)
+          (jsonDecode(source) as Map<String, dynamic>)['version'] as int,
+      };
+      expect(
+        versions,
+        containsAll([for (var v = 8; v <= GameSave.version; v++) v]),
+      );
+    });
+
+    for (final MapEntry(key: name, value: source) in files.entries) {
+      test('$name se abre igual con cualquier versión más nueva', () {
+        final read = decode(source);
+        final saved = (jsonDecode(source) as Map)['version'] as int;
+        for (final v in {
+          saved + 1,
+          GameSave.version,
+          GameSave.version + 1,
+          99,
+        }) {
+          if (v < saved) continue;
+          expect(
+            decode(jsonEncode(withVersion(source, v))),
+            read,
+            reason: 'v$v',
+          );
+        }
+        // Y guardada de nuevo, tampoco cambia.
+        expect(decode(read.encode()), read);
+      });
+    }
+
+    test('v8 en medio del capítulo 2: no pierde nada', () {
+      final game = decode(files['v8_cap2.json']!);
+      expect(game.chapterId, 'cap2');
+      expect(game.chapter.stageIndex, 2);
+      expect(game.chapter.stepsInStage, 11250);
+      expect(game.chapter.inventory, {'hongo_luminoso': 2, 'pez': 7});
+      expect(game.chapter.found['pez'], 31);
+      expect(game.chapter.unseen, 2);
+      expect(game.progressOf('cap1')!.stageIndex, 8);
+      expect(game.introsSeen, {'cap1', 'cap2'});
+      expect(game.steps.totalSteps, 131870);
+      expect(game.playerName, 'Regi');
+      expect(game.genero, Genero.chica);
+      expect(game.notificationsAsked, isTrue);
+      expect(game.wallet.coins, 2345);
+      expect(game.wallet.notices, hasLength(1));
+      expect(game.cosmetics.owned, {'caperuza_roja'});
+      expect(game.cosmetics.cape, 'caperuza_roja');
+      expect(game.mission.streak, 4);
+      expect(game.mission.today?.steps, 3000);
+      expect(game.mission.today?.done, isTrue);
     });
   });
 }
