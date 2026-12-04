@@ -356,11 +356,11 @@ void main() {
     testWidgets('sin monedas, el Lobo avisa cuántas faltan', (tester) async {
       saveAt('laberinto_hormigas', 1000);
       final c = await showShop(tester);
-      await tester.tap(find.text('1.200').first);
+      await tester.tap(find.text('1.500').first);
       await tester.pumpAndSettle();
       expect(c.coins, 1000);
       expect(
-        find.text(t.loboSinMonedas.replaceAll('{faltan}', '200 piedritas')),
+        find.text(t.loboSinMonedas.replaceAll('{faltan}', '500 piedritas')),
         findsOneWidget,
       );
     });

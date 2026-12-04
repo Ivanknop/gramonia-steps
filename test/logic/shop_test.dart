@@ -117,9 +117,9 @@ void main() {
       expect(shopPrices.priceFor(10), 300); // flores lilas
       expect(shopPrices.priceFor(9), 600);
       expect(shopPrices.priceFor(6), 600);
-      expect(shopPrices.priceFor(5), 1200);
-      expect(shopPrices.priceFor(3), 1200); // semillas de fuego
-      expect(shopPrices.priceFor(1), 1200); // piezas, pista, ofrendas
+      expect(shopPrices.priceFor(5), 1500);
+      expect(shopPrices.priceFor(3), 1500); // semillas de fuego
+      expect(shopPrices.priceFor(1), 1500); // piezas, pista, ofrendas
     });
   });
 
@@ -134,7 +134,7 @@ void main() {
         'pieza_luna',
         'pieza_estrella',
       ]);
-      expect(offers.every((o) => o.price == 1200 && o.missing == 1), isTrue);
+      expect(offers.every((o) => o.price == 1500 && o.missing == 1), isTrue);
     });
 
     // En la montaña dragón, solo gemas, con cuántas faltan para el canje.
@@ -338,7 +338,7 @@ void main() {
 
     test('se pueden comprar piezas fuera de orden', () {
       var p = at('laberinto_hormigas');
-      p = shop.buy(p, 1200, 'pieza_estrella', Random(1))!.progress;
+      p = shop.buy(p, 1500, 'pieza_estrella', Random(1))!.progress;
       expect(p.count('pieza_estrella'), 1);
       // La próxima pieza fija sigue siendo la primera que falta.
       final r = engine.advance(p, 1000, FixedRandom(0));
