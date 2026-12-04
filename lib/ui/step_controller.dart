@@ -102,17 +102,29 @@ class StepController extends ChangeNotifier {
   /// Cada misión cumplida (para la notificación del celular).
   Stream<MissionReward> get missionsDone => _missionsDone.stream;
 
-  /// Renueva la misión si empezó otro día y, si los pasos de hoy alcanzan,
-  /// la da por cumplida y cobra el premio. Devuelve si cambió algo.
+  /// Renueva la misión si empezó otro día (antes revisa con el historial
+  /// los días sin abrir) y, si los pasos del día alcanzan, la da por
+  /// cumplida y cobra el premio. Devuelve si cambió algo.
   bool _checkMission() {
     final engine = missions;
     if (engine == null || _disposed) return false;
-    final today = dateKey(clock.now());
-    final fresh = engine.refresh(_game.mission, today);
-    final steps = state.todayDate == today ? state.todaySteps : 0;
-    final (next, reward) = engine.check(fresh, today, steps);
+    // El día de las misiones cambia después del margen de la medianoche,
+    // para esperar los pasos de ayer que llegan con atraso.
+    final day = dateKey(clock.now().subtract(tracker.lateGrace));
+    int stepsOn(String date) => _history.days[date] ?? 0;
+    final (caught, past) = engine.catchUp(_game.mission, day, stepsOn);
+    final fresh = engine.refresh(caught, day);
+    final (next, reward) = engine.check(fresh, day, stepsOn(day));
     if (next == _game.mission) return false;
     var wallet = _game.wallet;
+    if (past != null) {
+      wallet = wallet.reward(
+        past.onlyYesterday
+            ? CoinNoticeKind.missionYesterday
+            : CoinNoticeKind.pastMissions,
+        past.coins,
+      );
+    }
     if (reward != null) {
       wallet = wallet.reward(
         reward.big ? CoinNoticeKind.bigMission : CoinNoticeKind.mission,
@@ -468,7 +480,13 @@ class StepController extends ChangeNotifier {
   }
 
   void _onReading(int reading) {
-    final next = tracker.applyReading(state, reading, clock.now());
+    final (state: next, :late) = tracker.read(state, reading, clock.now());
+    if (late > 0) {
+      // Pasos de ayer que llegaron pasada la medianoche.
+      final day = dateKey(state.lastReadingAt!);
+      _history.set(day, _history.stepsOn(state.lastReadingAt!) + late);
+      _unsavedDays.add(day);
+    }
     _log(
       'lectura=$reading total=${next.totalSteps} hoy=${next.todaySteps} '
       '(antes: lectura=${state.lastReading})',

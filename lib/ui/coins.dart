@@ -165,7 +165,9 @@ class _CoinNoticeOverlayState extends State<CoinNoticeOverlay> {
                             color: coinColor,
                             size: 110,
                           )
-                        else if (notice.kind == CoinNoticeKind.mission)
+                        else if (notice.kind == CoinNoticeKind.mission ||
+                            notice.kind == CoinNoticeKind.missionYesterday ||
+                            notice.kind == CoinNoticeKind.pastMissions)
                           const Icon(
                             Icons.directions_walk,
                             color: coinColor,
@@ -191,6 +193,13 @@ class _CoinNoticeOverlayState extends State<CoinNoticeOverlay> {
                             ),
                             CoinNoticeKind.bigMission =>
                               Strings.bigMissionReward(moneda, notice.amount),
+                            CoinNoticeKind.missionYesterday =>
+                              Strings.missionYesterdayReward(
+                                moneda,
+                                notice.amount,
+                              ),
+                            CoinNoticeKind.pastMissions =>
+                              Strings.pastMissionsReward(moneda, notice.amount),
                           },
                           textAlign: TextAlign.center,
                           style: text.headlineSmall,

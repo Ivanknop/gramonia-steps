@@ -4,6 +4,8 @@ library;
 
 import 'dart:math';
 
+import 'clock.dart';
+
 /// Cifras de las misiones.
 class MissionRules {
   const MissionRules({
@@ -15,6 +17,7 @@ class MissionRules {
     required this.bigEvery,
     required this.bigSteps,
     required this.bigCoins,
+    this.catchUpDays = 7,
   });
 
   /// Las misiones comunes piden entre [minSteps] y [maxSteps], de a
@@ -33,6 +36,10 @@ class MissionRules {
   final int bigEvery;
   final int bigSteps;
   final int bigCoins;
+
+  /// Al abrir, cuántos días hacia atrás se revisan con el historial (los que
+  /// no se abrió el juego). Más atrás, la racha vuelve a 0.
+  final int catchUpDays;
 
   int coinsFor(int steps) {
     if (maxSteps == minSteps) return maxCoins;
@@ -138,6 +145,16 @@ class MissionReward {
   final bool big;
 }
 
+/// Misiones de días pasados que se cumplieron sin abrir el juego (todas
+/// juntas, en un solo aviso).
+class PastMissions {
+  const PastMissions(this.coins, {required this.onlyYesterday});
+  final int coins;
+
+  /// Fue una sola, la de ayer.
+  final bool onlyYesterday;
+}
+
 /// Reglas de las misiones.
 class MissionEngine {
   const MissionEngine(this.rules, {this.randomFor = seededByDate});
@@ -152,31 +169,75 @@ class MissionEngine {
       Random(int.parse(date.replaceAll('-', '')));
 
   /// Al empezar un día nuevo ([date]), su misión. Si el día anterior no se
-  /// cumplió (o no se abrió la app), la racha vuelve a 0. Si la fecha es la
-  /// misma o anterior (el reloj se atrasó), no cambia nada.
+  /// cumplió, la racha vuelve a 0 (antes, [catchUp] revisa los días sin
+  /// abrir). Si la fecha es la misma o anterior (el reloj se atrasó), no
+  /// cambia nada.
   MissionState refresh(MissionState s, String date) {
     final today = s.today;
     if (today != null && date.compareTo(today.date) <= 0) return s;
-    final keeps = today != null && today.done && today.date == _dayBefore(date);
+    final keeps =
+        today != null && today.done && today.date == addDays(date, -1);
     final streak = keeps ? s.streak : 0;
+    return MissionState(today: missionFor(date, streak), streak: streak);
+  }
+
+  /// La misión del día [date] con la racha [streak] de antes: la especial si
+  /// le toca y, si no, los pasos salen de la fecha (siempre los mismos).
+  DailyMission missionFor(String date, int streak) {
     final big = (streak + 1) % rules.bigEvery == 0;
-    final int steps;
     if (big) {
-      steps = rules.bigSteps;
-    } else {
-      final options = (rules.maxSteps - rules.minSteps) ~/ rules.stepSize + 1;
-      steps =
-          rules.minSteps + randomFor(date).nextInt(options) * rules.stepSize;
-    }
-    return MissionState(
-      today: DailyMission(
+      return DailyMission(
         date: date,
-        steps: steps,
-        coins: big ? rules.bigCoins : rules.coinsFor(steps),
-        big: big,
-      ),
-      streak: streak,
-    );
+        steps: rules.bigSteps,
+        coins: rules.bigCoins,
+        big: true,
+      );
+    }
+    final options = (rules.maxSteps - rules.minSteps) ~/ rules.stepSize + 1;
+    final steps =
+        rules.minSteps + randomFor(date).nextInt(options) * rules.stepSize;
+    return DailyMission(date: date, steps: steps, coins: rules.coinsFor(steps));
+  }
+
+  /// Al empezar el día [date], revisa con [stepsOn] (pasos de cada día, del
+  /// historial) la última misión sin cumplir y los días sin abrir el juego,
+  /// como mucho [MissionRules.catchUpDays] hacia atrás. Los cumplidos suman
+  /// a la racha y cobran su premio (todo junto); el primero sin cumplir la
+  /// corta. Después va [refresh].
+  (MissionState, PastMissions?) catchUp(
+    MissionState s,
+    String date,
+    int Function(String date) stepsOn,
+  ) {
+    final last = s.today;
+    if (last == null || date.compareTo(last.date) <= 0) return (s, null);
+    final first = last.done ? addDays(last.date, 1) : last.date;
+    if (first.compareTo(addDays(date, -rules.catchUpDays)) < 0) {
+      return (s, null);
+    }
+    var current = last;
+    var streak = s.streak;
+    var coins = 0;
+    var count = 0;
+    for (var d = first; d.compareTo(date) < 0; d = addDays(d, 1)) {
+      final m = d == last.date ? last : missionFor(d, streak);
+      if (stepsOn(d) < m.steps) {
+        current = m; // Sin cumplir: refresh corta la racha.
+        break;
+      }
+      current = m.completed();
+      streak++;
+      coins += m.coins;
+      count++;
+    }
+    final past = count == 0
+        ? null
+        : PastMissions(
+            coins,
+            onlyYesterday:
+                count == 1 && current.done && current.date == addDays(date, -1),
+          );
+    return (MissionState(today: current, streak: streak), past);
   }
 
   /// Con [todaySteps] pasos del día [date]: si se cumple la misión, la racha
@@ -195,11 +256,9 @@ class MissionEngine {
     );
   }
 
-  /// "2026-12-02" → "2026-12-01".
-  static String _dayBefore(String date) {
-    final d = DateTime.parse(date).subtract(const Duration(hours: 12));
-    final day = DateTime(d.year, d.month, d.day);
-    String two(int n) => n.toString().padLeft(2, '0');
-    return '${day.year}-${two(day.month)}-${two(day.day)}';
+  /// "2026-12-02" y -1 → "2026-12-01".
+  static String addDays(String date, int n) {
+    final d = DateTime.parse(date);
+    return dateKey(DateTime(d.year, d.month, d.day + n));
   }
 }

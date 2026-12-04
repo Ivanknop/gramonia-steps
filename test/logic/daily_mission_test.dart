@@ -100,6 +100,116 @@ void main() {
     expect(bigDays, [7, 14, 21]);
   });
 
+  group('días sin abrir el juego (con el historial)', () {
+    /// Cada día de [days] con [steps] pasos en el historial.
+    int Function(String) history(Map<String, int> days) =>
+        (d) => days[d] ?? 0;
+
+    /// Abre el juego el día [date]: revisa los días sin abrir y arma la de
+    /// hoy.
+    (MissionState, PastMissions?) open(
+      MissionState s,
+      String date,
+      Map<String, int> days,
+    ) {
+      final (caught, past) = engine.catchUp(s, date, history(days));
+      return (engine.refresh(caught, date), past);
+    }
+
+    final mission3 = engine.missionFor('2026-12-03', 2);
+
+    test('un día sin abrir con los pasos cumplidos: la racha sigue', () {
+      var s = doneOn(empty, '2026-12-01');
+      s = doneOn(s, '2026-12-02');
+      final (today, past) = open(s, '2026-12-04', {
+        '2026-12-03': mission3.steps,
+      });
+      expect(today.streak, 3);
+      expect(today.today!.date, '2026-12-04');
+      expect(past!.coins, mission3.coins);
+      expect(past.onlyYesterday, isTrue);
+    });
+
+    test('un día sin abrir sin cumplir: la racha vuelve a 0', () {
+      var s = doneOn(empty, '2026-12-01');
+      s = doneOn(s, '2026-12-02');
+      final (today, past) = open(s, '2026-12-04', {
+        '2026-12-03': mission3.steps - 1,
+      });
+      expect(today.streak, 0);
+      expect(past, isNull);
+    });
+
+    test('la misión de ayer creada y no cumplida: se mira el historial', () {
+      var s = doneOn(empty, '2026-12-02');
+      s = engine.refresh(s, '2026-12-03'); // Se abrió, pero faltaron pasos.
+      final need = s.today!.steps;
+      final (today, past) = open(s, '2026-12-04', {'2026-12-03': need});
+      expect(today.streak, 2);
+      expect(past!.coins, s.today!.coins);
+      expect(past.onlyYesterday, isTrue);
+      // Sin los pasos, se corta como siempre.
+      expect(open(s, '2026-12-04', {'2026-12-03': need - 1}).$1.streak, 0);
+    });
+
+    test('la especial de 6.000 en un día sin abrir', () {
+      var s = empty;
+      for (var d = 1; d <= 6; d++) {
+        s = doneOn(s, '2026-12-0$d');
+      }
+      expect(s.streak, 6);
+      // El 7 toca la especial: 6.000 pasos (con 5.999 no alcanza).
+      expect(open(s, '2026-12-08', {'2026-12-07': 5999}).$1.streak, 0);
+      final (today, past) = open(s, '2026-12-08', {'2026-12-07': 6000});
+      expect(today.streak, 7);
+      expect(past!.coins, missionRules.bigCoins);
+      expect(today.today!.big, isFalse); // El 8, una común.
+    });
+
+    test('varios días: se cobra todo junto, hasta el primero sin cumplir', () {
+      final s = doneOn(empty, '2026-12-01');
+      final m2 = engine.missionFor('2026-12-02', 1);
+      final m3 = engine.missionFor('2026-12-03', 2);
+      final (today, past) = open(s, '2026-12-05', {
+        '2026-12-02': m2.steps,
+        '2026-12-03': m3.steps,
+        '2026-12-04': 0,
+      });
+      expect(past!.coins, m2.coins + m3.coins);
+      expect(past.onlyYesterday, isFalse);
+      expect(today.streak, 0); // El 4 no se cumplió.
+      // Si el 4 también se cumplió, la racha sigue.
+      final m4 = engine.missionFor('2026-12-04', 3);
+      final (all, past2) = open(s, '2026-12-05', {
+        '2026-12-02': m2.steps,
+        '2026-12-03': m3.steps,
+        '2026-12-04': m4.steps,
+      });
+      expect(all.streak, 4);
+      expect(past2!.coins, m2.coins + m3.coins + m4.coins);
+    });
+
+    test('se revisan como mucho los últimos 7 días', () {
+      final s = doneOn(empty, '2026-12-01');
+      final lots = {
+        for (var d = 1; d <= 31; d++) '2026-12-${'$d'.padLeft(2, '0')}': 9999,
+      };
+      // Del 2 al 8: 7 días, se revisan.
+      final (seven, past) = open(s, '2026-12-09', lots);
+      expect(seven.streak, 8);
+      expect(past, isNotNull);
+      // Del 2 al 9: 8 días, demasiados: la racha vuelve a 0.
+      final (eight, none) = open(s, '2026-12-10', lots);
+      expect(eight.streak, 0);
+      expect(none, isNull);
+    });
+
+    test('el mismo día no revisa nada', () {
+      final s = doneOn(empty, '2026-12-02');
+      expect(engine.catchUp(s, '2026-12-02', (_) => 99999), (s, null));
+    });
+  });
+
   test('el azar se puede inyectar', () {
     final fixed = MissionEngine(missionRules, randomFor: (_) => Random(1));
     final other = MissionEngine(missionRules, randomFor: (_) => Random(1));

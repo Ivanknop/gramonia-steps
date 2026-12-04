@@ -6,10 +6,16 @@ import 'step_state.dart';
 
 /// Reglas para convertir lecturas del sensor en pasos de hoy y total.
 class StepTracker {
-  const StepTracker({this.maxStepsPerDay = data.maxStepsPerDay});
+  const StepTracker({
+    this.maxStepsPerDay = data.maxStepsPerDay,
+    this.lateGrace = data.lateStepsGrace,
+  });
 
   /// Tope de pasos por día transcurrido desde la última lectura.
   final int maxStepsPerDay;
+
+  /// Margen de la medianoche ([data.lateStepsGrace]).
+  final Duration lateGrace;
 
   /// Cuántos pasos puede traer de golpe una lectura que llega en [now]:
   /// [maxStepsPerDay] por día desde la anterior (ver docs/codigo.md).
@@ -23,7 +29,42 @@ class StepTracker {
   static DateTime? _dayStart(String date) => DateTime.tryParse(date);
 
   /// Aplica una lectura de TYPE_STEP_COUNTER (pasos desde el último reinicio).
-  StepState applyReading(StepState state, int reading, DateTime now) {
+  StepState applyReading(StepState state, int reading, DateTime now) =>
+      read(state, reading, now).state;
+
+  /// Como [applyReading], pero si es la primera lectura del día, llega
+  /// dentro de [lateGrace] y la anterior fue de ayer, sus pasos son de ayer:
+  /// van al total, no a los de hoy, y vuelven en `late` (para el historial).
+  ({StepState state, int late}) read(
+    StepState state,
+    int reading,
+    DateTime now,
+  ) {
+    final next = _apply(state, reading, now);
+    final at = state.lastReadingAt;
+    final yesterday = dateKey(now.subtract(lateGrace));
+    final isLate =
+        at != null && yesterday != dateKey(now) && dateKey(at) == yesterday;
+    if (!isLate) return (state: next, late: 0);
+    final today = refreshDay(state, now).todaySteps;
+    final late = next.todaySteps - today;
+    return (
+      // Sin pasos nuevos (por ejemplo, la lectura de al abrir), la hora no
+      // cambia: la próxima en el margen también puede traer pasos de ayer.
+      state: late == 0
+          ? StepState(
+              lastReading: next.lastReading,
+              totalSteps: next.totalSteps,
+              todaySteps: today,
+              todayDate: next.todayDate,
+              lastReadingAt: at,
+            )
+          : next.copyWith(todaySteps: today),
+      late: late,
+    );
+  }
+
+  StepState _apply(StepState state, int reading, DateTime now) {
     // El tope se calcula con el estado de antes de cambiar de día.
     final limit = maxStepsFor(state, now);
     final current = refreshDay(state, now).copyWith(lastReadingAt: now);

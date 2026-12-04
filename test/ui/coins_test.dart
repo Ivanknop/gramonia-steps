@@ -248,6 +248,31 @@ void main() {
       expect(balance(tester), '515');
     });
 
+    testWidgets('aviso de las misiones cumplidas con el juego cerrado', (
+      tester,
+    ) async {
+      storage.saved = storage.saved.copyWith(
+        wallet: const Wallet(
+          dailyBonusDate: '2026-11-22',
+          notices: [
+            CoinNotice(CoinNoticeKind.missionYesterday, 45),
+            CoinNotice(CoinNoticeKind.pastMissions, 90),
+          ],
+        ),
+      );
+      await showHome(tester, daily: CoinRange.none);
+      expect(
+        find.text('¡Cumpliste la misión de ayer! Ganaste 45 piedritas.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text(Strings.coinNoticeButton));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(Strings.pastMissionsReward(t.piedritas, 90)),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('el saldo también se ve en la bolsa', (tester) async {
       saveAt('casa_abuelita', 4321);
       await showHome(tester, daily: CoinRange.none);

@@ -7,7 +7,7 @@ void main() {
   const tracker = StepTracker();
   final day1 = DateTime(2026, 11, 22, 10);
   final day1Later = DateTime(2026, 11, 22, 23, 59);
-  final day2 = DateTime(2026, 11, 23, 0, 1);
+  final day2 = DateTime(2026, 11, 23, 9);
 
   StepState started(int reading) =>
       tracker.applyReading(const StepState.initial(), reading, day1);
@@ -158,5 +158,61 @@ void main() {
     expect(r.todaySteps, 0);
     expect(r.totalSteps, 40);
     expect(r.lastReading, 40);
+  });
+
+  group('margen de la medianoche', () {
+    final justAfter = DateTime(2026, 11, 23, 0, 10);
+    final afterGrace = DateTime(2026, 11, 23).add(lateStepsGrace);
+
+    test('la primera lectura del día, en el margen: sus pasos son de ayer', () {
+      var s = tracker.applyReading(started(100), 600, day1Later);
+      final r = tracker.read(s, 900, justAfter);
+      expect(r.late, 300);
+      expect(r.state.todayDate, '2026-11-23');
+      expect(r.state.todaySteps, 0);
+      expect(r.state.totalSteps, 800); // El total no pierde nada.
+      // La siguiente ya es de hoy, aunque siga en el margen.
+      s = r.state;
+      final next = tracker.read(
+        s,
+        950,
+        justAfter.add(const Duration(minutes: 5)),
+      );
+      expect(next.late, 0);
+      expect(next.state.todaySteps, 50);
+      expect(next.state.totalSteps, 850);
+    });
+
+    test('una lectura sin pasos nuevos en el margen no gasta el margen', () {
+      final s = tracker.applyReading(started(100), 600, day1Later);
+      final same = tracker.read(s, 600, justAfter);
+      expect(same.late, 0);
+      expect(same.state.lastReadingAt, day1Later);
+      final r = tracker.read(same.state, 700, justAfter);
+      expect(r.late, 100);
+      expect(r.state.todaySteps, 0);
+      expect(r.state.lastReadingAt, justAfter);
+    });
+
+    test('pasado el margen, los pasos son de hoy', () {
+      final s = tracker.applyReading(started(100), 600, day1Later);
+      final r = tracker.read(s, 900, afterGrace);
+      expect(r.late, 0);
+      expect(r.state.todaySteps, 300);
+    });
+
+    test('si la lectura anterior es de antes de ayer, son de hoy', () {
+      final s = tracker.applyReading(started(100), 600, day1Later);
+      final r = tracker.read(s, 900, DateTime(2026, 11, 24, 0, 10));
+      expect(r.late, 0);
+      expect(r.state.todaySteps, 300);
+    });
+
+    test('una lectura absurda en el margen no suma nada', () {
+      final s = tracker.applyReading(started(100), 600, day1Later);
+      final r = tracker.read(s, 600 + 10 * maxStepsPerDay, justAfter);
+      expect(r.late, 0);
+      expect(r.state.totalSteps, 500);
+    });
   });
 }

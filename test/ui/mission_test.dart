@@ -10,6 +10,7 @@ import 'package:rpg/ui/coins.dart';
 import 'package:rpg/ui/home_screen.dart';
 import 'package:rpg/ui/my_steps_screen.dart';
 import 'package:rpg/ui/notification_controller.dart';
+import 'package:rpg/services/step_history_storage.dart';
 import 'package:rpg/ui/step_controller.dart';
 
 import '../fakes/fake_random.dart';
@@ -39,14 +40,16 @@ void main() {
     clock = FakeClock(DateTime(2026, 12, 2, 18));
   }
 
-  StepController make() => StepController(
-    sensor: FakeSensor(),
-    storage: storage,
-    clock: clock,
-    random: FixedRandom(1),
-    saveDelay: Duration.zero,
-    dailyBonus: CoinRange.none,
-  );
+  StepController make({FakeSensor? sensor, Map<String, int>? history}) =>
+      StepController(
+        sensor: sensor ?? FakeSensor(),
+        storage: storage,
+        historyStorage: MemoryStepHistoryStorage(history ?? const {}),
+        clock: clock,
+        random: FixedRandom(1),
+        saveDelay: Duration.zero,
+        dailyBonus: CoinRange.none,
+      );
 
   final todayMission = engine
       .refresh(MissionState.initial, '2026-12-02')
@@ -208,5 +211,77 @@ void main() {
       n.dispose();
       c.dispose();
     });
+  });
+
+  test('un día sin abrir el juego con los pasos cumplidos: la racha sigue '
+      'y se cobra en un solo aviso', () async {
+    final yesterday = engine.missionFor('2026-12-02', 1);
+    walked(0, date: '2026-12-01');
+    storage.saved = storage.saved.copyWith(
+      mission: const MissionState(
+        today: DailyMission(
+          date: '2026-12-01',
+          steps: 3000,
+          coins: 45,
+          done: true,
+        ),
+        streak: 1,
+      ),
+    );
+    clock.time = DateTime(2026, 12, 3, 10);
+    final c = make(history: {'2026-12-02': yesterday.steps});
+    await c.start();
+    addTearDown(c.dispose);
+    expect(c.streak, 2); // El 1 y el 2; la de hoy, todavía sin cumplir.
+    expect(c.mission!.date, '2026-12-03');
+    expect(c.coins, 100 + yesterday.coins);
+    expect(
+      c.coinNotices.single,
+      CoinNotice(CoinNoticeKind.missionYesterday, yesterday.coins),
+    );
+    // Con la de hoy cumplida, la racha es de 3.
+    await c.addDebugSteps(c.mission!.steps);
+    expect(c.streak, 3);
+  });
+
+  test('los pasos de ayer que llegan pasada la medianoche cuentan para la '
+      'misión de ayer', () async {
+    final need = todayMission.steps;
+    final sensor = FakeSensor();
+    storage = FakeStorage(
+      StepState(
+        lastReading: 1000,
+        lastReadingAt: DateTime(2026, 12, 2, 23, 50),
+        totalSteps: 20000,
+        todaySteps: need - 100,
+        todayDate: '2026-12-02',
+      ),
+    );
+    storage.saved = storage.saved.copyWith(
+      playerName: 'Regi',
+      introSeen: true,
+      notificationsAsked: true,
+      wallet: const Wallet(coins: 100, dailyBonusDate: '2026-12-02'),
+      mission: MissionState(today: todayMission),
+    );
+    clock = FakeClock(DateTime(2026, 12, 3, 0, 10));
+    final c = make(sensor: sensor);
+    await c.start();
+    addTearDown(c.dispose);
+    expect(c.game.mission.today!.done, isFalse);
+    sensor.emit(1000); // La base: la misma lectura de ayer.
+    sensor.emit(1100); // 100 pasos de ayer, entregados a las 00:10.
+    await Future<void>.delayed(Duration.zero);
+    expect(c.history.days['2026-12-02'], need);
+    expect(c.state.todaySteps, 0);
+    expect(c.state.totalSteps, 20100);
+    expect(c.game.mission.today!.done, isTrue);
+    expect(c.streak, 1);
+    expect(c.coins, 100 + todayMission.coins);
+    // Pasado el margen, la misión de hoy y la racha sigue.
+    clock.time = DateTime(2026, 12, 3, 0, 40);
+    c.refreshDay();
+    expect(c.mission!.date, '2026-12-03');
+    expect(c.streak, 1);
   });
 }

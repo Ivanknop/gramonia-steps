@@ -178,6 +178,12 @@ abstract final class Strings {
       '¡Una semana entera de misiones! ¡Misión especial cumplida: '
       '${coins(m, n)}!';
   static const missionNotification = '¡Misión del día cumplida!';
+  // REVISAR CON REGI (1.3.1): misiones cumplidas con el juego cerrado.
+  static String missionYesterdayReward(TextoMoneda m, int n) =>
+      '¡Cumpliste la misión de ayer! Ganaste ${coins(m, n)}.';
+  static String pastMissionsReward(TextoMoneda m, int n) =>
+      'Mientras el juego estaba cerrado, cumpliste misiones del día. '
+      '¡Ganaste ${coins(m, n)}!';
   static String coinsHowTo(TextoMoneda m) =>
       'Las ${m.plural} aparecen caminando, cuando no sale ningún objeto.';
 

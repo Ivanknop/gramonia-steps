@@ -26,8 +26,16 @@ class WelcomeBonus {
 }
 
 /// De dónde vienen las monedas del aviso: bono del día, de bienvenida,
-/// misión del día o la misión especial (cada 7 días seguidos).
-enum CoinNoticeKind { daily, welcome, mission, bigMission }
+/// misión del día, la misión especial (cada 7 días seguidos), la de ayer
+/// cumplida sin abrir el juego, o varias de días pasados (todas juntas).
+enum CoinNoticeKind {
+  daily,
+  welcome,
+  mission,
+  bigMission,
+  missionYesterday,
+  pastMissions,
+}
 
 /// Aviso de monedas recibidas que todavía no se mostró. Se guarda en la
 /// partida: si la app se cierra antes de verlo, aparece al volver.
