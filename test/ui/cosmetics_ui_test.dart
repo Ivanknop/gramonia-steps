@@ -252,7 +252,14 @@ void main() {
   testWidgets('en "Mis pasos" se elige entre lo comprado', (tester) async {
     tall(tester);
     atIslaRoja();
-    final c = await make(catalog: [...cosmeticCatalog, song]);
+    // Otra canción (con el mismo archivo, que es el que hay en la prueba).
+    const song2 = ShopSong(
+      id: 'cancion_prueba_2',
+      name: 'Otra canción de prueba',
+      price: songPrice,
+      asset: 'assets/music/tienda/prueba.ogg',
+    );
+    final c = await make(catalog: [...cosmeticCatalog, song, song2]);
     addTearDown(c.dispose);
     await tester.pumpWidget(MaterialApp(home: MyStepsScreen(controller: c)));
     // Sin nada comprado, no hay nada para elegir.
@@ -263,12 +270,35 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('choose-caperuza_lila')));
     await tester.pump();
     expect(c.capeSuffix, '');
+    // La música: una fila con la que suena; al tocarla, la tarjeta.
+    final row = find.byKey(const ValueKey('choose-song'));
+    expect(
+      find.descendant(of: row, matching: find.text(song.name)),
+      findsOneWidget,
+    );
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('choose-aventura')), findsOneWidget);
+    expect(find.byKey(ValueKey('choose-${song2.id}')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('choose-aventura')));
-    await tester.pump();
+    await tester.pumpAndSettle();
+    // Elegida, la tarjeta se cierra.
+    expect(find.byKey(const ValueKey('choose-aventura')), findsNothing);
     expect(c.songAsset, isNull);
-    await tester.tap(find.byKey(ValueKey('choose-${song.id}')));
+    expect(
+      find.descendant(of: row, matching: find.text(t.cancionAventura)),
+      findsOneWidget,
+    );
+    // Al comprar otra, se suma a la lista.
+    await c.buyCosmetic(song2.id);
+    await c.buyCosmetic('caperuza_roja');
     await tester.pump();
-    expect(c.songAsset, song.asset);
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    expect(find.byKey(ValueKey('choose-${song2.id}')), findsOneWidget);
+    await tester.tap(find.byKey(ValueKey('choose-${song.id}')));
+    await tester.pumpAndSettle();
+    expect(c.game.cosmetics.song, song.id);
   });
 
   testWidgets('con otro color, los dibujos de Sofía usan su versión', (

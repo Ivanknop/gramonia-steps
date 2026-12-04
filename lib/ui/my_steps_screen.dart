@@ -421,21 +421,23 @@ class _ForSofiaChoices extends StatelessWidget {
               ),
           ]),
         if (songs.isNotEmpty)
-          chooser(t.misPasosCancion, [
-            chip(
-              'aventura',
-              t.cancionAventura,
-              song == null,
-              controller.useDefaultSong,
-            ),
-            for (final s in songs)
-              chip(
-                s.id,
-                s.name,
-                song?.id == s.id,
-                () => controller.useCosmetic(s.id),
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Panel(
+              // Para que se vea el efecto al tocar la fila.
+              child: Material(
+                type: MaterialType.transparency,
+                child: ListTile(
+                  key: const ValueKey('choose-song'),
+                  leading: const Icon(Icons.music_note),
+                  title: Text(t.misPasosCancion, style: text.titleSmall),
+                  subtitle: Text(song?.name ?? t.cancionAventura),
+                  trailing: const Icon(Icons.expand_more),
+                  onTap: () => _SongPicker.show(context, controller, songs),
+                ),
               ),
-          ]),
+            ),
+          ),
         if (looks.length > 1)
           chooser(t.misPasosEstetica, [
             for (final l in looks)
@@ -448,6 +450,75 @@ class _ForSofiaChoices extends StatelessWidget {
               ),
           ]),
       ],
+    );
+  }
+}
+
+/// La tarjeta para elegir la música de las etapas tranquilas: la de siempre
+/// y las canciones compradas. Al tocar una, se usa y se cierra.
+class _SongPicker extends StatelessWidget {
+  const _SongPicker({required this.controller, required this.songs});
+
+  final StepController controller;
+  final List<ShopSong> songs;
+
+  static Future<void> show(
+    BuildContext context,
+    StepController controller,
+    List<ShopSong> songs,
+  ) => showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (_) => _SongPicker(controller: controller, songs: songs),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final current = controller.cosmeticShop.song(controller.game);
+
+    Widget option(String id, String name, bool selected, VoidCallback use) =>
+        ListTile(
+          key: ValueKey('choose-$id'),
+          leading: Icon(
+            selected ? Icons.radio_button_checked : Icons.radio_button_off,
+          ),
+          title: Text(name),
+          selected: selected,
+          onTap: () {
+            use();
+            Navigator.of(context).pop();
+          },
+        );
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+              child: Text(t.misPasosCancion, style: text.titleLarge),
+            ),
+            option(
+              'aventura',
+              t.cancionAventura,
+              current == null,
+              controller.useDefaultSong,
+            ),
+            for (final s in songs)
+              option(
+                s.id,
+                s.name,
+                current?.id == s.id,
+                () => controller.useCosmetic(s.id),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
