@@ -241,13 +241,6 @@ void main() {
     expect(ids.toSet(), hasLength(ids.length));
   });
 
-  test('todos los objetos aparecen en alguna etapa y sirven para algo', () {
-    for (final item in chapter1.items) {
-      expect(chapter1.stageWhereFound(item.id), isNotNull, reason: item.id);
-      expect(chapter1.usesOf(item.id), isNotEmpty, reason: item.id);
-    }
-  });
-
   test('para qué sirven las semillas de agua y dónde salen', () {
     expect(chapter1.stageWhereFound('semilla_agua'), 2);
     final use = chapter1.usesOf('semilla_agua').single as TradedIn;

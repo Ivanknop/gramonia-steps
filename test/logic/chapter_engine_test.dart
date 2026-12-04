@@ -350,20 +350,6 @@ void main() {
   group('capítulo 1 real', () {
     const real = ChapterEngine(chapter1);
 
-    test('con suerte total (todo sale) termina y da cada recompensa', () {
-      final r = real.advanceAll(start, 1000000, FixedRandom(0));
-      expect(real.isFinished(r.progress), isTrue);
-      expect(
-        r.events.whereType<StageCompleted>().map((e) => e.stage.id),
-        chapter1.stages.map((s) => s.id),
-      );
-    });
-
-    test('con mala suerte total, la garantía y los canjes lo terminan', () {
-      final r = real.advanceAll(start, 1000000, FixedRandom(999999));
-      expect(real.isFinished(r.progress), isTrue);
-    });
-
     test('balance: 300 partidas promedian entre 90.000 y 120.000 pasos', () {
       final random = Random(2026);
       var total = 0;

@@ -1,14 +1,7 @@
 #!/usr/bin/env bash
-# Arma el APK con el nombre del juego y deja solo los que sirven.
-#
-#   bash tool/build_apk.sh debug     -> apk/app-gramonia-steps-debug.apk
-#   bash tool/build_apk.sh release   -> apk/app-gramonia-steps-<versión>-release.apk        (64 bits)
-#                                       apk/app-gramonia-steps-<versión>-release-32bits.apk
-#
-# Flutter siempre los llama app-debug.apk y app-<abi>-release.apk, y deja una
-# copia en build/app/outputs/apk/: acá se mueven y se borra lo demás.
-# El release sale con --split-per-abi (le suma 2000 al código de versión del
-# de 64 bits: sin eso Android no deja actualizar) y sin x86_64 (emuladores).
+# Arma el APK en apk/ con el nombre del juego: bash tool/build_apk.sh debug|release
+# El release va con --split-per-abi (suma 2000 al código de versión del de
+# 64 bits) y sin x86_64. Ver CLAUDE.md.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

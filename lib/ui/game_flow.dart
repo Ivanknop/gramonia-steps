@@ -14,13 +14,9 @@ import 'title_screen.dart';
 /// Qué pantalla grande se ve.
 enum FlowScreen { title, presentation, intro, game }
 
-/// Ordena las pantallas grandes: portada → presentación (si todavía no se
-/// sabe el nombre de quien juega) → introducción del capítulo actual (una
-/// sola vez) → juego. Desde cualquiera se vuelve a la portada (botón
-/// "Portada" o el de atrás del celular).
-///
-/// Una vez abierto, el juego queda debajo de la portada sin cerrarse: así no
-/// se pierden los avisos que estaban en cola.
+/// Portada → presentación (sin nombre todavía) → introducción del capítulo
+/// → juego. El juego queda abierto debajo de la portada, para no perder los
+/// avisos en cola.
 class GameFlow extends StatefulWidget {
   const GameFlow({
     super.key,
