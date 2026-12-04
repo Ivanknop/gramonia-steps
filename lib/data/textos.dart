@@ -23,7 +23,7 @@ abstract final class Strings {
   static const startButton = 'Empezar';
   static const resumeButton = 'Seguir caminando';
 
-  /// Abajo de la portada: "v1.3.0".
+  /// Abajo de la portada: "v1.3.1".
   static String versionLabel(String version) => 'v$version';
 
   // Diálogos.
