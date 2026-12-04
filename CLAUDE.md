@@ -24,7 +24,7 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 - Los capítulos están en `lib/data/capitulos.dart`, en orden (se suman al final, nunca en el medio). **Las cifras de cada capítulo van en su `chapterN.dart`; las comunes, en `juego.dart`** (monedas por tirada, bono del día, precios, música, debug). Las cifras nunca se repiten en la lógica.
 - Trabajar en partes chicas que se puedan probar en el celular.
 - Mantener siempre un botón de debug "+1.000 pasos" (solo en builds de debug) para probar sin caminar. Al lado está "+10.000 pasos", para llegar rápido a otro capítulo. También solo en debug: "Reiniciar el juego", en "Mis pasos".
-- **`docs/` es local:** a git van solo las notas de las releases (`docs/release-*.md`) y `docs/glosario-caminando.md`; el resto (diseño, pendientes, pruebas, prompts, universo, notas del código) está en `.gitignore`. No sacarlo de ahí.
+- **`docs/` es local:** a git van solo las notas de las releases (`docs/release-*.md`), `docs/glosario-caminando.md` y `docs/codigo.md` (notas del código, con las versiones de la partida y cómo se convierte cada una); el resto (diseño, pendientes, pruebas, prompts, universo) está en `.gitignore`. No sacarlo de ahí. Lo que hace falta para no romper partidas tiene que estar en git (CLAUDE.md, `docs/codigo.md` o el código).
 - Además de la keystore y `key.properties` (regla del canon), nunca subir `docs/keys`. Sin la keystore no se pueden publicar actualizaciones de la misma app.
 
 ## Pasos: trampas conocidas

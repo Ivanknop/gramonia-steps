@@ -12,11 +12,13 @@ android/local.properties
 android/key.properties
 # Copia de la clave de debug (la restaura .devcontainer/post-create.sh)
 .devcontainer/android-keys/
-# docs/ es local: a git van solo las notas de las releases y el glosario.
+# docs/ es local: a git van solo las notas de las releases, el glosario y
+# las notas del código (cómo se convierte cada versión de la partida).
 # (docs/keys, la salida de keytool, puede tener contraseñas: nunca se sube.)
 docs/*
 !docs/release-*.md
 !docs/glosario-caminando.md
+!docs/codigo.md
 arte/
 # Enlaces a las skills del canon: los crea canon/tool/enlazar-skills.sh.
 .claude/skills/

@@ -1,5 +1,5 @@
 /// Cifras del Capítulo 2 (lo común, en juego.dart). Los `id` se guardan en
-/// el celular: no cambiarlos sin migrar la partida. Más en docs/diseno.md.
+/// el celular: no cambiarlos sin migrar la partida. Más en docs/codigo.md.
 library;
 
 import '../logic/chapter.dart';

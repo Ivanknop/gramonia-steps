@@ -1,5 +1,5 @@
 /// Misión del día ("Caminá N pasos hoy") y racha. Las cifras están en
-/// lib/data/juego.dart; las reglas, en docs/diseno.md.
+/// lib/data/juego.dart; cómo funciona, en docs/codigo.md.
 library;
 
 import 'dart:math';
