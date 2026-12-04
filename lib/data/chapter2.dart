@@ -87,9 +87,9 @@ const chapter2 = Chapter(
     // Sofía saluda en los diálogos.
     Character(id: 'caperucita', name: t.sofia, animation: 'caperucita_animada'),
     Character(id: 'sofia_preocupada', name: t.sofia),
-    // El barco navegando, en los tramos. Lleva el nombre de Sofía porque los
-    // diálogos reconocen a Sofía por el nombre de quien camina. No se ve a
-    // Sofía: con la caperuza de la tienda solo cambia la bandera.
+    // Sofía en la proa del barco, en los tramos. Lleva el nombre de Sofía
+    // porque los diálogos la reconocen por el nombre de quien camina. Cambia
+    // con la caperuza de la tienda (la bandera no: barco_navega_mascara.png).
     Character(id: 'barco_navega', name: t.sofia),
     Character(id: 'delfin', name: t.delfin),
     Character(id: 'capelobos', name: t.capelobos),

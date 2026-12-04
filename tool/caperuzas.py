@@ -43,7 +43,7 @@ SOFIA = [
     'caperucita_espalda',
     'sofia_caminando',
     'sofia_preocupada',
-    'barco_navega',  # Sofía en el barco (capítulo 2).
+    'barco_navega',  # Sofía en el barco (capítulo 2); la bandera, con máscara.
 ]
 
 # Color: (tono en grados, multiplicador de saturación, de brillo).
