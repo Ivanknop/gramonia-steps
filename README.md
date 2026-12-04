@@ -4,7 +4,10 @@ Juego de caminata para Android basado en los [Cuentos de Gramonia](https://cuent
 
 Avanzás caminando en la vida real. Tus pasos llevan a Sofía por la isla de Gramonia para frenar a Mututu, que despertó y quiere destruirla.
 
-Por ahora está disponible el Capítulo 1, La pluma del Rocanón: 8 etapas y unos 110.000 pasos, unas 3 semanas y media caminando.
+Desde la versión 1.3.0 hay dos capítulos:
+
+- **Capítulo 1, La pluma del Rocanón:** 8 etapas y unos 93.000 pasos, unas 3 semanas caminando.
+- **Capítulo 2, Hacia la Isla Negra:** 8 etapas por las Islas Arcoíris y unos 188.000 pasos, unas 6 semanas.
 
 ## Instalarlo en el celular
 

@@ -142,7 +142,7 @@ const capeColors = [
 
 /// Canciones para las etapas tranquilas (en vez de "aventura"), en
 /// assets/music/tienda/. Si el archivo no está, no se ofrece. Cómo sumar
-/// una: docs/objetos-cap2.md.
+/// una: assets/music/tienda/LEEME.txt.
 const shopSongs = <ShopSong>[];
 
 /// Estéticas: colores de la app y un adorno encima. Una sola a la vez.
