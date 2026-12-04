@@ -435,19 +435,22 @@ class _ForSofia extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        section(t.tiendaCaperuzas, [
-          for (final c in capes) row(c, CapeSwatch(color: Color(c.swatch))),
-        ], capes.length < allCapes ? t.tiendaCaperuzasPronto : null),
+        if (capes.isNotEmpty)
+          section(t.tiendaCaperuzas, [
+            for (final c in capes) row(c, CapeSwatch(color: Color(c.swatch))),
+          ], capes.length < allCapes ? t.tiendaCaperuzasPronto : null),
         if (songs.isNotEmpty) ...[
           const SizedBox(height: 12),
           section(t.tiendaCanciones, [
             for (final s in songs) row(s, const Icon(Icons.music_note)),
           ]),
         ],
-        const SizedBox(height: 12),
-        section(t.tiendaEsteticas, [
-          for (final l in looks) row(l, CapeSwatch(color: Color(l.seed))),
-        ]),
+        if (looks.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          section(t.tiendaEsteticas, [
+            for (final l in looks) row(l, CapeSwatch(color: Color(l.seed))),
+          ]),
+        ],
       ],
     );
   }

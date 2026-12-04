@@ -54,7 +54,8 @@ class StepController extends ChangeNotifier {
     this.dailyBonus = dailyBonusCoins,
     this.prices = shopPrices,
     this.catalog = cosmeticCatalog,
-    this.forSofiaOpen = forSofiaShopOpen,
+    this.capesOpen = capeShopOpen,
+    this.extrasOpen = forSofiaExtrasOpen,
     this.loadAssets,
     this.missions = const MissionEngine(missionRules),
     MissionCatalog? missionCatalog,
@@ -190,9 +191,20 @@ class StepController extends ChangeNotifier {
   /// Lo de la tienda "Para Sofía".
   final List<Cosmetic> catalog;
 
-  /// Si la tienda "Para Sofía" está abierta ([forSofiaShopOpen]).
-  final bool forSofiaOpen;
-  CosmeticShop get cosmeticShop => CosmeticShop(catalog, campaign);
+  /// Si se venden las caperuzas ([capeShopOpen]); y las canciones y
+  /// estéticas ([forSofiaExtrasOpen]).
+  final bool capesOpen;
+  final bool extrasOpen;
+
+  /// Si se ve la pestaña "Para Sofía" (y su sección en "Mis pasos").
+  bool get forSofiaOpen => capesOpen || extrasOpen;
+
+  CosmeticShop get cosmeticShop => CosmeticShop(
+    catalog,
+    campaign,
+    capesOpen: capesOpen,
+    extrasOpen: extrasOpen,
+  );
 
   /// Lee la lista de archivos de la app (para saber qué canciones hay). Si
   /// es nula (tests), no hay ninguno.

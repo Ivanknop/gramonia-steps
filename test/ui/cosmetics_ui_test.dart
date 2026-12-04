@@ -80,7 +80,8 @@ void main() {
   Future<StepController> make({
     List<Cosmetic>? catalog,
     bool start = true,
-    bool open = true,
+    bool capes = true,
+    bool extras = true,
   }) async {
     final c = StepController(
       sensor: FakeSensor(),
@@ -89,7 +90,8 @@ void main() {
       random: FixedRandom(0),
       saveDelay: Duration.zero,
       catalog: catalog ?? cosmeticCatalog,
-      forSofiaOpen: open,
+      capesOpen: capes,
+      extrasOpen: extras,
       loadAssets: () async => {song.asset},
     );
     if (start) await c.start();
@@ -110,26 +112,58 @@ void main() {
     return c;
   }
 
-  testWidgets(
-    'cerrada (como ahora), no se ve ni en la tienda ni en Mis pasos',
-    (tester) async {
-      expect(forSofiaShopOpen, isFalse);
-      tall(tester);
-      atIslaRoja();
-      final c = await make(open: false);
-      addTearDown(c.dispose);
-      await c.buyCosmetic('caperuza_roja'); // Una partida que ya compró algo.
-      await tester.pumpWidget(
-        MaterialApp(
-          home: ShopScreen(controller: c, random: FixedRandom(0)),
-        ),
-      );
-      expect(find.byKey(const ValueKey('shop-tabs')), findsNothing);
-      expect(find.text(t.tiendaParaSofia), findsNothing);
-      await tester.pumpWidget(MaterialApp(home: MyStepsScreen(controller: c)));
-      expect(find.text(t.misPasosParaSofia), findsNothing);
-    },
-  );
+  testWidgets('cerrada del todo, no se ve ni en la tienda ni en Mis pasos', (
+    tester,
+  ) async {
+    tall(tester);
+    atIslaRoja();
+    final c = await make(capes: false, extras: false);
+    addTearDown(c.dispose);
+    await c.buyCosmetic('caperuza_roja'); // No se puede: está cerrada.
+    expect(c.capeSuffix, '');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ShopScreen(controller: c, random: FixedRandom(0)),
+      ),
+    );
+    expect(find.byKey(const ValueKey('shop-tabs')), findsNothing);
+    expect(find.text(t.tiendaParaSofia), findsNothing);
+    await tester.pumpWidget(MaterialApp(home: MyStepsScreen(controller: c)));
+    expect(find.text(t.misPasosParaSofia), findsNothing);
+  });
+
+  testWidgets('como en la 1.3.1: solo las caperuzas, todas desde el '
+      'principio', (tester) async {
+    expect(capeShopOpen, isTrue);
+    expect(forSofiaExtrasOpen, isFalse);
+    tall(tester);
+    final c = await make(capes: capeShopOpen, extras: forSofiaExtrasOpen);
+    addTearDown(c.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ShopScreen(controller: c, random: FixedRandom(0)),
+      ),
+    );
+    await tester.tap(find.text(t.tiendaParaSofia));
+    await tester.pumpAndSettle();
+    // En el capítulo 1, todos los colores; nada de estéticas ni canciones.
+    for (final cape in capeColors) {
+      expect(find.text(cape.name), findsOneWidget, reason: cape.id);
+    }
+    expect(find.text(t.tiendaCaperuzasPronto), findsNothing);
+    expect(find.text(t.tiendaEsteticas), findsNothing);
+    expect(find.text(t.esteticaNavidad), findsNothing);
+    expect(find.text(t.tiendaCanciones), findsNothing);
+    await tapBuy(tester, 'caperuza_verde', capePrice);
+    expect(c.capeSuffix, 'verde');
+    // En "Mis pasos": elegir la caperuza, pero no la música ni la estética.
+    await tester.pumpWidget(MaterialApp(home: MyStepsScreen(controller: c)));
+    await tester.pumpAndSettle();
+    expect(find.text(t.misPasosParaSofia), findsOneWidget);
+    expect(find.text(t.misPasosCaperuza), findsOneWidget);
+    expect(find.text(t.misPasosCancion), findsNothing);
+    expect(find.text(t.misPasosEstetica), findsNothing);
+  });
 
   testWidgets('"Para la etapa" sigue igual; "Para Sofía", lo estético', (
     tester,
@@ -149,10 +183,10 @@ void main() {
     await tester.tap(find.text(t.tiendaParaSofia));
     await tester.pumpAndSettle();
     expect(find.text(t.tiendaEsteticaAviso), findsOneWidget);
-    // Lila en uso; las otras caperuzas, todavía no.
+    // Lila en uso; las otras caperuzas, a la venta desde el principio.
     expect(find.text(t.caperuzaLila), findsOneWidget);
-    expect(find.text(t.caperuzaRoja), findsNothing);
-    expect(find.text(t.tiendaCaperuzasPronto), findsOneWidget);
+    expect(find.text(t.caperuzaRoja), findsOneWidget);
+    expect(find.text(t.tiendaCaperuzasPronto), findsNothing);
     expect(find.text(t.esteticaNavidad), findsOneWidget);
   });
 

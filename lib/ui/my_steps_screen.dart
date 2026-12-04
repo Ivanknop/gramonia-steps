@@ -365,7 +365,8 @@ class _ForSofiaChoices extends StatelessWidget {
     final game = controller.game;
     List<T> owned<T extends Cosmetic>() => [
       for (final c in shop.catalog.whereType<T>())
-        if (shop.isOwned(game, c) &&
+        if (shop.forSale(c) &&
+            shop.isOwned(game, c) &&
             (c is! ShopSong || controller.assets.contains(c.asset)))
           c,
     ];

@@ -45,7 +45,7 @@ void main() {
     expect(shop.cape(g).suffix, '');
     expect(shop.look(g).id, 'estetica_clasica');
     expect(shop.song(g), isNull);
-    expect(capes(g), {''});
+    expect(capes(g), hasLength(7)); // Todos los colores, desde el principio.
     expect(shop.visible(g, const {}).whereType<Look>().map((l) => l.id), [
       'estetica_clasica',
       'estetica_navidad',
@@ -53,26 +53,68 @@ void main() {
     ]);
   });
 
-  test('cada color aparece al llegar a la isla de su color', () {
-    expect(capes(inCap2('hacia_isla_roja', 2999)), {''});
-    expect(capes(inCap2('hacia_isla_roja', 3000)), {'', 'roja'});
-    expect(capes(inCap2('isla_naranja', 9999)), {'', 'roja'});
-    expect(capes(inCap2('isla_naranja', 10000)), {'', 'roja', 'naranja'});
-    expect(capes(inCap2('isla_amarilla', 14000)), hasLength(4));
-    // La verde, al pasar por la parada de la Isla Verde.
-    expect(capes(inCap2('isla_celeste', 19999)), hasLength(4));
-    expect(capes(inCap2('isla_celeste', 20000)), contains('verde'));
-    expect(capes(inCap2('isla_celeste', 40000)), contains('celeste'));
-    expect(capes(inCap2('isla_azul', 10000)), {
-      '',
-      'roja',
-      'naranja',
-      'amarilla',
-      'verde',
-      'celeste',
-      'azul',
+  test('todos los colores se venden desde el principio (1.3.1)', () {
+    const all = {'', 'roja', 'naranja', 'amarilla', 'verde', 'celeste', 'azul'};
+    expect(capes(rich()), all);
+    expect(capes(inCap2('isla_azul', 10000)), all);
+    final g = shop.buy(rich(), 'caperuza_azul', const {})!;
+    expect(shop.cape(g).suffix, 'azul');
+  });
+
+  group('algo que aparece más adelante (Unlock)', () {
+    const late = CapeColor(
+      id: 'caperuza_prueba',
+      name: 'Prueba',
+      price: capePrice,
+      unlock: ArrivedUnlock('cap2', 'isla_naranja'),
+      suffix: 'prueba',
+      swatch: 0,
+    );
+    const atStop = CapeColor(
+      id: 'caperuza_parada',
+      name: 'Parada',
+      price: capePrice,
+      unlock: StopUnlock('cap2', 'isla_verde'),
+      suffix: 'parada',
+      swatch: 0,
+    );
+    const lateShop = CosmeticShop([
+      ...cosmeticCatalog,
+      late,
+      atStop,
+    ], capitulos);
+    bool sees(GameSave g, Cosmetic c) =>
+        lateShop.visible(g, const {}).contains(c);
+
+    test('al llegar a la etapa', () {
+      expect(sees(rich(), late), isFalse);
+      expect(sees(inCap2('isla_naranja', 9999), late), isFalse);
+      expect(sees(inCap2('isla_naranja', 10000), late), isTrue);
+      expect(sees(inCap2('isla_azul', 0), late), isTrue);
+      expect(lateShop.buy(rich(), late.id, const {}), isNull);
     });
-    expect(capes(inCap2('ultima_travesia', 0)), hasLength(7));
+
+    test('al pasar por la parada', () {
+      expect(sees(inCap2('isla_celeste', 19999), atStop), isFalse);
+      expect(sees(inCap2('isla_celeste', 20000), atStop), isTrue);
+    });
+  });
+
+  test('con las canciones y estéticas cerradas, solo las caperuzas', () {
+    const capesOnly = CosmeticShop(
+      [...cosmeticCatalog, song],
+      capitulos,
+      extrasOpen: false,
+    );
+    final visible = capesOnly.visible(rich(), {song.asset});
+    expect(visible.whereType<CapeColor>(), hasLength(7));
+    expect(visible.whereType<Look>(), isEmpty);
+    expect(visible.whereType<ShopSong>(), isEmpty);
+    expect(capesOnly.buy(rich(), 'estetica_navidad', const {}), isNull);
+    expect(capesOnly.buy(rich(), song.id, {song.asset}), isNull);
+    expect(capesOnly.buy(rich(), 'caperuza_roja', const {}), isNotNull);
+    // La estética de siempre sigue andando.
+    expect(capesOnly.look(rich()).id, 'estetica_clasica');
   });
 
   test('comprar: se pagan las monedas, queda para siempre y se usa', () {
@@ -88,8 +130,8 @@ void main() {
     expect(shop.buy(again, 'caperuza_roja', const {}), isNull);
   });
 
-  test('no se puede comprar lo que no aparece ni sin monedas', () {
-    expect(shop.buy(rich(), 'caperuza_roja', const {}), isNull);
+  test('no se puede comprar sin monedas ni usar lo que no se compró', () {
+    expect(shop.buy(rich(capePrice - 1), 'caperuza_roja', const {}), isNull);
     expect(shop.select(rich(), 'caperuza_roja'), isNull);
     expect(shop.buy(rich(lookPrice - 1), 'estetica_navidad', const {}), isNull);
     final g = shop.buy(rich(lookPrice), 'estetica_navidad', const {})!;

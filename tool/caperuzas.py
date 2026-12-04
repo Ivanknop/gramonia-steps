@@ -43,6 +43,7 @@ SOFIA = [
     'caperucita_espalda',
     'sofia_caminando',
     'sofia_preocupada',
+    'barco_navega',  # Sofía en el barco (capítulo 2).
 ]
 
 # Color: (tono en grados, multiplicador de saturación, de brillo).

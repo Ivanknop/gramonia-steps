@@ -83,10 +83,10 @@ const capeCharacters = {
   'caperucita_espalda',
   'sofia_caminando',
   'sofia_preocupada',
+  'barco_navega', // Sofía en el barco (capítulo 2).
 };
 
-/// Colores de caperuza. Cada uno aparece en la tienda al llegar a la isla
-/// de su color, en el capítulo 2.
+/// Colores de caperuza. Todos se pueden comprar desde el principio (1.3.1).
 const capeColors = [
   CapeColor(
     id: 'caperuza_lila',
@@ -99,7 +99,6 @@ const capeColors = [
     id: 'caperuza_roja',
     name: t.caperuzaRoja,
     price: capePrice,
-    unlock: ArrivedUnlock('cap2', 'hacia_isla_roja'),
     suffix: 'roja',
     swatch: 0xFFD32F2F,
   ),
@@ -107,7 +106,6 @@ const capeColors = [
     id: 'caperuza_naranja',
     name: t.caperuzaNaranja,
     price: capePrice,
-    unlock: ArrivedUnlock('cap2', 'isla_naranja'),
     suffix: 'naranja',
     swatch: 0xFFF57C00,
   ),
@@ -115,7 +113,6 @@ const capeColors = [
     id: 'caperuza_amarilla',
     name: t.caperuzaAmarilla,
     price: capePrice,
-    unlock: ArrivedUnlock('cap2', 'isla_amarilla'),
     suffix: 'amarilla',
     swatch: 0xFFFBC02D,
   ),
@@ -123,7 +120,6 @@ const capeColors = [
     id: 'caperuza_verde',
     name: t.caperuzaVerde,
     price: capePrice,
-    unlock: StopUnlock('cap2', 'isla_verde'),
     suffix: 'verde',
     swatch: 0xFF43A047,
   ),
@@ -131,7 +127,6 @@ const capeColors = [
     id: 'caperuza_celeste',
     name: t.caperuzaCeleste,
     price: capePrice,
-    unlock: ArrivedUnlock('cap2', 'isla_celeste'),
     suffix: 'celeste',
     swatch: 0xFF4FC3F7,
   ),
@@ -139,7 +134,6 @@ const capeColors = [
     id: 'caperuza_azul',
     name: t.caperuzaAzul,
     price: capePrice,
-    unlock: ArrivedUnlock('cap2', 'isla_azul'),
     suffix: 'azul',
     swatch: 0xFF3949AB,
   ),
@@ -177,9 +171,13 @@ const looks = [
 /// Todo lo de la tienda estética, en el orden en que se muestra.
 const cosmeticCatalog = <Cosmetic>[...capeColors, ...shopSongs, ...looks];
 
-/// Si se ve la pestaña "Para Sofía" de la tienda (y lo comprado en "Mis
-/// pasos"). Desactivada por ahora (Iván, 3 dic 2026).
-const forSofiaShopOpen = false;
+/// Si se venden las caperuzas de colores en la pestaña "Para Sofía" de la
+/// tienda (y se eligen en "Mis pasos"). Abiertas desde la 1.3.1.
+const capeShopOpen = true;
+
+/// Si se venden también las canciones y las estéticas. Cerradas por ahora
+/// (Iván, 3 dic 2026).
+const forSofiaExtrasOpen = false;
 
 // ── Misión del día y racha ──────────────────────────────────────────────
 // Premios provisorios: ver la simulación en docs/diseno.md.

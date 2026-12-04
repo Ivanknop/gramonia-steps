@@ -184,10 +184,22 @@ class CosmeticState {
 
 /// Reglas de la tienda "Para Sofía".
 class CosmeticShop {
-  const CosmeticShop(this.catalog, this.campaign);
+  const CosmeticShop(
+    this.catalog,
+    this.campaign, {
+    this.capesOpen = true,
+    this.extrasOpen = true,
+  });
 
   final List<Cosmetic> catalog;
   final Campaign campaign;
+
+  /// Si se venden las caperuzas; y las canciones y estéticas.
+  final bool capesOpen;
+  final bool extrasOpen;
+
+  /// Si [c] es de lo que está a la venta (y se elige en "Mis pasos").
+  bool forSale(Cosmetic c) => c is CapeColor ? capesOpen : extrasOpen;
 
   Cosmetic? item(String? id) {
     for (final c in catalog) {
@@ -203,7 +215,8 @@ class CosmeticShop {
   /// el archivo está en la app ([assets]).
   List<Cosmetic> visible(GameSave game, Set<String> assets) => [
     for (final c in catalog)
-      if (c.unlock.isMet(game, campaign) &&
+      if (forSale(c) &&
+          c.unlock.isMet(game, campaign) &&
           (c is! ShopSong || assets.contains(c.asset)))
         c,
   ];
