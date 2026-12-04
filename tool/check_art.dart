@@ -89,4 +89,32 @@ void main() {
   for (final path in extra) {
     print('  - $path');
   }
+
+  // Dibujos en arte/ que convert_art.py no va a encontrar: sueltos en arte/
+  // (no en personajes/, objetos/…) o con la extensión repetida
+  // (barco.jpeg.jpeg, como a veces los guarda el navegador).
+  final misplaced = [
+    if (Directory('arte').existsSync())
+      for (final f in Directory('arte').listSync(recursive: true))
+        if (f is File)
+          if (_isArt(f.path) &&
+              (f.parent.path == 'arte' || _repeatedExtension(f.path)))
+            f.path.replaceAll(r'\', '/'),
+  ]..sort();
+  print('');
+  print('Fuera de lugar en arte/ (${misplaced.length}):');
+  for (final path in misplaced) {
+    print('  - $path');
+  }
+}
+
+const _artExtensions = {'png', 'jpg', 'jpeg', 'gif', 'webp'};
+
+bool _isArt(String path) =>
+    _artExtensions.contains(path.split('.').last.toLowerCase());
+
+/// "foto.jpeg.jpeg" o "foto.png.jpg".
+bool _repeatedExtension(String path) {
+  final parts = path.split('/').last.toLowerCase().split('.');
+  return parts.length > 2 && _artExtensions.contains(parts[parts.length - 2]);
 }

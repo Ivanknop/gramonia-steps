@@ -86,6 +86,17 @@ Tiene que ser igual a la versión de `version:` en `pubspec.yaml` (lo que va ant
 ## Herramientas (`tool/`)
 
 - `caperuzas.py`: arma los dibujos de Sofía de cada color de caperuza (ver "Tienda estética" en `docs/diseno.md`). Usa las funciones de `convert_art.py`, que saltea las máscaras (`*_mascara.png`). Los animados tardan unos minutos. `test/data/caperuzas_test.dart` revisa que los colores y los dibujos sean los mismos que en `juego.dart`.
-- `check_art.dart`: recorre todos los capítulos y lista los dibujos que faltan (también los fondos) (la app muestra un ícono genérico) y los que sobran (están en `assets/` pero ningún dato los usa). Aparte, muestra las animaciones y las pantallas de llegada que todavía no están; son opcionales, y sin ellas se ve el dibujo quieto o el fondo de la etapa.
+- `check_art.dart`: recorre todos los capítulos y lista los dibujos que faltan (también los fondos) (la app muestra un ícono genérico) y los que sobran (están en `assets/` pero ningún dato los usa). Aparte, muestra las animaciones y las pantallas de llegada que todavía no están; son opcionales, y sin ellas se ve el dibujo quieto o el fondo de la etapa. Al final lista los dibujos de `arte/` que `convert_art.py` no va a encontrar: sueltos en `arte/` o con la extensión repetida.
 - `make_loops.py`: recorta un loop de cada tema de `arte/musica/` (`TRACKS`) empezando y terminando en un compás, donde mejor empalma, y une el final con el principio con un fundido corto. Las canciones de la tienda van a `assets/music/tienda/` y duran de 40 a 45 segundos (`SHOP_MAX_LEN`, unos 450 KB cada una); los temas del juego, de 40 a 60. "Parecido" es qué tan bien empalma (las de la 1.3.1, entre 1,34 y 1,41; los temas del juego, entre 1,10 y 1,38).
 - `simulate.dart`: `dart run tool/simulate.dart [capítulo] [--misiones] [partidas] [semilla]` (capítulo: `cap1`, `cap2`…; sin capítulo, `cap1`). Con `--misiones`, cada día son 8.000 pasos y se cumplen todas las misiones del día. Imprime tablas en Markdown para pegar en `docs/diseno.md`: una sin usar la Tienda del Lobo (pero usando el botón "Comprar bien" del barco, que es parte de la etapa) y otra comprando en la Tienda todo lo posible apenas alcanzan las monedas (con el bono del día, sin el de bienvenida).
+
+## Lo aprendido (para no repetirlo)
+
+- **Versión de la partida:** lo que existe desde una versión se lee con `>=`, nunca con `== version`, y cada versión nueva suma su partida real a `test/fixtures/partidas/` (ver `game_save.dart`).
+- **Dibujos de Gemini:** a veces llegan con la extensión repetida (`.jpeg.jpeg`) o fuera de su carpeta. `check_art.dart` los marca.
+- **Dibujo quieto de un personaje animado** (como `sofia_frente`): conviene sacarlo del primer cuadro de la animación ya convertida (`assets/characters/<animación>.webp`), no del GIF crudo: los puntitos del fondo del GIF agrandan el recorte y el quieto sale más chico que el animado.
+- **Colores de caperuza:** si un dibujo de Sofía tiene otra cosa lila que no es la caperuza (la bandera del barco), va una máscara en `arte/personajes/<id>_mascara.png`. Revisar los seis colores a ojo después de `caperuzas.py`.
+- **Filas tocables adentro de un `Panel`** (`ListTile`): envolverlas en `Material(type: MaterialType.transparency)`; si no, no se ve el efecto al tocar (y los tests avisan).
+- **Avisos con fundido** (`AnimatedSwitcher` de la pantalla del juego): en los tests, para ver que se cerraron, `pumpAndSettle()`; con `pump()` el aviso todavía está saliendo.
+- **Tarjetas que se abren solas** (la de la misión): en los tests de otras pantallas se crea el `StepController` con `missions: null`, para que no tapen lo que se prueba.
+

@@ -56,7 +56,7 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 
 1. App vacía que abre en el celular.
 2. Leer los pasos y mostrarlos.
-3. Las 7 etapas con su barra de progreso y sus objetos a recolectar.
+3. Las etapas (8 por capítulo) con su barra de progreso y sus objetos a recolectar.
 4. Guardado de la partida (etapas e inventario).
 5. Monedas y tienda de mejoras.
 6. Textos, dibujos y sonidos.
@@ -69,6 +69,6 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 - Convertir dibujos de `arte/` a WebP: `python3 tool/convert_art.py` (el nombre del archivo es el `id`). Los GIF de `arte/personajes/` pasan a WebP animado; los de `arte/lugares/<id de etapa>.gif`, a pantallas de llegada. Se puede pasar solo algunos `id` para no convertir todo (los animados tardan).
 - Si un dibujo trae el fondo de cuadritos pintado (falsa transparencia): `python3 -I canon/tool/clean_checker.py entrada.jpeg arte/objetos/<id>.png` (la herramienta es del canon) y después `convert_art.py`. Revisarlo a ojo.
 - Dibujos de Sofía con cada color de caperuza (tienda "Para Sofía"): `python3 tool/caperuzas.py` (después de cambiar un dibujo de Sofía en `arte/personajes/`; se puede pasar solo algunos `id`).
-- Ver qué dibujos faltan o sobran: `dart run tool/check_art.dart`
+- Ver qué dibujos faltan, sobran o quedaron fuera de lugar en `arte/` (sueltos o con la extensión repetida, como `barco.jpeg.jpeg`): `dart run tool/check_art.dart`
 - Recortar los loops de música de `arte/musica/` a `assets/music/*.ogg`: `python3 tool/make_loops.py` (dónde empieza cada loop y qué archivo usa, en `TRACKS`).
 - APK: `bash tool/build_apk.sh debug` o `bash tool/build_apk.sh release`. Salen en `apk/` con el nombre del juego (`app-gramonia-steps-debug.apk`, `app-gramonia-steps-<versión>-release.apk` y `-release-32bits.apk`), y se borran las copias de Flutter. Al release de GitHub se suben los dos de release (el de 64 bits es para los celulares de hoy). **No usar `flutter build apk` a mano:** el script arma el release con `--split-per-abi`, que le suma 2000 al código de versión del de 64 bits (código 4 → 2004). Sin eso el código queda más chico que el de la versión instalada y Android no deja actualizar ("paquete no válido").
