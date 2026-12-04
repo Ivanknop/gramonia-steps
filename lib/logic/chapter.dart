@@ -2,6 +2,7 @@
 /// Los valores concretos están en `lib/data/`.
 library;
 
+import 'daily_mission.dart';
 import 'music.dart';
 import 'story.dart';
 import 'wallet.dart';
@@ -409,6 +410,7 @@ class Stage {
     required this.introCharacter,
     required this.completeCharacter,
     this.mapPoint,
+    this.missions = const [],
   });
 
   /// Se guarda en el celular: no cambiarlo sin migrar la partida.
@@ -432,6 +434,10 @@ class Stage {
 
   /// Diálogo al entrar a la etapa (después de llegar). Puede no haber.
   final List<Linea> dialogue;
+
+  /// Misiones del día posibles mientras se va a esta etapa o se está en
+  /// ella: quién pide ayuda cerca y para qué.
+  final List<MissionTemplate> missions;
 
   bool get hasDialogue => dialogue.isNotEmpty;
 
@@ -511,6 +517,7 @@ class Chapter {
     this.startPoint,
     this.cover,
     this.companion,
+    this.bigMissions = const [],
   });
 
   /// Se guarda en el celular (`cap1`, `cap2`…): no cambiarlo sin migrar la
@@ -554,6 +561,9 @@ class Chapter {
 
   /// Quien acompaña en los tramos y ayuda a viajar más rápido, o null.
   final Companion? companion;
+
+  /// Misiones especiales (cada 7 días seguidos) del capítulo.
+  final List<MissionTemplate> bigMissions;
 
   /// Personaje (por id) que se ve mientras se camina hasta un lugar.
   final String walkingCharacter;

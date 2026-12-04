@@ -256,8 +256,7 @@ void main() {
     });
 
     test('lo convertido se guarda en la versión actual', () {
-      expect(GameSave.version, 8);
-      expect(decode(v110).encode(), contains('"version":8'));
+      expect(decode(v110).encode(), contains('"version":${GameSave.version}'));
     });
 
     test('las partidas de versiones más viejas también lo reciben', () {
@@ -498,7 +497,7 @@ void main() {
       expect(game.notificationsAsked, isTrue);
       expect(game.introSeen, isTrue);
       final saved = game.encode();
-      expect(saved, contains('"version":8'));
+      expect(saved, contains('"version":${GameSave.version}'));
       expect(decode(saved), game);
     });
 
@@ -691,6 +690,20 @@ void main() {
       expect(game.mission.streak, 4);
       expect(game.mission.today?.steps, 3000);
       expect(game.mission.today?.done, isTrue);
+    });
+
+    test('v9: la misión guarda quién pide ayuda; el aviso, también', () {
+      final game = decode(files['v9_cap2.json']!);
+      expect(game.mission.today!.template, 'mision_enanos_tunel');
+      expect(game.mission.streak, 5);
+      expect(game.wallet.notices.single.template, 'mision_enanos_hongos');
+      expect(game.chapterId, 'cap2');
+      expect(game.chapter.inventory, {'hongo_luminoso': 2, 'pez': 7});
+    });
+
+    test('v8: la misión no tiene plantilla (se elige una al abrir)', () {
+      final game = decode(files['v8_cap2.json']!);
+      expect(game.mission.today!.template, isNull);
     });
   });
 }

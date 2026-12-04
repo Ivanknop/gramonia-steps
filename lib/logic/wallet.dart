@@ -40,27 +40,40 @@ enum CoinNoticeKind {
 /// Aviso de monedas recibidas que todavía no se mostró. Se guarda en la
 /// partida: si la app se cierra antes de verlo, aparece al volver.
 class CoinNotice {
-  const CoinNotice(this.kind, this.amount);
+  const CoinNotice(this.kind, this.amount, {this.template});
 
   final CoinNoticeKind kind;
   final int amount;
 
-  Map<String, Object?> toJson() => {'kind': kind.name, 'amount': amount};
+  /// En las misiones: quién pidió ayuda ([MissionTemplate.id]), para su
+  /// agradecimiento. Null en las demás y en los avisos de antes.
+  final String? template;
+
+  Map<String, Object?> toJson() => {
+    'kind': kind.name,
+    'amount': amount,
+    if (template != null) 'template': template,
+  };
 
   static CoinNotice fromJson(Map<String, dynamic> json) => CoinNotice(
     CoinNoticeKind.values.byName(json['kind'] as String),
     json['amount'] as int,
+    template: json['template'] as String?,
   );
 
   @override
   bool operator ==(Object other) =>
-      other is CoinNotice && other.kind == kind && other.amount == amount;
+      other is CoinNotice &&
+      other.kind == kind &&
+      other.amount == amount &&
+      other.template == template;
 
   @override
-  int get hashCode => Object.hash(kind, amount);
+  int get hashCode => Object.hash(kind, amount, template);
 
   @override
-  String toString() => 'CoinNotice(${kind.name}, $amount)';
+  String toString() =>
+      'CoinNotice(${kind.name}, $amount${template == null ? '' : ', $template'})';
 }
 
 /// Las monedas de la partida y los bonos ya cobrados.
@@ -139,11 +152,15 @@ class Wallet {
   }
 
   /// Premio con su aviso (por ejemplo, la misión del día).
-  Wallet reward(CoinNoticeKind kind, int amount) => amount <= 0
+  Wallet reward(CoinNoticeKind kind, int amount, {String? template}) =>
+      amount <= 0
       ? this
       : _copy(
           coins: coins + amount,
-          notices: [...notices, CoinNotice(kind, amount)],
+          notices: [
+            ...notices,
+            CoinNotice(kind, amount, template: template),
+          ],
         );
 
   /// Ya se mostró el aviso.

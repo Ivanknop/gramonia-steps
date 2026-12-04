@@ -9,6 +9,7 @@ import '../logic/chapter.dart';
 import '../logic/chapter_engine.dart';
 import '../logic/chapter_progress.dart';
 import '../logic/daily_mission.dart';
+import '../logic/story.dart';
 import '../logic/wallet.dart';
 import '../data/textos.dart';
 import 'arrival.dart';
@@ -324,6 +325,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         const SizedBox(height: 12),
                         MissionCard(
                           mission: mission,
+                          template: controller.missionTemplate,
+                          character: controller.missionCatalog.character(
+                            controller.missionTemplate,
+                          ),
+                          genero: controller.genero,
                           todaySteps: controller.state.todaySteps,
                           streak: controller.streak,
                           bigEvery: missionRules.bigEvery,
@@ -485,6 +491,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     key: ObjectKey(current),
                     chapter: engine.chapter,
                     notice: notice,
+                    template: controller.missionCatalog.template(
+                      notice.template,
+                    ),
+                    character: controller.missionCatalog.character(
+                      controller.missionCatalog.template(notice.template),
+                    ),
+                    genero: controller.genero,
                     onDone: () => _coinNoticeSeen(notice),
                   ),
                   FoundMoment() => FoundItemOverlay(
@@ -597,11 +610,19 @@ class MissionCard extends StatelessWidget {
     required this.streak,
     required this.bigEvery,
     required this.moneda,
+    this.template,
+    this.character,
+    this.genero,
   });
 
   /// Cómo se llama la moneda del capítulo (para el premio).
   final TextoMoneda moneda;
   final DailyMission mission;
+
+  /// Quién pide ayuda y para qué, y su dibujo (si tiene).
+  final MissionTemplate? template;
+  final Character? character;
+  final Genero? genero;
   final int todaySteps;
   final int streak;
   final int bigEvery;
@@ -646,7 +667,27 @@ class MissionCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 6),
-            Text(Strings.missionGoal(mission.steps), style: text.bodyLarge),
+            Row(
+              children: [
+                if (character case final c?) ...[
+                  GameImage.character(c.image, size: 64),
+                  const SizedBox(width: 10),
+                ],
+                Expanded(
+                  child: Text(
+                    switch (template) {
+                      final t? => conGenero(
+                        Strings.missionGoalFor(t.texto.pedido, mission.steps),
+                        genero,
+                      ),
+                      null => Strings.missionGoal(mission.steps),
+                    },
+                    key: const ValueKey('mission-goal'),
+                    style: text.bodyLarge,
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 8),
             LinearProgressIndicator(
               value: (todaySteps / mission.steps).clamp(0, 1).toDouble(),

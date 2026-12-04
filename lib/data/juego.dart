@@ -197,3 +197,46 @@ const missionRules = MissionRules(
   bigSteps: 6000,
   bigCoins: 200,
 );
+
+/// Misiones del día con el último capítulo terminado (las de cada etapa
+/// están en su chapterN.dart). Los id se guardan en el celular.
+const generalMissions = [
+  MissionTemplate(
+    id: 'mision_general_abuelita',
+    texto: t.misionGeneralAbuelita,
+  ),
+  MissionTemplate(
+    id: 'mision_general_papa',
+    texto: t.misionGeneralPapa,
+    character: 'papa',
+  ),
+  MissionTemplate(
+    id: 'mision_general_rocanon',
+    texto: t.misionGeneralRocanon,
+    character: 'rocanon',
+  ),
+  MissionTemplate(
+    id: 'mision_general_hormigas',
+    texto: t.misionGeneralHormigas,
+    character: 'hormigas',
+  ),
+  MissionTemplate(
+    id: 'mision_general_dragones',
+    texto: t.misionGeneralDragones,
+    character: 'dragones',
+  ),
+];
+
+/// Las especiales, con el último capítulo terminado.
+const generalBigMissions = [
+  MissionTemplate(
+    id: 'mision_general_especial_arbol',
+    texto: t.misionGeneralEspecialArbol,
+    character: 'rocanon',
+  ),
+  MissionTemplate(
+    id: 'mision_general_especial_islas',
+    texto: t.misionGeneralEspecialIslas,
+    character: 'delfin',
+  ),
+];

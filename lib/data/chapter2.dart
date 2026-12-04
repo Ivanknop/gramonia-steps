@@ -3,6 +3,7 @@
 library;
 
 import '../logic/chapter.dart';
+import '../logic/daily_mission.dart';
 import '../logic/music.dart';
 import 'juego.dart';
 import 'textos.dart' as t;
@@ -39,6 +40,19 @@ const _animales = [
 
 const chapter2 = Chapter(
   id: 'cap2',
+  bigMissions: [
+    MissionTemplate(id: 'mision_especial_islas', texto: t.misionEspecialIslas),
+    MissionTemplate(
+      id: 'mision_especial_delfin',
+      texto: t.misionEspecialDelfin,
+      character: 'delfin',
+    ),
+    MissionTemplate(
+      id: 'mision_especial_capelobos',
+      texto: t.misionEspecialCapelobos,
+      character: 'capelobos',
+    ),
+  ],
   texto: t.capitulo2,
   walkingBackground: 'assets/backgrounds/mapa_cap2.webp',
   // Ancho / alto del dibujo del mapa (como el del capítulo 1).
@@ -119,6 +133,28 @@ const chapter2 = Chapter(
   stages: [
     Stage(
       id: 'hacia_isla_roja',
+      missions: [
+        MissionTemplate(
+          id: 'mision_delfin_peces',
+          texto: t.misionDelfinPeces,
+          character: 'delfin',
+        ),
+        MissionTemplate(
+          id: 'mision_sofia_barco',
+          texto: t.misionSofiaEmpujar,
+          character: 'caperucita',
+        ),
+        MissionTemplate(
+          id: 'mision_capelobos_muelle',
+          texto: t.misionCapelobosMuelle,
+          character: 'capelobos',
+        ),
+        MissionTemplate(
+          id: 'mision_lobo_caballito_conchas',
+          texto: t.misionLoboCaballitoConchas,
+          character: 'lobo_caballito',
+        ),
+      ],
       mapPoint: _islaRoja,
       texto: t.haciaIslaRoja,
       dialogue: t.dialogoDelfin,
@@ -137,6 +173,28 @@ const chapter2 = Chapter(
     ),
     Stage(
       id: 'mapa_arcoiris',
+      missions: [
+        MissionTemplate(
+          id: 'mision_capelobos_cocos',
+          texto: t.misionCapelobosCocos,
+          character: 'capelobos',
+        ),
+        MissionTemplate(
+          id: 'mision_capelobos_mirador',
+          texto: t.misionCapelobosMirador,
+          character: 'capelobos',
+        ),
+        MissionTemplate(
+          id: 'mision_capelobos_ecos',
+          texto: t.misionCapelobosEcos,
+          character: 'capelobos',
+        ),
+        MissionTemplate(
+          id: 'mision_delfin_playa',
+          texto: t.misionDelfinPlaya,
+          character: 'delfin',
+        ),
+      ],
       mapPoint: _islaRoja,
       texto: t.mapaArcoiris,
       dialogue: t.dialogoCapelobos,
@@ -159,6 +217,28 @@ const chapter2 = Chapter(
     ),
     Stage(
       id: 'isla_naranja',
+      missions: [
+        MissionTemplate(
+          id: 'mision_enanos_tunel',
+          texto: t.misionEnanosTunel,
+          character: 'enanos_naranjas',
+        ),
+        MissionTemplate(
+          id: 'mision_enanos_hongos',
+          texto: t.misionEnanosHongos,
+          character: 'enanos_naranjas',
+        ),
+        MissionTemplate(
+          id: 'mision_enanos_zanahorias',
+          texto: t.misionEnanosZanahorias,
+          character: 'enanos_naranjas',
+        ),
+        MissionTemplate(
+          id: 'mision_delfin_vuelta',
+          texto: t.misionDelfinVuelta,
+          character: 'delfin',
+        ),
+      ],
       mapPoint: _islaNaranja,
       texto: t.islaNaranja,
       dialogue: t.dialogoEnanos,
@@ -174,6 +254,28 @@ const chapter2 = Chapter(
     ),
     Stage(
       id: 'isla_amarilla',
+      missions: [
+        MissionTemplate(
+          id: 'mision_esqueletos_pelota',
+          texto: t.misionEsqueletosPelota,
+          character: 'esqueletos_amarillos',
+        ),
+        MissionTemplate(
+          id: 'mision_esqueletos_camas',
+          texto: t.misionEsqueletosCamas,
+          character: 'esqueletos_amarillos',
+        ),
+        MissionTemplate(
+          id: 'mision_esqueletos_fogata',
+          texto: t.misionEsqueletosFogata,
+          character: 'esqueletos_amarillos',
+        ),
+        MissionTemplate(
+          id: 'mision_enanos_vecinos',
+          texto: t.misionEnanosVecinos,
+          character: 'enanos_naranjas',
+        ),
+      ],
       mapPoint: _islaAmarilla,
       texto: t.islaAmarilla,
       dialogue: t.dialogoEsqueletos,
@@ -189,6 +291,28 @@ const chapter2 = Chapter(
     ),
     Stage(
       id: 'isla_celeste',
+      missions: [
+        MissionTemplate(
+          id: 'mision_duendecillos_baile',
+          texto: t.misionDuendecillosBaile,
+          character: 'duendecillos',
+        ),
+        MissionTemplate(
+          id: 'mision_duendecillos_cancion',
+          texto: t.misionDuendecillosCancion,
+          character: 'duendecillos',
+        ),
+        MissionTemplate(
+          id: 'mision_duendecillos_casa',
+          texto: t.misionDuendecillosCasa,
+          character: 'duendecillos',
+        ),
+        MissionTemplate(
+          id: 'mision_delfin_cuidar',
+          texto: t.misionDelfinCuidar,
+          character: 'delfin',
+        ),
+      ],
       mapPoint: _islaCeleste,
       texto: t.islaCeleste,
       dialogue: t.dialogoDuendecillos,
@@ -213,6 +337,25 @@ const chapter2 = Chapter(
     ),
     Stage(
       id: 'isla_azul',
+      missions: [
+        MissionTemplate(
+          id: 'mision_monos_bananas',
+          texto: t.misionMonosBananas,
+        ),
+        MissionTemplate(id: 'mision_ranas_charco', texto: t.misionRanasCharco),
+        MissionTemplate(
+          id: 'mision_tortuga_playa',
+          texto: t.misionTortugaPlaya,
+        ),
+        MissionTemplate(
+          id: 'mision_tucanes_frutas',
+          texto: t.misionTucanesFrutas,
+        ),
+        MissionTemplate(
+          id: 'mision_mariposas_flores',
+          texto: t.misionMariposasFlores,
+        ),
+      ],
       mapPoint: _islaAzul,
       texto: t.islaAzul,
       dialogue: t.dialogoSelva,
@@ -233,6 +376,28 @@ const chapter2 = Chapter(
     ),
     Stage(
       id: 'isla_violeta',
+      missions: [
+        MissionTemplate(
+          id: 'mision_sirenahadas_cancion',
+          texto: t.misionSirenahadasCancion,
+          character: 'sirenahadas',
+        ),
+        MissionTemplate(
+          id: 'mision_princesa_peine',
+          texto: t.misionPrincesaPeine,
+          character: 'princesa_sirenahada',
+        ),
+        MissionTemplate(
+          id: 'mision_sirenahadas_conchas',
+          texto: t.misionSirenahadasConchas,
+          character: 'sirenahadas',
+        ),
+        MissionTemplate(
+          id: 'mision_delfin_sirenahadas',
+          texto: t.misionDelfinSirenahadas,
+          character: 'delfin',
+        ),
+      ],
       mapPoint: _islaVioleta,
       texto: t.islaVioleta,
       dialogue: t.dialogoSirenahadas,
@@ -258,6 +423,28 @@ const chapter2 = Chapter(
     ),
     Stage(
       id: 'ultima_travesia',
+      missions: [
+        MissionTemplate(
+          id: 'mision_sofia_remar',
+          texto: t.misionSofiaRemar,
+          character: 'caperucita',
+        ),
+        MissionTemplate(
+          id: 'mision_delfin_olas',
+          texto: t.misionDelfinOlas,
+          character: 'delfin',
+        ),
+        MissionTemplate(
+          id: 'mision_lobo_caballito_vigilar',
+          texto: t.misionLoboCaballitoVigilar,
+          character: 'lobo_caballito',
+        ),
+        MissionTemplate(
+          id: 'mision_sofia_pluma',
+          texto: t.misionSofiaPluma,
+          character: 'caperucita',
+        ),
+      ],
       mapPoint: _islaNegra,
       texto: t.ultimaTravesia,
       dialogue: t.dialogoTormenta2,

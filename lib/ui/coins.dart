@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/textos.dart';
 import '../logic/chapter.dart';
+import '../logic/daily_mission.dart';
+import '../logic/story.dart';
 import '../logic/wallet.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -94,10 +96,18 @@ class CoinNoticeOverlay extends StatefulWidget {
     required this.chapter,
     required this.notice,
     required this.onDone,
+    this.template,
+    this.character,
+    this.genero,
   });
 
   final Chapter chapter;
   final CoinNotice notice;
+
+  /// En las misiones: quién pidió ayuda (agradece) y su dibujo.
+  final MissionTemplate? template;
+  final Character? character;
+  final Genero? genero;
   final VoidCallback onDone;
 
   @override
@@ -158,6 +168,8 @@ class _CoinNoticeOverlayState extends State<CoinNoticeOverlay> {
                             widget.chapter.character(widget.chapter.shopkeeper),
                             size: 140,
                           )
+                        else if (widget.character case final c?)
+                          GameImage.character(c.image, size: 120)
                         else if (big)
                           const Icon(
                             Icons.celebration,
@@ -204,6 +216,15 @@ class _CoinNoticeOverlayState extends State<CoinNoticeOverlay> {
                           textAlign: TextAlign.center,
                           style: text.headlineSmall,
                         ),
+                        if (widget.template case final t?) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            conGenero(t.texto.gracias, widget.genero),
+                            key: const ValueKey('mission-thanks'),
+                            textAlign: TextAlign.center,
+                            style: text.bodyLarge,
+                          ),
+                        ],
                         const SizedBox(height: 16),
                         FilledButton(
                           onPressed: _close,

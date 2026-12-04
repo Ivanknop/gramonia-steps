@@ -48,6 +48,43 @@ class MissionRules {
   }
 }
 
+/// Textos de una misión: el pedido ("Ayudá al Oso a juntar néctar") y el
+/// agradecimiento al cumplirla. Pueden llevar `{chico|chica|neutro}`.
+class TextoMision {
+  const TextoMision(this.pedido, this.gracias);
+  final String pedido;
+  final String gracias;
+}
+
+/// Una misión posible: quién pide ayuda y para qué.
+class MissionTemplate {
+  const MissionTemplate({
+    required this.id,
+    required this.texto,
+    this.character,
+  });
+
+  /// Se guarda en el celular: no cambiarlo (si se borra, se elige otra).
+  final String id;
+  final TextoMision texto;
+
+  /// `id` del dibujo de quien pide ayuda (un `Character` de algún capítulo),
+  /// o null si no tiene.
+  final String? character;
+}
+
+/// Las misiones posibles de un momento del juego: las comunes y las
+/// especiales (cada 7 días seguidos).
+class MissionPool {
+  const MissionPool(this.normal, this.big);
+
+  /// Sin plantillas (algunos tests): las misiones no tienen texto propio.
+  static const none = MissionPool([], []);
+
+  final List<MissionTemplate> normal;
+  final List<MissionTemplate> big;
+}
+
 /// La misión de un día.
 class DailyMission {
   const DailyMission({
@@ -56,6 +93,7 @@ class DailyMission {
     required this.coins,
     this.big = false,
     this.done = false,
+    this.template,
   });
 
   /// Día (fecha local, "2026-12-02").
@@ -67,12 +105,21 @@ class DailyMission {
   final bool big;
   final bool done;
 
-  DailyMission completed() => DailyMission(
+  /// Quién pide ayuda y para qué ([MissionTemplate.id]). Null en las
+  /// partidas de antes de la versión 9 (se elige una al abrir).
+  final String? template;
+
+  DailyMission completed() => _copy(done: true);
+
+  DailyMission withTemplate(String? template) => _copy(template: template);
+
+  DailyMission _copy({bool? done, String? template}) => DailyMission(
     date: date,
     steps: steps,
     coins: coins,
     big: big,
-    done: true,
+    done: done ?? this.done,
+    template: template ?? this.template,
   );
 
   Map<String, Object?> toJson() => {
@@ -81,6 +128,7 @@ class DailyMission {
     'coins': coins,
     'big': big,
     'done': done,
+    if (template != null) 'template': template,
   };
 
   static DailyMission fromJson(Map<String, dynamic> json) => DailyMission(
@@ -89,6 +137,7 @@ class DailyMission {
     coins: json['coins'] as int,
     big: json['big'] as bool? ?? false,
     done: json['done'] as bool? ?? false,
+    template: json['template'] as String?,
   );
 
   @override
@@ -98,15 +147,17 @@ class DailyMission {
       other.steps == steps &&
       other.coins == coins &&
       other.big == big &&
-      other.done == done;
+      other.done == done &&
+      other.template == template;
 
   @override
-  int get hashCode => Object.hash(date, steps, coins, big, done);
+  int get hashCode => Object.hash(date, steps, coins, big, done, template);
 
   @override
   String toString() =>
       'DailyMission($date, $steps pasos, $coins monedas'
-      '${big ? ', especial' : ''}${done ? ', cumplida' : ''})';
+      '${big ? ', especial' : ''}${done ? ', cumplida' : ''}'
+      '${template == null ? '' : ', $template'})';
 }
 
 /// La misión de hoy y la racha (días seguidos con la misión cumplida).
@@ -140,16 +191,22 @@ class MissionState {
 
 /// Se cumplió la misión: [coins] monedas, y si era la especial.
 class MissionReward {
-  const MissionReward(this.coins, {required this.big});
+  const MissionReward(this.coins, {required this.big, this.template});
   final int coins;
   final bool big;
+
+  /// Quién pidió ayuda (para su agradecimiento).
+  final String? template;
 }
 
 /// Misiones de días pasados que se cumplieron sin abrir el juego (todas
 /// juntas, en un solo aviso).
 class PastMissions {
-  const PastMissions(this.coins, {required this.onlyYesterday});
+  const PastMissions(this.coins, {required this.onlyYesterday, this.template});
   final int coins;
+
+  /// La plantilla de la última cumplida (para su agradecimiento).
+  final String? template;
 
   /// Fue una sola, la de ayer.
   final bool onlyYesterday;
@@ -168,35 +225,73 @@ class MissionEngine {
   static Random seededByDate(String date) =>
       Random(int.parse(date.replaceAll('-', '')));
 
-  /// Al empezar un día nuevo ([date]), su misión. Si el día anterior no se
-  /// cumplió, la racha vuelve a 0 (antes, [catchUp] revisa los días sin
-  /// abrir). Si la fecha es la misma o anterior (el reloj se atrasó), no
-  /// cambia nada.
-  MissionState refresh(MissionState s, String date) {
+  /// Al empezar un día nuevo ([date]), su misión, de [pool]. Si el día
+  /// anterior no se cumplió, la racha vuelve a 0 (antes, [catchUp] revisa
+  /// los días sin abrir). Si la fecha es la misma o anterior (el reloj se
+  /// atrasó), no cambia nada.
+  MissionState refresh(
+    MissionState s,
+    String date, {
+    MissionPool pool = MissionPool.none,
+  }) {
     final today = s.today;
     if (today != null && date.compareTo(today.date) <= 0) return s;
     final keeps =
         today != null && today.done && today.date == addDays(date, -1);
     final streak = keeps ? s.streak : 0;
-    return MissionState(today: missionFor(date, streak), streak: streak);
+    return MissionState(
+      today: missionFor(date, streak, pool: pool, previous: today?.template),
+      streak: streak,
+    );
   }
 
   /// La misión del día [date] con la racha [streak] de antes: la especial si
-  /// le toca y, si no, los pasos salen de la fecha (siempre los mismos).
-  DailyMission missionFor(String date, int streak) {
+  /// le toca y, si no, los pasos salen de la fecha (siempre los mismos). La
+  /// plantilla también sale de la fecha, sin repetir [previous] si se puede.
+  DailyMission missionFor(
+    String date,
+    int streak, {
+    MissionPool pool = MissionPool.none,
+    String? previous,
+  }) {
+    final random = randomFor(date);
     final big = (streak + 1) % rules.bigEvery == 0;
+    final int steps;
     if (big) {
-      return DailyMission(
-        date: date,
-        steps: rules.bigSteps,
-        coins: rules.bigCoins,
-        big: true,
-      );
+      steps = rules.bigSteps;
+    } else {
+      final options = (rules.maxSteps - rules.minSteps) ~/ rules.stepSize + 1;
+      steps = rules.minSteps + random.nextInt(options) * rules.stepSize;
     }
-    final options = (rules.maxSteps - rules.minSteps) ~/ rules.stepSize + 1;
-    final steps =
-        rules.minSteps + randomFor(date).nextInt(options) * rules.stepSize;
-    return DailyMission(date: date, steps: steps, coins: rules.coinsFor(steps));
+    return DailyMission(
+      date: date,
+      steps: steps,
+      coins: big ? rules.bigCoins : rules.coinsFor(steps),
+      big: big,
+      template: pick(big ? pool.big : pool.normal, random, previous)?.id,
+    );
+  }
+
+  /// Una plantilla de [options] al azar, que no sea [previous] si hay otra.
+  static MissionTemplate? pick(
+    List<MissionTemplate> options,
+    Random random,
+    String? previous,
+  ) {
+    final others = [
+      for (final t in options)
+        if (t.id != previous) t,
+    ];
+    final from = others.isEmpty ? options : others;
+    return from.isEmpty ? null : from[random.nextInt(from.length)];
+  }
+
+  /// Una plantilla para una misión que no tiene (partidas de antes de la
+  /// versión 9): sale de su fecha.
+  DailyMission withTemplateFrom(DailyMission m, MissionPool pool) {
+    // Con la misma racha de tipo (especial o común), el mismo azar.
+    final streak = m.big ? rules.bigEvery - 1 : 0;
+    return m.withTemplate(missionFor(m.date, streak, pool: pool).template);
   }
 
   /// Al empezar el día [date], revisa con [stepsOn] (pasos de cada día, del
@@ -207,8 +302,9 @@ class MissionEngine {
   (MissionState, PastMissions?) catchUp(
     MissionState s,
     String date,
-    int Function(String date) stepsOn,
-  ) {
+    int Function(String date) stepsOn, {
+    MissionPool pool = MissionPool.none,
+  }) {
     final last = s.today;
     if (last == null || date.compareTo(last.date) <= 0) return (s, null);
     final first = last.done ? addDays(last.date, 1) : last.date;
@@ -220,7 +316,9 @@ class MissionEngine {
     var coins = 0;
     var count = 0;
     for (var d = first; d.compareTo(date) < 0; d = addDays(d, 1)) {
-      final m = d == last.date ? last : missionFor(d, streak);
+      final m = d == last.date
+          ? last
+          : missionFor(d, streak, pool: pool, previous: current.template);
       if (stepsOn(d) < m.steps) {
         current = m; // Sin cumplir: refresh corta la racha.
         break;
@@ -234,6 +332,7 @@ class MissionEngine {
         ? null
         : PastMissions(
             coins,
+            template: current.done ? current.template : null,
             onlyYesterday:
                 count == 1 && current.done && current.date == addDays(date, -1),
           );
@@ -252,7 +351,7 @@ class MissionEngine {
     if (todaySteps < today.steps) return (s, null);
     return (
       MissionState(today: today.completed(), streak: s.streak + 1),
-      MissionReward(today.coins, big: today.big),
+      MissionReward(today.coins, big: today.big, template: today.template),
     );
   }
 

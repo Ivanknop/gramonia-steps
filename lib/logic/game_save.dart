@@ -43,7 +43,7 @@ class GameSave {
   /// Versión del formato guardado (no es la de la app). Qué cambió en cada
   /// una: docs/codigo.md. Al subirla, sumar una partida guardada de la nueva
   /// en test/fixtures/partidas/.
-  static const int version = 8;
+  static const int version = 9;
 
   /// Ya no existe como objeto (versión 7): pasa a la billetera.
   static const _goldCoin = 'moneda_oro';

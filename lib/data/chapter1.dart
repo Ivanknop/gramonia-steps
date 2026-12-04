@@ -3,6 +3,7 @@
 library;
 
 import '../logic/chapter.dart';
+import '../logic/daily_mission.dart';
 import '../logic/music.dart';
 import 'juego.dart';
 import 'textos.dart' as t;
@@ -27,6 +28,23 @@ const _bienes = ['madera', 'clavos', 'cuerdas', 'bandera', 'ancla'];
 
 const chapter1 = Chapter(
   id: 'cap1',
+  bigMissions: [
+    MissionTemplate(
+      id: 'mision_especial_rocanon',
+      texto: t.misionEspecialRocanon,
+      character: 'rocanon',
+    ),
+    MissionTemplate(
+      id: 'mision_especial_dragones',
+      texto: t.misionEspecialDragones,
+      character: 'dragones',
+    ),
+    MissionTemplate(
+      id: 'mision_especial_hada',
+      texto: t.misionEspecialHada,
+      character: 'hada_madrina',
+    ),
+  ],
   texto: t.capitulo1,
   walkingBackground: 'assets/backgrounds/walking.webp',
   // Ancho / alto del dibujo del mapa (768 × 1376).
@@ -102,6 +120,23 @@ const chapter1 = Chapter(
   stages: [
     Stage(
       id: 'jardin_abuelita',
+      missions: [
+        MissionTemplate(
+          id: 'mision_abuelita_lana',
+          texto: t.misionAbuelitaLana,
+        ),
+        MissionTemplate(
+          id: 'mision_hormigas_petalos',
+          texto: t.misionHormigasPetalos,
+          character: 'hormigas',
+        ),
+        MissionTemplate(id: 'mision_timoteo_ramo', texto: t.misionTimoteoRamo),
+        MissionTemplate(id: 'mision_cleo_ovejas', texto: t.misionCleoOvejas),
+        MissionTemplate(
+          id: 'mision_abuelita_regar',
+          texto: t.misionAbuelitaRegar,
+        ),
+      ],
       mapPoint: _campoCaperucitas,
       texto: t.jardin,
       introCharacter: 'caperucita_sin_caperuza',
@@ -115,6 +150,30 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'casa_abuelita',
+      missions: [
+        MissionTemplate(
+          id: 'mision_abuelita_moras',
+          texto: t.misionAbuelitaMoras,
+        ),
+        MissionTemplate(
+          id: 'mision_abuelita_ovillo',
+          texto: t.misionAbuelitaOvillo,
+        ),
+        MissionTemplate(
+          id: 'mision_timoteo_caminar',
+          texto: t.misionTimoteoCaminar,
+        ),
+        MissionTemplate(
+          id: 'mision_hada_rocio',
+          texto: t.misionHadaRocio,
+          character: 'hada_madrina',
+        ),
+        MissionTemplate(
+          id: 'mision_hormigas_migas',
+          texto: t.misionHormigasMigas,
+          character: 'hormigas',
+        ),
+      ],
       mapPoint: _campoCaperucitas,
       texto: t.caperuza,
       dialogue: t.dialogoHada,
@@ -130,6 +189,29 @@ const chapter1 = Chapter(
     Stage(
       // El id conserva la grafía vieja: se guarda en el celular.
       id: 'nido_rocanron',
+      missions: [
+        MissionTemplate(
+          id: 'mision_rocanon_semillas',
+          texto: t.misionRocanonSemillas,
+          character: 'rocanon',
+        ),
+        MissionTemplate(
+          id: 'mision_rocanon_ramitas',
+          texto: t.misionRocanonRamitas,
+          character: 'rocanon',
+        ),
+        MissionTemplate(
+          id: 'mision_hada_raices',
+          texto: t.misionHadaRaices,
+          character: 'hada_madrina',
+        ),
+        MissionTemplate(
+          id: 'mision_hormigas_hojas',
+          texto: t.misionHormigasHojas,
+          character: 'hormigas',
+        ),
+        MissionTemplate(id: 'mision_cleo_siesta', texto: t.misionCleoSiesta),
+      ],
       mapPoint: _arbolMagico,
       texto: t.nido,
       dialogue: t.dialogoRocanon,
@@ -158,6 +240,24 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'laberinto_hormigas',
+      missions: [
+        MissionTemplate(
+          id: 'mision_hormigas_camino',
+          texto: t.misionHormigasCamino,
+          character: 'hormigas',
+        ),
+        MissionTemplate(id: 'mision_oso_nectar', texto: t.misionOsoNectar),
+        MissionTemplate(id: 'mision_alce_camino', texto: t.misionAlceCamino),
+        MissionTemplate(
+          id: 'mision_jirafa_bufanda',
+          texto: t.misionJirafaBufanda,
+        ),
+        MissionTemplate(
+          id: 'mision_hormigas_invierno',
+          texto: t.misionHormigasInvierno,
+          character: 'hormigas',
+        ),
+      ],
       mapPoint: _bosqueMagico,
       texto: t.laberinto,
       dialogue: t.dialogoLaberinto,
@@ -190,6 +290,25 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'puerto',
+      missions: [
+        MissionTemplate(
+          id: 'mision_marinero_redes',
+          texto: t.misionMarineroRedes,
+        ),
+        MissionTemplate(
+          id: 'mision_marinero_caracoles',
+          texto: t.misionMarineroCaracoles,
+        ),
+        MissionTemplate(
+          id: 'mision_kiribiki_ensalada',
+          texto: t.misionKiribikiEnsalada,
+        ),
+        MissionTemplate(
+          id: 'mision_lobo_mochila',
+          texto: t.misionLoboMochila,
+          character: 'lobo',
+        ),
+      ],
       mapPoint: _muelle,
       texto: t.puerto,
       dialogue: t.dialogoTormenta,
@@ -211,6 +330,26 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'montana_dragon',
+      missions: [
+        MissionTemplate(
+          id: 'mision_robertita_piedra',
+          texto: t.misionRobertitaPiedra,
+        ),
+        MissionTemplate(
+          id: 'mision_dragones_gemas',
+          texto: t.misionDragonesGemas,
+          character: 'dragones',
+        ),
+        MissionTemplate(
+          id: 'mision_robertita_volar',
+          texto: t.misionRobertitaVolar,
+        ),
+        MissionTemplate(
+          id: 'mision_dragones_lustrar',
+          texto: t.misionDragonesLustrar,
+          character: 'dragones',
+        ),
+      ],
       mapPoint: _montanaDragon,
       texto: t.montana,
       dialogue: t.dialogoDragones,
@@ -243,6 +382,24 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'casa_papa',
+      missions: [
+        MissionTemplate(
+          id: 'mision_papa_frutillas',
+          texto: t.misionPapaFrutillas,
+          character: 'papa',
+        ),
+        MissionTemplate(
+          id: 'mision_papa_chocolatada',
+          texto: t.misionPapaChocolatada,
+          character: 'papa',
+        ),
+        MissionTemplate(id: 'mision_cleo_ciudad', texto: t.misionCleoCiudad),
+        MissionTemplate(
+          id: 'mision_kiribiki_queso',
+          texto: t.misionKiribikiQueso,
+        ),
+        MissionTemplate(id: 'mision_oso_correo', texto: t.misionOsoCorreo),
+      ],
       mapPoint: _ciudad,
       texto: t.casaPapa,
       dialogue: t.dialogoPapa,
@@ -266,6 +423,27 @@ const chapter1 = Chapter(
     ),
     Stage(
       id: 'barco',
+      missions: [
+        MissionTemplate(
+          id: 'mision_marinero_sogas',
+          texto: t.misionMarineroSogas,
+        ),
+        MissionTemplate(
+          id: 'mision_papa_viaje',
+          texto: t.misionPapaViaje,
+          character: 'papa',
+        ),
+        MissionTemplate(
+          id: 'mision_lobo_cajas',
+          texto: t.misionLoboCajas,
+          character: 'lobo',
+        ),
+        MissionTemplate(
+          id: 'mision_hada_brujula',
+          texto: t.misionHadaBrujula,
+          character: 'hada_madrina',
+        ),
+      ],
       mapPoint: _muelle,
       texto: t.barco,
       dialogue: t.dialogoBarco,

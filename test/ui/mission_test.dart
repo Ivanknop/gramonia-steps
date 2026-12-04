@@ -2,6 +2,9 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' hide StepState;
 import 'package:rpg/data/juego.dart';
+import 'package:rpg/logic/mission_catalog.dart';
+import 'package:rpg/logic/game_save.dart';
+import 'package:rpg/data/capitulos.dart';
 import 'package:rpg/data/textos.dart';
 import 'package:rpg/logic/daily_mission.dart';
 import 'package:rpg/logic/step_state.dart';
@@ -51,9 +54,17 @@ void main() {
         dailyBonus: CoinRange.none,
       );
 
+  // Las misiones del jardín (donde empieza la partida).
+  final catalog = MissionCatalog(
+    capitulos,
+    general: generalMissions,
+    generalBig: generalBigMissions,
+  );
+  final pool = catalog.poolFor(const GameSave.initial('cap1'));
   final todayMission = engine
-      .refresh(MissionState.initial, '2026-12-02')
+      .refresh(MissionState.initial, '2026-12-02', pool: pool)
       .today!;
+  final todayTemplate = catalog.template(todayMission.template)!;
 
   test('al abrir, la misión del día; los pasos de antes cuentan', () async {
     walked(todayMission.steps);
@@ -136,7 +147,12 @@ void main() {
     );
     await tester.pump();
     expect(find.byKey(const ValueKey('mission-card')), findsOneWidget);
-    expect(find.text(Strings.missionGoal(todayMission.steps)), findsOneWidget);
+    expect(
+      find.text(
+        Strings.missionGoalFor(todayTemplate.texto.pedido, todayMission.steps),
+      ),
+      findsOneWidget,
+    );
     expect(find.text(Strings.streak(0)), findsOneWidget);
     await c.addDebugSteps(todayMission.steps);
     await tester.pump();
@@ -146,6 +162,8 @@ void main() {
       find.text(Strings.missionReward(piedritas, todayMission.coins)),
       findsOneWidget,
     );
+    // Quien pidió ayuda agradece.
+    expect(find.text(todayTemplate.texto.gracias), findsOneWidget);
     expect(
       find.text(Strings.missionDone(piedritas, todayMission.coins)),
       findsOneWidget,
@@ -215,7 +233,7 @@ void main() {
 
   test('un día sin abrir el juego con los pasos cumplidos: la racha sigue '
       'y se cobra en un solo aviso', () async {
-    final yesterday = engine.missionFor('2026-12-02', 1);
+    final yesterday = engine.missionFor('2026-12-02', 1, pool: pool);
     walked(0, date: '2026-12-01');
     storage.saved = storage.saved.copyWith(
       mission: const MissionState(
@@ -237,7 +255,11 @@ void main() {
     expect(c.coins, 100 + yesterday.coins);
     expect(
       c.coinNotices.single,
-      CoinNotice(CoinNoticeKind.missionYesterday, yesterday.coins),
+      CoinNotice(
+        CoinNoticeKind.missionYesterday,
+        yesterday.coins,
+        template: yesterday.template,
+      ),
     );
     // Con la de hoy cumplida, la racha es de 3.
     await c.addDebugSteps(c.mission!.steps);
@@ -283,5 +305,23 @@ void main() {
     c.refreshDay();
     expect(c.mission!.date, '2026-12-03');
     expect(c.streak, 1);
+  });
+
+  test('una misión de antes de la 1.3.1 (sin plantilla) recibe una de la '
+      'etapa y se guarda', () async {
+    walked(0);
+    storage.saved = storage.saved.copyWith(
+      mission: const MissionState(
+        today: DailyMission(date: '2026-12-02', steps: 3000, coins: 45),
+        streak: 2,
+      ),
+    );
+    final c = make();
+    await c.start();
+    addTearDown(c.dispose);
+    expect(pool.normal, contains(c.missionTemplate));
+    expect(c.mission!.steps, 3000);
+    expect(c.streak, 2);
+    expect(storage.saved.mission.today!.template, c.missionTemplate!.id);
   });
 }

@@ -1,0 +1,139 @@
+{
+  "version": 9,
+  "steps": {
+    "lastReading": 912345,
+    "totalSteps": 131870,
+    "todaySteps": 2870,
+    "todayDate": "2026-12-03",
+    "lastReadingAt": "2026-12-03T18:42:10.000"
+  },
+  "chapterId": "cap2",
+  "chapters": {
+    "cap1": {
+      "stageIndex": 8,
+      "stepsInStage": 0,
+      "inventory": {
+        "flor_amarilla": 15,
+        "flor_lila": 10,
+        "semilla_agua": 0,
+        "semilla_hielo": 0,
+        "semilla_fuego": 3,
+        "pieza_hoja": 1,
+        "pieza_gota": 1,
+        "pieza_piedra": 1,
+        "pieza_sol": 1,
+        "pieza_luna": 1,
+        "pieza_estrella": 1,
+        "pista": 1,
+        "gema": 64,
+        "piedra_fuego": 1,
+        "agua_cascada": 1,
+        "escama": 1,
+        "flor_nubes": 1,
+        "farol_luciernagas": 1,
+        "manta": 1,
+        "pan": 1,
+        "mermelada": 1,
+        "cuerdas": 1,
+        "madera": 1,
+        "clavos": 1,
+        "ancla": 1,
+        "bandera": 1
+      },
+      "sinceLast": {},
+      "found": {
+        "flor_amarilla": 15,
+        "flor_lila": 10,
+        "semilla_agua": 11,
+        "semilla_hielo": 9,
+        "semilla_fuego": 3,
+        "pieza_hoja": 1,
+        "pieza_gota": 1,
+        "pieza_piedra": 1,
+        "pieza_sol": 1,
+        "pieza_luna": 1,
+        "pieza_estrella": 1,
+        "pista": 1,
+        "gema": 264,
+        "piedra_fuego": 1,
+        "agua_cascada": 1,
+        "escama": 1,
+        "flor_nubes": 1,
+        "farol_luciernagas": 1,
+        "manta": 1,
+        "pan": 1,
+        "mermelada": 1,
+        "cuerdas": 1,
+        "madera": 1,
+        "clavos": 1,
+        "ancla": 1,
+        "bandera": 1
+      },
+      "unseen": 68,
+      "entered": false
+    },
+    "cap2": {
+      "stageIndex": 2,
+      "stepsInStage": 11250,
+      "inventory": {
+        "hongo_luminoso": 2,
+        "pez": 7
+      },
+      "sinceLast": {
+        "hongo_luminoso": 1300
+      },
+      "found": {
+        "pez": 31,
+        "regalo_capelobos": 3,
+        "rincon_playa": 1,
+        "rincon_cueva": 1,
+        "rincon_volcan": 1,
+        "rincon_palmeras": 1,
+        "rincon_mirador": 1,
+        "hongo_luminoso": 2
+      },
+      "unseen": 2,
+      "entered": true
+    }
+  },
+  "player": {
+    "name": "Regi",
+    "introsSeen": [
+      "cap1",
+      "cap2"
+    ],
+    "gender": "chica",
+    "notificationsAsked": true
+  },
+  "wallet": {
+    "coins": 2345,
+    "dailyBonusDate": "2026-12-03",
+    "welcomeBonusPaid": true,
+    "notices": [
+      {
+        "kind": "missionYesterday",
+        "amount": 45,
+        "template": "mision_enanos_hongos"
+      }
+    ]
+  },
+  "cosmetics": {
+    "owned": [
+      "caperuza_roja"
+    ],
+    "cape": "caperuza_roja",
+    "song": null,
+    "look": null
+  },
+  "mission": {
+    "today": {
+      "date": "2026-12-03",
+      "steps": 3000,
+      "coins": 45,
+      "big": false,
+      "done": true,
+      "template": "mision_enanos_tunel"
+    },
+    "streak": 5
+  }
+}

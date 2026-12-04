@@ -11,6 +11,7 @@ import '../logic/chapter_engine.dart';
 import '../logic/clock.dart';
 import '../logic/cosmetics.dart';
 import '../logic/daily_mission.dart';
+import '../logic/mission_catalog.dart';
 import '../logic/game_save.dart';
 import '../logic/shop.dart';
 import '../logic/story.dart';
@@ -56,7 +57,15 @@ class StepController extends ChangeNotifier {
     this.forSofiaOpen = forSofiaShopOpen,
     this.loadAssets,
     this.missions = const MissionEngine(missionRules),
-  }) : random = random ?? Random(),
+    MissionCatalog? missionCatalog,
+  }) : missionCatalog =
+           missionCatalog ??
+           MissionCatalog(
+             campaign,
+             general: generalMissions,
+             generalBig: generalBigMissions,
+           ),
+       random = random ?? Random(),
        historyStorage = historyStorage ?? MemoryStepHistoryStorage(),
        _game = GameSave.initial(campaign.first.id);
 
@@ -97,6 +106,14 @@ class StepController extends ChangeNotifier {
   /// Días seguidos con la misión cumplida.
   int get streak => _game.mission.streak;
 
+  /// Las misiones posibles de cada etapa y capítulo.
+  final MissionCatalog missionCatalog;
+
+  /// Quién pide ayuda en la misión de hoy y para qué (null sin misión o
+  /// sin plantillas).
+  MissionTemplate? get missionTemplate =>
+      missionCatalog.template(mission?.template);
+
   final _missionsDone = StreamController<MissionReward>.broadcast();
 
   /// Cada misión cumplida (para la notificación del celular).
@@ -112,8 +129,23 @@ class StepController extends ChangeNotifier {
     // para esperar los pasos de ayer que llegan con atraso.
     final day = dateKey(clock.now().subtract(tracker.lateGrace));
     int stepsOn(String date) => _history.days[date] ?? 0;
-    final (caught, past) = engine.catchUp(_game.mission, day, stepsOn);
-    final fresh = engine.refresh(caught, day);
+    final pool = missionCatalog.poolFor(_game);
+    final (caught, past) = engine.catchUp(
+      _game.mission,
+      day,
+      stepsOn,
+      pool: pool,
+    );
+    var fresh = engine.refresh(caught, day, pool: pool);
+    // Partidas de antes de la versión 9: la misión no tiene plantilla (o ya
+    // no existe): sale una de donde va Sofía.
+    final today = fresh.today;
+    if (today != null && missionCatalog.template(today.template) == null) {
+      fresh = MissionState(
+        today: engine.withTemplateFrom(today, pool),
+        streak: fresh.streak,
+      );
+    }
     final (next, reward) = engine.check(fresh, day, stepsOn(day));
     if (next == _game.mission) return false;
     var wallet = _game.wallet;
@@ -123,12 +155,14 @@ class StepController extends ChangeNotifier {
             ? CoinNoticeKind.missionYesterday
             : CoinNoticeKind.pastMissions,
         past.coins,
+        template: past.template,
       );
     }
     if (reward != null) {
       wallet = wallet.reward(
         reward.big ? CoinNoticeKind.bigMission : CoinNoticeKind.mission,
         reward.coins,
+        template: reward.template,
       );
       _missionsDone.add(reward);
     }
