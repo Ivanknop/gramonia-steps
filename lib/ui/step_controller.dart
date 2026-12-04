@@ -114,6 +114,23 @@ class StepController extends ChangeNotifier {
   MissionTemplate? get missionTemplate =>
       missionCatalog.template(mission?.template);
 
+  /// El dibujo de quien pide ayuda (null si no tiene).
+  Character? get missionCharacter => missionCatalog.character(missionTemplate);
+
+  /// La tarjeta de la misión de hoy todavía no se vio: se abre sola.
+  bool get missionCardPending => mission?.seen == false;
+
+  /// Se vio la tarjeta de la misión de hoy: no se abre sola otra vez.
+  void markMissionSeen() {
+    final m = mission;
+    if (_disposed || m == null || m.seen) return;
+    _game = _game.copyWith(
+      mission: MissionState(today: m.markSeen(), streak: _game.mission.streak),
+    );
+    notifyListeners();
+    _scheduleSave();
+  }
+
   final _missionsDone = StreamController<MissionReward>.broadcast();
 
   /// Cada misión cumplida (para la notificación del celular).

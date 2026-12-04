@@ -66,6 +66,12 @@ class ChapterIntroMoment extends Moment {
   final Chapter chapter;
 }
 
+/// La tarjeta de la misión del día (sola, la primera vez; o al tocar el
+/// recuadro).
+class MissionMoment extends Moment {
+  const MissionMoment();
+}
+
 /// Aviso de monedas recibidas (bono del día o de bienvenida).
 class CoinMoment extends Moment {
   const CoinMoment(this.notice);

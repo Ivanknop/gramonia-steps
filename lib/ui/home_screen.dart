@@ -8,8 +8,6 @@ import '../data/juego.dart';
 import '../logic/chapter.dart';
 import '../logic/chapter_engine.dart';
 import '../logic/chapter_progress.dart';
-import '../logic/daily_mission.dart';
-import '../logic/story.dart';
 import '../logic/wallet.dart';
 import '../data/textos.dart';
 import 'arrival.dart';
@@ -18,6 +16,7 @@ import 'coins.dart';
 import 'credits_screen.dart';
 import 'dialogue.dart';
 import 'ending.dart';
+import 'mission.dart';
 import 'music_controller.dart';
 import 'found_item.dart';
 import 'notices.dart';
@@ -67,6 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _events = widget.controller.events.listen(_onEvents);
     widget.controller.addListener(_onLoaded);
     widget.controller.addListener(_onCoinNotices);
+    widget.controller.addListener(_onMissionPending);
     _onLoaded(building: true);
   }
 
@@ -88,6 +88,54 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_current == null) _next();
   }
 
+  /// La tarjeta de la misión que se abre sola, si falta verla y no está ya
+  /// en la cola (o en pantalla).
+  List<MissionMoment> _newMissionMoment() {
+    if (!widget.controller.missionCardPending) return const [];
+    if (_current is MissionMoment || _queue.any((m) => m is MissionMoment)) {
+      return const [];
+    }
+    return const [MissionMoment()];
+  }
+
+  /// Empezó otro día con el juego abierto: la tarjeta de la misión nueva.
+  void _onMissionPending() {
+    if (!_checkedDoor) return; // La primera la pone _onLoaded.
+    final moments = _newMissionMoment();
+    if (moments.isEmpty) return;
+    _queue.addAll(moments);
+    if (_current == null) _next();
+  }
+
+  /// Datos de la misión de hoy para el recuadro y la tarjeta (null si no
+  /// hay).
+  MissionView? _missionView() {
+    final controller = widget.controller;
+    final mission = controller.mission;
+    if (mission == null) return null;
+    return MissionView(
+      mission: mission,
+      template: controller.missionTemplate,
+      character: controller.missionCharacter,
+      genero: controller.genero,
+      todaySteps: controller.state.todaySteps,
+      streak: controller.streak,
+      bigEvery: missionRules.bigEvery,
+      moneda: controller.engine.chapter.texto.moneda,
+    );
+  }
+
+  /// Se tocó el recuadro de la misión.
+  void _openMission() {
+    if (_current != null) return;
+    setState(() => _current = const MissionMoment());
+  }
+
+  void _missionSeen() {
+    widget.controller.markMissionSeen();
+    _next();
+  }
+
   var _checkedDoor = false;
 
   /// Al abrir la app: si había quedado en la pantalla de llegada o en el
@@ -103,6 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final engine = controller.engine;
     final first = <Moment>[
       ..._newCoinMoments(),
+      ..._newMissionMoment(),
       for (final (stage, stop) in engine.pendingStops(controller.game.chapter))
         StopMoment(stage, stop),
       ..._door(),
@@ -152,7 +201,12 @@ class _HomeScreenState extends State<HomeScreen> {
   /// objetos que siguen saliendo) espera a que se toque "Entrar".
   void _next() {
     if (!mounted) return;
-    final next = _queue.isEmpty ? null : _queue.removeAt(0);
+    var next = _queue.isEmpty ? null : _queue.removeAt(0);
+    // Sin misión hoy (por ejemplo, justo después de medianoche), no hay
+    // tarjeta.
+    while (next is MissionMoment && widget.controller.mission == null) {
+      next = _queue.isEmpty ? null : _queue.removeAt(0);
+    }
     setState(() => _current = next);
   }
 
@@ -279,6 +333,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _events?.cancel();
     widget.controller.removeListener(_onLoaded);
     widget.controller.removeListener(_onCoinNotices);
+    widget.controller.removeListener(_onMissionPending);
     super.dispose();
   }
 
@@ -321,20 +376,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       _StepsHeader(controller: controller),
                       _StatusNotice(controller: controller),
-                      if (controller.mission case final mission?) ...[
+                      if (_missionView() case final view?) ...[
                         const SizedBox(height: 12),
-                        MissionCard(
-                          mission: mission,
-                          template: controller.missionTemplate,
-                          character: controller.missionCatalog.character(
-                            controller.missionTemplate,
-                          ),
-                          genero: controller.genero,
-                          todaySteps: controller.state.todaySteps,
-                          streak: controller.streak,
-                          bigEvery: missionRules.bigEvery,
-                          moneda: engine.chapter.texto.moneda,
-                        ),
+                        MissionCard(view: view, onTap: _openMission),
                       ],
                       const SizedBox(height: 12),
                       if (stage == null)
@@ -487,6 +531,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       doneLabel: Strings.stageDialogueButton,
                       onDone: () => _entered(stage),
                     ),
+                  MissionMoment() => switch (_missionView()) {
+                    final view? => MissionDetailOverlay(
+                      key: ObjectKey(current),
+                      view: view,
+                      onDone: _missionSeen,
+                    ),
+                    null => const SizedBox.shrink(),
+                  },
                   CoinMoment(:final notice) => CoinNoticeOverlay(
                     key: ObjectKey(current),
                     chapter: engine.chapter,
@@ -596,115 +648,6 @@ class _StepsHeader extends StatelessWidget {
           ),
           Text(Strings.total(state.totalSteps), style: text.bodyLarge),
         ],
-      ),
-    );
-  }
-}
-
-/// La misión del día: cuántos pasos, el avance, el premio y la racha.
-class MissionCard extends StatelessWidget {
-  const MissionCard({
-    super.key,
-    required this.mission,
-    required this.todaySteps,
-    required this.streak,
-    required this.bigEvery,
-    required this.moneda,
-    this.template,
-    this.character,
-    this.genero,
-  });
-
-  /// Cómo se llama la moneda del capítulo (para el premio).
-  final TextoMoneda moneda;
-  final DailyMission mission;
-
-  /// Quién pide ayuda y para qué, y su dibujo (si tiene).
-  final MissionTemplate? template;
-  final Character? character;
-  final Genero? genero;
-  final int todaySteps;
-  final int streak;
-  final int bigEvery;
-
-  /// Días que faltan para la próxima misión especial (contando desde hoy).
-  int get _daysToBig {
-    final today = mission.done ? streak : streak + 1;
-    return (today ~/ bigEvery + 1) * bigEvery - today;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
-    return Panel(
-      key: const ValueKey('mission-card'),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  mission.big ? Icons.celebration : Icons.flag,
-                  color: colors.tertiary,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    mission.big
-                        ? Strings.bigMissionTitle
-                        : Strings.missionTitle,
-                    style: text.titleMedium,
-                  ),
-                ),
-                const Icon(
-                  Icons.local_fire_department,
-                  color: Colors.deepOrange,
-                ),
-                Text(Strings.streak(streak), style: text.labelLarge),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Row(
-              children: [
-                if (character case final c?) ...[
-                  GameImage.character(c.image, size: 64),
-                  const SizedBox(width: 10),
-                ],
-                Expanded(
-                  child: Text(
-                    switch (template) {
-                      final t? => conGenero(
-                        Strings.missionGoalFor(t.texto.pedido, mission.steps),
-                        genero,
-                      ),
-                      null => Strings.missionGoal(mission.steps),
-                    },
-                    key: const ValueKey('mission-goal'),
-                    style: text.bodyLarge,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            LinearProgressIndicator(
-              value: (todaySteps / mission.steps).clamp(0, 1).toDouble(),
-              minHeight: 10,
-              borderRadius: BorderRadius.circular(5),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              mission.done
-                  ? Strings.missionDone(moneda, mission.coins)
-                  : '${Strings.missionProgress(todaySteps, mission.steps)} · '
-                        '${Strings.missionPrize(moneda, mission.coins)}',
-            ),
-            if (!mission.big)
-              Text(Strings.streakToBig(_daysToBig), style: text.bodySmall),
-          ],
-        ),
       ),
     );
   }

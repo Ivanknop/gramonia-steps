@@ -33,6 +33,7 @@ void main() {
       sensor: FakeSensor(),
       storage: storage,
       dailyBonus: CoinRange.none, // Sin el aviso del bono encima.
+      missions: null, // Ni la tarjeta de la misión.
     );
     // La app arranca los pasos por su cuenta.
     if (startSteps) await steps.start();

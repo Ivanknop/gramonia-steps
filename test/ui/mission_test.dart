@@ -137,7 +137,8 @@ void main() {
     expect(c.coinNotices.single.kind, CoinNoticeKind.bigMission);
   });
 
-  testWidgets('la tarjeta de la misión y el aviso del premio', (tester) async {
+  testWidgets('la tarjeta se abre sola la primera vez; el recuadro, '
+      'resumido, la vuelve a abrir', (tester) async {
     walked(0);
     final c = make();
     await c.start();
@@ -146,14 +147,48 @@ void main() {
       MaterialApp(home: HomeScreen(controller: c, showDebug: true)),
     );
     await tester.pump();
-    expect(find.byKey(const ValueKey('mission-card')), findsOneWidget);
+    final detail = find.byKey(const ValueKey('mission-detail'));
+
+    final goal = Strings.missionGoalFor(
+      todayTemplate.texto.pedido,
+      todayMission.steps,
+    );
+    // Sola, al abrir: el pedido, el premio y la racha.
+    expect(detail, findsOneWidget);
+    expect(find.text(goal), findsOneWidget);
+    expect(find.text(todayTemplate.texto.quien), findsOneWidget);
+    expect(find.text(Strings.streak(0)), findsOneWidget);
+    await tester.ensureVisible(find.text(Strings.missionDetailButton));
+    await tester.tap(find.text(Strings.missionDetailButton));
+    await tester.pumpAndSettle();
+    expect(detail, findsNothing);
+    expect(c.game.mission.today!.seen, isTrue);
+    // El recuadro: el título, el objetivo y quién la pidió (sin el pedido).
+    final card = find.byKey(const ValueKey('mission-card'));
+    expect(card, findsOneWidget);
     expect(
-      find.text(
-        Strings.missionGoalFor(todayTemplate.texto.pedido, todayMission.steps),
+      find.descendant(
+        of: card,
+        matching: find.text(Strings.missionGoal(todayMission.steps)),
       ),
       findsOneWidget,
     );
-    expect(find.text(Strings.streak(0)), findsOneWidget);
+    expect(
+      find.descendant(
+        of: card,
+        matching: find.text(Strings.missionAskedBy(todayTemplate.texto.quien)),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text(goal), findsNothing);
+    // Al tocarlo, la tarjeta otra vez; con la x se cierra.
+    await tester.tap(card);
+    await tester.pump();
+    expect(detail, findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('notice-close')));
+    await tester.pumpAndSettle();
+    expect(detail, findsNothing);
+    // Cumplida: el aviso del premio con el agradecimiento.
     await c.addDebugSteps(todayMission.steps);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
@@ -162,13 +197,75 @@ void main() {
       find.text(Strings.missionReward(piedritas, todayMission.coins)),
       findsOneWidget,
     );
-    // Quien pidió ayuda agradece.
     expect(find.text(todayTemplate.texto.gracias), findsOneWidget);
+    await tester.pump(const Duration(seconds: 7));
+  });
+
+  testWidgets('cumplida: el recuadro y la tarjeta lo dicen', (tester) async {
+    walked(todayMission.steps);
+    final c = make();
+    await c.start();
+    addTearDown(c.dispose);
+    await tester.pumpWidget(
+      MaterialApp(home: HomeScreen(controller: c, showDebug: true)),
+    );
+    await tester.pump();
+    // Primero el aviso del premio, después la tarjeta.
+    await tester.tap(find.text(Strings.coinNoticeButton));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('mission-detail')), findsOneWidget);
     expect(
       find.text(Strings.missionDone(piedritas, todayMission.coins)),
       findsOneWidget,
     );
     expect(find.text(Strings.streak(1)), findsOneWidget);
+    await tester.ensureVisible(find.text(Strings.coinNoticeButton));
+    await tester.tap(find.text(Strings.coinNoticeButton));
+    await tester.pumpAndSettle();
+    final card = find.byKey(const ValueKey('mission-card'));
+    expect(
+      find.descendant(of: card, matching: find.text(Strings.missionDoneShort)),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('vista una vez, al volver a abrir el juego no se abre sola', (
+    tester,
+  ) async {
+    walked(0);
+    final first = make();
+    await first.start();
+    first.markMissionSeen();
+    await first.onPause();
+    first.dispose();
+    final c = make();
+    await c.start();
+    addTearDown(c.dispose);
+    await tester.pumpWidget(
+      MaterialApp(home: HomeScreen(controller: c, showDebug: true)),
+    );
+    await tester.pump();
+    expect(find.byKey(const ValueKey('mission-card')), findsOneWidget);
+    expect(find.byKey(const ValueKey('mission-detail')), findsNothing);
+  });
+
+  testWidgets('al empezar otro día con el juego abierto, la tarjeta nueva '
+      'se abre sola', (tester) async {
+    walked(0);
+    final c = make();
+    await c.start();
+    c.markMissionSeen();
+    addTearDown(c.dispose);
+    await tester.pumpWidget(
+      MaterialApp(home: HomeScreen(controller: c, showDebug: true)),
+    );
+    await tester.pump();
+    expect(find.byKey(const ValueKey('mission-detail')), findsNothing);
+    clock.time = DateTime(2026, 12, 3, 9);
+    c.refreshDay();
+    await tester.pump();
+    expect(find.byKey(const ValueKey('mission-detail')), findsOneWidget);
+    expect(c.mission!.date, '2026-12-03');
   });
 
   testWidgets('el festejo de la misión especial', (tester) async {

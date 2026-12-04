@@ -39,6 +39,7 @@ void main() {
         EndingMoment() => 'continuará',
         ChapterIntroMoment(:final chapter) => 'capítulo:${chapter.id}',
         CoinMoment(:final notice) => 'monedas:${notice.amount}',
+        MissionMoment() => 'misión',
       },
   ];
 

@@ -48,10 +48,12 @@ class MissionRules {
   }
 }
 
-/// Textos de una misión: el pedido ("Ayudá al Oso a juntar néctar") y el
-/// agradecimiento al cumplirla. Pueden llevar `{chico|chica|neutro}`.
+/// Textos de una misión: quién pide ayuda ("El Oso"), el pedido ("Ayudá al
+/// Oso a juntar néctar") y el agradecimiento al cumplirla. Pueden llevar
+/// `{chico|chica|neutro}`.
 class TextoMision {
-  const TextoMision(this.pedido, this.gracias);
+  const TextoMision(this.quien, this.pedido, this.gracias);
+  final String quien;
   final String pedido;
   final String gracias;
 }
@@ -94,6 +96,7 @@ class DailyMission {
     this.big = false,
     this.done = false,
     this.template,
+    this.seen = false,
   });
 
   /// Día (fecha local, "2026-12-02").
@@ -109,18 +112,25 @@ class DailyMission {
   /// partidas de antes de la versión 9 (se elige una al abrir).
   final String? template;
 
+  /// Ya se vio la tarjeta con el detalle (se abre sola una vez).
+  final bool seen;
+
   DailyMission completed() => _copy(done: true);
+
+  DailyMission markSeen() => _copy(seen: true);
 
   DailyMission withTemplate(String? template) => _copy(template: template);
 
-  DailyMission _copy({bool? done, String? template}) => DailyMission(
-    date: date,
-    steps: steps,
-    coins: coins,
-    big: big,
-    done: done ?? this.done,
-    template: template ?? this.template,
-  );
+  DailyMission _copy({bool? done, String? template, bool? seen}) =>
+      DailyMission(
+        date: date,
+        steps: steps,
+        coins: coins,
+        big: big,
+        done: done ?? this.done,
+        template: template ?? this.template,
+        seen: seen ?? this.seen,
+      );
 
   Map<String, Object?> toJson() => {
     'date': date,
@@ -129,6 +139,7 @@ class DailyMission {
     'big': big,
     'done': done,
     if (template != null) 'template': template,
+    if (seen) 'seen': true,
   };
 
   static DailyMission fromJson(Map<String, dynamic> json) => DailyMission(
@@ -138,6 +149,7 @@ class DailyMission {
     big: json['big'] as bool? ?? false,
     done: json['done'] as bool? ?? false,
     template: json['template'] as String?,
+    seen: json['seen'] as bool? ?? false,
   );
 
   @override
@@ -148,10 +160,12 @@ class DailyMission {
       other.coins == coins &&
       other.big == big &&
       other.done == done &&
-      other.template == template;
+      other.template == template &&
+      other.seen == seen;
 
   @override
-  int get hashCode => Object.hash(date, steps, coins, big, done, template);
+  int get hashCode =>
+      Object.hash(date, steps, coins, big, done, template, seen);
 
   @override
   String toString() =>

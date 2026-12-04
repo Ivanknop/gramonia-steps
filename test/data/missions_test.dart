@@ -40,12 +40,12 @@ void main() {
     expect(generalBigMissions, isNotEmpty);
   });
 
-  test('todas tienen pedido y agradecimiento, y su id no se repite', () {
+  test('todas tienen quién, pedido y agradecimiento, y su id no se repite', () {
     final ids = <String>{};
     for (final t in catalog.all) {
       expect(ids.add(t.id), isTrue, reason: 'repetido: ${t.id}');
       expect(t.id, startsWith('mision_'));
-      for (final texto in [t.texto.pedido, t.texto.gracias]) {
+      for (final texto in [t.texto.quien, t.texto.pedido, t.texto.gracias]) {
         expect(texto.trim(), isNotEmpty, reason: t.id);
         // Las variantes de género, bien cerradas.
         for (final g in [...Genero.values, null]) {

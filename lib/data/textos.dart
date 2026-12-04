@@ -184,6 +184,10 @@ abstract final class Strings {
       '¡Una semana entera de misiones! ¡Misión especial cumplida: '
       '${coins(m, n)}!';
   static const missionNotification = '¡Misión del día cumplida!';
+  static String missionAskedBy(String quien) => 'Pide ayuda: $quien';
+  static const missionDoneShort = '¡Cumplida!';
+  static const missionDetailButton = '¡Vamos!';
+  static const missionOpenDetail = 'Ver la misión del día';
   // REVISAR CON REGI (1.3.1): misiones cumplidas con el juego cerrado.
   static String missionYesterdayReward(TextoMoneda m, int n) =>
       '¡Cumpliste la misión de ayer! Ganaste ${coins(m, n)}.';
@@ -1433,187 +1437,227 @@ const misPasosCancion = 'Música de las etapas';
 const misPasosEstetica = 'Estética';
 
 // ══ Misiones del día ═════════════════════════════════════════════════════
-// REVISAR CON REGI (1.3.1). Cada misión: quién pide ayuda y para qué (la
-// tarjeta suma ": caminá N pasos") y su agradecimiento, en el aviso del
-// premio. Cuáles van en cada etapa: chapter1.dart, chapter2.dart y, con el
+// REVISAR CON REGI (1.3.1). Cada misión: quién pide ayuda (en el recuadro),
+// para qué (la tarjeta suma ": caminá N pasos") y su agradecimiento, en el
+// aviso del premio. Cuáles van en cada etapa: chapter1.dart, chapter2.dart y, con el
 // capítulo 2 terminado, juego.dart.
 
 // ── Capítulo 1 ──
 
 // Jardín de la abuelita (Campo de Caperucitas).
 const misionAbuelitaLana = TextoMision(
+  'La abuelita',
   'Ayudá a la abuelita a juntar lana para tejer',
   '¡Gracias! Con esta lana la abuelita teje y teje y teje.',
 );
 const misionHormigasPetalos = TextoMision(
+  'Las hormiguitas',
   'Ayudá a las hormiguitas a llevar pétalos al hormiguero',
   'Las hormiguitas bailan de contentas: tres vueltas y un saltito.',
 );
 const misionTimoteoRamo = TextoMision(
+  'Timoteo',
   'Ayudá a Timoteo a armar un ramo para su Caperucita Verde Oliva',
   '¡Gracias! Timoteo está feliz con su ramo. ¡Qué lobito tan dulce!',
 );
 const misionCleoOvejas = TextoMision(
+  'Cleo',
   'Ayudá a Cleo a encontrar las ovejas que se escaparon al campo',
   '¡Ya están todas! Una, dos, tres… Cleo bosteza feliz.',
 );
 const misionAbuelitaRegar = TextoMision(
+  'La abuelita',
   'Ayudá a la abuelita a regar las flores amarillas',
   '¡Glu glu! Las flores amarillas quedaron felices.',
 );
 
 // Casa de la abuelita (Campo de Caperucitas).
 const misionAbuelitaMoras = TextoMision(
+  'La abuelita',
   'Ayudá a la abuelita a buscar moras para teñir caperuzas',
   '¡Gracias! Con estas moras sale un lila precioso.',
 );
 const misionAbuelitaOvillo = TextoMision(
+  'La abuelita',
   'Ayudá a la abuelita a buscar el ovillo que rodó por el campo',
   '¡Ahí estaba! Rodó y rodó hasta abajo de una flor.',
 );
 const misionTimoteoCaminar = TextoMision(
+  'Timoteo',
   'Ayudá a Timoteo a practicar cómo camina una Caperucita',
   '¡Gracias! Timoteo ya camina casi, casi como una Caperucita.',
 );
 const misionHadaRocio = TextoMision(
+  'El Hada Madrina',
   'Ayudá al Hada Madrina a juntar gotitas de rocío',
   '¡Gracias! El rocío brilla como estrellitas.',
 );
 const misionHormigasMigas = TextoMision(
+  'Las hormiguitas',
   'Ayudá a las hormiguitas a juntar migas de la merienda',
   'Las hormiguitas bailan: ¡gracias, gracias, gracias!',
 );
 
 // Nido del Rocanón (Árbol Mágico).
 const misionRocanonSemillas = TextoMision(
+  'El Rocanón',
   'Ayudá al Rocanón a juntar semillas de fuego para la merienda',
   '¡Ñam! El Rocanón se las come de un solo bocado.',
 );
 const misionRocanonRamitas = TextoMision(
+  'El Rocanón',
   'Ayudá al Rocanón a juntar ramitas para arreglar su nido',
   '¡Gracias! El nido quedó como nuevo, allá arriba en la copa.',
 );
 const misionHadaRaices = TextoMision(
+  'El Hada Madrina',
   'Ayudá al Hada Madrina a cuidar las raíces del Árbol Mágico',
   '¡Gracias! Si el Árbol está bien, Gramonia está bien.',
 );
 const misionHormigasHojas = TextoMision(
+  'Las hormiguitas',
   'Ayudá a las hormiguitas a subir hojas por el tronco del Árbol',
   'Las hormiguitas bailan en fila: ¡llegaron todas!',
 );
 const misionCleoSiesta = TextoMision(
+  'Cleo',
   'Ayudá a Cleo a buscar un lugar tranquilo para la siesta',
   '¡Gracias! A la sombra del Árbol Mágico se duerme tan bien… zzz.',
 );
 
 // Laberinto de las hormigas (Bosque Mágico).
 const misionHormigasCamino = TextoMision(
+  'Las hormiguitas',
   'Ayudá a las hormiguitas a revisar los caminos del laberinto',
   'Las hormiguitas dan tres vueltas y un saltito: ¡por acá!',
 );
 const misionOsoNectar = TextoMision(
+  'El Oso',
   'Ayudá al Oso a juntar néctar',
   '¡Gracias! Con este néctar el Oso pasa el invierno.',
 );
 const misionAlceCamino = TextoMision(
+  'El Alce',
   'Ayudá al Alce a encontrar el camino de vuelta al Reino Animal',
   '¡Gracias! El Alce ya ve las luces del Reino Animal.',
 );
 const misionJirafaBufanda = TextoMision(
+  'La Jirafa',
   'Ayudá a la Jirafa a buscar su bufanda larga, larga, larga',
   '¡Gracias! La bufanda le da tres vueltas al cuello.',
 );
 const misionHormigasInvierno = TextoMision(
+  'Las hormiguitas',
   'Ayudá a las hormiguitas a guardar semillas para el invierno',
   'Las hormiguitas bailan: ¡el hormiguero está lleno!',
 );
 
 // Puerto (Muelle).
 const misionMarineroRedes = TextoMision(
+  'El viejo marinero',
   'Ayudá al viejo marinero a juntar sus redes',
   '¡Gracias! Huele a sal y a botas mojadas, pero está contento.',
 );
 const misionMarineroCaracoles = TextoMision(
+  'El viejo marinero',
   'Ayudá al viejo marinero a buscar caracoles en la orilla',
   '¡Gracias! El viejo marinero se pone un caracol en la oreja: ¡el mar!',
 );
 const misionKiribikiEnsalada = TextoMision(
+  'Kiribiki',
   'Ayudá a Kiribiki a juntar verduras para la ensalada de León',
   '¡Gracias! Kiribiki cocina una ensalada riquísima.',
 );
 const misionLoboMochila = TextoMision(
+  'El Lobo',
   'Ayudá al Lobo a llenar su mochila',
   '—Bien. Gracias. —dice el Lobo. Y nada más.',
 );
 
 // Montaña Dragón.
 const misionRobertitaPiedra = TextoMision(
+  'La dragona Robertita',
   'Ayudá a la dragona Robertita a buscar una piedra dorada',
   '¡Gracias! Robertita está tan contenta que le sale humito.',
 );
 const misionDragonesGemas = TextoMision(
+  'Los dragones',
   'Ayudá a los dragones a juntar gemas brillantes',
   'Los dragones miran las gemas y dicen: ¡Oooooh!',
 );
 const misionRobertitaVolar = TextoMision(
+  'La dragona Robertita',
   'Ayudá a la dragona Robertita a practicar vuelos cortitos',
   '¡Gracias! Robertita ya vuela de una roca a la otra.',
 );
 const misionDragonesLustrar = TextoMision(
+  'Los dragones',
   'Ayudá a los dragones a lustrar su colección de gemas',
   '¡Brillan tanto que hay que cerrar los ojos!',
 );
 
 // Casa de papá (Ciudad).
 const misionPapaFrutillas = TextoMision(
+  'Papá',
   'Ayudá a papá a buscar frutillas para la mermelada',
   '¡Gracias! Papá prepara mermelada de frutillas, su favorita.',
 );
 const misionPapaChocolatada = TextoMision(
+  'Papá',
   'Ayudá a papá a hacer las compras para la chocolatada',
   '¡Gracias! Hay chocolatada calentita para todos.',
 );
 const misionCleoCiudad = TextoMision(
+  'Cleo',
   'Ayudá a Cleo a contar ovejas para que la Ciudad duerma tranquila',
   '¡Gracias! Una oveja, dos ovejas… zzz.',
 );
 const misionKiribikiQueso = TextoMision(
+  'Kiribiki',
   'Ayudá a Kiribiki a llevarle un queso a León',
   '¡Gracias! Esta vez el queso llegó entero. ¡Ni un mordisco!',
 );
 const misionOsoCorreo = TextoMision(
+  'El Oso',
   'Ayudá al Oso a llevar cartas al correo del Reino Animal',
   '¡Gracias! León ya está repartiendo las cartas.',
 );
 
 // El barco (Muelle).
 const misionMarineroSogas = TextoMision(
+  'El viejo marinero',
   'Ayudá al viejo marinero a juntar sogas para el barco',
   '¡Gracias! Con estas sogas, el barco aguanta cualquier viento.',
 );
 const misionPapaViaje = TextoMision(
+  'Papá',
   'Ayudá a papá a juntar comida para el viaje',
   '¡Gracias! Papá guardó todo en la mochila. ¡Y un frasco de mermelada!',
 );
 const misionLoboCajas = TextoMision(
+  'El Lobo',
   'Ayudá al Lobo a subir cajas al barco',
   '—Bien hecho. —dice el Lobo. Para un Lobo, es muchísimo.',
 );
 const misionHadaBrujula = TextoMision(
+  'El Hada Madrina',
   'Ayudá al Hada Madrina a buscar una brújula para el viaje',
   '¡Gracias! La aguja apunta lejos, más allá de las Islas Arcoíris.',
 );
 
 // Especiales del capítulo 1.
 const misionEspecialRocanon = TextoMision(
+  'El Rocanón',
   'Ayudá al Rocanón a llevar semillas de fuego hasta la copa del Árbol Mágico',
   '¡Gracias! Desde la copa, el Rocanón te saluda con un grito enorme.',
 );
 const misionEspecialDragones = TextoMision(
+  'Los dragones',
   'Ayudá a los dragones a buscar las gemas más brillantes de Gramonia',
   'Los dragones echan humito de la emoción. ¡Qué tesoro!',
 );
 const misionEspecialHada = TextoMision(
+  'El Hada Madrina',
   'Ayudá al Hada Madrina a recorrer los caminos que llevan al Árbol Mágico',
   '¡Gracias! Todos los caminos quedaron listos para quien los necesite.',
 );
@@ -1622,162 +1666,198 @@ const misionEspecialHada = TextoMision(
 
 // Hacia la Isla Roja (navegando).
 const misionDelfinPeces = TextoMision(
+  'El delfín',
   'Ayudá al delfín a juntar peces para la cena',
   '¡Ñam! El delfín salta de contento.',
 );
 const misionSofiaEmpujar = TextoMision(
+  'Sofía',
   'Ayudá a Sofía a llevar el barco hasta la Isla Roja',
   '¡Gracias! Ya se ve la arena roja a lo lejos.',
 );
 const misionCapelobosMuelle = TextoMision(
+  'Los Cape-Lobos',
   'Ayudá a los Cape-Lobos a preparar su muelle para el barco',
   '¡Gracias! Hace muchísimo que no llega un barco.',
 );
 const misionLoboCaballitoConchas = TextoMision(
+  'El Lobo-Caballito de Mar',
   'Ayudá al Lobo-Caballito de Mar a juntar conchas para su tienda',
   '—Bien. Gracias. —dice el Lobo-Caballito. Y vuelve al agua.',
 );
 
 // El mapa de las Islas Arcoíris (Isla Roja).
 const misionCapelobosCocos = TextoMision(
+  'Los Cape-Lobos',
   'Ayudá a los Cape-Lobos a juntar cocos de las palmeras',
   '¡Gracias! Hay cocos para todos. ¡Toc, toc, toc!',
 );
 const misionCapelobosMirador = TextoMision(
+  'Los Cape-Lobos',
   'Ayudá a los Cape-Lobos a mirar el mar desde el mirador',
   '¡Gracias! Ni una Caperucita Pirata a la vista.',
 );
 const misionCapelobosEcos = TextoMision(
+  'Los Cape-Lobos',
   'Ayudá a los Cape-Lobos a contar los ecos de la cueva',
   '¡Gracias! Gracias… gracias… gracias…',
 );
 const misionDelfinPlaya = TextoMision(
+  'El delfín',
   'Ayudá al delfín a buscar peces cerca de la playa roja',
   '¡Ñam! El delfín da una voltereta en el aire.',
 );
 
 // Isla Naranja.
 const misionEnanosTunel = TextoMision(
+  'Los enanos naranjas',
   'Ayudá a los enanos naranjas a cavar un túnel nuevo',
   '¡Gracias! El túnel nuevo ya llega hasta la playa.',
 );
 const misionEnanosHongos = TextoMision(
+  'Los enanos naranjas',
   'Ayudá a los enanos naranjas a regar los hongos luminosos',
   '¡Gracias! Los túneles brillan más que nunca.',
 );
 const misionEnanosZanahorias = TextoMision(
+  'Los enanos naranjas',
   'Ayudá a los enanos naranjas a buscar zanahorias bajo tierra',
   '¡Ñam! Zanahorias naranjas para los enanos naranjas.',
 );
 const misionDelfinVuelta = TextoMision(
+  'El delfín',
   'Ayudá al delfín a dar la vuelta a la Isla Naranja',
   '¡Gracias! El delfín ya conoce todas sus playas.',
 );
 
 // Isla Amarilla.
 const misionEsqueletosPelota = TextoMision(
+  'Los esqueletos amarillos',
   'Ayudá a los esqueletos amarillos a buscar su pelota',
   '¡Clac, clac! Ya pueden seguir jugando.',
 );
 const misionEsqueletosCamas = TextoMision(
+  'Los esqueletos amarillos',
   'Ayudá a los esqueletos amarillos a preparar camas para los viajeros',
   '¡Gracias! Esta noche todos duermen bien.',
 );
 const misionEsqueletosFogata = TextoMision(
+  'Los esqueletos amarillos',
   'Ayudá a los esqueletos amarillos a juntar ramitas para la fogata',
   '¡Clac, clac, clac! Así bailan los esqueletos alrededor del fuego.',
 );
 const misionEnanosVecinos = TextoMision(
+  'Los enanos naranjas',
   'Ayudá a los enanos naranjas a llevarles hongos luminosos a sus vecinos',
   '¡Gracias! Ahora la Isla Amarilla también brilla de noche.',
 );
 
 // Isla Celeste.
 const misionDuendecillosBaile = TextoMision(
+  'Los duendecillos',
   'Ayudá a los duendecillos a ensayar un baile nuevo',
   '¡Gracias! Bailan para acá y para allá y media vuelta.',
 );
 const misionDuendecillosCancion = TextoMision(
+  'Los duendecillos',
   'Ayudá a los duendecillos a juntar notas para una canción',
   '¡La la la! Los duendecillos cantan felices.',
 );
 const misionDuendecillosCasa = TextoMision(
+  'Los duendecillos',
   'Ayudá a los duendecillos a juntar ramitas para hacer su casa',
   '¡Gracias! Con una casa así, no necesitan los barcos de nadie.',
 );
 const misionDelfinCuidar = TextoMision(
+  'El delfín',
   'Ayudá al delfín a cuidar el barco esta noche',
   '¡Gracias! A la mañana, el barco seguía en su lugar.',
 );
 
 // Isla Azul.
 const misionMonosBananas = TextoMision(
+  'Los monos azules',
   'Ayudá a los monos azules a juntar bananas',
   '¡Gracias! Los monos azules aplauden colgados de la cola.',
 );
 const misionRanasCharco = TextoMision(
+  'Las ranas azules',
   'Ayudá a las ranas azules a encontrar su charco',
   '¡Croac, croac! ¡Gracias!',
 );
 const misionTortugaPlaya = TextoMision(
+  'La tortuga azul',
   'Ayudá a la tortuga azul a llegar a la playa',
   '¡Gracias! Lento, lento, pero llegó.',
 );
 const misionTucanesFrutas = TextoMision(
+  'Los tucanes azules',
   'Ayudá a los tucanes azules a buscar frutas',
   '¡Gracias! Los tucanes comparten las frutas con todos.',
 );
 const misionMariposasFlores = TextoMision(
+  'Las mariposas azules',
   'Ayudá a las mariposas azules a encontrar flores',
   '¡Gracias! Las mariposas azules vuelan de flor en flor.',
 );
 
 // Isla Violeta.
 const misionSirenahadasCancion = TextoMision(
+  'Las sirenahadas',
   'Ayudá a las sirenahadas a ensayar una canción tranquila',
   '¡Gracias! Hasta las olas se calmaron.',
 );
 const misionPrincesaPeine = TextoMision(
+  'La princesa sirenahada',
   'Ayudá a la princesa sirenahada a buscar su peine de caracol',
   '¡Gracias! La princesa se peina y canta bajito.',
 );
 const misionSirenahadasConchas = TextoMision(
+  'Las sirenahadas',
   'Ayudá a las sirenahadas a juntar conchas violetas',
   '¡Gracias! Con las conchas arman un collar enorme.',
 );
 const misionDelfinSirenahadas = TextoMision(
+  'El delfín',
   'Ayudá al delfín a jugar a la mancha con las sirenahadas',
   '¡Gracias! Nadie sabe quién ganó, pero todos se rieron.',
 );
 
 // La última travesía (hacia la Isla Negra).
 const misionSofiaRemar = TextoMision(
+  'Sofía',
   'Ayudá a Sofía a remar el bote hacia la Isla Negra',
   '¡Gracias! La Isla Negra está cada vez más cerca.',
 );
 const misionDelfinOlas = TextoMision(
+  'El delfín',
   'Ayudá al delfín a abrir camino entre las olas',
   '¡Gracias! El delfín salta y muestra el camino.',
 );
 const misionLoboCaballitoVigilar = TextoMision(
+  'El Lobo-Caballito de Mar',
   'Ayudá al Lobo-Caballito de Mar a vigilar las olas grandes',
   '—Buen trabajo. Seguimos. —dice el Lobo-Caballito.',
 );
 const misionSofiaPluma = TextoMision(
+  'Sofía',
   'Ayudá a Sofía a cuidar la pluma del Rocanón del viento',
   '¡Gracias! La pluma sigue brillando, sana y salva.',
 );
 
 // Especiales del capítulo 2.
 const misionEspecialIslas = TextoMision(
+  'Las Islas Arcoíris',
   'Ayudá a llevar noticias de isla en isla',
   '¡Gracias! Las Islas Arcoíris vuelven a estar conectadas.',
 );
 const misionEspecialDelfin = TextoMision(
+  'El delfín',
   'Ayudá al delfín a cruzar el Mar Arcoíris de punta a punta',
   '¡Gracias! El delfín salta tan alto que toca una nube.',
 );
 const misionEspecialCapelobos = TextoMision(
+  'Los Cape-Lobos',
   'Ayudá a los Cape-Lobos a invitar a todas las islas a una fiesta',
   '¡Gracias! Los Cape-Lobos gritan: ¡Vuelvan pronto, y con más amigos!',
 );
@@ -1785,30 +1865,37 @@ const misionEspecialCapelobos = TextoMision(
 // ── Generales (con el capítulo 2 terminado) ──
 
 const misionGeneralAbuelita = TextoMision(
+  'La abuelita',
   'Ayudá a la abuelita a tejer caperuzas de todos los colores',
   '¡Gracias! Hay una caperuza para cada Isla Arcoíris.',
 );
 const misionGeneralPapa = TextoMision(
+  'Papá',
   'Ayudá a papá a preparar mermelada para cuando vuelvan',
   '¡Gracias! Papá guarda el frasco más grande para vos.',
 );
 const misionGeneralRocanon = TextoMision(
+  'El Rocanón',
   'Ayudá al Rocanón a buscar semillas de fuego',
   '¡Ñam! El Rocanón te guarda una pluma brillante.',
 );
 const misionGeneralHormigas = TextoMision(
+  'Las hormiguitas',
   'Ayudá a las hormiguitas a abrir un camino nuevo en el Bosque',
   'Las hormiguitas bailan: tres vueltas y un saltito.',
 );
 const misionGeneralDragones = TextoMision(
+  'Los dragones',
   'Ayudá a los dragones a juntar gemas',
   'Los dragones echan humito de alegría.',
 );
 const misionGeneralEspecialArbol = TextoMision(
+  'El Árbol Mágico',
   'Ayudá a cuidar el Árbol Mágico, de las raíces a la copa',
   '¡Gracias! Si el Árbol está bien, Gramonia está bien.',
 );
 const misionGeneralEspecialIslas = TextoMision(
+  'Los amigos de las Islas Arcoíris',
   'Ayudá a visitar a los amigos de las Islas Arcoíris',
   '¡Gracias! Todas las islas te mandan saludos.',
 );

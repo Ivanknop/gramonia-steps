@@ -58,6 +58,8 @@ void main() {
       random: FixedRandom(dice),
       // El aviso del bono del día se prueba aparte (coins_test).
       dailyBonus: CoinRange.none,
+      // Y la misión del día, en mission_test.
+      missions: null,
     );
     await controller.start();
     // El timer del cambio de día tiene que cerrarse dentro de cada test.

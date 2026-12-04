@@ -53,6 +53,7 @@ void main() {
         random: FixedRandom(dice),
         saveDelay: Duration.zero,
         dailyBonus: daily,
+        missions: null, // La misión del día se prueba en mission_test.
       );
 
   /// En la etapa [id], ya llegados, con [coins] monedas.
