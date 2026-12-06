@@ -66,6 +66,16 @@ void main() {
     }
   });
 
+  test('si no hay personaje, el dibujo sale de un objeto', () {
+    final t = catalog.template('mision_monos_bananas');
+    final c = catalog.character(t);
+    expect(c?.image, 'assets/items/mono_azul.webp');
+    expect(
+      catalog.character(catalog.template('mision_papa_viaje'))?.image,
+      'assets/characters/papa.webp',
+    );
+  });
+
   test('la misma fecha da siempre la misma plantilla', () {
     final pool = catalog.poolFor(at('cap1', 3));
     for (final date in ['2026-12-02', '2027-01-15', '2027-03-30']) {

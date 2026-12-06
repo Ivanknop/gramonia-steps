@@ -341,19 +341,27 @@ const chapter2 = Chapter(
         MissionTemplate(
           id: 'mision_monos_bananas',
           texto: t.misionMonosBananas,
+          character: 'mono_azul',
         ),
-        MissionTemplate(id: 'mision_ranas_charco', texto: t.misionRanasCharco),
+        MissionTemplate(
+          id: 'mision_ranas_charco',
+          texto: t.misionRanasCharco,
+          character: 'rana_azul',
+        ),
         MissionTemplate(
           id: 'mision_tortuga_playa',
           texto: t.misionTortugaPlaya,
+          character: 'tortuga_azul',
         ),
         MissionTemplate(
           id: 'mision_tucanes_frutas',
           texto: t.misionTucanesFrutas,
+          character: 'tucan_azul',
         ),
         MissionTemplate(
           id: 'mision_mariposas_flores',
           texto: t.misionMariposasFlores,
+          character: 'mariposa_azul',
         ),
       ],
       mapPoint: _islaAzul,

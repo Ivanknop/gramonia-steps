@@ -46,13 +46,22 @@ class MissionCatalog {
     return null;
   }
 
-  /// El dibujo de quien pide ayuda, de cualquier capítulo, o null.
+  /// El dibujo de quien pide ayuda, de cualquier capítulo, o null. Se
+  /// busca entre los personajes y, si no está, entre los objetos (los
+  /// animales de la Isla Azul ya están dibujados como objetos).
   Character? character(MissionTemplate? t) {
     final id = t?.character;
     if (id == null) return null;
     for (final c in campaign.chapters) {
       for (final ch in c.characters) {
         if (ch.id == id) return ch;
+      }
+    }
+    for (final c in campaign.chapters) {
+      for (final item in c.items) {
+        if (item.id == id) {
+          return Character(id: id, name: item.name, image: item.image);
+        }
       }
     }
     return null;

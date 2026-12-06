@@ -86,6 +86,12 @@ const chapter1 = Chapter(
     Character(id: 'papa', name: t.papa),
     // Atiende la Tienda del Lobo.
     Character(id: 'lobo', name: t.lobo, animation: 'lobo_animado'),
+    // Piden ayuda en las misiones del día.
+    Character(id: 'viejo_marinero', name: t.viejoMarinero),
+    Character(id: 'timoteo', name: t.timoteo),
+    Character(id: 'cleo', name: t.cleo),
+    Character(id: 'kiribiki', name: t.kiribiki),
+    Character(id: 'jirafa', name: t.jirafa),
   ],
   items: [
     // Etapa 1.
@@ -136,8 +142,16 @@ const chapter1 = Chapter(
           texto: t.misionHormigasPetalos,
           character: 'hormigas',
         ),
-        MissionTemplate(id: 'mision_timoteo_ramo', texto: t.misionTimoteoRamo),
-        MissionTemplate(id: 'mision_cleo_ovejas', texto: t.misionCleoOvejas),
+        MissionTemplate(
+          id: 'mision_timoteo_ramo',
+          texto: t.misionTimoteoRamo,
+          character: 'timoteo',
+        ),
+        MissionTemplate(
+          id: 'mision_cleo_ovejas',
+          texto: t.misionCleoOvejas,
+          character: 'cleo',
+        ),
         MissionTemplate(
           id: 'mision_abuelita_regar',
           texto: t.misionAbuelitaRegar,
@@ -168,6 +182,7 @@ const chapter1 = Chapter(
         MissionTemplate(
           id: 'mision_timoteo_caminar',
           texto: t.misionTimoteoCaminar,
+          character: 'timoteo',
         ),
         MissionTemplate(
           id: 'mision_hada_rocio',
@@ -216,7 +231,11 @@ const chapter1 = Chapter(
           texto: t.misionHormigasHojas,
           character: 'hormigas',
         ),
-        MissionTemplate(id: 'mision_cleo_siesta', texto: t.misionCleoSiesta),
+        MissionTemplate(
+          id: 'mision_cleo_siesta',
+          texto: t.misionCleoSiesta,
+          character: 'cleo',
+        ),
       ],
       mapPoint: _arbolMagico,
       texto: t.nido,
@@ -257,6 +276,7 @@ const chapter1 = Chapter(
         MissionTemplate(
           id: 'mision_jirafa_bufanda',
           texto: t.misionJirafaBufanda,
+          character: 'jirafa',
         ),
         MissionTemplate(
           id: 'mision_hormigas_invierno',
@@ -302,14 +322,17 @@ const chapter1 = Chapter(
         MissionTemplate(
           id: 'mision_marinero_redes',
           texto: t.misionMarineroRedes,
+          character: 'viejo_marinero',
         ),
         MissionTemplate(
           id: 'mision_marinero_caracoles',
           texto: t.misionMarineroCaracoles,
+          character: 'viejo_marinero',
         ),
         MissionTemplate(
           id: 'mision_kiribiki_ensalada',
           texto: t.misionKiribikiEnsalada,
+          character: 'kiribiki',
         ),
         MissionTemplate(
           id: 'mision_lobo_mochila',
@@ -401,10 +424,15 @@ const chapter1 = Chapter(
           texto: t.misionPapaChocolatada,
           character: 'papa',
         ),
-        MissionTemplate(id: 'mision_cleo_ciudad', texto: t.misionCleoCiudad),
+        MissionTemplate(
+          id: 'mision_cleo_ciudad',
+          texto: t.misionCleoCiudad,
+          character: 'cleo',
+        ),
         MissionTemplate(
           id: 'mision_kiribiki_queso',
           texto: t.misionKiribikiQueso,
+          character: 'kiribiki',
         ),
         MissionTemplate(id: 'mision_oso_correo', texto: t.misionOsoCorreo),
       ],
@@ -437,6 +465,7 @@ const chapter1 = Chapter(
         MissionTemplate(
           id: 'mision_marinero_sogas',
           texto: t.misionMarineroSogas,
+          character: 'viejo_marinero',
         ),
         MissionTemplate(
           id: 'mision_papa_viaje',

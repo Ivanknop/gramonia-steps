@@ -70,8 +70,8 @@ class MissionTemplate {
   final String id;
   final TextoMision texto;
 
-  /// `id` del dibujo de quien pide ayuda (un `Character` de algún capítulo),
-  /// o null si no tiene.
+  /// `id` del dibujo de quien pide ayuda: un `Character` de algún capítulo
+  /// o, si no hay, un objeto (`ItemType`). Null si no tiene.
   final String? character;
 }
 
