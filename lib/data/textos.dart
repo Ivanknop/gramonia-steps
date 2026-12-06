@@ -675,6 +675,11 @@ const hormigas = 'Hormigas guardianas';
 const dragones = 'Dragones';
 const papa = 'Papá';
 const lobo = 'Lobo';
+const viejoMarinero = 'Viejo marinero';
+const timoteo = 'Timoteo';
+const cleo = 'Cleo';
+const kiribiki = 'Kiribiki';
+const jirafa = 'Jirafa';
 
 // ── Etapa 1: Un paseo por el jardín ─────────────────────────────────────
 
