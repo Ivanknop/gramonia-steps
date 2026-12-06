@@ -8,6 +8,7 @@ import 'dart:io';
 
 import 'package:rpg/data/capitulos.dart';
 import 'package:rpg/data/juego.dart';
+import 'package:rpg/logic/mission_catalog.dart';
 
 void main() {
   final wanted = <String, String>{};
@@ -50,6 +51,24 @@ void main() {
     }
   }
 
+  // Misiones: quien pide ayuda tiene que tener dibujo (personaje u objeto).
+  final catalog = MissionCatalog(
+    capitulos,
+    general: generalMissions,
+    generalBig: generalBigMissions,
+  );
+  final noDrawing = <String, List<String>>{};
+  for (final t in catalog.all) {
+    if (t.character == null) {
+      (noDrawing[t.texto.quien] ??= []).add(t.id);
+    } else if (catalog.character(t) case final c?) {
+      wanted[c.image] ??= 'misión ${t.id}';
+    } else {
+      wanted['assets/characters/${t.character}.webp'] =
+          'misión ${t.id} (no hay personaje ni objeto ${t.character})';
+    }
+  }
+
   final present = <String>{
     for (final dir in [
       'assets/items',
@@ -83,6 +102,11 @@ void main() {
   print('Opcionales que todavía no están (${optionalMissing.length}):');
   for (final path in optionalMissing) {
     print('  - $path  ← ${optional[path]}');
+  }
+  print('');
+  print('Misiones sin dibujo de quien pide ayuda (${noDrawing.length}):');
+  for (final MapEntry(key: quien, value: ids) in noDrawing.entries) {
+    print('  - $quien: ${ids.join(', ')}');
   }
   print('');
   print('Sobran (${extra.length}):');
