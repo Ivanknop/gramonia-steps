@@ -1,0 +1,11 @@
+{
+  "intro": {"archivo": "Walking_for_Gramonia.mp3", "desde": 11.0},
+  "final": {"archivo": "Tales_at_Twilight.mp3", "desde": 0.0},
+  "aventura": {"archivo": "Path_Through_the_Ferns.mp3", "desde": 0.0},
+  "tension": {"archivo": "Across_The_Dragon_Peaks.mp3", "desde": 0.0},
+  "tienda/campo_de_flores": {"archivo": "campo_de_flores.mp3", "desde": 0.0, "max": 45.0},
+  "tienda/mar_en_calma": {"archivo": "mar_en_calma.mp3", "desde": 0.0, "max": 45.0},
+  "tienda/nana_de_las_estrellas": {"archivo": "nana_de_las_estrellas.mp3", "desde": 0.0, "max": 45.0},
+  "tienda/paso_valiente": {"archivo": "paso_valiente.mp3", "desde": 0.0, "max": 45.0},
+  "tienda/atardecer_en_el_muelle": {"archivo": "atardecer_en_el_muelle.mp3", "desde": 0.0, "max": 45.0}
+}

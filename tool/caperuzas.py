@@ -6,7 +6,7 @@
 
 Toma los dibujos de arte/personajes/ (los de SOFIA), cambia el tono de los
 píxeles de la caperuza lila (conservando luces y sombras) y los convierte
-como tool/convert_art.py a assets/characters/<id>_<color>.webp. En los GIF,
+como canon/tool/convert_art.py a assets/characters/<id>_<color>.webp. En los GIF,
 cuadro por cuadro.
 
 - Solo cambian las manchas violetas grandes (la caperuza): las chiquitas,
@@ -29,7 +29,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'canon/tool'))
 import convert_art  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
