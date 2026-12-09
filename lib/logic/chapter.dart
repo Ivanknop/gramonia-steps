@@ -263,9 +263,13 @@ class RandomSpawn extends Spawn {
     required super.items,
     required super.every,
     required this.oneIn,
+    this.coinsOnMiss = true,
   });
 
   final int oneIn;
+
+  /// Si al fallar la tirada da monedas (las ramitas y hojas, no).
+  final bool coinsOnMiss;
 
   /// Pasos sin aparecer después de los cuales sale seguro.
   int get guaranteeSteps => 3 * oneIn * every;

@@ -561,15 +561,26 @@ class ChapterEngine {
     final needs = beetleShopNeeds(p);
     return sold != null &&
         needs > 0 &&
-        (sold.lastOnes == null || needs <= sold.lastOnes!);
+        (sold.lastOnes == null ||
+            needs <= sold.lastOnes! ||
+            _unblocks(p, sold.item));
+  }
+
+  /// Si un fijo que espera (una práctica, un mural) necesita [itemId].
+  bool _unblocks(ChapterProgress p, String itemId) {
+    final (_, condition) = waiting(p) ?? (null, null);
+    if (condition == null) return false;
+    return [
+      ...condition.needs,
+      ...condition.uses,
+    ].any((r) => r.item == itemId && p.count(itemId) < r.count);
   }
 
   /// Si los escarabajos cambian algo ahora y alcanza lo que piden.
   bool canBuyFromBeetles(ChapterProgress p) =>
       beetleShopOpen(p) &&
-      currentStage(p)!.beetleShop!.cost.every(
-        (r) => p.count(r.item) >= r.count,
-      );
+      currentStage(p)!.beetleShop!.cost
+          .every((r) => p.count(r.item) >= r.count);
 
   /// Cambia ramitas y hojas por lo que venden los escarabajos (puede
   /// completar una receta o la etapa).
@@ -642,7 +653,7 @@ class ChapterEngine {
         final hit =
             random.nextInt(spawn.oneIn) == 0 || since >= spawn.guaranteeSteps;
         run.sinceLast[spawn.key] = hit ? 0 : since;
-        if (!hit && !_isComplete(stage, run.inventory)) {
+        if (!hit && spawn.coinsOnMiss && !_isComplete(stage, run.inventory)) {
           run.coins += chapter.coinsPerMiss.roll(random);
         }
         return hit;

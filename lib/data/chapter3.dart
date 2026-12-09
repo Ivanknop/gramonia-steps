@@ -19,8 +19,19 @@ const _volcan = MapPoint(0.5, 0.36); // Centro: la subida.
 const _nido = MapPoint(0.5, 0.45); // El cráter.
 
 /// Lo común de todas las etapas: lo que piden los escarabajos.
-const _ramitas = RandomSpawn(items: ['ramita'], every: 100, oneIn: 6);
-const _hojas = RandomSpawn(items: ['hoja'], every: 100, oneIn: 6);
+/// Al fallar no dan caracolas (si no, el capítulo daba el doble que el 2).
+const _ramitas = RandomSpawn(
+  items: ['ramita'],
+  every: 100,
+  oneIn: 6,
+  coinsOnMiss: false,
+);
+const _hojas = RandomSpawn(
+  items: ['hoja'],
+  every: 100,
+  oneIn: 6,
+  coinsOnMiss: false,
+);
 
 /// Lo que piden los escarabajos de la tienda. Nunca más de lo que se junta
 /// en unos 3.000 pasos (test).

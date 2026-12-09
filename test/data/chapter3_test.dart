@@ -315,4 +315,47 @@ void main() {
     final saved = 1 - average(true) / average(false);
     expect(saved, inInclusiveRange(0.03, 0.20));
   });
+
+  test('si una práctica espera un ánimo, la tienda lo cambia aunque no sea '
+      'de los últimos 2, y se destraba en ese momento', () {
+    // Pasos para despegar (la 5.ª práctica), con 5 plumas en su lugar, sin
+    // ánimos: espera.
+    final p = inStage(
+      'aprender_a_volar',
+      steps: 5 * 2700,
+      inv: {
+        'practica_abrir_alas': 1,
+        'practica_aletear': 1,
+        'practica_saltito': 1,
+        'practica_planear': 1,
+        'ala_limpia': 2,
+        'pluma_en_su_lugar': 5,
+        'pluma_vieja': 4,
+        'ramita': 4,
+        'hoja': 3,
+      },
+    );
+    expect(engine.waiting(p)!.$1.id, 'practica_despegar');
+    expect(engine.beetleShopNeeds(p), 3); // Faltan 3: no son los últimos 2.
+    expect(engine.beetleShopOpen(p), isTrue);
+    final r = engine.buyFromBeetles(p, ByMaxRandom({}));
+    expect(r.progress.count('animo'), 1);
+    expect(r.progress.count('practica_despegar'), 1);
+    expect(engine.waiting(r.progress), isNull);
+    // Sin nada que espere un ánimo y con 3 por juntar, está cerrada.
+    expect(
+      engine.beetleShopOpen(inStage('aprender_a_volar', steps: 100)),
+      isFalse,
+    );
+  });
+
+  test('las ramitas y hojas no dan caracolas al fallar', () {
+    for (final stage in chapter3.stages) {
+      for (final s in stage.spawns.whereType<RandomSpawn>()) {
+        if (s.items.contains('ramita') || s.items.contains('hoja')) {
+          expect(s.coinsOnMiss, isFalse, reason: stage.id);
+        }
+      }
+    }
+  });
 }
