@@ -733,10 +733,11 @@ void main() {
     test('v10 en el capítulo 3: el escarabajo sigue esperando', () {
       final game = decode(files['v10_cap3.json']!);
       expect(game.chapterId, 'cap3');
-      expect(game.chapter.stageIndex, 1);
-      expect(game.chapter.barter!.item, 'pluma_vieja');
+      expect(game.chapter.stageIndex, 2);
+      expect(game.chapter.barter!.item, 'dibujo_escarabajo');
+      expect(game.chapter.barter!.cost, {'ramita': 4, 'hoja': 3});
       expect(game.chapter.barter!.date, '2026-12-10');
-      expect(game.chapter.count('ramita'), 13);
+      expect(game.chapter.count('ramita'), 57);
       expect(
         capitulos.engine('cap2').isFinished(game.progressOf('cap2')!),
         isTrue,

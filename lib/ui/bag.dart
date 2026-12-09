@@ -318,6 +318,13 @@ class _BagScreenState extends State<BagScreen> {
 String _useText(Chapter chapter, ItemType item, ItemUse use) => switch (use) {
   NeededFor(:final stage, :final count) => Strings.neededFor(count, stage.name),
   UsedIn(:final stage) => Strings.usedIn(stage.name),
+  TradedIn(:final exchange) when exchange.each => Strings.recipeFor(
+    chapter.item(exchange.outputs.first).foundName,
+    [
+      for (final id in exchange.inputs)
+        if (id != item.id) chapter.item(id).foundName,
+    ].join(Strings.and),
+  ),
   TradedIn(:final stage, :final exchange) => Strings.tradedFor(
     exchange.count,
     exchange.outputs.length == 1

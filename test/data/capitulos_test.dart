@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:rpg/data/capitulos.dart';
 import 'package:rpg/logic/chapter.dart';
 import 'package:rpg/logic/chapter_engine.dart';
@@ -29,9 +31,30 @@ void main() {
         }
       });
 
+      /// Camina de a 1.000 pasos, entra a cada etapa y compra en la tienda
+      /// de los escarabajos solo lo que no sale caminando (el fuego).
+      ({bool finished, List<ChapterEvent> events}) play(Random r) {
+        var p = engine.start();
+        final events = <ChapterEvent>[];
+        for (var i = 0; i < 1000 && !engine.isFinished(p); i++) {
+          final a = engine.advance(engine.enter(p), 1000, r);
+          events.addAll(a.events);
+          p = engine.enter(a.progress);
+          final stage = engine.currentStage(p);
+          final sold = stage?.beetleShop?.item;
+          while (engine.canBuyFromBeetles(p) &&
+              !stage!.spawns.any((s) => s.items.contains(sold))) {
+            final b = engine.buyFromBeetles(p, r);
+            events.addAll(b.events);
+            p = engine.enter(b.progress);
+          }
+        }
+        return (finished: engine.isFinished(p), events: events);
+      }
+
       test('con suerte total (todo sale) termina y da cada recompensa', () {
-        final r = engine.advanceAll(engine.start(), 1000000, FixedRandom(0));
-        expect(engine.isFinished(r.progress), isTrue);
+        final r = play(FixedRandom(0));
+        expect(r.finished, isTrue);
         expect(
           r.events.whereType<StageCompleted>().map((e) => e.stage.id),
           chapter.stages.map((s) => s.id),
@@ -39,12 +62,7 @@ void main() {
       });
 
       test('con mala suerte total, la garantía y los canjes lo terminan', () {
-        final r = engine.advanceAll(
-          engine.start(),
-          1000000,
-          FixedRandom(999999),
-        );
-        expect(engine.isFinished(r.progress), isTrue);
+        expect(play(FixedRandom(999999)).finished, isTrue);
       });
     });
   }

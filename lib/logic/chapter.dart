@@ -346,6 +346,24 @@ class CoinPurchase {
   final String message;
 }
 
+/// La tienda de los escarabajos de una etapa: cambia [item] por [cost]
+/// (ramitas y hojas) mientras haga falta. [line] es lo que se cuenta.
+class BeetleShopItem {
+  const BeetleShopItem({
+    required this.item,
+    required this.cost,
+    required this.line,
+    this.lastOnes,
+  });
+
+  final String item;
+  final List<Requirement> cost;
+  final String line;
+
+  /// Si está, solo ayuda con los últimos que faltan (para el balance).
+  final int? lastOnes;
+}
+
 /// Lo único que vende la Tienda del Lobo en una etapa, en vez de lo que pide:
 /// [item] a [price] monedas cada uno.
 class ShopItem {
@@ -401,6 +419,7 @@ class TextoTrueque {
     required this.aceptar,
     required this.gracias,
     required this.seVa,
+    this.tienda = '',
   });
 
   /// "Escarabajo".
@@ -420,6 +439,9 @@ class TextoTrueque {
 
   /// Aviso cuando se va sin trueque.
   final String seVa;
+
+  /// Título de la tienda de los escarabajos.
+  final String tienda;
 }
 
 /// Cuánto pide el escarabajo por un objeto que sale 1 en [oneInFrom] o más
@@ -490,11 +512,21 @@ class Exchange {
     required this.count,
     required this.outputs,
     required this.message,
+    this.each = false,
   });
 
   final List<String> inputs;
   final int count;
   final List<String> outputs;
+
+  /// Receta: pide [count] de cada uno de [inputs] (palo y fuego), no
+  /// [count] entre todos.
+  final bool each;
+
+  /// Cuántos hay para el canje (en las recetas, el que menos hay).
+  int have(Map<String, int> inventory) => each
+      ? inputs.map((id) => inventory[id] ?? 0).reduce((a, b) => a < b ? a : b)
+      : inputs.fold(0, (sum, id) => sum + (inventory[id] ?? 0));
 
   /// Texto del aviso. `{objeto}` se reemplaza por el objeto que se recibe.
   final String message;
@@ -546,6 +578,7 @@ class Stage {
     this.coinPurchase,
     this.shopItem,
     this.shopClosed,
+    this.beetleShop,
     required this.reward,
     required this.background,
     required this.introCharacter,
@@ -617,6 +650,9 @@ class Stage {
 
   /// Si está, la tienda vende solo esto en la etapa (las gemas del canje).
   final ShopItem? shopItem;
+
+  /// Lo que cambian los escarabajos en esta etapa, o null.
+  final BeetleShopItem? beetleShop;
 
   /// Si está, la tienda no vende nada en esta etapa, ni siquiera en su
   /// tramo ni la comida de quien acompaña (la tormenta). Es lo que dice
@@ -743,7 +779,8 @@ class Chapter {
     for (var i = 0; i < stages.length; i++) {
       final stage = stages[i];
       if (stage.spawns.any((s) => s.items.contains(itemId)) ||
-          stage.exchanges.any((e) => e.outputs.contains(itemId))) {
+          stage.exchanges.any((e) => e.outputs.contains(itemId)) ||
+          stage.beetleShop?.item == itemId) {
         return i;
       }
     }

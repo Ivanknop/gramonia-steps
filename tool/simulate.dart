@@ -128,6 +128,14 @@ void play(Random random, Result out, {required bool buy}) {
       traded++;
       record(stage);
     }
+    // Tienda de los escarabajos: sin usarla, solo lo que no sale de otra
+    // forma (el fuego de las antorchas).
+    while (engine.canBuyFromBeetles(p) && (buy || onlyFromBeetles(p))) {
+      final stage = p.stageIndex;
+      p = engine.enter(engine.buyFromBeetles(p, random).progress);
+      traded++;
+      record(stage);
+    }
     // Se alimenta a quien acompaña apenas se puede.
     while (engine.canFeed(p)) {
       final stage = p.stageIndex;
@@ -142,6 +150,13 @@ void play(Random random, Result out, {required bool buy}) {
   out.bought.add(bought);
   out.fed.add(fed);
   out.traded.add(traded);
+}
+
+/// Lo que vende la tienda de los escarabajos y no sale caminando.
+bool onlyFromBeetles(ChapterProgress p) {
+  final stage = engine.currentStage(p);
+  final id = stage?.beetleShop?.item;
+  return id != null && !stage!.spawns.any((s) => s.items.contains(id));
 }
 
 String fmt(num n) {
@@ -238,7 +253,7 @@ void main(List<String> arguments) {
   final barter = chapter.barter != null;
   print(
     barter
-        ? '### Aceptando todos los trueques del escarabajo\n'
+        ? '### Aceptando todos los trueques y usando la tienda de los escarabajos\n'
         : '### Comprando todo lo posible en la Tienda del Lobo\n',
   );
   table(buying);
@@ -249,7 +264,7 @@ void main(List<String> arguments) {
   );
   if (barter) {
     print(
-      'Trueques aceptados: ${mean(buying.traded).toStringAsFixed(1)} '
+      'Trueques y cambios en la tienda de los escarabajos: ${mean(buying.traded).toStringAsFixed(1)} '
       '(promedio).',
     );
   }

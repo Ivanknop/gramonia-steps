@@ -530,6 +530,72 @@ class ChapterEngine {
     ]);
   }
 
+  // ── Tienda de los escarabajos ──
+
+  /// Cuántos [BeetleShopItem.item] hacen falta todavía en la etapa: los que
+  /// pide, o los que faltan para la receta que lo usa. 0: no se cambia.
+  int beetleShopNeeds(ChapterProgress p) {
+    final stage = currentStage(p);
+    final sold = stage?.beetleShop;
+    if (stage == null || sold == null) return 0;
+    if (isTraveling(p) || needsEntering(p)) return 0;
+    final id = sold.item;
+    if (stage.isRequired(id)) {
+      return max(0, stage.requiredCount(id) - p.count(id));
+    }
+    for (final e in stage.exchanges) {
+      if (!e.inputs.contains(id)) continue;
+      final missing = e.outputs.fold(
+        0,
+        (sum, out) => sum + max(0, stage.requiredCount(out) - p.count(out)),
+      );
+      return max(0, missing * e.count - p.count(id));
+    }
+    return 0;
+  }
+
+  /// Si la tienda de los escarabajos está abierta: hace falta lo que vende
+  /// (y, si ayuda solo con los últimos, ya son los últimos).
+  bool beetleShopOpen(ChapterProgress p) {
+    final sold = currentStage(p)?.beetleShop;
+    final needs = beetleShopNeeds(p);
+    return sold != null &&
+        needs > 0 &&
+        (sold.lastOnes == null || needs <= sold.lastOnes!);
+  }
+
+  /// Si los escarabajos cambian algo ahora y alcanza lo que piden.
+  bool canBuyFromBeetles(ChapterProgress p) =>
+      beetleShopOpen(p) &&
+      currentStage(p)!.beetleShop!.cost.every(
+        (r) => p.count(r.item) >= r.count,
+      );
+
+  /// Cambia ramitas y hojas por lo que venden los escarabajos (puede
+  /// completar una receta o la etapa).
+  ChapterAdvance buyFromBeetles(ChapterProgress p, Random random) {
+    if (!canBuyFromBeetles(p)) return ChapterAdvance(p, const []);
+    final stage = currentStage(p)!;
+    final sold = stage.beetleShop!;
+    final run = _Run(p);
+    for (final r in sold.cost) {
+      run.inventory[r.item] = run.inventory[r.item]! - r.count;
+    }
+    final item = chapter.item(sold.item);
+    run.inventory[item.id] = (run.inventory[item.id] ?? 0) + 1;
+    run.found[item.id] = (run.found[item.id] ?? 0) + 1;
+    run.events.add(BarterMade(stage, item));
+    _applyExchanges(stage, run);
+    _settleFixed(stage, run);
+    _checkBarter(stage, run);
+    final bought = _finish(p, run);
+    final closed = advance(bought.progress, 0, random);
+    return ChapterAdvance(closed.progress, [
+      ...bought.events,
+      ...closed.events,
+    ]);
+  }
+
   /// A medianoche ([today] es otro día), el escarabajo borra su dibujo y se
   /// va.
   ChapterAdvance expireBarter(ChapterProgress p, String today) {
@@ -611,16 +677,20 @@ class ChapterEngine {
     for (final exchange in stage.exchanges) {
       while (true) {
         final output = _firstMissing(stage, exchange.outputs, run.inventory);
-        final available = exchange.inputs.fold(
-          0,
-          (sum, id) => sum + (run.inventory[id] ?? 0),
-        );
-        if (output == null || available < exchange.count) break;
-        var toTake = exchange.count;
-        for (final id in exchange.inputs) {
-          final take = min(toTake, run.inventory[id] ?? 0);
-          run.inventory[id] = (run.inventory[id] ?? 0) - take;
-          toTake -= take;
+        if (output == null || exchange.have(run.inventory) < exchange.count) {
+          break;
+        }
+        if (exchange.each) {
+          for (final id in exchange.inputs) {
+            run.inventory[id] = run.inventory[id]! - exchange.count;
+          }
+        } else {
+          var toTake = exchange.count;
+          for (final id in exchange.inputs) {
+            final take = min(toTake, run.inventory[id] ?? 0);
+            run.inventory[id] = (run.inventory[id] ?? 0) - take;
+            toTake -= take;
+          }
         }
         final item = chapter.item(output);
         run.inventory[output] = (run.inventory[output] ?? 0) + 1;

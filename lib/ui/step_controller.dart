@@ -449,6 +449,20 @@ class StepController extends ChangeNotifier {
     return true;
   }
 
+  /// Cambia ramitas y hojas en la tienda de los escarabajos. Devuelve false
+  /// si no se puede (no venden nada ahora o no alcanza).
+  Future<bool> buyFromBeetles() async {
+    if (_disposed || !engine.canBuyFromBeetles(_game.chapter)) return false;
+    final chapter = engine.chapter;
+    final bought = engine.buyFromBeetles(_game.chapter, random);
+    _game = campaign.moveOn(_game.copyWith(chapter: bought.progress));
+    _events.add(ChapterEvents(chapter, bought.events));
+    _checkMission();
+    notifyListeners();
+    await _flush();
+    return true;
+  }
+
   /// La primera vez que se abre la app en el día (fecha local), el bono.
   /// Devuelve si se cobró.
   bool _claimDailyBonus() {

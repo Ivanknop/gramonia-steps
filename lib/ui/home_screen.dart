@@ -428,6 +428,16 @@ class _HomeScreenState extends State<HomeScreen> {
                             ],
                         ],
                       ],
+                      if (stage?.beetleShop case final sold?
+                          when engine.beetleShopOpen(chapter)) ...[
+                        const SizedBox(height: 12),
+                        BeetleShopCard(
+                          engine: engine,
+                          sold: sold,
+                          progress: chapter,
+                          onBuy: controller.buyFromBeetles,
+                        ),
+                      ],
                       if (engine.chapter.hasShop) ...[
                         const SizedBox(height: 12),
                         _ShopCard(
@@ -936,10 +946,7 @@ class _GoalsCard extends StatelessWidget {
                   chapter: chapter,
                   exchange: exchange,
                   output: output,
-                  have: exchange.inputs.fold(
-                    0,
-                    (s, id) => s + progress.count(id),
-                  ),
+                  have: exchange.have(progress.inventory),
                 ),
             if (nextGood case final good?)
               Padding(
@@ -1009,7 +1016,7 @@ class _ExchangeRow extends StatelessWidget {
             Strings.exchangeProgress(
               exchange.inputs
                   .map((id) => chapter.item(id).name)
-                  .join(Strings.or),
+                  .join(exchange.each ? Strings.and : Strings.or),
               have,
               exchange.count,
               chapter.item(output).name,

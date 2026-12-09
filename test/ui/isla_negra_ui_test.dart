@@ -37,8 +37,8 @@ void main() {
     storage.saved = storage.saved.startChapter(
       chapter3.id,
       ChapterProgress(
-        stageIndex: 1,
-        stepsInStage: 1000,
+        stageIndex: 3,
+        stepsInStage: 3000,
         inventory: inventory,
         found: inventory,
         sinceLast: const {},
@@ -135,6 +135,20 @@ void main() {
     expect(find.byKey(const ValueKey('barter-card')), findsNothing);
   });
 
+  testWidgets('en las cuevas, la tienda de los escarabajos cambia fuego: con '
+      'el palo, una antorcha', (tester) async {
+    atCaves(inventory: {'palo_antorcha': 1, 'ramita': 3, 'hoja': 2});
+    final c = await showHome(tester);
+    expect(find.byKey(const ValueKey('beetle-shop')), findsOneWidget);
+    expect(find.text(t.tiendaFuego), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('beetle-buy')));
+    await tester.pump();
+    expect(c.game.chapter.count('antorcha'), 1);
+    expect(c.game.chapter.count('fuego'), 0);
+    expect(c.game.chapter.count('palo_antorcha'), 0);
+    expect(c.game.chapter.count('ramita'), 0);
+  });
+
   testWidgets('sin lo que pide, el botón no se puede tocar', (tester) async {
     atCaves(inventory: {'ramita': 1}, barter: offer);
     await showHome(tester);
@@ -176,8 +190,12 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: BagScreen(controller: c)));
     await tester.pumpAndSettle();
     expect(find.text(t.capitulo3.pistas!), findsOneWidget);
+    // Destrabadas: la pluma negra y las huellas (etapas terminadas) y el
+    // barco. Las otras 5, todavía no.
     expect(find.text(t.pistaBarcoAntes), findsOneWidget);
+    expect(find.text(t.pistaPlumaNegraAntes), findsOneWidget);
+    expect(find.text(t.pistaHuellasAntes), findsOneWidget);
     expect(find.text(t.pistaBarcoDespues), findsNothing);
-    expect(find.text(t.pistaBloqueada), findsNWidgets(2));
+    expect(find.text(t.pistaBloqueada), findsNWidgets(5));
   });
 }
