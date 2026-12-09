@@ -93,11 +93,11 @@ void main() {
   final optionalMissing =
       optional.keys.where((path) => !present.contains(path)).toList()..sort();
 
-  // Música: sin su archivo, los temas opcionales suenan como "aventura".
+  // Música.
   final missingMusic = [
     for (final MapEntry(key: track, value: path) in musicAssets.entries)
       if (!File(path).existsSync())
-        '$path  ← tema ${track.name}${optionalMusic.contains(track) ? ' (mientras, suena aventura)' : ''}',
+        '$path  ← tema ${track.name}',
   ];
 
   print('Dibujos que usa el juego: ${wanted.length}');

@@ -28,13 +28,11 @@ const musicAssets = {
   MusicTrack.intro: 'assets/music/intro.ogg',
   MusicTrack.aventura: 'assets/music/aventura.ogg',
   MusicTrack.tension: 'assets/music/tension.ogg',
-  MusicTrack.misterio: 'assets/music/misterio.ogg',
-  MusicTrack.vuelo: 'assets/music/vuelo.ogg',
+  MusicTrack.pasoValiente: 'assets/music/paso_valiente.ogg',
+  MusicTrack.campoDeFlores: 'assets/music/campo_de_flores.ogg',
+  MusicTrack.marEnCalma: 'assets/music/mar_en_calma.ogg',
   MusicTrack.finale: 'assets/music/final.ogg',
 };
-
-/// Temas que todavía pueden no estar: sin su archivo, suena "aventura".
-const optionalMusic = {MusicTrack.misterio, MusicTrack.vuelo};
 
 /// Volumen de la música (1 = el volumen multimedia del celular).
 const double musicVolume = 0.5;

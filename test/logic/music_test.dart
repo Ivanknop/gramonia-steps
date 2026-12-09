@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/chapter2.dart';
+import 'package:rpg/data/chapter3.dart';
 import 'package:rpg/data/juego.dart';
 import 'package:rpg/logic/music.dart';
 import 'package:test/test.dart';
@@ -59,12 +61,33 @@ void main() {
     ]);
   });
 
+  test(
+    'Islas Arcoíris: se turnan tres canciones; Violeta y tormenta, tensión',
+    () {
+      expect(chapter2.stages.map((s) => s.music), [
+        MusicTrack.pasoValiente, // hacia la Isla Roja
+        MusicTrack.campoDeFlores, // Roja
+        MusicTrack.marEnCalma, // Naranja
+        MusicTrack.pasoValiente, // Amarilla
+        MusicTrack.campoDeFlores, // Celeste
+        MusicTrack.marEnCalma, // Azul
+        MusicTrack.tension, // Violeta
+        MusicTrack.tension, // la última travesía
+      ]);
+    },
+  );
+
+  test('en la Isla Negra, siempre la de la tormenta', () {
+    expect(
+      chapter3.stages.map((s) => s.music),
+      everyElement(MusicTrack.tension),
+    );
+  });
+
   test('cada tema tiene su archivo, existe y está declarado', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     for (final track in MusicTrack.values) {
       final path = musicAssets[track]!;
-      // Los opcionales pueden faltar (suena "aventura"): check_art los lista.
-      if (optionalMusic.contains(track)) continue;
       expect(File(path).existsSync(), isTrue, reason: path);
       expect(pubspec, contains('- assets/music/'));
     }

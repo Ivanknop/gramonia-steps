@@ -225,6 +225,7 @@ const chapter3 = Chapter(
       id: 'naufragos',
       texto: t.naufragos,
       dialogue: t.dialogoNaufragos,
+      music: MusicTrack.tension,
       missions: [
         MissionTemplate(
           id: 'mision_sofia_campamento',
@@ -266,7 +267,7 @@ const chapter3 = Chapter(
       id: 'muelle_sin_barcos',
       texto: t.muelleSinBarcos,
       dialogue: t.dialogoMuelle,
-      music: MusicTrack.misterio,
+      music: MusicTrack.tension,
       missions: [
         MissionTemplate(
           id: 'mision_sofia_faro',
@@ -315,7 +316,7 @@ const chapter3 = Chapter(
       id: 'bosque_piedra',
       texto: t.bosquePiedra,
       dialogue: t.dialogoBosque,
-      music: MusicTrack.misterio,
+      music: MusicTrack.tension,
       missions: [
         MissionTemplate(
           id: 'mision_escarabajos_ramitas',
@@ -359,7 +360,7 @@ const chapter3 = Chapter(
       id: 'cuevas_murales',
       texto: t.cuevasMurales,
       dialogue: t.dialogoCuevas,
-      music: MusicTrack.misterio,
+      music: MusicTrack.tension,
       missions: [
         MissionTemplate(
           id: 'mision_sofia_antorchas',
@@ -544,7 +545,7 @@ const chapter3 = Chapter(
       id: 'volver_juntas',
       texto: t.volverJuntas,
       dialogue: t.dialogoVolverJuntas,
-      music: MusicTrack.vuelo,
+      music: MusicTrack.tension,
       missions: [
         MissionTemplate(
           id: 'mision_mututu_semillas',
@@ -593,7 +594,7 @@ const chapter3 = Chapter(
       id: 'aprender_a_volar',
       texto: t.aprenderAVolar,
       dialogue: t.dialogoVolar,
-      music: MusicTrack.vuelo,
+      music: MusicTrack.tension,
       missions: [
         MissionTemplate(
           id: 'mision_mututu_practicar',

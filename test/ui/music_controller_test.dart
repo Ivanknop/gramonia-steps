@@ -175,25 +175,19 @@ void main() {
   );
 
   test(
-    'misterio y vuelo: sin su archivo suena aventura; con él, el suyo',
+    'en una Isla Arcoíris suena su canción; en la Isla Negra, tensión',
     () async {
-      // Las cuevas del capítulo 3 tienen "misterio".
-      await make(chapterId: 'cap3', stage: 1, stepsInStage: 1000);
+      await make(chapterId: 'cap2', stage: 2, stepsInStage: 1000);
       music.setScene(MusicScene.game);
       await pumpEventQueue();
-      expect(player.calls.last, play(MusicTrack.aventura));
+      expect(player.calls.last, play(MusicTrack.marEnCalma));
       music.dispose();
       steps.dispose();
       player = FakeMusicPlayer();
-      await make(
-        chapterId: 'cap3',
-        stage: 1,
-        stepsInStage: 1000,
-        assets: {musicAssets[MusicTrack.misterio]!},
-      );
+      await make(chapterId: 'cap3', stage: 1, stepsInStage: 1000);
       music.setScene(MusicScene.game);
       await pumpEventQueue();
-      expect(player.calls.last, play(MusicTrack.misterio));
+      expect(player.calls.last, play(MusicTrack.tension));
     },
   );
 }

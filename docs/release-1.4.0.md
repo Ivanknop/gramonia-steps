@@ -24,7 +24,7 @@
 
 ### ✨ Otras mejoras
 - Las Islas Celeste y Violeta del capítulo 2 tienen historia nueva.
-- Música nueva para la isla (cuando todavía no está, suena la de siempre).
+- Música nueva en las Islas Arcoíris: cada isla tiene su canción. En la Isla Violeta, en la tormenta y en toda la Isla Negra suena la música de la tormenta.
 - Algunos objetos se guardan para usarlos más adelante: en la Bolsa dicen **"Guardado para después"**.
 - Hay dibujos que todavía no están terminados: mientras tanto se ve un dibujito genérico. Llegan en las próximas versiones.
 
