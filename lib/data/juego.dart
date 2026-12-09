@@ -19,9 +19,8 @@ const int debugBigStepBonus = 10000;
 /// más que eso no se suma: queda como base nueva (ver docs/codigo.md).
 const int maxStepsPerDay = 30000;
 
-/// Margen de la medianoche: si la primera lectura del día llega antes de
-/// esta hora y la anterior fue de ayer, sus pasos son de ayer (el sensor
-/// los entrega con atraso). La misión del día también cambia a esta hora.
+/// Margen de la medianoche: la primera lectura del día antes de esta hora
+/// cuenta para ayer. La misión del día cambia a esta hora (docs/codigo.md).
 const lateStepsGrace = Duration(minutes: 30);
 
 /// Archivo de cada tema (loops de tool/make_loops.py).

@@ -1449,10 +1449,7 @@ const misPasosCancion = 'Música de las etapas';
 const misPasosEstetica = 'Estética';
 
 // ══ Misiones del día ═════════════════════════════════════════════════════
-// REVISAR CON REGI (1.3.1). Cada misión: quién pide ayuda (en el recuadro),
-// para qué (la tarjeta suma ": caminá N pasos") y su agradecimiento, en el
-// aviso del premio. Cuáles van en cada etapa: chapter1.dart, chapter2.dart y, con el
-// capítulo 2 terminado, juego.dart.
+// REVISAR CON REGI (1.3.1, en docs/pendientes.md). Detalle en docs/codigo.md.
 
 // ── Capítulo 1 ──
 

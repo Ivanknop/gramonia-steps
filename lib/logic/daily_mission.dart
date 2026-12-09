@@ -239,10 +239,8 @@ class MissionEngine {
   static Random seededByDate(String date) =>
       Random(int.parse(date.replaceAll('-', '')));
 
-  /// Al empezar un día nuevo ([date]), su misión, de [pool]. Si el día
-  /// anterior no se cumplió, la racha vuelve a 0 (antes, [catchUp] revisa
-  /// los días sin abrir). Si la fecha es la misma o anterior (el reloj se
-  /// atrasó), no cambia nada.
+  /// Al empezar un día nuevo ([date]), su misión, de [pool]. Si ayer no se
+  /// cumplió, la racha vuelve a 0. Con la misma fecha o una anterior, nada.
   MissionState refresh(
     MissionState s,
     String date, {
@@ -259,9 +257,8 @@ class MissionEngine {
     );
   }
 
-  /// La misión del día [date] con la racha [streak] de antes: la especial si
-  /// le toca y, si no, los pasos salen de la fecha (siempre los mismos). La
-  /// plantilla también sale de la fecha, sin repetir [previous] si se puede.
+  /// La misión del día [date] con la racha [streak] de antes. Pasos y
+  /// plantilla salen de la fecha, sin repetir [previous] si se puede.
   DailyMission missionFor(
     String date,
     int streak, {
@@ -308,11 +305,8 @@ class MissionEngine {
     return m.withTemplate(missionFor(m.date, streak, pool: pool).template);
   }
 
-  /// Al empezar el día [date], revisa con [stepsOn] (pasos de cada día, del
-  /// historial) la última misión sin cumplir y los días sin abrir el juego,
-  /// como mucho [MissionRules.catchUpDays] hacia atrás. Los cumplidos suman
-  /// a la racha y cobran su premio (todo junto); el primero sin cumplir la
-  /// corta. Después va [refresh].
+  /// Revisa con [stepsOn] (pasos de cada día) la última misión sin cumplir y
+  /// los días sin abrir el juego. Después va [refresh] (ver docs/codigo.md).
   (MissionState, PastMissions?) catchUp(
     MissionState s,
     String date,

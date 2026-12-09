@@ -30,16 +30,16 @@ void main() {
       expect(w.notices, [const CoinNotice(CoinNoticeKind.daily, 35)]);
     });
 
-    test('al reabrir el mismo día no se repite', () {
-      final w = Wallet.initial.claimDaily('2026-11-24', range, Random(1));
-      expect(identical(w.claimDaily('2026-11-24', range, Random(2)), w), true);
-    });
-
-    test('si se atrasa la fecha del celular, no se cobra', () {
-      final w = Wallet.initial.claimDaily('2026-11-24', range, Random(1));
-      expect(identical(w.claimDaily('2026-11-23', range, Random(2)), w), true);
-      expect(identical(w.claimDaily('2025-12-31', range, Random(2)), w), true);
-    });
+    for (final (caso, fecha) in [
+      ('al reabrir el mismo día', '2026-11-24'),
+      ('si se atrasa un día la fecha del celular', '2026-11-23'),
+      ('si se atrasa un año la fecha del celular', '2025-12-31'),
+    ]) {
+      test('$caso no se cobra', () {
+        final w = Wallet.initial.claimDaily('2026-11-24', range, Random(1));
+        expect(identical(w.claimDaily(fecha, range, Random(2)), w), true);
+      });
+    }
 
     test('al día siguiente se cobra otra vez', () {
       final w = Wallet.initial
