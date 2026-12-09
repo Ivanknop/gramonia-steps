@@ -41,7 +41,6 @@ const _precioTiendaRaro = [Requirement('ramita', 4), Requirement('hoja', 3)];
 const _murales = ['mural_1', 'mural_2', 'mural_3', 'mural_4', 'mural_5'];
 const _rincones = [
   'rincon_faro',
-  'rincon_aduana',
   'rincon_grua',
   'rincon_bodega',
   'rincon_escollera',
@@ -179,11 +178,14 @@ const chapter3 = Chapter(
     ItemType(id: 'resto_bote', texto: t.restoBote),
     // Etapa 2.
     ItemType(id: 'rincon_faro', texto: t.rinconFaro),
-    ItemType(id: 'rincon_aduana', texto: t.rinconAduana),
     ItemType(id: 'rincon_grua', texto: t.rinconGrua),
     ItemType(id: 'rincon_bodega', texto: t.rinconBodega),
     ItemType(id: 'rincon_escollera', texto: t.rinconEscollera),
-    ItemType(id: 'pluma_negra_gigante', texto: t.plumaNegraGigante),
+    ItemType(
+      id: 'pluma_negra_gigante',
+      texto: t.plumaNegraGigante,
+      image: 'assets/items/pluma_negra.webp',
+    ),
     ItemType(id: 'dibujo_pluma', texto: t.dibujoPluma),
     // Etapa 3.
     ItemType(id: 'huella_gigante', texto: t.huellaGigante),
@@ -296,15 +298,15 @@ const chapter3 = Chapter(
       background: 'assets/backgrounds/cap3_stage_2.webp',
       requirements: [
         Requirement('rincon_faro'),
-        Requirement('rincon_aduana'),
         Requirement('rincon_grua'),
         Requirement('rincon_bodega'),
         Requirement('rincon_escollera'),
         Requirement('pluma_negra_gigante'),
       ],
       spawns: [
-        // Los rincones y, al final, la pluma negra.
-        FixedSpawn(items: [..._rincones, 'pluma_negra_gigante'], every: 2200),
+        // Los 4 rincones y, al final, la pluma negra (13.200 pasos, como
+        // cuando había 5 rincones).
+        FixedSpawn(items: [..._rincones, 'pluma_negra_gigante'], every: 2640),
         // El primer escarabajo: no pide nada, dibuja una pluma.
         OnceSpawn(item: 'dibujo_pluma', at: 8800),
         _ramitas,

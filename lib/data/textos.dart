@@ -1551,7 +1551,7 @@ const muelleSinBarcos = TextoEtapa(
   nombre: 'El muelle sin barcos',
   lugar: 'Muelle antiguo',
   articulo: 'el',
-  tarjeta: 'Recorramos los 5 rincones del puerto. Uno cada 2.200 pasos.',
+  tarjeta: 'Recorramos los 4 rincones del puerto. Uno cada 2.640 pasos.',
   alTerminar:
       'Al final del muelle hay una pluma negra, más grande que Sofía. '
       '¿De qué pájaro puede ser algo así?',
@@ -1570,11 +1570,6 @@ const rinconFaro = TextoObjeto(
   nombre: 'El faro',
   conArticulo: 'el faro',
   mensaje: 'Un faro apagado. Hace siglos que no alumbra a nadie.',
-);
-const rinconAduana = TextoObjeto(
-  nombre: 'La aduana',
-  conArticulo: 'la aduana',
-  mensaje: 'Una casita de piedra con un mostrador vacío. ¿Quién atendía acá?',
 );
 const rinconGrua = TextoObjeto(
   nombre: 'La grúa',
