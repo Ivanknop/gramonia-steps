@@ -11,11 +11,11 @@ import 'textos.dart' as t;
 // ── Mapa de las caminatas (placeholder hasta el dibujo de Iván) ──
 // Cada lugar en mapa_isla_negra.webp, como fracción del dibujo.
 const _mar = MapPoint(0.5, 0.97); // Donde se hundió el bote (no es etapa).
-const _playa = MapPoint(0.48, 0.86); // Sur.
-const _muelle = MapPoint(0.78, 0.76); // Sureste.
-const _bosque = MapPoint(0.18, 0.52); // Oeste.
-const _cuevas = MapPoint(0.5, 0.2); // Norte, al pie del volcán.
-const _volcan = MapPoint(0.5, 0.36); // Centro: la subida.
+const _playa = MapPoint(0.36, 0.68); // Sur.
+const _muelle = MapPoint(0.75, 0.71); // Sureste.
+const _bosque = MapPoint(0.2, 0.46); // Oeste.
+const _cuevas = MapPoint(0.55, 0.32); // Norte, al pie del volcán.
+const _volcan = MapPoint(0.45, 0.56); // Centro: la subida.
 const _nido = MapPoint(0.5, 0.45); // El cráter.
 
 /// Lo común de todas las etapas: lo que piden los escarabajos.
