@@ -4,6 +4,7 @@ import 'package:rpg/data/chapter1.dart';
 import 'package:rpg/data/chapter2.dart';
 import 'package:rpg/data/juego.dart';
 import 'package:rpg/data/textos.dart' as t;
+import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/game_save.dart';
 import 'package:rpg/logic/step_state.dart';
@@ -668,14 +669,15 @@ void main() {
       ended = await drain(tester);
     }
     expect(ended, isTrue);
-    expect(controller.engine.isFinished(controller.game.chapter), isTrue);
+    // La partida ya pasó al capítulo 3; el 2 queda terminado.
+    const engine2 = ChapterEngine(chapter2);
+    final cap2 = controller.game.progressOf(chapter2.id)!;
+    expect(engine2.isFinished(cap2), isTrue);
+    expect(controller.game.chapterId, 'cap3');
     expect(stagesSeen, chapter2.stages.map((s) => s.id).toSet());
-    expect(controller.game.chapter.stopsSeen, {'isla_verde'});
+    expect(cap2.stopsSeen, {'isla_verde'});
     expect(find.text(chapter2.texto.cierre.first), findsOneWidget);
-    expect(
-      controller.engine.rewardsEarned(controller.game.chapter),
-      hasLength(chapter2.stages.length),
-    );
+    expect(engine2.rewardsEarned(cap2), hasLength(chapter2.stages.length));
   });
 
   testWidgets('con el último capítulo terminado, el final se vuelve a ver', (
@@ -1001,7 +1003,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(chapter2.texto.tienda), findsOneWidget);
     expect(
-      find.text(chapter2.character(chapter2.shopkeeper).name),
+      find.text(chapter2.character(chapter2.shopkeeper!).name),
       findsOneWidget,
     );
   });

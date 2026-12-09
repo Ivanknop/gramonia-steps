@@ -33,6 +33,34 @@ class Arrived extends ChapterEvent {
   const Arrived(super.stage);
 }
 
+/// Apareció un escarabajo con su trueque.
+class BarterAppeared extends ChapterEvent {
+  const BarterAppeared(super.stage, this.offer);
+  final BarterOffer offer;
+}
+
+/// El escarabajo se fue sin trueque: a medianoche, porque el objeto ya
+/// salió o porque terminó la etapa.
+class BarterLeft extends ChapterEvent {
+  const BarterLeft(super.stage, this.offer);
+  final BarterOffer offer;
+}
+
+/// Se aceptó el trueque: [item] es lo que dio el escarabajo.
+class BarterMade extends ChapterEvent {
+  const BarterMade(super.stage, this.item);
+  final ItemType item;
+}
+
+/// Se destrabó una pista de la Bolsa.
+class ClueUnlocked extends ChapterEvent {
+  const ClueUnlocked(super.stage, this.clue, this.text);
+  final Clue clue;
+
+  /// Lo que dice ahora (antes o después de la revelación).
+  final String text;
+}
+
 class StageCompleted extends ChapterEvent {
   const StageCompleted(super.stage);
 }
@@ -170,7 +198,7 @@ class ChapterEngine {
     final run = _Run(p);
     run.inventory[c.item] = run.inventory[c.item]! - c.feedCount;
     _travel(stage, run, min(c.boostSteps, stage.travelSteps - run.inStage));
-    return ChapterAdvance(run.toProgress(), List.unmodifiable(run.events));
+    return _finish(p, run);
   }
 
   /// Avanza [take] pasos del tramo, con las paradas y la llegada.
@@ -203,7 +231,9 @@ class ChapterEngine {
     if (stage == null) return ChapterAdvance(p, const [], 0);
     final run = _Run(p);
     _applyExchanges(stage, run);
-    return ChapterAdvance(run.toProgress(), List.unmodifiable(run.events), 0);
+    _settleFixed(stage, run);
+    _checkBarter(stage, run);
+    return _finish(p, run);
   }
 
   /// Progreso al empezar el capítulo. Si la primera etapa tiene diálogo,
@@ -212,9 +242,14 @@ class ChapterEngine {
     entered: !chapter.stages.first.hasEntrance,
   );
 
-  /// Suma [steps] al capítulo, tirada por tirada. Al completar una etapa,
-  /// los pasos que sobran no pasan a la siguiente (van a [ChapterAdvance.unused]).
-  ChapterAdvance advance(ChapterProgress p, int steps, Random random) {
+  /// Suma [steps] al capítulo, tirada por tirada. Lo que sobra al completar
+  /// una etapa va a [ChapterAdvance.unused]. [today]: día del escarabajo.
+  ChapterAdvance advance(
+    ChapterProgress p,
+    int steps,
+    Random random, {
+    String today = '',
+  }) {
     final run = _Run(p);
     var remaining = max(0, steps);
     var unused = 0;
@@ -223,6 +258,14 @@ class ChapterEngine {
       final stage = chapter.stages[run.stageIndex];
 
       if (_isComplete(stage, run.inventory)) {
+        // Los dibujos que todavía no salieron se dan al terminar.
+        for (final spawn in stage.spawns.whereType<OnceSpawn>()) {
+          if ((run.found[spawn.item] ?? 0) == 0) _give(stage, spawn.item, run);
+        }
+        if (run.barter case final offer?) {
+          run.events.add(BarterLeft(stage, offer));
+          run.barter = null;
+        }
         if (stage.handsOver) {
           for (final r in stage.requirements) {
             run.inventory[r.item] = (run.inventory[r.item] ?? 0) - r.count;
@@ -264,12 +307,14 @@ class ChapterEngine {
       final walked = run.inStage - stage.travelSteps;
       final active = [
         for (final s in stage.spawns)
-          if (_isActive(stage, s, run.inventory)) s,
+          if (_isActive(stage, s, run)) s,
       ];
       if (active.isEmpty) break; // Datos mal armados (lo atrapa un test).
-      final next = active
-          .map((s) => (walked ~/ s.every + 1) * s.every)
-          .reduce(min);
+      final barter = _barterActive(stage, run) ? chapter.barter : null;
+      final next = [
+        for (final s in active) (walked ~/ s.every + 1) * s.every,
+        if (barter != null) (walked ~/ barter.every + 1) * barter.every,
+      ].reduce(min);
       final need = next - walked;
       if (need > remaining) {
         run.inStage += remaining;
@@ -281,23 +326,221 @@ class ChapterEngine {
 
       for (final spawn in active) {
         if (next % spawn.every != 0) continue;
-        if (!_isActive(stage, spawn, run.inventory)) continue;
+        if (!_isActive(stage, spawn, run)) continue;
         if (spawn is CoinSpawn) {
           if (random.nextInt(spawn.oneIn) == 0) run.coins += spawn.coins;
+          continue;
+        }
+        if (spawn is FixedSpawn && spawn.conditions.isNotEmpty) {
+          _settleFixed(stage, run);
           continue;
         }
         if (_rolls(stage, spawn, run, random)) {
           _give(stage, _pick(stage, spawn, run.inventory, random), run);
         }
       }
+      if (barter != null &&
+          next % barter.every == 0 &&
+          _barterActive(stage, run)) {
+        _rollBarter(stage, barter, run, random, today);
+      }
     }
 
+    return _finish(p, run, unused + remaining);
+  }
+
+  /// El resultado de [run], con las pistas que se destrabaron desde [before].
+  ChapterAdvance _finish(ChapterProgress before, _Run run, [int unused = 0]) {
+    final after = run.toProgress();
+    final had = unlockedClues(before).map((c) => c.id).toSet();
+    final stage =
+        chapter.stages[min(after.stageIndex, chapter.stages.length - 1)];
     return ChapterAdvance(
-      run.toProgress(),
-      List.unmodifiable(run.events),
+      after,
+      List.unmodifiable([
+        ...run.events,
+        for (final clue in unlockedClues(after))
+          if (!had.contains(clue.id))
+            ClueUnlocked(stage, clue, clueText(after, clue) ?? clue.after),
+      ]),
       run.coins,
-      unused + remaining,
+      unused,
     );
+  }
+
+  // ── Pistas ──
+
+  /// Pistas destrabadas, en orden.
+  List<Clue> unlockedClues(ChapterProgress p) => [
+    for (final clue in chapter.clues)
+      if ((clue.item != null && p.foundCount(clue.item!) > 0) ||
+          (clue.stage != null && _stageDone(p, clue.stage!)))
+        clue,
+  ];
+
+  bool _stageDone(ChapterProgress p, String stageId) {
+    final i = chapter.stages.indexWhere((s) => s.id == stageId);
+    return i >= 0 && p.stageIndex > i;
+  }
+
+  /// Si las pistas ya dicen la verdad: desde que se entra a
+  /// [Chapter.revealStage].
+  bool cluesRevealed(ChapterProgress p) {
+    final r = chapter.revealStage;
+    if (r == null) return true;
+    return p.stageIndex > r || (p.stageIndex == r && p.entered);
+  }
+
+  /// Lo que dice la pista ahora, o null si todavía no se ve.
+  String? clueText(ChapterProgress p, Clue clue) =>
+      cluesRevealed(p) ? clue.after : clue.before;
+
+  // ── Fijos con condición ──
+
+  /// El objeto fijo que ya tendría que haber salido y espera su condición
+  /// (para su texto en la tarjeta), o null.
+  (ItemType, Condition)? waiting(ChapterProgress p) {
+    final stage = currentStage(p);
+    if (stage == null || isTraveling(p)) return null;
+    for (final spawn in stage.spawns.whereType<FixedSpawn>()) {
+      if (spawn.conditions.isEmpty) continue;
+      final walked = p.stepsInStage - stage.travelSteps;
+      if (_given(stage, spawn, p.inventory) >= walked ~/ spawn.every) continue;
+      final next = _firstMissing(stage, spawn.items, p.inventory);
+      final condition = spawn.conditions[next];
+      if (next != null && condition != null && !condition.isMet(p.inventory)) {
+        return (chapter.item(next), condition);
+      }
+    }
+    return null;
+  }
+
+  int _given(Stage stage, FixedSpawn spawn, Map<String, int> inventory) =>
+      spawn.items.fold(
+        0,
+        (sum, id) => sum + min(inventory[id] ?? 0, stage.requiredCount(id)),
+      );
+
+  /// Da, en orden, los fijos con condición cuyos pasos ya pasaron y que
+  /// tienen lo que piden.
+  void _settleFixed(Stage stage, _Run run) {
+    final walked = run.inStage - stage.travelSteps;
+    if (walked < 0) return;
+    for (final spawn in stage.spawns.whereType<FixedSpawn>()) {
+      if (spawn.conditions.isEmpty) continue;
+      while (_given(stage, spawn, run.inventory) < walked ~/ spawn.every) {
+        final next = _firstMissing(stage, spawn.items, run.inventory);
+        if (next == null) break;
+        final condition = spawn.conditions[next];
+        if (condition != null) {
+          if (!condition.isMet(run.inventory)) break;
+          for (final r in condition.uses) {
+            run.inventory[r.item] = run.inventory[r.item]! - r.count;
+          }
+        }
+        _give(stage, next, run);
+      }
+    }
+  }
+
+  // ── Escarabajos ──
+
+  /// Objetos que puede ofrecer un escarabajo en [stage]: los que salen al
+  /// azar, la etapa pide y faltan (con su "1 en N").
+  List<(String, int)> _barterCandidates(Stage stage, Map<String, int> inv) => [
+    for (final spawn in stage.spawns.whereType<RandomSpawn>())
+      if (_isGoalSpawn(stage, spawn))
+        for (final id in spawn.items)
+          if ((inv[id] ?? 0) < stage.requiredCount(id)) (id, spawn.oneIn),
+  ];
+
+  bool _barterActive(Stage stage, _Run run) {
+    final barter = chapter.barter;
+    return barter != null &&
+        run.barter == null &&
+        run.stageIndex >= barter.fromStage &&
+        _barterCandidates(stage, run.inventory).isNotEmpty;
+  }
+
+  void _rollBarter(
+    Stage stage,
+    Barter barter,
+    _Run run,
+    Random random,
+    String today,
+  ) {
+    final since = (run.sinceLast[Barter.key] ?? 0) + barter.every;
+    final hit =
+        random.nextInt(barter.oneIn) == 0 || since >= barter.guaranteeSteps;
+    run.sinceLast[Barter.key] = hit ? 0 : since;
+    if (!hit) return;
+    final options = _barterCandidates(stage, run.inventory);
+    final (item, oneIn) = options[random.nextInt(options.length)];
+    final offer = BarterOffer(
+      item: item,
+      cost: Map.unmodifiable({
+        for (final r in barter.costFor(oneIn)) r.item: r.count,
+      }),
+      date: today,
+    );
+    run.barter = offer;
+    run.events.add(BarterAppeared(stage, offer));
+  }
+
+  /// Si el objeto del escarabajo ya no falta, se va.
+  void _checkBarter(Stage stage, _Run run) {
+    final offer = run.barter;
+    if (offer == null) return;
+    if ((run.inventory[offer.item] ?? 0) >= stage.requiredCount(offer.item)) {
+      run.barter = null;
+      run.events.add(BarterLeft(stage, offer));
+    }
+  }
+
+  /// Si alcanza lo que pide el escarabajo que espera.
+  bool canAcceptBarter(ChapterProgress p) {
+    final offer = p.barter;
+    return offer != null &&
+        offer.cost.entries.every((e) => p.count(e.key) >= e.value);
+  }
+
+  /// Acepta el trueque: paga y recibe el objeto (puede cerrar la etapa).
+  ChapterAdvance acceptBarter(ChapterProgress p, Random random) {
+    final stage = currentStage(p);
+    if (stage == null || !canAcceptBarter(p)) {
+      return ChapterAdvance(p, const []);
+    }
+    final offer = p.barter!;
+    final run = _Run(p)..barter = null;
+    for (final e in offer.cost.entries) {
+      run.inventory[e.key] = run.inventory[e.key]! - e.value;
+    }
+    final item = chapter.item(offer.item);
+    run.inventory[item.id] = (run.inventory[item.id] ?? 0) + 1;
+    run.found[item.id] = (run.found[item.id] ?? 0) + 1;
+    run.events.add(BarterMade(stage, item));
+    _applyExchanges(stage, run);
+    _settleFixed(stage, run);
+    final traded = _finish(p, run);
+    // Con 0 pasos, el motor solo cierra la etapa si ya está completa.
+    final closed = advance(traded.progress, 0, random);
+    return ChapterAdvance(closed.progress, [
+      ...traded.events,
+      ...closed.events,
+    ]);
+  }
+
+  /// A medianoche ([today] es otro día), el escarabajo borra su dibujo y se
+  /// va.
+  ChapterAdvance expireBarter(ChapterProgress p, String today) {
+    final offer = p.barter;
+    final stage = currentStage(p);
+    if (offer == null || offer.date == today) {
+      return ChapterAdvance(p, const []);
+    }
+    return ChapterAdvance(p.withBarter(null), [
+      if (stage != null) BarterLeft(stage, offer),
+    ]);
   }
 
   /// Como [advance], pero los pasos que sobran al completar una etapa sí
@@ -324,7 +567,7 @@ class ChapterEngine {
   /// Si no sale nada y a la etapa todavía le falta algo, da monedas.
   bool _rolls(Stage stage, Spawn spawn, _Run run, Random random) {
     switch (spawn) {
-      case FixedSpawn():
+      case FixedSpawn() || OnceSpawn():
         return true;
       case CoinSpawn():
         return false; // Se resuelve en advance: no da objetos.
@@ -360,6 +603,8 @@ class ChapterEngine {
     run.addFound(item);
     run.events.add(ItemFound(stage, item));
     _applyExchanges(stage, run);
+    _settleFixed(stage, run);
+    _checkBarter(stage, run);
   }
 
   void _applyExchanges(Stage stage, _Run run) {
@@ -391,11 +636,13 @@ class ChapterEngine {
   /// Una aparición de objetos de la etapa deja de salir cuando ya no falta
   /// ninguno; una de objetos comunes sigue saliendo. Las monedas salen
   /// mientras a la etapa le falte algo.
-  bool _isActive(Stage stage, Spawn spawn, Map<String, int> inventory) =>
-      spawn is CoinSpawn
-      ? !_isComplete(stage, inventory)
-      : !_isGoalSpawn(stage, spawn) ||
-            _firstMissing(stage, spawn.items, inventory) != null;
+  bool _isActive(Stage stage, Spawn spawn, _Run run) => switch (spawn) {
+    CoinSpawn() => !_isComplete(stage, run.inventory),
+    OnceSpawn(:final item) => (run.found[item] ?? 0) == 0,
+    _ =>
+      !_isGoalSpawn(stage, spawn) ||
+          _firstMissing(stage, spawn.items, run.inventory) != null,
+  };
 
   String? _firstMissing(
     Stage stage,
@@ -422,7 +669,8 @@ class _Run {
       found = {...p.found},
       unseen = p.unseen,
       entered = p.entered,
-      stopsSeen = p.stopsSeen;
+      stopsSeen = p.stopsSeen,
+      barter = p.barter;
 
   int stageIndex;
   int inStage;
@@ -432,6 +680,7 @@ class _Run {
   int unseen;
   bool entered;
   final Set<String> stopsSeen;
+  BarterOffer? barter;
   int coins = 0;
   final events = <ChapterEvent>[];
 
@@ -451,5 +700,6 @@ class _Run {
     unseen: unseen,
     entered: entered,
     stopsSeen: stopsSeen,
+    barter: barter,
   );
 }

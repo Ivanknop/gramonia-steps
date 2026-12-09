@@ -1,4 +1,5 @@
 import 'package:rpg/data/capitulos.dart';
+import 'package:rpg/logic/chapter.dart';
 import 'package:rpg/logic/chapter_engine.dart';
 import 'package:test/test.dart';
 
@@ -12,7 +13,19 @@ void main() {
       test('todos los objetos aparecen en alguna etapa y sirven para algo', () {
         for (final item in chapter.items) {
           expect(chapter.stageWhereFound(item.id), isNotNull, reason: item.id);
-          expect(chapter.usesOf(item.id), isNotEmpty, reason: item.id);
+          // Sirve en una etapa, para pagarle al escarabajo o para una pista.
+          final pays = {
+            for (final c in chapter.barter?.costs ?? const <BarterCost>[])
+              for (final r in c.cost) r.item,
+          };
+          final clues = {for (final c in chapter.clues) ?c.item};
+          expect(
+            chapter.usesOf(item.id).isNotEmpty ||
+                pays.contains(item.id) ||
+                clues.contains(item.id),
+            isTrue,
+            reason: item.id,
+          );
         }
       });
 

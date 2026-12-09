@@ -8,6 +8,7 @@ import '../logic/step_history.dart';
 import '../data/textos.dart';
 import 'music_controller.dart';
 import 'notification_controller.dart';
+import 'shop_screen.dart';
 import 'step_controller.dart';
 
 enum StepPeriod { week, month, months }
@@ -230,6 +231,17 @@ class _MyStepsScreenState extends State<MyStepsScreen> {
                         : Strings.missionGoal(m.steps),
                     style: text.bodyMedium,
                   ),
+              ],
+              // Sin Lobo (capítulo 3), "Para Sofía" se compra desde acá.
+              if (widget.controller.forSofiaOpen &&
+                  !widget.controller.engine.chapter.hasShop) ...[
+                const Divider(height: 32),
+                FilledButton.icon(
+                  key: const ValueKey('open-for-sofia'),
+                  onPressed: () => ShopScreen.open(context, widget.controller),
+                  icon: const Icon(Icons.auto_awesome),
+                  label: const Text(t.misPasosTiendaParaSofia),
+                ),
               ],
               if (widget.controller.forSofiaOpen)
                 _ForSofiaChoices(controller: widget.controller),

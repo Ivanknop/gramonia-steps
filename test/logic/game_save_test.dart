@@ -701,6 +701,48 @@ void main() {
       expect(game.chapter.inventory, {'hongo_luminoso': 2, 'pez': 7});
     });
 
+    test('v9 con el capítulo 2 terminado: empieza el 3 desde 0', () {
+      final source = files['v9_cap2_terminado.json']!;
+      final saved = jsonDecode(source) as Map<String, dynamic>;
+      final game = decode(source);
+      expect(game.chapterId, 'cap3');
+      // Los pasos de después del final del 2 no cuentan para el 3.
+      expect(game.chapter, capitulos.engine('cap3').start());
+      // Su introducción todavía no se vio: se ve una vez al abrir.
+      expect(game.introSeen, isFalse);
+      expect(game.introsSeen, {'cap1', 'cap2'});
+      final cap2 = game.progressOf('cap2')!;
+      expect(capitulos.engine('cap2').isFinished(cap2), isTrue);
+      expect(game.progressOf('cap1')!.stageIndex, 8);
+      expect(game.steps.totalSteps, (saved['steps'] as Map)['totalSteps']);
+      expect(game.wallet.coins, (saved['wallet'] as Map)['coins']);
+      expect(game.playerName, 'Regi');
+      expect(game.mission.streak, 5);
+    });
+
+    test('v9 recién instalada: el capítulo 1 desde el principio', () {
+      final game = decode(files['v9_nueva.json']!);
+      expect(game.chapterId, 'cap1');
+      expect(game.chapter.stageIndex, 0);
+      expect(game.chapter.stepsInStage, 0);
+      expect(game.steps.lastReading, 48213);
+      expect(game.playerName, isNull);
+      expect(game.otherChapters, isEmpty);
+    });
+
+    test('v10 en el capítulo 3: el escarabajo sigue esperando', () {
+      final game = decode(files['v10_cap3.json']!);
+      expect(game.chapterId, 'cap3');
+      expect(game.chapter.stageIndex, 1);
+      expect(game.chapter.barter!.item, 'pluma_vieja');
+      expect(game.chapter.barter!.date, '2026-12-10');
+      expect(game.chapter.count('ramita'), 13);
+      expect(
+        capitulos.engine('cap2').isFinished(game.progressOf('cap2')!),
+        isTrue,
+      );
+    });
+
     test('v8: la misión no tiene plantilla (se elige una al abrir)', () {
       final game = decode(files['v8_cap2.json']!);
       expect(game.mission.today!.template, isNull);

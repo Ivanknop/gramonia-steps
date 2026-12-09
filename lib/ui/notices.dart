@@ -54,6 +54,14 @@ class StopMoment extends Moment {
   final Stop stop;
 }
 
+/// Un aviso corto con dibujo: el escarabajo que llega o se va, una pista.
+class NoteMoment extends Moment {
+  const NoteMoment(this.title, this.image, this.text);
+  final String title;
+  final String? image;
+  final String text;
+}
+
 /// Cierre del capítulo: "Continuará...".
 class EndingMoment extends Moment {
   const EndingMoment(this.chapter);
@@ -113,6 +121,32 @@ List<Moment> momentsFor(Chapter chapter, List<ChapterEvent> events) {
         order.add(ArrivalMoment(stage));
       case ChapterCompleted():
         order.add(EndingMoment(chapter));
+      case BarterAppeared(:final offer):
+        final barter = chapter.barter!;
+        order.add(
+          NoteMoment(
+            barter.texto.nombre,
+            chapter.item(offer.item).image,
+            barter.texto.aparece,
+          ),
+        );
+      case BarterLeft():
+        final barter = chapter.barter!;
+        order.add(
+          NoteMoment(
+            barter.texto.nombre,
+            chapter.character(barter.character).image,
+            barter.texto.seVa,
+          ),
+        );
+      case BarterMade(:final stage, :final item):
+        final message = chapter.barter!.texto.gracias.replaceAll(
+          '{objeto}',
+          item.foundName,
+        );
+        _add(groups, order, stage, item, message);
+      case ClueUnlocked(:final clue, :final text):
+        order.add(NoteMoment(Strings.newClue, clue.image, text));
       case ItemFound():
         break;
     }

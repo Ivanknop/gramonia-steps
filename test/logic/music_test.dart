@@ -63,6 +63,8 @@ void main() {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     for (final track in MusicTrack.values) {
       final path = musicAssets[track]!;
+      // Los opcionales pueden faltar (suena "aventura"): check_art los lista.
+      if (optionalMusic.contains(track)) continue;
       expect(File(path).existsSync(), isTrue, reason: path);
       expect(pubspec, contains('- assets/music/'));
     }

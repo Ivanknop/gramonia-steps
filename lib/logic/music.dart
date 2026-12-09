@@ -12,6 +12,12 @@ enum MusicTrack {
   /// Tensión: la tormenta en el muelle y la Montaña Dragón.
   tension,
 
+  /// Misterio: la Isla Negra, antes de saber quién es Mututu.
+  misterio,
+
+  /// Tierno y esperanzado: Mututu aprende a volar.
+  vuelo,
+
   /// Tierno: "Continuará..." y créditos.
   finale,
 }

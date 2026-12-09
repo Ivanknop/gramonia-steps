@@ -163,9 +163,11 @@ class _CoinNoticeOverlayState extends State<CoinNoticeOverlay> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (welcome)
+                        if (welcome && widget.chapter.shopkeeper != null)
                           GameImage.of(
-                            widget.chapter.character(widget.chapter.shopkeeper),
+                            widget.chapter.character(
+                              widget.chapter.shopkeeper!,
+                            ),
                             size: 140,
                           )
                         else if (widget.character case final c?)

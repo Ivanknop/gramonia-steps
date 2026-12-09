@@ -15,7 +15,7 @@ Se comparó con el canon y con el resumen de los cuentos que trae (`canon/univer
 | **Sofía** | Caperucita aprendiz, protagonista. Quiere ser la heroína que salve Gramonia. Al principio no tiene caperuza. (Sale de un cuento; el juego le sumó todo esto.) | 1 | sí |
 | **La abuelita** | La abuelita de Sofía. Vive junto a un jardín en el Campo de Caperucitas. Tiñe y teje caperuzas: le teje a Sofía la caperuza lila de aprendiz en una noche. | 1 | sí |
 | **Papá** | El papá de Sofía. Vive en la Ciudad, ofrece chocolatada y su favorita es la mermelada de frutillas. Le arma la mochila para el viaje. | 1 | sí |
-| **Hada Madrina** | Sabe que Mututu despertó. Le cuenta a Sofía que solo una pluma del Rocanón puede calmarlo. | 1 | sí |
+| **Hada Madrina** | Sabe que Mututu despertó. Le cuenta a Sofía que solo una pluma del Rocanón puede calmarla. | 1 | sí |
 | **Dragones** | Viven en la Montaña Dragón. Aman las gemas y echan humito cuando se sorprenden. Con un soplido de sus alas calman la tormenta. | 1 | sí |
 | **El Lobo de la tienda** | Lobo guardián de pocas palabras. Usa anteojos "para leer mapas. Y precios". Cambia cosas por piedritas y 100 gemas por una ofrenda. | 1 | sí |
 | **Viejo marinero** | Vive en el Muelle, con "olor a sal y botas mojadas". Deja una pista en forma de adivinanza: los dragones pueden calmar la tormenta. | 1 | sí |
@@ -25,7 +25,7 @@ Se comparó con el canon y con el resumen de los cuentos que trae (`canon/univer
 | **Enanos naranjas** | Viven bajo tierra en la Isla Naranja, en túneles alumbrados con hongos luminosos. | 2 | no |
 | **Esqueletos amarillos** | Viven en la Isla Amarilla. Simpáticos, juegan a la pelota y hacen "clac, clac". Les dan refugio a los viajeros. | 2 | no |
 | **Duendecillos bailarines** | Viven en la Isla Celeste. De día bailan y cantan; de noche se ponen traviesos y se quedan con los barcos de los viajeros para hacerse casas. | 2 | no |
-| **Sirenahadas** | Mitad sirena y mitad hada. Viven en la Isla Violeta. Hace muchísimos años le juraron amistad eterna a Mututu y quieren romper los barcos que van hacia él. | 2 | no |
+| **Sirenahadas** | Mitad sirena y mitad hada. Viven en la Isla Violeta. Hace muchísimos años le juraron amistad eterna a Mututu y quieren romper los barcos que van hacia ella. | 2 | no |
 | **Princesa sirenahada** | Pide disculpas porque algo le dice que tiene que confiar en quien juega. Le regala a Sofía el bote escondido. | 2 | no |
 | **Lobo-Caballito de Mar** | El Lobo guardián del mar: cabeza de lobo, cuerpo y cola de caballito de mar, con anteojitos. Atiende la tienda en el viaje. "Cada lugar tiene su Lobo. El mar también." | 2 | no |
 | **Caperucitas Piratas** | Navegaban más allá de la costa hace mucho. Ya no queda ninguna. | 1 y 2 | no |
@@ -70,7 +70,7 @@ Se comparó con el canon y con el resumen de los cuentos que trae (`canon/univer
 
 | Hecho | Capítulo | Canon |
 | --- | --- | --- |
-| Mututu se despierta furioso y quiere destruir Gramonia. Su furia trae una tormenta y nubes negras sobre el mar. | 1 | sí |
+| Mututu se despierta furiosa y quiere destruir Gramonia. Su furia trae una tormenta y nubes negras sobre el mar. | 1 | sí |
 | Sofía recuerda al Rocanón del CATAM (se quedó dormida junto a su Árbol). | 1 | sí |
 | La tormenta no deja salir barcos hasta que los dragones la calman con sus alas. | 1 | sí |
 | El barco de Sofía es viejito, tiene agujeros y lleva una bandera pirata (violeta, con una mariposa). | 1 | no |

@@ -1,5 +1,6 @@
 // Simula partidas de un capítulo con el motor real (docs/codigo.md).
-// Uso: dart run tool/simulate.dart [cap1|cap2] [--misiones] [partidas] [semilla]
+// Uso: dart run tool/simulate.dart [capN] [--misiones] [partidas] [semilla]
+// "Comprando todo" también acepta los trueques.
 
 // ignore_for_file: avoid_print
 
@@ -37,6 +38,7 @@ class Result {
   final coinsSpent = <int>[];
   final bought = <int>[];
   final fed = <int>[];
+  final traded = <int>[];
 }
 
 void play(Random random, Result out, {required bool buy}) {
@@ -48,6 +50,7 @@ void play(Random random, Result out, {required bool buy}) {
   var spent = 0;
   var bought = 0;
   var fed = 0;
+  var traded = 0;
   var mission = MissionState.initial;
   var day = DateTime(2027);
   var dayStart = 0;
@@ -86,7 +89,10 @@ void play(Random random, Result out, {required bool buy}) {
       }
     }
     final before = p.stageIndex;
-    final advance = engine.advance(p, tick, random);
+    // El escarabajo se va a medianoche (cada stepsPerDay pasos).
+    final today = 'd${total ~/ stepsPerDay}';
+    p = engine.expireBarter(p, today).progress;
+    final advance = engine.advance(p, tick, random, today: today);
     p = advance.progress;
     coins += advance.coins;
     earned += advance.coins;
@@ -115,6 +121,13 @@ void play(Random random, Result out, {required bool buy}) {
       bought++;
       record(stage);
     }
+    // Se acepta el trueque apenas alcanza.
+    while (buy && engine.canAcceptBarter(p)) {
+      final stage = p.stageIndex;
+      p = engine.enter(engine.acceptBarter(p, random).progress);
+      traded++;
+      record(stage);
+    }
     // Se alimenta a quien acompaña apenas se puede.
     while (engine.canFeed(p)) {
       final stage = p.stageIndex;
@@ -128,6 +141,7 @@ void play(Random random, Result out, {required bool buy}) {
   out.coinsSpent.add(spent);
   out.bought.add(bought);
   out.fed.add(fed);
+  out.traded.add(traded);
 }
 
 String fmt(num n) {
@@ -221,13 +235,24 @@ void main(List<String> arguments) {
     );
   }
 
-  print('### Comprando todo lo posible en la Tienda del Lobo\n');
+  final barter = chapter.barter != null;
+  print(
+    barter
+        ? '### Aceptando todos los trueques del escarabajo\n'
+        : '### Comprando todo lo posible en la Tienda del Lobo\n',
+  );
   table(buying);
   print(
     '\nMonedas ganadas: ${fmt(mean(buying.coinsEarned))}; gastadas: '
     '${fmt(mean(buying.coinsSpent))}; objetos comprados: '
     '${mean(buying.bought).toStringAsFixed(1)} (promedio).',
   );
+  if (barter) {
+    print(
+      'Trueques aceptados: ${mean(buying.traded).toStringAsFixed(1)} '
+      '(promedio).',
+    );
+  }
 
   final cosmetics = cosmeticCatalog.fold(0, (sum, c) => sum + c.price);
   print(
@@ -239,7 +264,8 @@ void main(List<String> arguments) {
 
   final saved = mean(walking.totals) - mean(buying.totals);
   print(
-    '\n**Ahorro de quien compra todo:** ${fmt(saved)} pasos '
+    '\n**Ahorro de quien ${barter ? 'acepta todos los trueques' : 'compra todo'}:** '
+    '${fmt(saved)} pasos '
     '(${days(saved)} días, '
     '${(100 * saved / mean(walking.totals)).toStringAsFixed(0)}% del '
     'capítulo).',

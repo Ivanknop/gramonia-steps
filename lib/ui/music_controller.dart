@@ -133,7 +133,11 @@ class MusicController extends ChangeNotifier {
       }
       return;
     }
-    final wanted = _wanted;
+    var wanted = _wanted;
+    if (data.optionalMusic.contains(wanted) &&
+        !steps.assets.contains(assets[wanted])) {
+      wanted = MusicTrack.aventura;
+    }
     final asset = wanted == MusicTrack.aventura
         ? steps.songAsset ?? assets[wanted]!
         : assets[wanted]!;

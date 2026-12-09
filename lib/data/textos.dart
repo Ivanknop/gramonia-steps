@@ -130,6 +130,8 @@ abstract final class Strings {
   static const bagEmpty = 'Todavía no conseguiste nada. ¡A caminar!';
   static const noRewardsYet = 'Las recompensas llegan al terminar cada etapa.';
   static String times(int count) => '×$count';
+  static String usedIn(String stage) => 'Se usa en la etapa «$stage».';
+  static const savedForLater = guardadoParaDespues;
   static String neededFor(int count, String stage) => count == 1
       ? 'Lo pide la etapa «$stage».'
       : 'Hay que juntar $count para la etapa «$stage».';
@@ -216,6 +218,9 @@ abstract final class Strings {
   static const notificationChannel = 'Objetos y etapas';
   static const notificationChannelDescription =
       'Avisos al conseguir objetos y al pasar de etapa.';
+  static const newClue = nuevaPista;
+  static const clueLocked = pistaBloqueada;
+
   static String notificationStageDone(String stage) =>
       '¡Etapa completada: $stage!';
   static String notificationStages(int n) => '¡Completaste $n etapas!';
@@ -439,7 +444,7 @@ const introduccion = [
   Linea(_narracion, 'Ahí dormía Mututu. Dormía hacía miles y miles de años.'),
   Linea(
     _narracion,
-    'Pero una noche, Mututu se despertó. ¡Y se despertó furioso!',
+    'Pero una noche, Mututu se despertó. ¡Y se despertó furiosa!',
   ),
   Linea(
     _narracion,
@@ -464,7 +469,7 @@ const dialogoHada = [
   Linea(_hada, 'Mututu despertó. Su furia trae una gran tormenta.'),
   Linea(
     _hada,
-    'Solo una pluma del Rocanón puede calmarlo. Hay que llevarla hasta la '
+    'Solo una pluma del Rocanón puede calmarla. Hay que llevarla hasta la '
     'Isla Negra.',
   ),
   Linea(
@@ -1340,7 +1345,7 @@ const islaVioleta = TextoEtapa(
   alTerminar:
       'Las perlas brillan, y las sirenahadas se calman. La princesa se acerca '
       'y nos pide disculpas. Hace muchísimos años le juraron amistad eterna '
-      'a Mututu, y no quieren traicionarlo. Pero algo le dice que tiene que '
+      'a Mututu, y no quieren traicionarla. Pero algo le dice que tiene que '
       'confiar en vos. Nos regala un bote que tenía escondido. Tiene algo '
       'escrito, con letras que no entendemos: ¡son las mismas del cartel de '
       'la Isla Verde!',
@@ -1350,7 +1355,7 @@ const recompensaBote = 'El bote escondido';
 const dialogoSirenahadas = [
   Linea(_sirenahadas, 'Qué barco tan lindo… para romperlo.'),
   Linea(_sofiaPreocupada, '¡No! Vamos a la Isla Negra a calmar a Mututu.'),
-  Linea(_sirenahadas, 'Mututu es nuestro amigo. Por acá no se pasa.'),
+  Linea(_sirenahadas, 'Mututu es nuestra amiga. Por acá no se pasa.'),
   Linea(
     _sofiaPreocupada,
     '{nombre}, si juntamos 3 perlas de calma, quizás nos escuchen.',
@@ -1402,6 +1407,281 @@ const ola = TextoObjeto(
   nombre: 'Ola superada',
   conArticulo: 'una ola superada',
   mensaje: '¡Uff! Una ola menos. El bote sigue a flote.',
+);
+
+// ════ CAPÍTULO 3: La Isla Negra ════
+// REVISAR CON REGI (cap. 3): textos provisorios. Hasta la etapa 6 no se
+// dice quién es Mututu: "algo enorme", "una sombra".
+
+const _escarabajo = 'escarabajo';
+const _mututu = 'mututu';
+
+const capitulo3 = TextoCapitulo(
+  moneda: caracolas,
+  numero: 'Capítulo 3',
+  titulo: 'La Isla Negra',
+  intro: introduccion3,
+  cierre: ['Mututu vuela otra vez.', 'Y mira hacia Gramonia.'],
+  terminado: '¡Mututu vuela!',
+  pistas: 'Lo que sabemos de Mututu',
+);
+
+const introduccion3 = [
+  Linea(_narracion, 'El bote se hundió frente al muelle de la Isla Negra.'),
+  Linea(_delfin, '¡Iiiik!'),
+  Linea(_narracion, 'El delfín empuja a Sofía y a {nombre} hasta la orilla.'),
+  Linea(_sofia, 'Arena negra. Cielo de tormenta. Y un silencio enorme…'),
+  Linea(
+    _sofia,
+    'La pluma del Rocanón se salvó. La tenía envuelta en la caperuza.',
+  ),
+];
+
+// ── Personajes ──
+const escarabajo = 'Escarabajo';
+const mututu = 'Mututu';
+const sombraTormenta = 'Una sombra de tormenta';
+
+// ── Escarabajos (trueque) ──
+const truequeEscarabajo = TextoTrueque(
+  nombre: escarabajo,
+  aparece: '¡Cric-cric! Un escarabajo dibuja algo en la arena.',
+  oferta: 'Dibujó {objeto}. Me parece que lo cambia por {precio}.',
+  aceptar: 'Cambiar',
+  gracias: '¡Trrr! El escarabajo se lleva su pago y te da {objeto}.',
+  seVa: 'El escarabajo borró su dibujo y se fue.',
+);
+
+/// Lo que pide el escarabajo, para "{precio}": "3 ramitas y una hoja".
+String precioTrueque(List<(int, TextoObjeto)> cost) {
+  final parts = [
+    for (final (n, o) in cost)
+      n == 1 ? o.conArticulo : '$n ${o.nombre.toLowerCase()}',
+  ];
+  if (parts.length < 2) return parts.join();
+  return '${parts.take(parts.length - 1).join(', ')} y ${parts.last}';
+}
+
+const nuevaPista = 'Nueva pista en tu Bolsa';
+const pistaBloqueada = 'Todavía no sabemos…';
+const guardadoParaDespues = 'Guardado para después';
+const misPasosTiendaParaSofia = 'Tienda "Para Sofía"';
+const paraSofiaSinTienda =
+    'En esta isla no hay Lobo. Pero las caperuzas '
+    'se pueden elegir igual.';
+
+// ── Objetos comunes (para los escarabajos) ──
+const ramita = TextoObjeto(
+  nombre: 'Ramitas',
+  conArticulo: 'una ramita',
+  mensaje: 'Una ramita seca. A los escarabajos les encantan.',
+);
+const hoja = TextoObjeto(
+  nombre: 'Hojas',
+  conArticulo: 'una hoja',
+  mensaje: 'Una hoja grande y dura.',
+);
+
+// ── Etapa 1: Náufragos en la arena negra ──
+const naufragos = TextoEtapa(
+  nombre: 'Náufragos en la arena negra',
+  lugar: 'Playa de arena negra',
+  articulo: 'la',
+  camino: 'El delfín nos empuja hasta la orilla. Ya casi llegamos.',
+  tarjeta: 'Rescatemos lo que flota del bote para armar un campamento.',
+  alTerminar:
+      'Con los restos del bote armamos un campamento. Ya tenemos '
+      'dónde dormir.',
+);
+const recompensaCampamento = 'Campamento en la playa';
+const dialogoNaufragos = [
+  Linea(_sofia, 'Estamos bien, {nombre}. Mojados, pero bien.'),
+  Linea(
+    _sofia,
+    'Juntemos lo que flota del bote. Y ramitas y hojas, por las '
+    'dudas.',
+  ),
+];
+const restoBote = TextoObjeto(
+  nombre: 'Resto del bote',
+  conArticulo: 'un resto del bote',
+  mensaje: 'Una tabla del bote. ¡Sirve!',
+);
+
+// ── Etapa 2: Las cuevas de los murales ──
+const cuevasMurales = TextoEtapa(
+  nombre: 'Las cuevas de los murales',
+  lugar: 'Cuevas',
+  articulo: 'las',
+  camino: 'Al pie del volcán hay cuevas. Algo se ve pintado en la entrada.',
+  tarjeta:
+      'Encendamos antorchas para ver los murales. Y juntemos las '
+      'plumas viejas que hay en el piso.',
+  alTerminar:
+      'Los murales muestran un ave enorme. El último está '
+      'borroneado. ¿Quién lo habrá tapado?',
+);
+const recompensaMurales = 'Los murales';
+const dialogoCuevas = [
+  Linea(_sofia, 'Está muy oscuro. Necesitamos antorchas.'),
+  Linea(_escarabajo, 'Cric-cric.'),
+  Linea(_sofia, 'Me parece que el escarabajo quiere ramitas. ¿Le damos?'),
+];
+const antorcha = TextoObjeto(
+  nombre: 'Antorcha',
+  conArticulo: 'una antorcha',
+  mensaje: '¡Luz! Ahora se ve un poco más.',
+);
+const canjeAntorcha = 'Con 6 ramitas armamos {objeto}.';
+const mural = TextoObjeto(
+  nombre: 'Mural',
+  conArticulo: 'un mural',
+  mensaje: 'Una pintura muy antigua. Un ave enorme vuela sobre el mar.',
+);
+const muralEspera = 'Está muy oscuro para ver el mural. Falta una antorcha.';
+const plumaVieja = TextoObjeto(
+  nombre: 'Pluma vieja',
+  conArticulo: 'una pluma vieja',
+  mensaje: 'Una pluma oscura y opaca, más grande que un brazo.',
+);
+const dibujoBarco = TextoObjeto(
+  nombre: 'Dibujo del barco',
+  conArticulo: 'el dibujo de un barco',
+  mensaje:
+      '¡Cric-cric! Un escarabajo dibuja un barco. Tiene nuestra '
+      'bandera.',
+);
+
+// ── Etapa 3: Aprender a volar ──
+const aprenderAVolar = TextoEtapa(
+  nombre: 'Aprender a volar',
+  lugar: 'Cima del volcán',
+  articulo: 'la',
+  tarjeta:
+      'Practiquemos con Mututu. Limpiemos sus alas y devolvamos sus '
+      'plumas a su lugar.',
+  alTerminar: '¡Mututu vuela! La tormenta se va.',
+);
+const recompensaAlasListas = 'Alas listas';
+const dialogoVolar = [
+  Linea(_mututu, 'Hace tanto que no vuelo… No me acuerdo cómo.'),
+  Linea(_sofia, 'Practiquemos juntas. Paso a paso.'),
+];
+const practicaAbrirAlas = TextoObjeto(
+  nombre: 'Práctica: abrir las alas',
+  conArticulo: 'la práctica de abrir las alas',
+  mensaje: 'Mututu abre las alas. ¡Son enormes!',
+);
+const practicaSaltito = TextoObjeto(
+  nombre: 'Práctica: un saltito',
+  conArticulo: 'la práctica del saltito',
+  mensaje: '¡Un saltito! Y un aterrizaje medio torcido. Nos reímos.',
+);
+const practicaSaltitoEspera =
+    'Le pesan las alas: tienen mucha ceniza. '
+    'Primero, limpiémoslas.';
+const practicaDespegar = TextoObjeto(
+  nombre: 'Práctica: despegar',
+  conArticulo: 'la práctica de despegar',
+  mensaje: '¡Despegó! Unos segundos, pero despegó.',
+);
+const practicaDespegarEspera =
+    'Mututu no quiere intentarlo hoy. Tiene '
+    'miedo de caerse.';
+const alaLimpia = TextoObjeto(
+  nombre: 'Ala limpia',
+  conArticulo: 'un ala limpia',
+  mensaje: 'Sacamos la ceniza de un pedazo de ala. Brilla un poquito.',
+);
+const animo = TextoObjeto(
+  nombre: 'Ánimo',
+  conArticulo: 'un ánimo',
+  mensaje: '"¡Vos podés!" Mututu sonríe.',
+);
+const plumaEnSuLugar = TextoObjeto(
+  nombre: 'Pluma en su lugar',
+  conArticulo: 'una pluma en su lugar',
+  mensaje: 'Una pluma vieja vuelve a su lugar.',
+);
+const plumaEnSuLugarEspera = 'Ya no quedan plumas viejas para poner.';
+
+// ── Pistas: Lo que sabemos de Mututu ──
+const pistaBarcoAntes = 'Los escarabajos conocen nuestra bandera.';
+const pistaBarcoDespues = 'Las Caperucitas Piratas llegaban hasta acá.';
+const pistaMuralesAntes = 'Un ave enorme salvando algo. ¿Y el último mural?';
+const pistaMuralesDespues = 'Mututu ayudó a salvar Gramonia.';
+const pistaQuienEs = 'Mututu es una Rocanón. La primera de todas.';
+
+// ── Misiones del día (cap. 3) ──
+const misionEscarabajosRamitas = TextoMision(
+  'Los escarabajos',
+  'Ayudá a los escarabajos a juntar ramitas',
+  '¡Cric-cric! Los escarabajos dibujan una flor en la arena.',
+);
+const misionSofiaCampamento = TextoMision(
+  'Sofía',
+  'Ayudá a Sofía a armar el campamento',
+  '¡Listo! Esta noche dormimos calentitos.',
+);
+const misionDelfinOrilla = TextoMision(
+  'El delfín',
+  'Ayudá al delfín a llevar los restos del bote hasta la orilla',
+  '¡Iiiik! El delfín salta y salpica a todos.',
+);
+const misionSofiaFogata = TextoMision(
+  'Sofía',
+  'Ayudá a Sofía a juntar ramitas para la fogata',
+  'Crac, crac. La fogata ya calienta.',
+);
+const misionSofiaPlaya = TextoMision(
+  'Sofía',
+  'Acompañá a Sofía a recorrer la playa negra',
+  'Encontramos un caracol rarísimo. Lo guardamos.',
+);
+const misionEscarabajosHojas = TextoMision(
+  'Los escarabajos',
+  'Ayudá a los escarabajos a juntar hojas',
+  '¡Trrr! Los escarabajos dibujan un sol en la arena.',
+);
+const misionSofiaAntorchas = TextoMision(
+  'Sofía',
+  'Ayudá a Sofía a encender antorchas',
+  '¡Luz! La cueva ya no da tanto miedo.',
+);
+const misionSofiaCuaderno = TextoMision(
+  'Sofía',
+  'Ayudá a Sofía a copiar los dibujos en el cuaderno',
+  'Ya tenemos tres dibujos copiados. ¿Qué querrán decir?',
+);
+const misionMututuAlas = TextoMision(
+  'Mututu',
+  'Ayudá a Mututu a limpiar la ceniza de las alas',
+  'Mututu sacude las alas. ¡Brillan un poquito!',
+);
+const misionMututuPlumas = TextoMision(
+  'Mututu',
+  'Ayudá a Mututu a poner sus plumas en su lugar',
+  '"Hace mucho que no me sentía así", dice Mututu.',
+);
+const misionSofiaAnimo = TextoMision(
+  'Sofía',
+  'Acompañá a Sofía a darle ánimo a Mututu',
+  '"¡Vos podés!" Mututu se ríe bajito.',
+);
+const misionEspecialIslaNegra = TextoMision(
+  'Sofía',
+  'Acompañá a Sofía a recorrer toda la isla',
+  '¡Qué paseo! La isla tiene más secretos de lo que parece.',
+);
+const misionEspecialEscarabajos = TextoMision(
+  'Los escarabajos',
+  'Ayudá a los escarabajos a juntar un montón de hojas',
+  '¡Cric-cric-cric! Los escarabajos bailan en ronda.',
+);
+const misionAcompanarPracticar = TextoMision(
+  'Mututu',
+  'Acompañá a Mututu a practicar',
+  'Mututu da un saltito de alegría.',
 );
 
 // ════ TIENDA ESTÉTICA ("Para Sofía") ════

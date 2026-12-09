@@ -353,6 +353,7 @@ class StepController extends ChangeNotifier {
     _record(loaded.steps);
     _update(tracker.refreshDay(loaded.steps, clock.now()));
     _claimDailyBonus();
+    _expireBarter();
     _checkMission();
     notifyListeners();
     await _flush();
@@ -417,10 +418,35 @@ class StepController extends ChangeNotifier {
       _scheduleSave();
     }
     final bonus = _claimDailyBonus();
-    if (_checkMission() || bonus) {
+    final left = _expireBarter();
+    if (_checkMission() || bonus || left) {
       notifyListeners();
       _scheduleSave();
     }
+  }
+
+  /// A medianoche, el escarabajo que esperaba se va. Devuelve si se fue.
+  bool _expireBarter() {
+    if (_disposed) return false;
+    final left = engine.expireBarter(_game.chapter, dateKey(clock.now()));
+    if (left.events.isEmpty) return false;
+    _game = _game.copyWith(chapter: left.progress);
+    _events.add(ChapterEvents(engine.chapter, left.events));
+    return true;
+  }
+
+  /// Acepta el trueque del escarabajo. Devuelve false si no se puede (no
+  /// hay escarabajo o no alcanza lo que pide).
+  Future<bool> acceptBarter() async {
+    if (_disposed || !engine.canAcceptBarter(_game.chapter)) return false;
+    final chapter = engine.chapter;
+    final traded = engine.acceptBarter(_game.chapter, random);
+    _game = campaign.moveOn(_game.copyWith(chapter: traded.progress));
+    _events.add(ChapterEvents(chapter, traded.events));
+    _checkMission();
+    notifyListeners();
+    await _flush();
+    return true;
   }
 
   /// La primera vez que se abre la app en el día (fecha local), el bono.
@@ -612,7 +638,13 @@ class StepController extends ChangeNotifier {
     if (_disposed || next == state) return;
     // Los pasos nuevos (reales o de debug) avanzan el capítulo.
     final delta = next.totalSteps - state.totalSteps;
-    final advance = campaign.advance(_game, delta, random);
+    _expireBarter();
+    final advance = campaign.advance(
+      _game,
+      delta,
+      random,
+      today: dateKey(clock.now()),
+    );
     _game = advance.game.copyWith(steps: next);
     _record(next);
     _checkMission();
