@@ -25,9 +25,8 @@ class WelcomeBonus {
   int amountFor(int totalSteps) => max(0, totalSteps) ~/ everySteps * coins;
 }
 
-/// De dónde vienen las monedas del aviso: bono del día, de bienvenida,
-/// misión del día, la misión especial (cada 7 días seguidos), la de ayer
-/// cumplida sin abrir el juego, o varias de días pasados (todas juntas).
+/// De dónde vienen las monedas del aviso: bonos, misión del día o especial,
+/// la de ayer sin abrir el juego, o varias de días pasados (todas juntas).
 enum CoinNoticeKind {
   daily,
   welcome,

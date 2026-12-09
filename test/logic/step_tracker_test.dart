@@ -147,17 +147,20 @@ void main() {
     expect(s.totalSteps, 1500);
   });
 
-  test('refreshDay el mismo día no cambia nada', () {
-    final s = tracker.applyReading(started(0), 40, day1);
-    expect(tracker.refreshDay(s, day1Later), s);
-  });
+  group('refreshDay', () {
+    late StepState s;
+    setUp(() => s = tracker.applyReading(started(0), 40, day1));
 
-  test('refreshDay al día siguiente pone hoy en 0', () {
-    final s = tracker.applyReading(started(0), 40, day1);
-    final r = tracker.refreshDay(s, day2);
-    expect(r.todaySteps, 0);
-    expect(r.totalSteps, 40);
-    expect(r.lastReading, 40);
+    test('el mismo día no cambia nada', () {
+      expect(tracker.refreshDay(s, day1Later), s);
+    });
+
+    test('al día siguiente pone hoy en 0', () {
+      final r = tracker.refreshDay(s, day2);
+      expect(r.todaySteps, 0);
+      expect(r.totalSteps, 40);
+      expect(r.lastReading, 40);
+    });
   });
 
   group('margen de la medianoche', () {

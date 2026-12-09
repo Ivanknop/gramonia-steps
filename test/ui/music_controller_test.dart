@@ -17,20 +17,27 @@ void main() {
 
   String play(MusicTrack t) => 'play:${musicAssets[t]}';
 
-  Future<void> make({int stage = 0, int stepsInStage = 0}) async {
+  Future<void> make({
+    int stage = 0,
+    int stepsInStage = 0,
+    String? chapterId,
+    Set<String> assets = const {},
+  }) async {
     storage = FakeStorage();
-    storage.saved = storage.saved.copyWith(
-      chapter: ChapterProgress(
-        stageIndex: stage,
-        stepsInStage: stepsInStage,
-        inventory: const {},
-        sinceLast: const {},
-      ),
+    final progress = ChapterProgress(
+      stageIndex: stage,
+      stepsInStage: stepsInStage,
+      inventory: const {},
+      sinceLast: const {},
     );
+    storage.saved = chapterId == null
+        ? storage.saved.copyWith(chapter: progress)
+        : storage.saved.startChapter(chapterId, progress);
     steps = StepController(
       sensor: FakeSensor(),
       storage: storage,
       saveDelay: Duration.zero,
+      loadAssets: () async => assets,
     );
     await steps.start();
     music = MusicController(
@@ -164,6 +171,23 @@ void main() {
       music.setScene(MusicScene.game);
       await music.onResume();
       expect(player.calls.last, play(MusicTrack.aventura));
+    },
+  );
+
+  test(
+    'en una Isla Arcoíris suena su canción; en la Isla Negra, tensión',
+    () async {
+      await make(chapterId: 'cap2', stage: 2, stepsInStage: 1000);
+      music.setScene(MusicScene.game);
+      await pumpEventQueue();
+      expect(player.calls.last, play(MusicTrack.marEnCalma));
+      music.dispose();
+      steps.dispose();
+      player = FakeMusicPlayer();
+      await make(chapterId: 'cap3', stage: 1, stepsInStage: 1000);
+      music.setScene(MusicScene.game);
+      await pumpEventQueue();
+      expect(player.calls.last, play(MusicTrack.tension));
     },
   );
 }

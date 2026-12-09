@@ -32,9 +32,8 @@ class StepTracker {
   StepState applyReading(StepState state, int reading, DateTime now) =>
       read(state, reading, now).state;
 
-  /// Como [applyReading], pero si es la primera lectura del día, llega
-  /// dentro de [lateGrace] y la anterior fue de ayer, sus pasos son de ayer:
-  /// van al total, no a los de hoy, y vuelven en `late` (para el historial).
+  /// Como [applyReading], pero los pasos que cuentan para ayer (dentro de
+  /// [lateGrace]) van al total, no a los de hoy, y vuelven en `late`.
   ({StepState state, int late}) read(
     StepState state,
     int reading,

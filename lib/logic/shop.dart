@@ -51,6 +51,9 @@ enum ShopClosed {
 
   /// La etapa no deja ir a la tienda ([Stage.shopClosed]).
   stage,
+
+  /// El capítulo no tiene tienda de la etapa ([Chapter.hasShop]).
+  noShop,
 }
 
 class Purchase {
@@ -76,6 +79,7 @@ class Shop {
       _companionOffer(p) != null ? null : _stageClosed(p);
 
   ShopClosed? _stageClosed(ChapterProgress p) {
+    if (!engine.chapter.hasShop) return ShopClosed.noShop;
     if (engine.isFinished(p)) return ShopClosed.chapterDone;
     if (engine.currentStage(p)!.shopClosed != null) return ShopClosed.stage;
     if (engine.isTraveling(p)) return ShopClosed.traveling;
@@ -115,7 +119,7 @@ class Shop {
   /// pueda alimentar.
   Offer? _companionOffer(ChapterProgress p) {
     final c = engine.companionIn(p);
-    if (c == null) return null;
+    if (c == null || !engine.chapter.hasShop) return null;
     if (engine.currentStage(p)!.shopClosed != null) return null;
     // Si la etapa también lo pide, ya está entre lo de la etapa.
     if (engine.currentStage(p)!.isRequired(c.item)) return null;

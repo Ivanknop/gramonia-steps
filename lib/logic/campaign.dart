@@ -69,9 +69,15 @@ class Campaign {
 
   /// Suma [steps] al capítulo actual. Si con eso termina, la partida pasa
   /// al siguiente; los pasos que sobran no cuentan para el capítulo nuevo.
-  CampaignAdvance advance(GameSave game, int steps, Random random) {
+  /// [today] es el día en que aparece un escarabajo.
+  CampaignAdvance advance(
+    GameSave game,
+    int steps,
+    Random random, {
+    String today = '',
+  }) {
     final engine = this.engine(game.chapterId);
-    final advance = engine.advance(game.chapter, steps, random);
+    final advance = engine.advance(game.chapter, steps, random, today: today);
     final next = moveOn(
       game.copyWith(
         chapter: advance.progress,

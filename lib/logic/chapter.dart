@@ -82,10 +82,11 @@ class TextoCapitulo {
     this.intro = const [],
     required this.cierre,
     required this.terminado,
-    required this.tienda,
-    required this.tiendaCerrada,
-    required this.tiendaDichos,
-    required this.tiendaEstetica,
+    this.tienda = '',
+    this.tiendaCerrada = '',
+    this.tiendaDichos = const [],
+    this.tiendaEstetica = const [],
+    this.pistas,
     required this.moneda,
     this.viaje = 'Caminando hasta',
     this.nombreJuego,
@@ -132,6 +133,9 @@ class TextoCapitulo {
   /// Cómo se viaja en los tramos: "Caminando hasta" o, en el mar,
   /// "Navegando hasta".
   final String viaje;
+
+  /// Título de la página de pistas de la Bolsa, si el capítulo tiene.
+  final String? pistas;
 }
 
 /// Textos de una parada en un tramo (se escriben en lib/data/textos.dart).
@@ -259,17 +263,61 @@ class RandomSpawn extends Spawn {
     required super.items,
     required super.every,
     required this.oneIn,
+    this.coinsOnMiss = true,
   });
 
   final int oneIn;
+
+  /// Si al fallar la tirada da monedas (las ramitas y hojas, no).
+  final bool coinsOnMiss;
 
   /// Pasos sin aparecer después de los cuales sale seguro.
   int get guaranteeSteps => 3 * oneIn * every;
 }
 
-/// Sale uno cada [every] pasos, sin azar.
+/// Sale uno cada [every] pasos, sin azar. Con [conditions], un objeto
+/// espera hasta tener lo que pide; los que siguen salen después, en orden.
 class FixedSpawn extends Spawn {
-  const FixedSpawn({required super.items, required super.every});
+  const FixedSpawn({
+    required super.items,
+    required super.every,
+    this.conditions = const {},
+  });
+
+  /// Lo que pide cada objeto (por id) antes de salir.
+  final Map<String, Condition> conditions;
+}
+
+/// Lo que pide un objeto fijo antes de salir: tener [needs] y gastar [uses].
+/// Mientras falte, se ve [waiting] en la tarjeta de la etapa.
+class Condition {
+  const Condition({
+    this.needs = const [],
+    this.uses = const [],
+    required this.waiting,
+  });
+
+  final List<Requirement> needs;
+  final List<Requirement> uses;
+  final String waiting;
+
+  bool isMet(Map<String, int> inventory) =>
+      [...needs, ...uses].every((r) => (inventory[r.item] ?? 0) >= r.count);
+}
+
+/// Sale una sola vez, a los [at] pasos de la etapa (sin contar el tramo).
+/// Si la etapa termina antes, sale al terminarla. Es un objeto que la etapa
+/// no pide (un dibujo de escarabajo para las pistas).
+class OnceSpawn extends Spawn {
+  const OnceSpawn({required this.item, required int at})
+    : super(items: const [], every: at);
+
+  final String item;
+
+  int get at => every;
+
+  @override
+  List<String> get items => [item];
 }
 
 /// Cada [every] pasos, 1 en [oneIn] de sumar [coins] monedas. No es un
@@ -300,6 +348,24 @@ class CoinPurchase {
 
   /// Texto del cartel. `{objeto}` se reemplaza por lo que se compró.
   final String message;
+}
+
+/// La tienda de los escarabajos de una etapa: cambia [item] por [cost]
+/// (ramitas y hojas) mientras haga falta. [line] es lo que se cuenta.
+class BeetleShopItem {
+  const BeetleShopItem({
+    required this.item,
+    required this.cost,
+    required this.line,
+    this.lastOnes,
+  });
+
+  final String item;
+  final List<Requirement> cost;
+  final String line;
+
+  /// Si está, solo ayuda con los últimos que faltan (para el balance).
+  final int? lastOnes;
 }
 
 /// Lo único que vende la Tienda del Lobo en una etapa, en vez de lo que pide:
@@ -348,6 +414,100 @@ class Companion {
   String get item => spawn.items.single;
 }
 
+/// Textos del trueque (se escriben en lib/data/textos.dart).
+class TextoTrueque {
+  const TextoTrueque({
+    required this.nombre,
+    required this.aparece,
+    required this.oferta,
+    required this.aceptar,
+    required this.gracias,
+    required this.seVa,
+    this.tienda = '',
+  });
+
+  /// "Escarabajo".
+  final String nombre;
+
+  /// Aviso al aparecer.
+  final String aparece;
+
+  /// En la tarjeta: `{objeto}` y `{precio}`.
+  final String oferta;
+
+  /// Botón para aceptar.
+  final String aceptar;
+
+  /// Aviso al aceptar: `{objeto}`.
+  final String gracias;
+
+  /// Aviso cuando se va sin trueque.
+  final String seVa;
+
+  /// Título de la tienda de los escarabajos.
+  final String tienda;
+}
+
+/// Cuánto pide el escarabajo por un objeto que sale 1 en [oneInFrom] o más
+/// raro (los escalones van del más raro al más común).
+class BarterCost {
+  const BarterCost({required this.oneInFrom, required this.cost});
+
+  final int oneInFrom;
+  final List<Requirement> cost;
+}
+
+/// Trueque: desde la etapa [fromStage] aparece [character] (cada [every]
+/// pasos, 1 en [oneIn]) y cambia lo que le falta a la etapa por [costs].
+class Barter {
+  const Barter({
+    required this.texto,
+    required this.character,
+    required this.fromStage,
+    required this.every,
+    required this.oneIn,
+    required this.costs,
+  });
+
+  final TextoTrueque texto;
+  final String character;
+  final int fromStage;
+  final int every;
+  final int oneIn;
+  final List<BarterCost> costs;
+
+  /// Para la garantía, en [ChapterProgress.sinceLast].
+  static const key = 'trueque';
+
+  int get guaranteeSteps => 3 * oneIn * every;
+
+  /// Lo que pide por un objeto que sale 1 en [oneInOfItem].
+  List<Requirement> costFor(int oneInOfItem) => costs
+      .firstWhere((c) => oneInOfItem >= c.oneInFrom, orElse: () => costs.last)
+      .cost;
+}
+
+/// Una pista de "Lo que sabemos de…": se destraba al conseguir [item] o al
+/// terminar la etapa [stage]. Antes de la revelación se ve [before] (si no
+/// hay, todavía no se ve) y después, [after].
+class Clue {
+  const Clue({
+    required this.id,
+    this.item,
+    this.stage,
+    this.image,
+    this.before,
+    required this.after,
+  });
+
+  final String id;
+  final String? item;
+  final String? stage;
+  final String? image;
+  final String? before;
+  final String after;
+}
+
 /// Al juntar [count] objetos de [inputs], se cambian solos por el primero que
 /// falte de [outputs].
 class Exchange {
@@ -356,11 +516,21 @@ class Exchange {
     required this.count,
     required this.outputs,
     required this.message,
+    this.each = false,
   });
 
   final List<String> inputs;
   final int count;
   final List<String> outputs;
+
+  /// Receta: pide [count] de cada uno de [inputs] (palo y fuego), no
+  /// [count] entre todos.
+  final bool each;
+
+  /// Cuántos hay para el canje (en las recetas, el que menos hay).
+  int have(Map<String, int> inventory) => each
+      ? inputs.map((id) => inventory[id] ?? 0).reduce((a, b) => a < b ? a : b)
+      : inputs.fold(0, (sum, id) => sum + (inventory[id] ?? 0));
 
   /// Texto del aviso. `{objeto}` se reemplaza por el objeto que se recibe.
   final String message;
@@ -412,6 +582,7 @@ class Stage {
     this.coinPurchase,
     this.shopItem,
     this.shopClosed,
+    this.beetleShop,
     required this.reward,
     required this.background,
     required this.introCharacter,
@@ -484,6 +655,9 @@ class Stage {
   /// Si está, la tienda vende solo esto en la etapa (las gemas del canje).
   final ShopItem? shopItem;
 
+  /// Lo que cambian los escarabajos en esta etapa, o null.
+  final BeetleShopItem? beetleShop;
+
   /// Si está, la tienda no vende nada en esta etapa, ni siquiera en su
   /// tramo ni la comida de quien acompaña (la tormenta). Es lo que dice
   /// quien atiende.
@@ -522,15 +696,28 @@ class Chapter {
     required this.islandBackground,
     required this.characters,
     required this.walkingCharacter,
-    required this.shopkeeper,
-    required this.shopBackground,
+    this.shopkeeper,
+    this.shopBackground,
     required this.currencyImage,
     this.coinsPerMiss = CoinRange.none,
     this.startPoint,
     this.cover,
     this.companion,
     this.bigMissions = const [],
+    this.renamedMissions = const {},
+    this.barter,
+    this.clues = const [],
+    this.revealStage,
   });
+
+  /// Trueque con escarabajos (en vez de la tienda de la etapa), o null.
+  final Barter? barter;
+
+  /// Pistas de la Bolsa ([TextoCapitulo.pistas]), en orden.
+  final List<Clue> clues;
+
+  /// Índice de la etapa desde la que (al entrar) las pistas dicen la verdad.
+  final int? revealStage;
 
   /// Se guarda en el celular (`cap1`, `cap2`…): no cambiarlo sin migrar la
   /// partida.
@@ -549,9 +736,12 @@ class Chapter {
   /// Dibujo de la moneda del capítulo (piedrita, caracola).
   final String currencyImage;
 
-  /// Personaje (por id) que atiende la tienda, y su fondo.
-  final String shopkeeper;
-  final String shopBackground;
+  /// Personaje (por id) que atiende la tienda, y su fondo. Sin él, no hay
+  /// tienda de la etapa (solo "Para Sofía", desde "Mis pasos").
+  final String? shopkeeper;
+  final String? shopBackground;
+
+  bool get hasShop => shopkeeper != null;
 
   /// Ancho / alto del dibujo del mapa, para ubicar la cruz.
   final double mapAspectRatio;
@@ -577,6 +767,11 @@ class Chapter {
   /// Misiones especiales (cada 7 días seguidos) del capítulo.
   final List<MissionTemplate> bigMissions;
 
+  /// Plantillas de misión que cambiaron de `id` (viejo → nuevo). Las
+  /// partidas guardan el `id` viejo: se lee con este. Las que ya no existen
+  /// no van acá (sale otra de la etapa actual).
+  final Map<String, String> renamedMissions;
+
   /// Personaje (por id) que se ve mientras se camina hasta un lugar.
   final String walkingCharacter;
 
@@ -594,7 +789,8 @@ class Chapter {
     for (var i = 0; i < stages.length; i++) {
       final stage = stages[i];
       if (stage.spawns.any((s) => s.items.contains(itemId)) ||
-          stage.exchanges.any((e) => e.outputs.contains(itemId))) {
+          stage.exchanges.any((e) => e.outputs.contains(itemId)) ||
+          stage.beetleShop?.item == itemId) {
         return i;
       }
     }
@@ -608,8 +804,19 @@ class Chapter {
         NeededFor(stage, stage.requiredCount(itemId)),
       for (final exchange in stage.exchanges)
         if (exchange.inputs.contains(itemId)) TradedIn(stage, exchange),
+      if (stage.spawns.whereType<FixedSpawn>().any(
+        (s) => s.conditions.values.any(
+          (c) => [...c.needs, ...c.uses].any((r) => r.item == itemId),
+        ),
+      ))
+        UsedIn(stage),
     ],
   ];
+
+  /// Si [itemId] se usa en una etapa después de [stageIndex] (se guarda
+  /// para después, como las plumas viejas).
+  bool savedForLater(String itemId, int stageIndex) =>
+      usesOf(itemId).any((u) => stages.indexOf(u.stage) > stageIndex);
 
   ItemType item(String id) => items.firstWhere(
     (i) => i.id == id,
@@ -627,6 +834,11 @@ sealed class ItemUse {
 class NeededFor extends ItemUse {
   const NeededFor(super.stage, this.count);
   final int count;
+}
+
+/// Lo pide un objeto fijo de la etapa antes de salir (una práctica).
+class UsedIn extends ItemUse {
+  const UsedIn(super.stage);
 }
 
 /// Se junta para un canje de la etapa.

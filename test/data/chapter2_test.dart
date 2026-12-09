@@ -8,7 +8,6 @@ import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/shop.dart';
 import 'package:rpg/logic/chapter.dart';
 import 'package:rpg/logic/chapter_engine.dart';
-import 'package:rpg/logic/music.dart';
 import 'package:rpg/logic/story.dart';
 import 'package:test/test.dart';
 
@@ -56,7 +55,7 @@ void main() {
       'mapa_islas',
       'tuneles_iluminados',
       'noche_descanso',
-      'escape_duendecillos',
+      'fiesta_olas',
       'paseo_selva',
       'bote_escondido',
       'isla_negra_vista',
@@ -82,14 +81,6 @@ void main() {
     expect(chapter2.texto.viaje, 'Navegando hasta');
     expect(chapter2.shopkeeper, 'lobo_caballito');
     expect(chapter2.texto.tiendaDichos, isNotEmpty);
-  });
-
-  test('música: aventura en las etapas 1 a 6, tensión en la 7 y la 8', () {
-    expect(chapter2.stages.map((s) => s.music), [
-      ...List.filled(6, MusicTrack.aventura),
-      MusicTrack.tension,
-      MusicTrack.tension,
-    ]);
   });
 
   group('el delfín', () {

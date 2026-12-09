@@ -1,3 +1,46 @@
+/// Un escarabajo que espera: ofrece [item] a cambio de [cost] (id →
+/// cantidad). Apareció el día [date] (`aaaa-mm-dd`) y se va a medianoche.
+class BarterOffer {
+  const BarterOffer({
+    required this.item,
+    required this.cost,
+    required this.date,
+  });
+
+  final String item;
+  final Map<String, int> cost;
+  final String date;
+
+  Map<String, Object?> toJson() => {'item': item, 'cost': cost, 'date': date};
+
+  static BarterOffer fromJson(Map<String, dynamic> json) => BarterOffer(
+    item: json['item'] as String,
+    cost: Map.unmodifiable(
+      (json['cost'] as Map<String, dynamic>).map(
+        (k, v) => MapEntry(k, v as int),
+      ),
+    ),
+    date: json['date'] as String,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is BarterOffer &&
+      other.item == item &&
+      other.date == date &&
+      _sameMap(other.cost, cost);
+
+  @override
+  int get hashCode => Object.hash(
+    item,
+    date,
+    Object.hashAllUnordered(cost.entries.map((e) => '${e.key}=${e.value}')),
+  );
+
+  @override
+  String toString() => 'BarterOffer($item por $cost, $date)';
+}
+
 /// Progreso guardado dentro de un capítulo.
 class ChapterProgress {
   const ChapterProgress({
@@ -9,6 +52,7 @@ class ChapterProgress {
     this.unseen = 0,
     this.entered = true,
     this.stopsSeen = const {},
+    this.barter,
   });
 
   const ChapterProgress.initial()
@@ -19,7 +63,8 @@ class ChapterProgress {
       found = const {},
       unseen = 0,
       entered = true,
-      stopsSeen = const {};
+      stopsSeen = const {},
+      barter = null;
 
   /// Etapa actual (0 = la primera). Si es igual a la cantidad de etapas,
   /// el capítulo está terminado.
@@ -49,6 +94,9 @@ class ChapterProgress {
   /// Paradas de los tramos (por [Stop.id]) que ya se vieron.
   final Set<String> stopsSeen;
 
+  /// El escarabajo que espera con su trueque, o null.
+  final BarterOffer? barter;
+
   int count(String itemId) => inventory[itemId] ?? 0;
 
   bool has(String itemId) => count(itemId) > 0;
@@ -65,6 +113,7 @@ class ChapterProgress {
     unseen: unseen,
     entered: entered,
     stopsSeen: stopsSeen,
+    barter: barter,
   );
 
   /// La misma partida, con otros pasos dentro de la etapa.
@@ -77,6 +126,7 @@ class ChapterProgress {
     unseen: unseen,
     entered: entered,
     stopsSeen: stopsSeen,
+    barter: barter,
   );
 
   /// La misma partida, con un [itemId] más (por ejemplo, comprado en la
@@ -91,6 +141,7 @@ class ChapterProgress {
     unseen: unseen,
     entered: entered,
     stopsSeen: stopsSeen,
+    barter: barter,
   );
 
   /// La misma partida, sin rastros de un objeto que ya no existe (ni en el
@@ -104,6 +155,7 @@ class ChapterProgress {
     unseen: unseen,
     entered: entered,
     stopsSeen: stopsSeen,
+    barter: barter,
   );
 
   ChapterProgress copyWith({
@@ -119,6 +171,20 @@ class ChapterProgress {
     unseen: unseen ?? this.unseen,
     entered: entered ?? this.entered,
     stopsSeen: stopsSeen ?? this.stopsSeen,
+    barter: barter,
+  );
+
+  /// La misma partida, con otro escarabajo esperando (o ninguno).
+  ChapterProgress withBarter(BarterOffer? offer) => ChapterProgress(
+    stageIndex: stageIndex,
+    stepsInStage: stepsInStage,
+    inventory: inventory,
+    sinceLast: sinceLast,
+    found: found,
+    unseen: unseen,
+    entered: entered,
+    stopsSeen: stopsSeen,
+    barter: offer,
   );
 
   Map<String, Object?> toJson() => {
@@ -130,6 +196,7 @@ class ChapterProgress {
     'unseen': unseen,
     'entered': entered,
     if (stopsSeen.isNotEmpty) 'stopsSeen': stopsSeen.toList(),
+    if (barter != null) 'barter': barter!.toJson(),
   };
 
   /// Lanza una excepción si el JSON no tiene la forma esperada. Acepta las
@@ -150,6 +217,11 @@ class ChapterProgress {
       stopsSeen: Set.unmodifiable(
         (json['stopsSeen'] as List?)?.cast<String>() ?? const <String>[],
       ),
+      // Desde la versión 10. Si está roto, el escarabajo se fue.
+      barter: switch (json['barter']) {
+        final Map<String, dynamic> b => _tryBarter(b),
+        _ => null,
+      },
     );
   }
 
@@ -164,7 +236,8 @@ class ChapterProgress {
       other.unseen == unseen &&
       other.entered == entered &&
       other.stopsSeen.length == stopsSeen.length &&
-      other.stopsSeen.containsAll(stopsSeen);
+      other.stopsSeen.containsAll(stopsSeen) &&
+      other.barter == barter;
 
   @override
   int get hashCode => Object.hash(
@@ -180,13 +253,14 @@ class ChapterProgress {
     unseen,
     entered,
     Object.hashAllUnordered(stopsSeen),
+    barter,
   );
 
   @override
   String toString() =>
       'ChapterProgress(stage: $stageIndex, steps: $stepsInStage, '
       'inventory: $inventory, sinceLast: $sinceLast, found: $found, '
-      'unseen: $unseen, entered: $entered, stops: $stopsSeen)';
+      'unseen: $unseen, entered: $entered, stops: $stopsSeen, barter: $barter)';
 }
 
 bool _sameMap(Map<String, int> a, Map<String, int> b) {
@@ -195,4 +269,12 @@ bool _sameMap(Map<String, int> a, Map<String, int> b) {
     if (b[e.key] != e.value) return false;
   }
   return true;
+}
+
+BarterOffer? _tryBarter(Map<String, dynamic> json) {
+  try {
+    return BarterOffer.fromJson(json);
+  } catch (_) {
+    return null;
+  }
 }

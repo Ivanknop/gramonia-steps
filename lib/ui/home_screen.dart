@@ -12,6 +12,7 @@ import '../logic/wallet.dart';
 import '../data/textos.dart';
 import 'arrival.dart';
 import 'bag.dart';
+import 'barter.dart';
 import 'coins.dart';
 import 'credits_screen.dart';
 import 'dialogue.dart';
@@ -414,14 +415,37 @@ class _HomeScreenState extends State<HomeScreen> {
                             nextGood: controller.shop.nextGood(chapter),
                             onBuyGood: _buyGood,
                           ),
+                          if (engine.chapter.barter case final barter?)
+                            if (chapter.barter case final offer?) ...[
+                              const SizedBox(height: 12),
+                              BarterCard(
+                                engine: engine,
+                                barter: barter,
+                                offer: offer,
+                                progress: chapter,
+                                onAccept: controller.acceptBarter,
+                              ),
+                            ],
                         ],
                       ],
-                      const SizedBox(height: 12),
-                      _ShopCard(
-                        engine: engine,
-                        coins: controller.coins,
-                        onTap: _openShop,
-                      ),
+                      if (stage?.beetleShop case final sold?
+                          when engine.beetleShopOpen(chapter)) ...[
+                        const SizedBox(height: 12),
+                        BeetleShopCard(
+                          engine: engine,
+                          sold: sold,
+                          progress: chapter,
+                          onBuy: controller.buyFromBeetles,
+                        ),
+                      ],
+                      if (engine.chapter.hasShop) ...[
+                        const SizedBox(height: 12),
+                        _ShopCard(
+                          engine: engine,
+                          coins: controller.coins,
+                          onTap: _openShop,
+                        ),
+                      ],
                       const SizedBox(height: 12),
                       _JourneyCard(engine: engine, progress: chapter),
                       if (widget.showDebug) ...[
@@ -488,6 +512,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 duration: StageBackground.fadeDuration,
                 child: switch (current) {
                   null => const SizedBox.shrink(),
+                  NoteMoment(:final title, :final image, :final text) =>
+                    NoteOverlay(
+                      key: ObjectKey(current),
+                      title: title,
+                      image: image,
+                      text: text,
+                      onDone: _next,
+                    ),
                   StopMoment(:final stop) => StopOverlay(
                     key: ObjectKey(current),
                     stop: stop,
@@ -840,6 +872,10 @@ class _GoalsCard extends StatelessWidget {
   /// Debajo de cada objeto: cómo o cuándo aparece.
   String? _hint(Requirement r, bool traveling) {
     if (progress.count(r.item) >= r.count) return null;
+    if (engine.waiting(progress) case (final item, final c)
+        when item.id == r.item) {
+      return c.waiting;
+    }
     for (final spawn in stage.spawns) {
       if (!spawn.items.contains(r.item)) continue;
       if (traveling) return Strings.afterArriving;
@@ -910,10 +946,7 @@ class _GoalsCard extends StatelessWidget {
                   chapter: chapter,
                   exchange: exchange,
                   output: output,
-                  have: exchange.inputs.fold(
-                    0,
-                    (s, id) => s + progress.count(id),
-                  ),
+                  have: exchange.have(progress.inventory),
                 ),
             if (nextGood case final good?)
               Padding(
@@ -983,7 +1016,7 @@ class _ExchangeRow extends StatelessWidget {
             Strings.exchangeProgress(
               exchange.inputs
                   .map((id) => chapter.item(id).name)
-                  .join(Strings.or),
+                  .join(exchange.each ? Strings.and : Strings.or),
               have,
               exchange.count,
               chapter.item(output).name,
@@ -1022,7 +1055,7 @@ class _ShopCard extends StatelessWidget {
           ),
           // Quieto: el animado se ve adentro de la tienda.
           leading: GameImage.character(
-            engine.chapter.character(engine.chapter.shopkeeper).image,
+            engine.chapter.character(engine.chapter.shopkeeper!).image,
             size: 56,
           ),
           title: Text(engine.chapter.texto.tienda, style: text.titleMedium),

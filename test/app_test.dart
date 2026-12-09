@@ -1,8 +1,15 @@
 import 'package:material_ui/material_ui.dart' hide StepState;
+
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rpg/app.dart';
 import 'package:rpg/data/chapter1.dart';
+import 'package:rpg/data/capitulos.dart';
 import 'package:rpg/data/chapter2.dart';
+import 'package:rpg/data/chapter3.dart';
+import 'package:rpg/data/juego.dart';
+import 'package:rpg/logic/game_save.dart';
 import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/data/version.dart';
 import 'package:rpg/data/textos.dart';
@@ -18,6 +25,7 @@ import 'package:rpg/ui/presentation_screen.dart';
 import 'package:rpg/ui/title_screen.dart';
 
 import 'fakes/fakes.dart';
+import 'fakes/widgets.dart';
 
 void main() {
   testWidgets('portada, presentación con el nombre y después el juego', (
@@ -282,20 +290,52 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(IntroScreen), findsOneWidget);
     expect(find.byType(ChapterTitleCard), findsOneWidget);
-    await tester.tap(find.text(Strings.chapterStart));
-    await tester.pumpAndSettle();
-    for (var i = 1; i < chapter2.texto.intro.length; i++) {
-      await tester.tap(find.byType(DialogueView));
-      await tester.pumpAndSettle();
-    }
-    await tester.tap(find.text(Strings.introButton));
-    await tester.pumpAndSettle();
+    await watchIntro(tester, chapter2);
     expect(find.byType(IntroScreen), findsNothing);
     expect(controller.game.introSeen, isTrue);
     await tester.pump(const Duration(seconds: 2)); // Se guarda.
     expect(storage.saved.introsSeen, {chapter1.id, chapter2.id});
 
     // Al volver a abrir, ya no se ve.
+    await tester.pumpWidget(const SizedBox());
+    controller = StepController(sensor: FakeSensor(), storage: storage);
+    await tester.pumpWidget(GramoniaApp(controller: controller));
+    await tester.pump();
+    await tester.tap(find.text(Strings.resumeButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(IntroScreen), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('partida real de la 1.3.1 con el capítulo 2 terminado: al '
+      'abrir, el título del capítulo 3 una sola vez', (tester) async {
+    final source = File('test/fixtures/partidas/v9_cap2_terminado.json')
+        .readAsStringSync();
+    final storage = FakeStorage();
+    storage.saved = GameSave.decode(
+      source,
+      campaign: capitulos,
+      welcomeBonus: welcomeBonus,
+    );
+    final steps = storage.saved.steps.totalSteps;
+    var controller = StepController(
+      sensor: FakeSensor(),
+      storage: storage,
+      saveDelay: Duration.zero,
+    );
+    await tester.pumpWidget(GramoniaApp(controller: controller));
+    await tester.pump();
+    await tester.tap(find.text(Strings.resumeButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(ChapterTitleCard), findsOneWidget);
+    expect(find.text(chapter3.texto.titulo), findsWidgets);
+    // Los pasos caminados después del final del 2 no cuentan para el 3.
+    expect(controller.game.chapter.stepsInStage, 0);
+    expect(controller.game.steps.totalSteps, steps);
+    await watchIntro(tester, chapter3);
+    await tester.pump(const Duration(seconds: 2)); // Se guarda.
+    expect(storage.saved.introsSeen, {chapter1.id, chapter2.id, chapter3.id});
+
     await tester.pumpWidget(const SizedBox());
     controller = StepController(sensor: FakeSensor(), storage: storage);
     await tester.pumpWidget(GramoniaApp(controller: controller));

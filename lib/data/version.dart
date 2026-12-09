@@ -2,4 +2,4 @@
 /// de pubspec.yaml (lo de antes del "+"): lo revisa version_test.dart.
 library;
 
-const appVersion = '1.3.1';
+const appVersion = '1.4.0';

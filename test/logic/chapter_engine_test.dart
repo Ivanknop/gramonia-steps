@@ -136,6 +136,10 @@ List<String> describe(List<ChapterEvent> events) => [
       Arrived(:final stage) => 'llegó:${stage.id}',
       StageCompleted(:final stage) => 'etapa:${stage.id}',
       ChapterCompleted() => 'fin',
+      BarterAppeared(:final offer) => 'escarabajo:${offer.item}',
+      BarterLeft() => 'se fue',
+      BarterMade(:final item) => 'trueque:${item.id}',
+      ClueUnlocked(:final clue) => 'pista:${clue.id}',
     },
 ];
 

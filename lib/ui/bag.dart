@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../logic/chapter.dart';
+import '../logic/chapter_engine.dart';
+import '../logic/chapter_progress.dart';
 import '../data/textos.dart';
 import 'coins.dart';
 import 'credits_screen.dart';
@@ -167,6 +169,14 @@ class _BagScreenState extends State<BagScreen> {
                       image: item.image,
                       label: item.name,
                       badge: Strings.times(progress.foundCount(item.id)),
+                      note:
+                          progress.count(item.id) > 0 &&
+                              chapter.savedForLater(
+                                item.id,
+                                progress.stageIndex,
+                              )
+                          ? Strings.savedForLater
+                          : null,
                       onTap: () => _showItem(context, chapter, item),
                     ),
                 ]),
@@ -182,6 +192,11 @@ class _BagScreenState extends State<BagScreen> {
                       onTap: () => _showReward(context, chapter, i),
                     ),
                 ]),
+              if (chapter.texto.pistas case final title?
+                  when chapter.clues.isNotEmpty) ...[
+                _title(title, text),
+                _Clues(engine: engine, progress: progress),
+              ],
               if (engine.isFinished(progress))
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
@@ -302,6 +317,14 @@ class _BagScreenState extends State<BagScreen> {
 /// Texto de "para qué sirve" un objeto.
 String _useText(Chapter chapter, ItemType item, ItemUse use) => switch (use) {
   NeededFor(:final stage, :final count) => Strings.neededFor(count, stage.name),
+  UsedIn(:final stage) => Strings.usedIn(stage.name),
+  TradedIn(:final exchange) when exchange.each => Strings.recipeFor(
+    chapter.item(exchange.outputs.first).foundName,
+    [
+      for (final id in exchange.inputs)
+        if (id != item.id) chapter.item(id).foundName,
+    ].join(Strings.and),
+  ),
   TradedIn(:final stage, :final exchange) => Strings.tradedFor(
     exchange.count,
     exchange.outputs.length == 1
@@ -323,11 +346,15 @@ class _BagTile extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.badge,
+    this.note,
   });
 
   final String image;
   final String label;
   final String? badge;
+
+  /// Debajo del nombre ("Guardado para después").
+  final String? note;
   final VoidCallback onTap;
 
   @override
@@ -366,9 +393,54 @@ class _BagTile extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: text.bodySmall,
               ),
+              if (note != null)
+                Text(
+                  note!,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.labelSmall?.copyWith(
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// "Lo que sabemos de…": las pistas destrabadas con su texto (antes o
+/// después de la revelación); las demás, todavía en blanco.
+class _Clues extends StatelessWidget {
+  const _Clues({required this.engine, required this.progress});
+
+  final ChapterEngine engine;
+  final ChapterProgress progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final unlocked = engine.unlockedClues(progress).toSet();
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      sliver: SliverList.list(
+        children: [
+          for (final clue in engine.chapter.clues)
+            Card(
+              key: ValueKey('clue-${clue.id}'),
+              child: ListTile(
+                leading: unlocked.contains(clue) && clue.image != null
+                    ? GameImage(clue.image!, size: 48)
+                    : const Icon(Icons.help_outline, size: 40),
+                title: Text(
+                  unlocked.contains(clue)
+                      ? engine.clueText(progress, clue) ?? Strings.clueLocked
+                      : Strings.clueLocked,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

@@ -62,6 +62,14 @@ class NotificationSummary {
           _lastStage = stage;
           _stageSincePost = true;
           _milestones.add(Strings.notificationStageDone(stage.name));
+        case BarterMade(:final item):
+          _count(item);
+        case BarterAppeared():
+          _milestones.add(chapter.barter!.texto.aparece);
+        case ClueUnlocked():
+          _milestones.add(Strings.newClue);
+        case BarterLeft():
+          break;
         case ChapterCompleted():
           _finished = chapter.texto.terminado;
           _stageSincePost = true;

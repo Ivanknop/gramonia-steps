@@ -13,12 +13,19 @@ void main() {
     expect(chapter1.stages.first.id, 'jardin_abuelita');
   });
 
-  test('los ids de etapas y objetos no se repiten', () {
-    final stageIds = chapter1.stages.map((s) => s.id).toList();
-    expect(stageIds.toSet(), hasLength(stageIds.length));
-    final itemIds = chapter1.items.map((i) => i.id).toList();
-    expect(itemIds.toSet(), hasLength(itemIds.length));
-  });
+  test(
+    'los ids de etapas, objetos, personajes y recompensas no se repiten',
+    () {
+      for (final ids in [
+        chapter1.stages.map((s) => s.id),
+        chapter1.items.map((i) => i.id),
+        chapter1.characters.map((c) => c.id),
+        chapter1.stages.map((s) => s.reward.id),
+      ]) {
+        expect(ids.toSet(), hasLength(ids.length));
+      }
+    },
+  );
 
   test('cada etapa tiene su fondo, el archivo existe y está declarado', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
@@ -224,11 +231,6 @@ void main() {
     });
   }
 
-  test('los ids de las recompensas no se repiten', () {
-    final ids = chapter1.stages.map((s) => s.reward.id).toList();
-    expect(ids.toSet(), hasLength(ids.length));
-  });
-
   test('los dibujos están en las carpetas declaradas', () {
     for (final item in chapter1.items) {
       expect(item.image, startsWith('assets/items/'), reason: item.id);
@@ -256,8 +258,6 @@ void main() {
         returnsNormally,
       );
     }
-    final ids = chapter1.characters.map((c) => c.id).toList();
-    expect(ids.toSet(), hasLength(ids.length));
   });
 
   test('para qué sirven las semillas de agua y dónde salen', () {

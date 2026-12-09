@@ -15,7 +15,7 @@ Se comparó con el canon y con el resumen de los cuentos que trae (`canon/univer
 | **Sofía** | Caperucita aprendiz, protagonista. Quiere ser la heroína que salve Gramonia. Al principio no tiene caperuza. (Sale de un cuento; el juego le sumó todo esto.) | 1 | sí |
 | **La abuelita** | La abuelita de Sofía. Vive junto a un jardín en el Campo de Caperucitas. Tiñe y teje caperuzas: le teje a Sofía la caperuza lila de aprendiz en una noche. | 1 | sí |
 | **Papá** | El papá de Sofía. Vive en la Ciudad, ofrece chocolatada y su favorita es la mermelada de frutillas. Le arma la mochila para el viaje. | 1 | sí |
-| **Hada Madrina** | Sabe que Mututu despertó. Le cuenta a Sofía que solo una pluma del Rocanón puede calmarlo. | 1 | sí |
+| **Hada Madrina** | Sabe que Mututu despertó. Le cuenta a Sofía que solo una pluma del Rocanón puede calmarla. | 1 | sí |
 | **Dragones** | Viven en la Montaña Dragón. Aman las gemas y echan humito cuando se sorprenden. Con un soplido de sus alas calman la tormenta. | 1 | sí |
 | **El Lobo de la tienda** | Lobo guardián de pocas palabras. Usa anteojos "para leer mapas. Y precios". Cambia cosas por piedritas y 100 gemas por una ofrenda. | 1 | sí |
 | **Viejo marinero** | Vive en el Muelle, con "olor a sal y botas mojadas". Deja una pista en forma de adivinanza: los dragones pueden calmar la tormenta. | 1 | sí |
@@ -24,9 +24,9 @@ Se comparó con el canon y con el resumen de los cuentos que trae (`canon/univer
 | **Cape-Lobos de la Isla Roja** | Le temen a las Caperucitas Piratas. Dan el mapa de las Islas Arcoíris, un pergamino viejo, solo a quien se gana su confianza. Despiden con "¡Vuelvan pronto, y con más amigos!". (Los Cape-Lobos vienen de los cuentos; los de la Isla Roja, del juego.) | 2 | no |
 | **Enanos naranjas** | Viven bajo tierra en la Isla Naranja, en túneles alumbrados con hongos luminosos. | 2 | no |
 | **Esqueletos amarillos** | Viven en la Isla Amarilla. Simpáticos, juegan a la pelota y hacen "clac, clac". Les dan refugio a los viajeros. | 2 | no |
-| **Duendecillos bailarines** | Viven en la Isla Celeste. De día bailan y cantan; de noche se ponen traviesos y se quedan con los barcos de los viajeros para hacerse casas. | 2 | no |
-| **Sirenahadas** | Mitad sirena y mitad hada. Viven en la Isla Violeta. Hace muchísimos años le juraron amistad eterna a Mututu y quieren romper los barcos que van hacia él. | 2 | no |
-| **Princesa sirenahada** | Pide disculpas porque algo le dice que tiene que confiar en quien juega. Le regala a Sofía el bote escondido. | 2 | no |
+| **Sirenhadas** | Mitad sirena y mitad hada. Viven en la Isla Celeste. Traviesas y sociables: hacen la Fiesta de las Olas. | 2 | no (está en el canon del 9-12; falta traerlo a `canon/`) |
+| **Secuaces de Mututu** | Viven en la Isla Violeta. Seres de todas las Islas Arcoíris, pero violetas: Cape-Lobos con caperuza violeta, enanos, esqueletos y sirenhadas violetas. Hace muchísimos años le juraron amistad eterna a Mututu y quieren romper los barcos que van hacia ella. | 2 | no (está en el canon del 9-12; falta traerlo a `canon/`) |
+| **Cape-Loba violeta** | La más vieja de los secuaces. Pide disculpas porque algo le dice que tiene que confiar en quien juega. Le regala a Sofía el bote escondido. | 2 | no (está en el canon del 9-12; falta traerlo a `canon/`) |
 | **Lobo-Caballito de Mar** | El Lobo guardián del mar: cabeza de lobo, cuerpo y cola de caballito de mar, con anteojitos. Atiende la tienda en el viaje. "Cada lugar tiene su Lobo. El mar también." | 2 | no |
 | **Caperucitas Piratas** | Navegaban más allá de la costa hace mucho. Ya no queda ninguna. | 1 y 2 | no |
 | **Pueblo sabio de la Isla Verde** | Vivía en la Isla Verde hace muchos años. Nadie sabe qué pasó con ellos. ¿Dejaron el cartel y las letras del bote? | 2 | no |
@@ -42,9 +42,9 @@ Se comparó con el canon y con el resumen de los cuentos que trae (`canon/univer
 | **Isla Naranja** | Colinas con túneles bajo tierra. Viven los enanos naranjas. | 2 | no |
 | **Isla Amarilla** | Playa de arena amarilla con canchita de pelota. Viven los esqueletos amarillos. | 2 | no |
 | **Isla Verde** | Abandonada: un desierto con el muelle roto. Hay un cartel de piedra con letras que nadie entiende. | 2 | no |
-| **Isla Celeste** | Casitas hechas con barcos dados vuelta. Viven los duendecillos. | 2 | no |
+| **Isla Celeste** | Casitas junto al mar. Viven las sirenhadas. | 2 | no |
 | **Isla Azul** | Una selva preciosa con animales azules (monos, tucanes, ranas, jaguares, mariposas, tortugas). | 2 | no |
-| **Isla Violeta** | Laguna violeta con una cueva marina. Viven las sirenahadas. Ahí estuvo escondido un bote durante miles de años. | 2 | no |
+| **Isla Violeta** | Laguna violeta con una cueva marina. Viven los secuaces de Mututu. Ahí estuvo escondido un bote. | 2 | no |
 | **Cascada que canta** | En la Montaña Dragón. | 1 | sí (en la descripción de la montaña) |
 
 ## Objetos y cosas mágicas
@@ -70,13 +70,13 @@ Se comparó con el canon y con el resumen de los cuentos que trae (`canon/univer
 
 | Hecho | Capítulo | Canon |
 | --- | --- | --- |
-| Mututu se despierta furioso y quiere destruir Gramonia. Su furia trae una tormenta y nubes negras sobre el mar. | 1 | sí |
+| Mututu se despierta furiosa y quiere destruir Gramonia. Su furia trae una tormenta y nubes negras sobre el mar. | 1 | sí |
 | Sofía recuerda al Rocanón del CATAM (se quedó dormida junto a su Árbol). | 1 | sí |
 | La tormenta no deja salir barcos hasta que los dragones la calman con sus alas. | 1 | sí |
 | El barco de Sofía es viejito, tiene agujeros y lleva una bandera pirata (violeta, con una mariposa). | 1 | no |
 | Hace mucho que nadie navega más allá de la costa de Gramonia. | 2 | no |
 | En el mar, los pasos de quien juega empujan el barco. | 2 | no |
-| Las sirenahadas le juraron amistad a Mututu; la princesa confía igual en quien juega. | 2 | no |
+| Los secuaces de Mututu le juraron amistad; la Cape-Loba violeta más vieja confía igual en quien juega. | 2 | no |
 | Mututu vuelve a soltar su tormenta en el último tramo. El bote se hunde frente al muelle de la Isla Negra, pero llegan. "¿Dónde estará Mututu?" | 2 | no |
 
 ## Palabras y dichos
@@ -84,7 +84,7 @@ Se comparó con el canon y con el resumen de los cuentos que trae (`canon/univer
 | Palabra o dicho | Qué es | Capítulo | Canon |
 | --- | --- | --- | --- |
 | **hormigués** | El idioma de las hormigas: se baila. Tres vueltas y un saltito quiere decir "por acá". | 1 | sí |
-| **sirenahada** | Mitad sirena y mitad hada. Así, todo junto. | 2 | no |
+| **sirenhada** | Mitad sirena y mitad hada. Así, todo junto ("SirenHadas", como nombre de la especie). | 2 | no (está en el canon del 9-12; falta traerlo a `canon/`) |
 | **"Una Caperucita no nace: se hace."** | Lo dice Papá al despedir a Sofía. | 1 | sí |
 | **"Cada lugar tiene su Lobo. El mar también."** | Lo dice el Lobo-Caballito. | 2 | no |
 | **Navegando por Gramonia** | El nombre del juego mientras se navega (portada del capítulo 2). | 2 | no |

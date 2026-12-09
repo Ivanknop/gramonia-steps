@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:rpg/data/capitulos.dart';
 import 'package:rpg/data/chapter1.dart';
 import 'package:rpg/data/chapter2.dart';
+import 'package:rpg/data/chapter3.dart';
 import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/game_save.dart';
@@ -26,10 +27,11 @@ void main() {
   );
 
   test('los capítulos, en orden, con id únicos', () {
-    expect(capitulos.chapters.map((c) => c.id), ['cap1', 'cap2']);
+    expect(capitulos.chapters.map((c) => c.id), ['cap1', 'cap2', 'cap3']);
     expect(capitulos.first, chapter1);
     expect(capitulos.after('cap1'), chapter2);
-    expect(capitulos.after('cap2'), isNull);
+    expect(capitulos.after('cap2'), chapter3);
+    expect(capitulos.after('cap3'), isNull);
     expect(capitulos.indexOf('cap2'), 1);
     expect(() => capitulos.chapter('cap9'), throwsArgumentError);
   });
@@ -70,9 +72,9 @@ void main() {
 
   test('con el último capítulo terminado, los pasos ya no cambian nada', () {
     final done = fresh.startChapter(
-      'cap2',
+      'cap3',
       ChapterProgress(
-        stageIndex: chapter2.stages.length,
+        stageIndex: chapter3.stages.length,
         stepsInStage: 0,
         inventory: const {},
         sinceLast: const {},

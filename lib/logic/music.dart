@@ -9,8 +9,14 @@ enum MusicTrack {
   /// Caminata y aventura: la mayoría de las etapas y sus tramos.
   aventura,
 
-  /// Tensión: la tormenta en el muelle y la Montaña Dragón.
+  /// Tensión: la tormenta del muelle y la Montaña Dragón (capítulo 1), la
+  /// Isla Violeta y la tormenta del mar (capítulo 2) y toda la Isla Negra.
   tension,
+
+  /// Las Islas Arcoíris (capítulo 2): se van turnando de isla en isla.
+  pasoValiente,
+  campoDeFlores,
+  marEnCalma,
 
   /// Tierno: "Continuará..." y créditos.
   finale,

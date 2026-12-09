@@ -29,7 +29,8 @@ void main() {
       chapter.walkingBackground: '$cap: mapa de las caminatas',
       chapter.islandBackground: '$cap: fondo de la introducción y el cierre',
       ?chapter.cover: '$cap: portada',
-      chapter.shopBackground: '$cap: fondo de la tienda',
+      ?chapter.shopBackground: '$cap: fondo de la tienda',
+      for (final clue in chapter.clues) ?clue.image: '$cap: pista ${clue.id}',
       chapter.currencyImage: '$cap: moneda (${chapter.texto.moneda.plural})',
     });
     optional.addAll({
@@ -92,6 +93,13 @@ void main() {
   final optionalMissing =
       optional.keys.where((path) => !present.contains(path)).toList()..sort();
 
+  // Música.
+  final missingMusic = [
+    for (final MapEntry(key: track, value: path) in musicAssets.entries)
+      if (!File(path).existsSync())
+        '$path  ← tema ${track.name}',
+  ];
+
   print('Dibujos que usa el juego: ${wanted.length}');
   print('');
   print('Faltan (${missing.length}):');
@@ -107,6 +115,11 @@ void main() {
   print('Misiones sin dibujo de quien pide ayuda (${noDrawing.length}):');
   for (final MapEntry(key: quien, value: ids) in noDrawing.entries) {
     print('  - $quien: ${ids.join(', ')}');
+  }
+  print('');
+  print('Música que falta (${missingMusic.length}):');
+  for (final line in missingMusic) {
+    print('  - $line');
   }
   print('');
   print('Sobran (${extra.length}):');

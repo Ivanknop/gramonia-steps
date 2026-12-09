@@ -41,23 +41,28 @@ class _ShopScreenState extends State<ShopScreen> {
   var _saying = 0;
   var _buying = false;
 
-  /// Pestaña: false = "Para la etapa", true = "Para Sofía".
-  var _forSofia = false;
+  /// Pestaña: false = "Para la etapa", true = "Para Sofía". Sin tienda de
+  /// la etapa (no hay Lobo), solo "Para Sofía".
+  late var _forSofia = !_hasShop;
+
+  bool get _hasShop => _controller.engine.chapter.hasShop;
 
   StepController get _controller => widget.controller;
 
   String _pick(List<String> lines) => lines[_random.nextInt(lines.length)];
 
   /// Lo primero que dice: por qué está cerrada, o que puede vender.
-  String _greeting() =>
-      _closedLine(_controller.shop.closedReason(_controller.game.chapter)) ??
-      t.loboVende.replaceAll('{monedas}', _moneda.plural);
+  String _greeting() => !_hasShop
+      ? t.paraSofiaSinTienda
+      : _closedLine(_controller.shop.closedReason(_controller.game.chapter)) ??
+            t.loboVende.replaceAll('{monedas}', _moneda.plural);
 
   TextoMoneda get _moneda => _controller.engine.chapter.texto.moneda;
 
   String? _closedLine(ShopClosed? reason) => switch (reason) {
     null => null,
     ShopClosed.traveling => t.loboViajando,
+    ShopClosed.noShop => t.paraSofiaSinTienda,
     ShopClosed.notEntered => t.loboSinEntrar,
     ShopClosed.chapterDone => _controller.engine.chapter.texto.tiendaCerrada,
     ShopClosed.stage =>
@@ -115,11 +120,9 @@ class _ShopScreenState extends State<ShopScreen> {
     final ok = await _controller.buyCosmetic(c.id);
     _buying = false;
     if (!mounted || !ok) return;
-    setState(
-      () =>
-          _line = _pick(_controller.engine.chapter.texto.tiendaEstetica)
-              .replaceAll('{objeto}', c.name),
-    );
+    final lines = _controller.engine.chapter.texto.tiendaEstetica;
+    if (lines.isEmpty) return;
+    setState(() => _line = _pick(lines).replaceAll('{objeto}', c.name));
   }
 
   @override
@@ -129,7 +132,11 @@ class _ShopScreenState extends State<ShopScreen> {
       backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: Text(_controller.engine.chapter.texto.tienda),
+        title: Text(
+          _hasShop
+              ? _controller.engine.chapter.texto.tienda
+              : t.tiendaParaSofia,
+        ),
         backgroundColor: Theme.of(context).colorScheme.surface
             .withValues(alpha: 0.85),
         actions: [
@@ -148,12 +155,13 @@ class _ShopScreenState extends State<ShopScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset(
-            _controller.engine.chapter.shopBackground,
-            fit: BoxFit.cover,
-            gaplessPlayback: true,
-            errorBuilder: (_, _, _) => const SizedBox.shrink(),
-          ),
+          if (_controller.engine.chapter.shopBackground case final bg?)
+            Image.asset(
+              bg,
+              fit: BoxFit.cover,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
           SafeArea(
             child: ListenableBuilder(
               listenable: _controller,
@@ -165,23 +173,32 @@ class _ShopScreenState extends State<ShopScreen> {
                 return ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    _LoboSays(
-                      name: engine.chapter
-                          .character(engine.chapter.shopkeeper)
-                          .name,
-                      line: paraQuienJuega(
-                        _line,
-                        _controller.playerName ?? '',
-                        _controller.genero,
+                    if (engine.chapter.shopkeeper case final keeper?)
+                      _LoboSays(
+                        name: engine.chapter.character(keeper).name,
+                        line: paraQuienJuega(
+                          _line,
+                          _controller.playerName ?? '',
+                          _controller.genero,
+                        ),
+                        onTap: _chat,
+                        lobo: GameImage.of(
+                          engine.chapter.character(keeper),
+                          size: 170,
+                        ),
+                      )
+                    else
+                      Panel(
+                        key: const ValueKey('for-sofia-line'),
+                        padding: const EdgeInsets.all(12),
+                        child: Text(
+                          _line,
+                          textAlign: TextAlign.center,
+                          style: text.bodyMedium,
+                        ),
                       ),
-                      onTap: _chat,
-                      lobo: GameImage.of(
-                        engine.chapter.character(engine.chapter.shopkeeper),
-                        size: 170,
-                      ),
-                    ),
                     const SizedBox(height: 12),
-                    if (_controller.forSofiaOpen)
+                    if (_controller.forSofiaOpen && _hasShop)
                       SegmentedButton<bool>(
                         key: const ValueKey('shop-tabs'),
                         showSelectedIcon: false,

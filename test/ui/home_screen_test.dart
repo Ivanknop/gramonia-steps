@@ -2,8 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' hide StepState;
 import 'package:rpg/data/chapter1.dart';
 import 'package:rpg/data/chapter2.dart';
+import 'package:rpg/data/chapter3.dart';
 import 'package:rpg/data/juego.dart';
 import 'package:rpg/data/textos.dart' as t;
+import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/game_save.dart';
 import 'package:rpg/logic/step_state.dart';
@@ -25,6 +27,7 @@ import 'package:rpg/ui/widgets.dart';
 
 import '../fakes/fake_random.dart';
 import '../fakes/fakes.dart';
+import '../fakes/widgets.dart';
 
 Finder background(String asset) => find.byWidgetPredicate(
   (w) =>
@@ -127,6 +130,17 @@ void main() {
 
   bool isDimmed(WidgetTester tester, String asset) =>
       tester.widget<GameImage>(gameImage(asset).first).dimmed;
+
+  /// Toca los carteles de lo conseguido hasta que no quede ninguno.
+  Future<void> tapFoundItems(WidgetTester tester) async {
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(StageBackground.fadeDuration);
+      final found = find.byType(FoundItemOverlay).hitTestable();
+      if (found.evaluate().isEmpty) break;
+      await tester.tap(found.first);
+      await tester.pump(FoundItemOverlay.flyDuration);
+    }
+  }
 
   Future<void> tapText(WidgetTester tester, String text) async {
     await tester.ensureVisible(find.text(text));
@@ -476,13 +490,7 @@ void main() {
     await tapText(tester, Strings.debugAdd(debugStepBonus));
     await tester.pump();
     // Primero, los carteles (monedas y el ancla).
-    for (var i = 0; i < 5; i++) {
-      await tester.pump(StageBackground.fadeDuration);
-      final found = find.byType(FoundItemOverlay).hitTestable();
-      if (found.evaluate().isEmpty) break;
-      await tester.tap(found.first);
-      await tester.pump(FoundItemOverlay.flyDuration);
-    }
+    await tapFoundItems(tester);
     expect(find.byType(StageDoneOverlay), findsOneWidget);
     await tester.tap(find.text(Strings.continueButton));
     await tester.pumpAndSettle();
@@ -500,14 +508,7 @@ void main() {
     // El título del capítulo 2 y su introducción.
     expect(find.byType(ChapterTitleCard), findsOneWidget);
     expect(find.text(chapter2.texto.titulo), findsWidgets);
-    await tester.tap(find.text(Strings.chapterStart));
-    await tester.pumpAndSettle();
-    for (var i = 1; i < chapter2.texto.intro.length; i++) {
-      await tester.tap(find.byType(DialogueView));
-      await tester.pumpAndSettle();
-    }
-    await tester.tap(find.text(Strings.introButton));
-    await tester.pumpAndSettle();
+    await watchIntro(tester, chapter2);
     expect(controller.game.introSeen, isTrue);
 
     // Enseguida, el tramo hasta la Isla Roja (el barco avanza con los
@@ -517,6 +518,53 @@ void main() {
       findsOneWidget,
     );
     expect(controller.engine.isTraveling(controller.game.chapter), isTrue);
+  });
+
+  testWidgets('al llegar a la Isla Negra: "Continuará..." y empieza el '
+      'capítulo 3', (tester) async {
+    // Tramo de 4.000 y una ola cada 1.500: la décima, a los 19.000.
+    // La Isla Verde ya se vio (si no, aparece su parada primero).
+    storage.saved = GameSave(
+      chapterId: chapter2.id,
+      steps: savedSteps,
+      chapter: const ChapterProgress(
+        stageIndex: 7,
+        stepsInStage: 18500,
+        inventory: {'ola': 9},
+        sinceLast: {},
+        stopsSeen: {'isla_verde'},
+      ),
+    ).copyWith(introSeen: true);
+    await show(tester);
+    final total = controller.game.steps.totalSteps;
+    await tapText(tester, Strings.debugAdd(debugStepBonus));
+    await tester.pump();
+    await tapFoundItems(tester);
+    expect(find.byType(StageDoneOverlay), findsOneWidget);
+    await tester.tap(find.text(Strings.continueButton));
+    await tester.pumpAndSettle();
+
+    // El cierre del capítulo 2, como siempre.
+    expect(find.byType(EndingScreen), findsOneWidget);
+    expect(find.text(chapter2.texto.cierre.first), findsOneWidget);
+    expect(controller.game.chapterId, chapter3.id);
+    // Los pasos que sobraron no cuentan para el capítulo 3, pero sí en el
+    // total.
+    expect(controller.game.chapter, const ChapterEngine(chapter3).start());
+    expect(controller.game.steps.totalSteps, total + debugStepBonus);
+    await tester.tap(find.text(Strings.backButton));
+    await tester.pumpAndSettle();
+
+    // El título del capítulo 3 y su introducción, una vez.
+    expect(find.byType(ChapterTitleCard), findsOneWidget);
+    expect(find.text(chapter3.texto.titulo), findsWidgets);
+    await watchIntro(tester, chapter3);
+    expect(controller.game.introSeen, isTrue);
+    expect(find.byType(ChapterTitleCard), findsNothing);
+    // Enseguida, el tramo hasta la playa (el delfín los empuja).
+    expect(controller.engine.isTraveling(controller.game.chapter), isTrue);
+    // Sin Lobo: no hay tienda.
+    expect(find.byKey(const ValueKey('shop-card')), findsNothing);
   });
 
   /// Cierra lo que haya en pantalla (carteles, diálogos, llegadas,
@@ -668,14 +716,15 @@ void main() {
       ended = await drain(tester);
     }
     expect(ended, isTrue);
-    expect(controller.engine.isFinished(controller.game.chapter), isTrue);
+    // La partida ya pasó al capítulo 3; el 2 queda terminado.
+    const engine2 = ChapterEngine(chapter2);
+    final cap2 = controller.game.progressOf(chapter2.id)!;
+    expect(engine2.isFinished(cap2), isTrue);
+    expect(controller.game.chapterId, 'cap3');
     expect(stagesSeen, chapter2.stages.map((s) => s.id).toSet());
-    expect(controller.game.chapter.stopsSeen, {'isla_verde'});
+    expect(cap2.stopsSeen, {'isla_verde'});
     expect(find.text(chapter2.texto.cierre.first), findsOneWidget);
-    expect(
-      controller.engine.rewardsEarned(controller.game.chapter),
-      hasLength(chapter2.stages.length),
-    );
+    expect(engine2.rewardsEarned(cap2), hasLength(chapter2.stages.length));
   });
 
   testWidgets('con el último capítulo terminado, el final se vuelve a ver', (
@@ -1001,7 +1050,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(chapter2.texto.tienda), findsOneWidget);
     expect(
-      find.text(chapter2.character(chapter2.shopkeeper).name),
+      find.text(chapter2.character(chapter2.shopkeeper!).name),
       findsOneWidget,
     );
   });
