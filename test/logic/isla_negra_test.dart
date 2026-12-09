@@ -430,35 +430,13 @@ void main() {
   });
 
   test('sin Lobo, la tienda de la etapa no vende nada', () {
-    const shop = Shop(
-      ChapterEngine(
-        Chapter(
-          id: 'x',
-          texto: TextoCapitulo(
-            numero: '',
-            titulo: '',
-            cierre: [],
-            terminado: '',
-            moneda: TextoMoneda(singular: '', plural: ''),
-          ),
-          items: [ItemType(id: 'a', texto: _o)],
-          stages: [],
-          walkingBackground: '',
-          mapAspectRatio: 1,
-          islandBackground: '',
-          characters: [],
-          walkingCharacter: '',
-          currencyImage: '',
-        ),
-      ),
-      ShopPrices([PriceTier(moreThan: 0, price: 1)]),
+    final shop = Shop(
+      engine,
+      const ShopPrices([PriceTier(moreThan: 0, price: 1)]),
     );
     expect(chapter.hasShop, isFalse);
     expect(shop.closedReason(at(0)), ShopClosed.noShop);
-    expect(
-      Shop(engine, const ShopPrices([])).offers(at(0, steps: 100)),
-      isEmpty,
-    );
+    expect(shop.offers(at(0, steps: 100)), isEmpty);
   });
 }
 
