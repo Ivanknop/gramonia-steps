@@ -511,16 +511,34 @@ class ChapterEngine {
       return ChapterAdvance(p, const []);
     }
     final offer = p.barter!;
-    final run = _Run(p)..barter = null;
-    for (final e in offer.cost.entries) {
-      run.inventory[e.key] = run.inventory[e.key]! - e.value;
+    return _trade(
+      p.withBarter(null),
+      stage,
+      [for (final e in offer.cost.entries) Requirement(e.key, e.value)],
+      offer.item,
+      random,
+    );
+  }
+
+  /// Paga [cost], da [itemId] y cierra la etapa si quedó completa.
+  ChapterAdvance _trade(
+    ChapterProgress p,
+    Stage stage,
+    List<Requirement> cost,
+    String itemId,
+    Random random,
+  ) {
+    final run = _Run(p);
+    for (final r in cost) {
+      run.inventory[r.item] = run.inventory[r.item]! - r.count;
     }
-    final item = chapter.item(offer.item);
+    final item = chapter.item(itemId);
     run.inventory[item.id] = (run.inventory[item.id] ?? 0) + 1;
     run.found[item.id] = (run.found[item.id] ?? 0) + 1;
     run.events.add(BarterMade(stage, item));
     _applyExchanges(stage, run);
     _settleFixed(stage, run);
+    _checkBarter(stage, run);
     final traded = _finish(p, run);
     // Con 0 pasos, el motor solo cierra la etapa si ya está completa.
     final closed = advance(traded.progress, 0, random);
@@ -588,23 +606,7 @@ class ChapterEngine {
     if (!canBuyFromBeetles(p)) return ChapterAdvance(p, const []);
     final stage = currentStage(p)!;
     final sold = stage.beetleShop!;
-    final run = _Run(p);
-    for (final r in sold.cost) {
-      run.inventory[r.item] = run.inventory[r.item]! - r.count;
-    }
-    final item = chapter.item(sold.item);
-    run.inventory[item.id] = (run.inventory[item.id] ?? 0) + 1;
-    run.found[item.id] = (run.found[item.id] ?? 0) + 1;
-    run.events.add(BarterMade(stage, item));
-    _applyExchanges(stage, run);
-    _settleFixed(stage, run);
-    _checkBarter(stage, run);
-    final bought = _finish(p, run);
-    final closed = advance(bought.progress, 0, random);
-    return ChapterAdvance(closed.progress, [
-      ...bought.events,
-      ...closed.events,
-    ]);
+    return _trade(p, stage, sold.cost, sold.item, random);
   }
 
   /// A medianoche ([today] es otro día), el escarabajo borra su dibujo y se
