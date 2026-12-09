@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' hide StepState;
 import 'package:rpg/data/chapter1.dart';
 import 'package:rpg/data/chapter2.dart';
+import 'package:rpg/data/chapter3.dart';
 import 'package:rpg/data/juego.dart';
 import 'package:rpg/data/textos.dart' as t;
 import 'package:rpg/logic/chapter_engine.dart';
@@ -518,6 +519,66 @@ void main() {
       findsOneWidget,
     );
     expect(controller.engine.isTraveling(controller.game.chapter), isTrue);
+  });
+
+  testWidgets('al llegar a la Isla Negra: "Continuará..." y empieza el '
+      'capítulo 3', (tester) async {
+    // Tramo de 4.000 y una ola cada 1.500: la décima, a los 19.000.
+    // La Isla Verde ya se vio (si no, aparece su parada primero).
+    storage.saved = GameSave(
+      chapterId: chapter2.id,
+      steps: savedSteps,
+      chapter: const ChapterProgress(
+        stageIndex: 7,
+        stepsInStage: 18500,
+        inventory: {'ola': 9},
+        sinceLast: {},
+        stopsSeen: {'isla_verde'},
+      ),
+    ).copyWith(introSeen: true);
+    await show(tester);
+    final total = controller.game.steps.totalSteps;
+    await tapText(tester, Strings.debugAdd(debugStepBonus));
+    await tester.pump();
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(StageBackground.fadeDuration);
+      final found = find.byType(FoundItemOverlay).hitTestable();
+      if (found.evaluate().isEmpty) break;
+      await tester.tap(found.first);
+      await tester.pump(FoundItemOverlay.flyDuration);
+    }
+    expect(find.byType(StageDoneOverlay), findsOneWidget);
+    await tester.tap(find.text(Strings.continueButton));
+    await tester.pumpAndSettle();
+
+    // El cierre del capítulo 2, como siempre.
+    expect(find.byType(EndingScreen), findsOneWidget);
+    expect(find.text(chapter2.texto.cierre.first), findsOneWidget);
+    expect(controller.game.chapterId, chapter3.id);
+    // Los pasos que sobraron no cuentan para el capítulo 3, pero sí en el
+    // total.
+    expect(controller.game.chapter, const ChapterEngine(chapter3).start());
+    expect(controller.game.steps.totalSteps, total + debugStepBonus);
+    await tester.tap(find.text(Strings.backButton));
+    await tester.pumpAndSettle();
+
+    // El título del capítulo 3 y su introducción, una vez.
+    expect(find.byType(ChapterTitleCard), findsOneWidget);
+    expect(find.text(chapter3.texto.titulo), findsWidgets);
+    await tester.tap(find.text(Strings.chapterStart));
+    await tester.pumpAndSettle();
+    for (var i = 1; i < chapter3.texto.intro.length; i++) {
+      await tester.tap(find.byType(DialogueView));
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text(Strings.introButton));
+    await tester.pumpAndSettle();
+    expect(controller.game.introSeen, isTrue);
+    expect(find.byType(ChapterTitleCard), findsNothing);
+    // Enseguida, el tramo hasta la playa (el delfín los empuja).
+    expect(controller.engine.isTraveling(controller.game.chapter), isTrue);
+    // Sin Lobo: no hay tienda.
+    expect(find.byKey(const ValueKey('shop-card')), findsNothing);
   });
 
   /// Cierra lo que haya en pantalla (carteles, diálogos, llegadas,
