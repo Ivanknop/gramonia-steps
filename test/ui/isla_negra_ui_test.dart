@@ -15,6 +15,7 @@ import 'package:rpg/ui/step_controller.dart';
 
 import '../fakes/fake_random.dart';
 import '../fakes/fakes.dart';
+import '../fakes/widgets.dart';
 
 void main() {
   late FakeStorage storage;
@@ -25,12 +26,6 @@ void main() {
     cost: {'ramita': 2, 'hoja': 2},
     date: '2026-12-10',
   );
-
-  void tall(WidgetTester tester) {
-    tester.view.physicalSize = const Size(1080, 4000);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-  }
 
   /// En las cuevas del capítulo 3, ya adentro, con [inventory].
   void atCaves({Map<String, int> inventory = const {}, BarterOffer? barter}) {

@@ -25,6 +25,7 @@ import 'package:rpg/ui/presentation_screen.dart';
 import 'package:rpg/ui/title_screen.dart';
 
 import 'fakes/fakes.dart';
+import 'fakes/widgets.dart';
 
 void main() {
   testWidgets('portada, presentación con el nombre y después el juego', (
@@ -289,14 +290,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(IntroScreen), findsOneWidget);
     expect(find.byType(ChapterTitleCard), findsOneWidget);
-    await tester.tap(find.text(Strings.chapterStart));
-    await tester.pumpAndSettle();
-    for (var i = 1; i < chapter2.texto.intro.length; i++) {
-      await tester.tap(find.byType(DialogueView));
-      await tester.pumpAndSettle();
-    }
-    await tester.tap(find.text(Strings.introButton));
-    await tester.pumpAndSettle();
+    await watchIntro(tester, chapter2);
     expect(find.byType(IntroScreen), findsNothing);
     expect(controller.game.introSeen, isTrue);
     await tester.pump(const Duration(seconds: 2)); // Se guarda.
@@ -338,14 +332,7 @@ void main() {
     // Los pasos caminados después del final del 2 no cuentan para el 3.
     expect(controller.game.chapter.stepsInStage, 0);
     expect(controller.game.steps.totalSteps, steps);
-    await tester.tap(find.text(Strings.chapterStart));
-    await tester.pumpAndSettle();
-    for (var i = 1; i < chapter3.texto.intro.length; i++) {
-      await tester.tap(find.byType(DialogueView));
-      await tester.pumpAndSettle();
-    }
-    await tester.tap(find.text(Strings.introButton));
-    await tester.pumpAndSettle();
+    await watchIntro(tester, chapter3);
     await tester.pump(const Duration(seconds: 2)); // Se guarda.
     expect(storage.saved.introsSeen, {chapter1.id, chapter2.id, chapter3.id});
 

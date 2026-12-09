@@ -20,6 +20,7 @@ import 'package:rpg/ui/widgets.dart';
 
 import '../fakes/fake_random.dart';
 import '../fakes/fakes.dart';
+import '../fakes/widgets.dart';
 
 void main() {
   late FakeStorage storage;
@@ -30,13 +31,6 @@ void main() {
     price: songPrice,
     asset: 'assets/music/tienda/prueba.ogg',
   );
-
-  /// Pantalla alta, para que entre toda la tienda.
-  void tall(WidgetTester tester) {
-    tester.view.physicalSize = const Size(1080, 4000);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-  }
 
   Future<void> tapBuy(WidgetTester tester, String id, int price) async {
     final button = find.descendant(

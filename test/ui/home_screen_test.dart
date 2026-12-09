@@ -27,6 +27,7 @@ import 'package:rpg/ui/widgets.dart';
 
 import '../fakes/fake_random.dart';
 import '../fakes/fakes.dart';
+import '../fakes/widgets.dart';
 
 Finder background(String asset) => find.byWidgetPredicate(
   (w) =>
@@ -129,6 +130,17 @@ void main() {
 
   bool isDimmed(WidgetTester tester, String asset) =>
       tester.widget<GameImage>(gameImage(asset).first).dimmed;
+
+  /// Toca los carteles de lo conseguido hasta que no quede ninguno.
+  Future<void> tapFoundItems(WidgetTester tester) async {
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(StageBackground.fadeDuration);
+      final found = find.byType(FoundItemOverlay).hitTestable();
+      if (found.evaluate().isEmpty) break;
+      await tester.tap(found.first);
+      await tester.pump(FoundItemOverlay.flyDuration);
+    }
+  }
 
   Future<void> tapText(WidgetTester tester, String text) async {
     await tester.ensureVisible(find.text(text));
@@ -478,13 +490,7 @@ void main() {
     await tapText(tester, Strings.debugAdd(debugStepBonus));
     await tester.pump();
     // Primero, los carteles (monedas y el ancla).
-    for (var i = 0; i < 5; i++) {
-      await tester.pump(StageBackground.fadeDuration);
-      final found = find.byType(FoundItemOverlay).hitTestable();
-      if (found.evaluate().isEmpty) break;
-      await tester.tap(found.first);
-      await tester.pump(FoundItemOverlay.flyDuration);
-    }
+    await tapFoundItems(tester);
     expect(find.byType(StageDoneOverlay), findsOneWidget);
     await tester.tap(find.text(Strings.continueButton));
     await tester.pumpAndSettle();
@@ -502,14 +508,7 @@ void main() {
     // El título del capítulo 2 y su introducción.
     expect(find.byType(ChapterTitleCard), findsOneWidget);
     expect(find.text(chapter2.texto.titulo), findsWidgets);
-    await tester.tap(find.text(Strings.chapterStart));
-    await tester.pumpAndSettle();
-    for (var i = 1; i < chapter2.texto.intro.length; i++) {
-      await tester.tap(find.byType(DialogueView));
-      await tester.pumpAndSettle();
-    }
-    await tester.tap(find.text(Strings.introButton));
-    await tester.pumpAndSettle();
+    await watchIntro(tester, chapter2);
     expect(controller.game.introSeen, isTrue);
 
     // Enseguida, el tramo hasta la Isla Roja (el barco avanza con los
@@ -540,13 +539,7 @@ void main() {
     final total = controller.game.steps.totalSteps;
     await tapText(tester, Strings.debugAdd(debugStepBonus));
     await tester.pump();
-    for (var i = 0; i < 5; i++) {
-      await tester.pump(StageBackground.fadeDuration);
-      final found = find.byType(FoundItemOverlay).hitTestable();
-      if (found.evaluate().isEmpty) break;
-      await tester.tap(found.first);
-      await tester.pump(FoundItemOverlay.flyDuration);
-    }
+    await tapFoundItems(tester);
     expect(find.byType(StageDoneOverlay), findsOneWidget);
     await tester.tap(find.text(Strings.continueButton));
     await tester.pumpAndSettle();
@@ -565,14 +558,7 @@ void main() {
     // El título del capítulo 3 y su introducción, una vez.
     expect(find.byType(ChapterTitleCard), findsOneWidget);
     expect(find.text(chapter3.texto.titulo), findsWidgets);
-    await tester.tap(find.text(Strings.chapterStart));
-    await tester.pumpAndSettle();
-    for (var i = 1; i < chapter3.texto.intro.length; i++) {
-      await tester.tap(find.byType(DialogueView));
-      await tester.pumpAndSettle();
-    }
-    await tester.tap(find.text(Strings.introButton));
-    await tester.pumpAndSettle();
+    await watchIntro(tester, chapter3);
     expect(controller.game.introSeen, isTrue);
     expect(find.byType(ChapterTitleCard), findsNothing);
     // Enseguida, el tramo hasta la playa (el delfín los empuja).
