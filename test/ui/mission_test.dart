@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' hide StepState;
@@ -420,5 +424,93 @@ void main() {
     expect(c.mission!.steps, 3000);
     expect(c.streak, 2);
     expect(storage.saved.mission.today!.template, c.missionTemplate!.id);
+  });
+
+  group('Islas Celeste y Violeta con historia nueva (9-12)', () {
+    /// Una partida del capítulo 2 guardada antes del cambio, en la etapa
+    /// [stage], con la misión de hoy [template] (sin cumplir) y racha 5.
+    GameSave oldSave(int stage, String template) {
+      final json =
+          jsonDecode(
+                File('test/fixtures/partidas/v9_cap2.json').readAsStringSync(),
+              )
+              as Map<String, dynamic>;
+      final cap2 = json['chapters']['cap2'] as Map<String, dynamic>;
+      cap2['stageIndex'] = stage;
+      cap2['stepsInStage'] = 0;
+      cap2['inventory'] = <String, int>{};
+      cap2['sinceLast'] = <String, int>{};
+      json['steps']['todayDate'] = '2026-12-02';
+      json['steps']['todaySteps'] = 0;
+      json['wallet']['dailyBonusDate'] = '2026-12-02';
+      json['wallet']['notices'] = [
+        {'kind': 'missionYesterday', 'amount': 45, 'template': template},
+      ];
+      json['mission'] = {
+        'today': {
+          'date': '2026-12-02',
+          'steps': 3000,
+          'coins': 45,
+          'big': false,
+          'done': false,
+          'template': template,
+        },
+        'streak': 5,
+      };
+      return GameSave.decode(
+        jsonEncode(json),
+        campaign: capitulos,
+        welcomeBonus: welcomeBonus,
+        random: Random(1),
+      );
+    }
+
+    Future<StepController> open(GameSave game) async {
+      walked(0);
+      storage.saved = game;
+      final c = make();
+      await c.start();
+      addTearDown(c.dispose);
+      return c;
+    }
+
+    test('con la Celeste ganada y la misión de un duendecillo: la '
+        'recompensa con su nombre nuevo, la misión renombrada y la racha '
+        'igual', () async {
+      final game = oldSave(5, 'mision_duendecillos_baile');
+      final c = await open(game);
+      final rewards = c.engine.rewardsEarned(c.game.chapter);
+      expect(rewards[4].id, 'fiesta_olas');
+      expect(rewards[4].name, recompensaFiesta);
+      expect(c.missionTemplate!.id, 'mision_sirenhadas_baile');
+      expect(c.missionCharacter!.id, 'sirenhadas');
+      expect(c.mission!.steps, 3000);
+      expect(c.streak, 5);
+      expect(
+        catalog.template(c.game.wallet.notices.single.template)!.id,
+        'mision_sirenhadas_baile',
+      );
+    });
+
+    test('con la misión de la princesa: sale otra de la etapa actual y la '
+        'racha sigue', () async {
+      final game = oldSave(6, 'mision_princesa_peine');
+      final c = await open(game);
+      final violeta = c.engine.chapter.stages[6];
+      expect(violeta.id, 'isla_violeta');
+      expect(violeta.missions, contains(c.missionTemplate));
+      expect(c.mission!.steps, 3000);
+      expect(c.streak, 5);
+      expect(c.engine.rewardsEarned(c.game.chapter)[4].id, 'fiesta_olas');
+    });
+
+    test('cada id renombrado lleva a una plantilla que existe', () {
+      for (final MapEntry(:key, :value) in capitulos
+          .chapters
+          .expand((ch) => ch.renamedMissions.entries)) {
+        expect(catalog.all.map((t) => t.id), isNot(contains(key)));
+        expect(catalog.template(key)?.id, value, reason: key);
+      }
+    });
   });
 }

@@ -23,6 +23,7 @@
 - Como no hay tienda, las caperuzas de colores se compran desde **Mis pasos**, con el botón **Tienda "Para Sofía"**. Se pagan con caracolas, como en el mar.
 
 ### ✨ Otras mejoras
+- Las Islas Celeste y Violeta del capítulo 2 tienen historia nueva.
 - Música nueva para la isla (cuando todavía no está, suena la de siempre).
 - Algunos objetos se guardan para usarlos más adelante: en la Bolsa dicen **"Guardado para después"**.
 - Hay dibujos que todavía no están terminados: mientras tanto se ve un dibujito genérico. Llegan en las próximas versiones.

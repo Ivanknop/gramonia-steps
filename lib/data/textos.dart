@@ -977,8 +977,8 @@ const _delfin = 'delfin';
 const _capelobos = 'capelobos';
 const _enanos = 'enanos_naranjas';
 const _esqueletos = 'esqueletos_amarillos';
-const _duendecillos = 'duendecillos';
-const _sirenahadas = 'sirenahadas';
+const _sirenhadas = 'sirenhadas';
+const _secuaces = 'secuaces_mututu';
 
 const capitulo2 = TextoCapitulo(
   moneda: caracolas,
@@ -1005,9 +1005,13 @@ const delfin = 'Delfín';
 const capelobos = 'Cape-Lobos';
 const enanosNaranjas = 'Enanos naranjas';
 const esqueletosAmarillos = 'Esqueletos amarillos';
-const duendecillos = 'Duendecillos bailarines';
-const sirenahadas = 'Sirenahadas';
-const princesaSirenahada = 'Princesa sirenahada';
+const sirenhadas = 'Sirenhadas';
+const secuacesMututu = 'Secuaces de Mututu';
+const capelobosVioletas = 'Cape-Lobos violetas';
+const enanosVioletas = 'Enanos violetas';
+const esqueletosVioletas = 'Esqueletos violetas';
+const sirenhadasVioletas = 'Sirenhadas violetas';
+const capelobaVioleta = 'Cape-Loba violeta';
 const loboCaballito = 'Lobo-Caballito de Mar';
 
 // ── Tienda del Lobo-Caballito de Mar ──
@@ -1240,12 +1244,16 @@ const islaCeleste = TextoEtapa(
   camino:
       'Un tramo largo hasta la Isla Celeste. A mitad de camino está la Isla '
       'Verde. Cada paso empuja el barco.',
-  tarjeta: 'Juntá 5 notas de canción para entretener a los duendecillos.',
+  tarjeta:
+      'Las sirenhadas perdieron su canción. Juntá 5 notas para que vuelva la '
+      'Fiesta de las Olas.',
   alTerminar:
-      'Los duendecillos bailan toda la noche con nuestra canción. ¡Ni miran '
-      'el barco! Al amanecer, nos vamos despacito.',
+      'La canción vuelve a sonar entera. Las sirenhadas bailan sobre las olas '
+      'toda la noche, y Sofía baila en la cubierta. Al amanecer nos despiden '
+      'con un consejo: "En la Isla Violeta todo es violeta. Hasta los '
+      'Cape-Lobos. Tengan cuidado."',
 );
-const recompensaEscape = 'Escape de los duendecillos';
+const recompensaFiesta = 'La Fiesta de las Olas';
 
 /// Parada en el tramo de la etapa 5.
 const paradaIslaVerde = TextoParada(
@@ -1256,18 +1264,24 @@ const paradaIslaVerde = TextoParada(
       'mucho que nadie vive acá. Seguimos navegando.',
 );
 
-const dialogoDuendecillos = [
-  Linea(_duendecillos, '¡Hola, hola! ¡Vengan a bailar y a cantar!'),
+const dialogoSirenhadas = [
   Linea(
-    _sofiaPreocupada,
-    '{nombre}, dicen que de noche los duendecillos se ponen traviesos.',
+    _sirenhadas,
+    '¡Hola, hola! ¡Un barco! ¡Hace siglos que no viene nadie a la fiesta!',
+  ),
+  Linea(_sofia, '¿Qué fiesta?'),
+  Linea(_sirenhadas, '¡La Fiesta de las Olas! Pero se nos perdió la canción.'),
+  Linea(
+    _sirenhadas,
+    'Una sirenhada traviesa la sopló tan fuerte que se desarmó en notas. ¡Y '
+    'el viento se las llevó!',
   ),
   Linea(
-    _sofiaPreocupada,
-    'Se quedan con los barcos de los viajeros para hacerse casas.',
+    _sirenhadas,
+    'Sin canción no se puede bailar. Y sin baile, ¡no hay fiesta!',
   ),
-  Linea(_jugador, 'Si les cantamos, se quedan bailando y no miran el barco.'),
-  Linea(_sofia, '¡Juntemos 5 notas de canción!'),
+  Linea(_jugador, 'Si juntamos las notas, armamos la canción.'),
+  Linea(_sofia, '¡Juntemos 5 notas de canción, {nombre}!'),
 ];
 
 const notaCancion = TextoObjeto(
@@ -1343,22 +1357,33 @@ const islaVioleta = TextoEtapa(
       'El mar se pone violeta. Se escuchan canciones raras. Cada paso empuja '
       'el barco.',
   tarjeta:
-      'Las sirenahadas quieren romper el barco. Juntá 3 perlas de calma. 15 '
-      'conchas violetas se cambian por una perla.',
+      'Los secuaces de Mututu quieren romper el barco. Juntá 3 perlas de '
+      'calma. 15 conchas violetas se cambian por una perla.',
   alTerminar:
-      'Las perlas brillan, y las sirenahadas se calman. La princesa se acerca '
-      'y nos pide disculpas. Hace muchísimos años le juraron amistad eterna '
-      'a Mututu, y no quieren traicionarla. Pero algo le dice que tiene que '
-      'confiar en vos. Nos regala un bote que tenía escondido. Tiene algo '
-      'escrito, con letras que no entendemos: ¡son las mismas del cartel de '
-      'la Isla Verde!',
+      'Las perlas brillan, y los secuaces se calman. Se acerca una Cape-Loba '
+      'de caperuza violeta, la más vieja de todas, y nos pide disculpas. Hace '
+      'muchísimos años le juraron amistad eterna a Mututu, y no quieren '
+      'traicionarla. Pero algo le dice que tiene que confiar en vos. Nos '
+      'regala un bote que tenía escondido: el barco es muy grande para las '
+      'olas de la Isla Negra. El bote tiene algo escrito, con letras que no '
+      'entendemos: ¡son las mismas del cartel de la Isla Verde!',
 );
 const recompensaBote = 'El bote escondido';
 
-const dialogoSirenahadas = [
-  Linea(_sirenahadas, 'Qué barco tan lindo… para romperlo.'),
+const dialogoSecuaces = [
+  Linea(
+    _sofiaPreocupada,
+    '{nombre}, ¡mirá la playa! Son Cape-Lobos… pero violetas.',
+  ),
+  Linea(
+    _jugador,
+    'Y enanos violetas. Y esqueletos violetas. Clac, clac. Son seres de todas '
+    'las Islas Arcoíris, pero de color violeta. Les dicen los secuaces de '
+    'Mututu.',
+  ),
+  Linea(_secuaces, 'Qué barco tan lindo… para romperlo.'),
   Linea(_sofiaPreocupada, '¡No! Vamos a la Isla Negra a calmar a Mututu.'),
-  Linea(_sirenahadas, 'Mututu es nuestra amiga. Por acá no se pasa.'),
+  Linea(_secuaces, 'Mututu es nuestra amiga. Por acá no se pasa.'),
   Linea(
     _sofiaPreocupada,
     '{nombre}, si juntamos 3 perlas de calma, quizás nos escuchen.',
@@ -1389,7 +1414,7 @@ const ultimaTravesia = TextoEtapa(
   articulo: 'la',
   llegada: 'Hacia la Isla Negra',
   camino:
-      'Remamos en el bote de la princesa, hacia la Isla Negra. A lo lejos se '
+      'Remamos en el bote de la Cape-Loba, hacia la Isla Negra. A lo lejos se '
       'juntan nubes oscuras. Cada paso es un golpe de remo.',
   tarjeta:
       'La tormenta sacude el bote. Superá 10 olas, una cada 1.500 pasos. Con '
@@ -2476,25 +2501,30 @@ const misionEnanosVecinos = TextoMision(
 );
 
 // Isla Celeste.
-const misionDuendecillosBaile = TextoMision(
-  'Los duendecillos',
-  'Ayudá a los duendecillos a ensayar un baile nuevo',
-  '¡Gracias! Bailan para acá y para allá y media vuelta.',
+const misionSirenhadasBaile = TextoMision(
+  'Las sirenhadas',
+  'Ayudá a las sirenhadas a ensayar un baile nuevo',
+  '¡Gracias! Bailan sobre las olas, para acá, para allá y media vuelta.',
 );
-const misionDuendecillosCancion = TextoMision(
-  'Los duendecillos',
-  'Ayudá a los duendecillos a juntar notas para una canción',
-  '¡La la la! Los duendecillos cantan felices.',
+const misionSirenhadasCancion = TextoMision(
+  'Las sirenhadas',
+  'Ayudá a las sirenhadas a juntar notas para una canción',
+  '¡La la la! Las sirenhadas cantan felices.',
 );
-const misionDuendecillosCasa = TextoMision(
-  'Los duendecillos',
-  'Ayudá a los duendecillos a juntar ramitas para hacer su casa',
-  '¡Gracias! Con una casa así, no necesitan los barcos de nadie.',
+const misionSirenhadaTraviesa = TextoMision(
+  'La sirenhada traviesa',
+  'Ayudá a la sirenhada traviesa a pedir perdón por soplar la canción',
+  '¡Gracias! Las demás la abrazan y la invitan a bailar.',
 );
-const misionDelfinCuidar = TextoMision(
+const misionDelfinMancha = TextoMision(
   'El delfín',
-  'Ayudá al delfín a cuidar el barco esta noche',
-  '¡Gracias! A la mañana, el barco seguía en su lugar.',
+  'Ayudá al delfín a jugar a la mancha con las sirenhadas',
+  '¡Gracias! Nadie sabe quién ganó, pero todos se rieron.',
+);
+const misionDelfinFiesta = TextoMision(
+  'El delfín',
+  'Ayudá al delfín a llevar a las sirenhadas a la fiesta',
+  '¡Iiiik! El delfín baila con la cola.',
 );
 
 // Isla Azul.
@@ -2525,25 +2555,25 @@ const misionMariposasFlores = TextoMision(
 );
 
 // Isla Violeta.
-const misionSirenahadasCancion = TextoMision(
-  'Las sirenahadas',
-  'Ayudá a las sirenahadas a ensayar una canción tranquila',
-  '¡Gracias! Hasta las olas se calmaron.',
-);
-const misionPrincesaPeine = TextoMision(
-  'La princesa sirenahada',
-  'Ayudá a la princesa sirenahada a buscar su peine de caracol',
-  '¡Gracias! La princesa se peina y canta bajito.',
-);
-const misionSirenahadasConchas = TextoMision(
-  'Las sirenahadas',
-  'Ayudá a las sirenahadas a juntar conchas violetas',
+const misionCapelobosVioletasConchas = TextoMision(
+  'Los Cape-Lobos violetas',
+  'Ayudá a los Cape-Lobos violetas a juntar conchas violetas',
   '¡Gracias! Con las conchas arman un collar enorme.',
 );
-const misionDelfinSirenahadas = TextoMision(
-  'El delfín',
-  'Ayudá al delfín a jugar a la mancha con las sirenahadas',
-  '¡Gracias! Nadie sabe quién ganó, pero todos se rieron.',
+const misionEsqueletosVioletasCancion = TextoMision(
+  'Los esqueletos violetas',
+  'Ayudá a los esqueletos violetas a ensayar una canción tranquila',
+  'Clac… clac… Hasta las olas se calmaron.',
+);
+const misionEnanosVioletasHongos = TextoMision(
+  'Los enanos violetas',
+  'Ayudá a los enanos violetas a buscar hongos que brillen en violeta',
+  '¡Gracias! Los túneles parecen una noche con luna.',
+);
+const misionCapelobaVioletaRemo = TextoMision(
+  'La Cape-Loba violeta',
+  'Ayudá a la Cape-Loba violeta a buscar su remo de caracol',
+  '¡Gracias! Era el remo del bote escondido.',
 );
 
 // La última travesía (hacia la Isla Negra).

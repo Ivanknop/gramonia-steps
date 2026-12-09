@@ -56,7 +56,7 @@ void main() {
       'mapa_islas',
       'tuneles_iluminados',
       'noche_descanso',
-      'escape_duendecillos',
+      'fiesta_olas',
       'paseo_selva',
       'bote_escondido',
       'isla_negra_vista',

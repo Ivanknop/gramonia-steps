@@ -704,6 +704,7 @@ class Chapter {
     this.cover,
     this.companion,
     this.bigMissions = const [],
+    this.renamedMissions = const {},
     this.barter,
     this.clues = const [],
     this.revealStage,
@@ -765,6 +766,11 @@ class Chapter {
 
   /// Misiones especiales (cada 7 días seguidos) del capítulo.
   final List<MissionTemplate> bigMissions;
+
+  /// Plantillas de misión que cambiaron de `id` (viejo → nuevo). Las
+  /// partidas guardan el `id` viejo: se lee con este. Las que ya no existen
+  /// no van acá (sale otra de la etapa actual).
+  final Map<String, String> renamedMissions;
 
   /// Personaje (por id) que se ve mientras se camina hasta un lugar.
   final String walkingCharacter;

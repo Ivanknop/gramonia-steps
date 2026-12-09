@@ -37,9 +37,13 @@ class MissionCatalog {
     yield* generalBig;
   }
 
-  /// La plantilla [id], o null si no existe.
+  /// La plantilla [id], o null si no existe. Un `id` viejo se lee con su
+  /// nombre nuevo ([Chapter.renamedMissions]).
   MissionTemplate? template(String? id) {
     if (id == null) return null;
+    for (final c in campaign.chapters) {
+      id = c.renamedMissions[id] ?? id;
+    }
     for (final t in all) {
       if (t.id == id) return t;
     }

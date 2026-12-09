@@ -64,7 +64,7 @@ void main() {
       final c = catalog.character(t);
       expect(c, isNotNull, reason: '${t.id}: ${t.character}');
       // Los dibujos del capítulo 3 están en camino (check_art los lista).
-      if (_cap3.contains(t.id)) continue;
+      if (_cap3.contains(t.id) || _pendientes.contains(t.id)) continue;
       expect(File(c!.image).existsSync(), isTrue, reason: c.image);
     }
   });
@@ -167,6 +167,9 @@ void main() {
 
 String dateKeyOf(DateTime d) =>
     '${d.year}-${'${d.month}'.padLeft(2, '0')}-${'${d.day}'.padLeft(2, '0')}';
+
+/// Misiones del capítulo 2 con dibujo en camino (check_art los lista).
+const _pendientes = {'mision_capeloba_violeta_remo'};
 
 /// Misiones del capítulo 3: sus dibujos todavía pueden faltar.
 final _cap3 = {
