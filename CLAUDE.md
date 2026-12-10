@@ -32,6 +32,7 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 - Pedir el permiso ACTIVITY_RECOGNITION.
 - El sensor cuenta pasos desde el último reinicio del celular: guardar la última lectura y sumar la diferencia. Si hubo reinicio (la lectura bajó, o el celular se prendió después de la última lectura), sumar la lectura nueva completa.
 - Con el juego cerrado, Android lee el contador cada tanto (`LeerPasosWorker.kt`) y el juego aplica esas lecturas al abrir, cada una en su día (ver `docs/codigo.md`). Así no se corta la racha ni se pierde casi nada al reiniciar.
+- WorkManager crea cosas por reflexión: sin las reglas de `android/app/proguard-rules.pro`, R8 borra constructores y el release se cierra al abrir (pasó en la 1.4.1). Los tests y el debug no lo muestran: probar siempre el APK de release en el celular.
 - Sin GPS en segundo plano.
 - El ahorro de batería de Xiaomi y Samsung puede cortar la app en segundo plano.
 

@@ -1,5 +1,7 @@
 # Caminando por Gramonia 1.4.1
 
+> ⚠️ **Esta versión está rota: no abre.** Usá la 1.4.2, que trae todo lo de esta y el arreglo.
+
 ## Arreglos
 
 ### 👟 Los pasos con el juego cerrado
