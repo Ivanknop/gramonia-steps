@@ -351,7 +351,12 @@ class StepController extends ChangeNotifier {
     // Lo que ya estaba guardado del día (por ejemplo, de antes de que
     // existiera el historial) pasa al historial.
     _record(loaded.steps);
-    _update(tracker.refreshDay(loaded.steps, clock.now()));
+    _boot = await _readBoot();
+    // Antes de mirar el día de hoy: lo que se caminó con el juego cerrado,
+    // cada lectura en su día.
+    await _applyBackground();
+    if (_disposed) return;
+    _update(tracker.refreshDay(state, clock.now()));
     _claimDailyBonus();
     _expireBarter();
     _checkMission();
@@ -401,6 +406,7 @@ class StepController extends ChangeNotifier {
 
   /// Al volver a la app: revisar el permiso y el día.
   Future<void> onResume() async {
+    await _applyBackground();
     refreshDay();
     if (_status == StepStatus.tracking || _status == StepStatus.noSensor) {
       return;
@@ -582,14 +588,83 @@ class StepController extends ChangeNotifier {
     );
   }
 
-  void _onReading(int reading) {
-    final (state: next, :late) = tracker.read(state, reading, clock.now());
-    if (late > 0) {
-      // Pasos de ayer que llegaron pasada la medianoche.
-      final day = dateKey(state.lastReadingAt!);
-      _history.set(day, _history.stepsOn(state.lastReadingAt!) + late);
-      _unsavedDays.add(day);
+  /// Cuándo se prendió el celular (para saber si se reinició).
+  DateTime? _boot;
+
+  Future<DateTime?> _readBoot() async {
+    try {
+      return await sensor.bootTime();
+    } catch (error) {
+      _log('no se pudo saber cuándo se prendió el celular: $error');
+      return null;
     }
+  }
+
+  /// Lecturas de fondo que se sumaron desde que se abrió el juego, y la hora
+  /// de la última (se ven en "Mis pasos", solo en debug).
+  int backgroundApplied = 0;
+  DateTime? lastBackgroundAt;
+
+  /// Suma, en orden y cada una con su hora, las lecturas que Android guardó
+  /// con el juego cerrado: así cada paso cae en su día y, si el celular se
+  /// reinició, se pierde poco. Las de antes de la última lectura ya están
+  /// contadas y se saltean.
+  Future<void> _applyBackground() async {
+    final List<BackgroundReading> readings;
+    try {
+      readings = [...await sensor.backgroundReadings()]
+        ..sort((a, b) => a.at.compareTo(b.at));
+    } catch (error) {
+      _log('no se pudieron leer las lecturas de fondo: $error');
+      return;
+    }
+    if (_disposed || readings.isEmpty) return;
+    var next = state;
+    var applied = 0;
+    for (final r in readings) {
+      final at = next.lastReadingAt;
+      if (at != null && !r.at.isAfter(at)) continue;
+      final (state: after, :late) = tracker.read(
+        next,
+        r.steps,
+        r.at,
+        boot: r.boot,
+      );
+      _addLate(next, late);
+      next = after;
+      _record(next);
+      applied++;
+    }
+    _log('lecturas de fondo: ${readings.length}, sumadas: $applied');
+    if (applied > 0) {
+      backgroundApplied += applied;
+      lastBackgroundAt = next.lastReadingAt;
+      _update(next);
+      _scheduleSave();
+    }
+    try {
+      await sensor.clearBackgroundReadings(readings.last.at);
+    } catch (error) {
+      _log('no se pudieron borrar las lecturas de fondo: $error');
+    }
+  }
+
+  /// Pasos de ayer que llegaron pasada la medianoche: al historial de ayer.
+  void _addLate(StepState before, int late) {
+    if (late <= 0) return;
+    final day = dateKey(before.lastReadingAt!);
+    _history.set(day, _history.stepsOn(before.lastReadingAt!) + late);
+    _unsavedDays.add(day);
+  }
+
+  void _onReading(int reading) {
+    final (state: next, :late) = tracker.read(
+      state,
+      reading,
+      clock.now(),
+      boot: _boot,
+    );
+    _addLate(state, late);
     _log(
       'lectura=$reading total=${next.totalSteps} hoy=${next.todaySteps} '
       '(antes: lectura=${state.lastReading})',

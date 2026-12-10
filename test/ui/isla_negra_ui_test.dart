@@ -144,6 +144,34 @@ void main() {
     expect(c.game.chapter.count('ramita'), 0);
   });
 
+  testWidgets('la práctica que espera dice cuánto ánimo hace falta', (
+    tester,
+  ) async {
+    storage.saved = storage.saved.startChapter(
+      chapter3.id,
+      const ChapterProgress(
+        stageIndex: 7,
+        stepsInStage: 2 * 2700,
+        inventory: {
+          'practica_miedo_volar': 1,
+          'animo': 1,
+          'pluma_en_su_lugar': 2,
+        },
+        found: {'practica_miedo_volar': 1, 'animo': 1, 'pluma_en_su_lugar': 2},
+        sinceLast: {},
+      ),
+    );
+    await showHome(tester);
+    expect(
+      find.text(
+        '${t.practicaAbrirAlasEspera}\n'
+        '${t.Strings.neededCount(t.animo.nombre, 2)}',
+      ),
+      findsOneWidget,
+    );
+    expect(t.Strings.neededCount(t.animo.nombre, 2), 'Ánimo necesario: 2');
+  });
+
   testWidgets('sin lo que pide, el botón no se puede tocar', (tester) async {
     atCaves(inventory: {'ramita': 1}, barter: offer);
     await showHome(tester);

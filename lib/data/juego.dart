@@ -16,7 +16,7 @@ const int debugStepBonus = 1000;
 const int debugBigStepBonus = 10000;
 
 /// Tope de pasos por día desde la última lectura del sensor. Una lectura con
-/// más que eso no se suma: queda como base nueva (ver docs/codigo.md).
+/// más que eso suma solo el tope (ver docs/codigo.md).
 const int maxStepsPerDay = 30000;
 
 /// Margen de la medianoche: la primera lectura del día antes de esta hora
@@ -237,6 +237,7 @@ const generalMissions = [
   MissionTemplate(
     id: 'mision_general_abuelita',
     texto: t.misionGeneralAbuelita,
+    character: 'abuelita',
   ),
   MissionTemplate(
     id: 'mision_general_papa',

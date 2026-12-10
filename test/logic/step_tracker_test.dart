@@ -58,15 +58,15 @@ void main() {
     expect(s.lastReading, 70);
   });
 
-  test('una lectura absurda no suma pasos y queda como base nueva', () {
+  test('una lectura de más del tope suma solo el tope', () {
     var s = tracker.applyReading(started(100), 200, day1);
     s = tracker.applyReading(s, 200 + maxStepsPerDay + 1, day1);
-    expect(s.totalSteps, 100);
-    expect(s.todaySteps, 100);
+    expect(s.totalSteps, 100 + maxStepsPerDay);
+    expect(s.todaySteps, 100 + maxStepsPerDay);
     expect(s.lastReading, 200 + maxStepsPerDay + 1);
-    // La siguiente lectura normal se cuenta desde la base nueva.
+    // La siguiente lectura normal se cuenta desde la lectura nueva.
     s = tracker.applyReading(s, 200 + maxStepsPerDay + 11, day1);
-    expect(s.totalSteps, 110);
+    expect(s.totalSteps, 110 + maxStepsPerDay);
   });
 
   test('justo en el tope de un día, la lectura sí se suma', () {
@@ -74,11 +74,44 @@ void main() {
     expect(s.totalSteps, maxStepsPerDay);
   });
 
-  test('un reinicio con lectura absurda tampoco suma', () {
+  test('un reinicio con más del tope suma solo el tope', () {
     var s = started(900000);
     s = tracker.applyReading(s, maxStepsPerDay + 1, day1);
-    expect(s.totalSteps, 0);
+    expect(s.totalSteps, maxStepsPerDay);
     expect(s.lastReading, maxStepsPerDay + 1);
+  });
+
+  test('reinicio con la lectura nueva más alta que la vieja: se sabe por la '
+      'hora del arranque y suma la lectura completa', () {
+    var s = started(3000);
+    final boot = day1.add(const Duration(hours: 14));
+    s = tracker.applyReading(s, 8000, day2, boot: boot);
+    expect(s.totalSteps, 8000);
+    expect(s.lastReading, 8000);
+    // Las siguientes, con el mismo arranque, suman la diferencia.
+    s = tracker.applyReading(s, 8500, day2, boot: boot);
+    expect(s.totalSteps, 8500);
+  });
+
+  test('si el celular se prendió antes de la última lectura, no es un '
+      'reinicio', () {
+    final s = tracker.applyReading(
+      started(3000),
+      8000,
+      day2,
+      boot: day1.subtract(const Duration(days: 2)),
+    );
+    expect(s.totalSteps, 5000);
+  });
+
+  test('el arranque se compara con un margen (la hora se calcula)', () {
+    final s = tracker.applyReading(
+      started(3000),
+      8000,
+      day2,
+      boot: day1.add(const Duration(seconds: 30)),
+    );
+    expect(s.totalSteps, 5000);
   });
 
   test('10 días sin abrir la app: los 50.000 pasos se suman (A2)', () {
@@ -97,7 +130,7 @@ void main() {
       3 * maxStepsPerDay + 1,
       later,
     );
-    expect(tooMany.totalSteps, 0);
+    expect(tooMany.totalSteps, 3 * maxStepsPerDay);
   });
 
   test('aunque pase poco tiempo, el tope es de al menos un día', () {
@@ -211,11 +244,13 @@ void main() {
       expect(r.state.todaySteps, 300);
     });
 
-    test('una lectura absurda en el margen no suma nada', () {
+    test('una lectura de más del tope en el margen suma solo el tope, para '
+        'ayer', () {
       final s = tracker.applyReading(started(100), 600, day1Later);
       final r = tracker.read(s, 600 + 10 * maxStepsPerDay, justAfter);
-      expect(r.late, 0);
-      expect(r.state.totalSteps, 500);
+      expect(r.late, maxStepsPerDay);
+      expect(r.state.totalSteps, 500 + maxStepsPerDay);
+      expect(r.state.todaySteps, 0);
     });
   });
 }

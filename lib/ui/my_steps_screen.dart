@@ -274,6 +274,15 @@ class _MyStepsScreenState extends State<MyStepsScreen> {
                 ),
               if (widget.onReset != null) ...[
                 const Divider(height: 32),
+                Text(
+                  Strings.backgroundDebug(
+                    widget.controller.backgroundApplied,
+                    widget.controller.lastBackgroundAt,
+                  ),
+                  key: const ValueKey('background-debug'),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
                 Center(
                   child: OutlinedButton.icon(
                     key: const ValueKey('reset-button'),

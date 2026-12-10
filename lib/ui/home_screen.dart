@@ -874,7 +874,14 @@ class _GoalsCard extends StatelessWidget {
     if (progress.count(r.item) >= r.count) return null;
     if (engine.waiting(progress) case (final item, final c)
         when item.id == r.item) {
-      return c.waiting;
+      // Lo que se compra a los escarabajos: cuánto hace falta.
+      final sold = stage.beetleShop?.item;
+      return [
+        c.waiting,
+        for (final need in [...c.needs, ...c.uses])
+          if (need.item == sold)
+            Strings.neededCount(engine.chapter.item(sold!).name, need.count),
+      ].join('\n');
     }
     for (final spawn in stage.spawns) {
       if (!spawn.items.contains(r.item)) continue;

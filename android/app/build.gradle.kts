@@ -97,6 +97,8 @@ flutter {
 dependencies {
     // Lo pide flutter_local_notifications (ver compileOptions).
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // Leer los pasos cada tanto con el juego cerrado (LeerPasosWorker).
+    implementation("androidx.work:work-runtime-ktx:2.10.1")
 }
 
 // Cualquier tarea de release falla si la firma de release no está lista.
