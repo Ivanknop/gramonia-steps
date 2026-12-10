@@ -270,14 +270,9 @@ void main() {
     );
   });
 
-  test('la tienda de los escarabajos de las etapas 5 a 8 ayuda con los '
+  test('la tienda de los escarabajos de las etapas 5 a 7 ayuda con los '
       'últimos', () {
-    for (final id in [
-      'subida_volcan',
-      'nido',
-      'volver_juntas',
-      'aprender_a_volar',
-    ]) {
+    for (final id in ['subida_volcan', 'nido', 'volver_juntas']) {
       final sold = chapter3.stages[stageOf(id)].beetleShop!;
       final need = chapter3.stages[stageOf(id)].requiredCount(sold.item);
       expect(engine.beetleShopOpen(inStage(id)), isFalse, reason: id);
@@ -316,37 +311,46 @@ void main() {
     expect(saved, inInclusiveRange(0.03, 0.20));
   });
 
-  test('si una práctica espera un ánimo, la tienda lo cambia aunque no sea '
-      'de los últimos 2, y se destraba en ese momento', () {
-    // Pasos para despegar (la 5.ª práctica), con 5 plumas en su lugar, sin
-    // ánimos: espera.
+  test('el ánimo no sale caminando: se cambia a los escarabajos', () {
+    final stage = chapter3.stages.firstWhere((s) => s.id == 'aprender_a_volar');
+    expect(stage.spawns.any((s) => s.items.contains('animo')), isFalse);
+    expect(stage.beetleShop!.item, 'animo');
+    expect(stage.beetleShop!.lastOnes, isNull);
+  });
+
+  test('cada práctica pide un ánimo más que la anterior, y la tienda lo '
+      'cambia en ese momento', () {
+    final stage = chapter3.stages.firstWhere((s) => s.id == 'aprender_a_volar');
+    final practices = stage.spawns.whereType<FixedSpawn>().firstWhere(
+      (s) => s.items.contains('practica_miedo_volar'),
+    );
+    final animos = [
+      for (final id in practices.items)
+        practices.conditions[id]!.needs
+            .firstWhere((r) => r.item == 'animo')
+            .count,
+    ];
+    expect(animos, [for (var i = 1; i <= practices.items.length; i++) i]);
+    expect(stage.requiredCount('animo'), animos.last);
+
+    // Pasos para abrir las alas (la 2.ª práctica), con 1 ánimo: espera.
     final p = inStage(
       'aprender_a_volar',
-      steps: 5 * 2700,
+      steps: 2 * 2700,
       inv: {
-        'practica_abrir_alas': 1,
-        'practica_aletear': 1,
-        'practica_saltito': 1,
-        'practica_planear': 1,
-        'ala_limpia': 2,
-        'pluma_en_su_lugar': 5,
-        'pluma_vieja': 4,
-        'ramita': 4,
-        'hoja': 3,
+        'practica_miedo_volar': 1,
+        'animo': 1,
+        'pluma_en_su_lugar': 2,
+        'ramita': 3,
+        'hoja': 2,
       },
     );
-    expect(engine.waiting(p)!.$1.id, 'practica_despegar');
-    expect(engine.beetleShopNeeds(p), 3); // Faltan 3: no son los últimos 2.
+    expect(engine.waiting(p)!.$1.id, 'practica_abrir_alas');
     expect(engine.beetleShopOpen(p), isTrue);
     final r = engine.buyFromBeetles(p, ByMaxRandom({}));
-    expect(r.progress.count('animo'), 1);
-    expect(r.progress.count('practica_despegar'), 1);
+    expect(r.progress.count('animo'), 2);
+    expect(r.progress.count('practica_abrir_alas'), 1);
     expect(engine.waiting(r.progress), isNull);
-    // Sin nada que espere un ánimo y con 3 por juntar, está cerrada.
-    expect(
-      engine.beetleShopOpen(inStage('aprender_a_volar', steps: 100)),
-      isFalse,
-    );
   });
 
   test('las ramitas y hojas no dan caracolas al fallar', () {

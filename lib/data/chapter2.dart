@@ -41,7 +41,11 @@ const _animales = [
 const chapter2 = Chapter(
   id: 'cap2',
   bigMissions: [
-    MissionTemplate(id: 'mision_especial_islas', texto: t.misionEspecialIslas),
+    MissionTemplate(
+      id: 'mision_especial_islas',
+      texto: t.misionEspecialIslas,
+      character: 'mapa_islas',
+    ),
     MissionTemplate(
       id: 'mision_especial_delfin',
       texto: t.misionEspecialDelfin,
@@ -101,6 +105,12 @@ const chapter2 = Chapter(
     // Sofía en la proa del barco, en los tramos (ver docs/codigo.md).
     Character(id: 'barco_navega', name: t.sofia),
     Character(id: 'delfin', name: t.delfin),
+    // Para la misión especial de las islas: no es un personaje, es el mapa.
+    Character(
+      id: 'mapa_islas',
+      name: t.recompensaMapa,
+      image: 'assets/items/mapa_islas.webp',
+    ),
     Character(id: 'capelobos', name: t.capelobos),
     Character(id: 'enanos_naranjas', name: t.enanosNaranjas),
     Character(id: 'esqueletos_amarillos', name: t.esqueletosAmarillos),

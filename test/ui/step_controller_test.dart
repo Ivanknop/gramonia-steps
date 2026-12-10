@@ -248,6 +248,102 @@ void main() {
     });
   });
 
+  group('con el juego cerrado (lecturas de fondo)', () {
+    // Última lectura con el juego abierto: el 20 a las 10, el contador en
+    // 3.000.
+    final lastOpen = DateTime(2026, 11, 20, 10);
+    StepState savedAt(int reading) => StepState(
+      lastReading: reading,
+      totalSteps: 1000,
+      todaySteps: 0,
+      todayDate: '2026-11-20',
+      lastReadingAt: lastOpen,
+    );
+
+    test('cada lectura cae en su día, se suma todo y se borran', () async {
+      storage = FakeStorage(savedAt(3000));
+      sensor.background.addAll([
+        BackgroundReading(7000, DateTime(2026, 11, 20, 20)),
+        BackgroundReading(12000, DateTime(2026, 11, 21, 19)),
+        BackgroundReading(13000, DateTime(2026, 11, 22, 9)),
+      ]);
+      c = make();
+      await c.start();
+      expect(c.state.totalSteps, 1000 + 10000);
+      expect(c.state.todaySteps, 1000);
+      expect(history.days['2026-11-20'], 4000);
+      expect(history.days['2026-11-21'], 5000);
+      expect(history.days['2026-11-22'], 1000);
+      expect(sensor.background, isEmpty);
+      expect(c.backgroundApplied, 3);
+      expect(storage.saved.steps.lastReading, 13000);
+    });
+
+    test('las de antes de la última lectura ya están contadas', () async {
+      storage = FakeStorage(savedAt(3000));
+      sensor.background.addAll([
+        BackgroundReading(2500, DateTime(2026, 11, 20, 9)),
+        BackgroundReading(3000, lastOpen),
+        BackgroundReading(3400, DateTime(2026, 11, 20, 11)),
+      ]);
+      c = make();
+      await c.start();
+      expect(c.state.totalSteps, 1400);
+      expect(sensor.background, isEmpty);
+    });
+
+    test('con un reinicio en el medio, se pierde solo lo de entre la última '
+        'lectura de fondo y el reinicio', () async {
+      storage = FakeStorage(savedAt(3000));
+      final boot1 = DateTime(2026, 11, 20, 0);
+      final boot2 = DateTime(2026, 11, 20, 23);
+      sensor.background.addAll([
+        // 9.000 pasos el 20, antes del reinicio.
+        BackgroundReading(12000, DateTime(2026, 11, 20, 22), boot: boot1),
+        // Después del reinicio, el contador arrancó de 0.
+        BackgroundReading(2000, DateTime(2026, 11, 21, 9), boot: boot2),
+        // Pasa la lectura vieja (12.000 > 3.000 no alcanza para darse
+        // cuenta: es la hora del arranque la que lo dice).
+        BackgroundReading(14000, DateTime(2026, 11, 22, 9), boot: boot2),
+      ]);
+      sensor.boot = boot2;
+      c = make();
+      await c.start();
+      expect(c.state.totalSteps, 1000 + 9000 + 2000 + 12000);
+      // Con el juego abierto, las lecturas siguen desde la última.
+      sensor.emit(14500);
+      await settle();
+      await settle();
+      expect(c.state.totalSteps, 1000 + 9000 + 2000 + 12000 + 500);
+    });
+
+    test('sin lecturas de fondo, un reinicio con la lectura más alta se '
+        'nota por la hora del arranque', () async {
+      storage = FakeStorage(savedAt(3000));
+      sensor.boot = DateTime(2026, 11, 21, 8);
+      c = make();
+      await c.start();
+      sensor.emit(8000);
+      await settle();
+      await settle();
+      expect(c.state.totalSteps, 1000 + 8000);
+    });
+
+    test('al volver a la app también se suman', () async {
+      storage = FakeStorage(savedAt(3000));
+      c = make();
+      await c.start();
+      sensor.background.add(
+        BackgroundReading(5000, DateTime(2026, 11, 21, 18)),
+      );
+      await c.onResume();
+      await settle();
+      expect(c.state.totalSteps, 3000);
+      expect(history.days['2026-11-21'], 2000);
+      expect(c.state.todayDate, '2026-11-22');
+    });
+  });
+
   test('el nombre no se pierde cuando llegan pasos', () async {
     c = make();
     await c.start();

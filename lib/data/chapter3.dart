@@ -46,15 +46,18 @@ const _rincones = [
   'rincon_escollera',
 ];
 const _practicas = [
+  'practica_miedo_volar',
   'practica_abrir_alas',
   'practica_aletear',
-  'practica_saltito',
   'practica_planear',
-  'practica_despegar',
   'practica_viento',
   'practica_noche',
   'practica_vuelta_isla',
 ];
+
+/// Ánimos que pide cada práctica antes de salir (no se gastan: se juntan).
+/// No salen caminando: se cambian en la tienda de los escarabajos.
+const _animos = 7;
 
 const chapter3 = Chapter(
   id: 'cap3',
@@ -210,11 +213,10 @@ const chapter3 = Chapter(
     ItemType(id: 'semilla_fuego', texto: t.semillaFuegoIsla),
     ItemType(id: 'coco_agua', texto: t.cocoAgua),
     // Etapa 8.
+    ItemType(id: 'practica_miedo_volar', texto: t.practicaMiedoVolar),
     ItemType(id: 'practica_abrir_alas', texto: t.practicaAbrirAlas),
     ItemType(id: 'practica_aletear', texto: t.practicaAletear),
-    ItemType(id: 'practica_saltito', texto: t.practicaSaltito),
     ItemType(id: 'practica_planear', texto: t.practicaPlanear),
-    ItemType(id: 'practica_despegar', texto: t.practicaDespegar),
     ItemType(id: 'practica_viento', texto: t.practicaViento),
     ItemType(id: 'practica_noche', texto: t.practicaNoche),
     ItemType(id: 'practica_vuelta_isla', texto: t.practicaVueltaIsla),
@@ -625,17 +627,16 @@ const chapter3 = Chapter(
       completeCharacter: 'mututu_volando',
       background: 'assets/backgrounds/cap3_stage_8.webp',
       requirements: [
+        Requirement('practica_miedo_volar'),
         Requirement('practica_abrir_alas'),
         Requirement('practica_aletear'),
-        Requirement('practica_saltito'),
         Requirement('practica_planear'),
-        Requirement('practica_despegar'),
         Requirement('practica_viento'),
         Requirement('practica_noche'),
         Requirement('practica_vuelta_isla'),
         Requirement('ala_limpia', 6),
         Requirement('pluma_en_su_lugar', 9),
-        Requirement('animo', 3),
+        Requirement('animo', _animos),
       ],
       spawns: [
         // Cada una gasta una pluma vieja de la etapa 6.
@@ -649,46 +650,57 @@ const chapter3 = Chapter(
             ),
           },
         ),
+        // Cada práctica pide un ánimo más que la anterior.
         FixedSpawn(
           items: _practicas,
           every: 2700,
           conditions: {
-            'practica_saltito': Condition(
-              needs: [Requirement('ala_limpia', 2)],
-              waiting: t.practicaSaltitoEspera,
+            'practica_miedo_volar': Condition(
+              needs: [Requirement('animo', 1)],
+              waiting: t.practicaMiedoVolarEspera,
             ),
-            'practica_despegar': Condition(
+            'practica_abrir_alas': Condition(
+              needs: [Requirement('animo', 2)],
+              waiting: t.practicaAbrirAlasEspera,
+            ),
+            'practica_aletear': Condition(
+              needs: [Requirement('animo', 3)],
+              waiting: t.practicaAletearEspera,
+            ),
+            'practica_planear': Condition(
+              needs: [Requirement('animo', 4), Requirement('ala_limpia', 2)],
+              waiting: t.practicaPlanearEspera,
+            ),
+            'practica_viento': Condition(
               needs: [
-                Requirement('animo'),
+                Requirement('animo', 5),
                 Requirement('pluma_en_su_lugar', 5),
               ],
-              waiting: t.practicaDespegarEspera,
+              waiting: t.practicaVientoEspera,
             ),
             'practica_noche': Condition(
-              needs: [Requirement('animo', 2)],
+              needs: [Requirement('animo', 6)],
               waiting: t.practicaNocheEspera,
             ),
             // Todo lo demás de la etapa (las otras prácticas salen antes).
             'practica_vuelta_isla': Condition(
               needs: [
+                Requirement('animo', _animos),
                 Requirement('ala_limpia', 6),
                 Requirement('pluma_en_su_lugar', 9),
-                Requirement('animo', 3),
               ],
               waiting: t.practicaVueltaIslaEspera,
             ),
           },
         ),
         RandomSpawn(items: ['ala_limpia'], every: 100, oneIn: 30),
-        RandomSpawn(items: ['animo'], every: 100, oneIn: 45),
         _ramitas,
         _hojas,
       ],
       beetleShop: BeetleShopItem(
         item: 'animo',
-        cost: _precioTiendaRaro,
+        cost: _precioTienda,
         line: t.tiendaAnimo,
-        lastOnes: 2,
       ),
       reward: Reward(id: 'alas_listas', name: t.recompensaAlasListas),
     ),

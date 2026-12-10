@@ -28,18 +28,28 @@ class StepTracker {
 
   static DateTime? _dayStart(String date) => DateTime.tryParse(date);
 
+  /// Margen para comparar la última lectura con el arranque del celular
+  /// (la hora del arranque se calcula y puede correrse unos milisegundos).
+  static const rebootMargin = Duration(minutes: 1);
+
   /// Aplica una lectura de TYPE_STEP_COUNTER (pasos desde el último reinicio).
-  StepState applyReading(StepState state, int reading, DateTime now) =>
-      read(state, reading, now).state;
+  /// [boot]: cuándo se prendió el celular, si se sabe.
+  StepState applyReading(
+    StepState state,
+    int reading,
+    DateTime now, {
+    DateTime? boot,
+  }) => read(state, reading, now, boot: boot).state;
 
   /// Como [applyReading], pero los pasos que cuentan para ayer (dentro de
   /// [lateGrace]) van al total, no a los de hoy, y vuelven en `late`.
   ({StepState state, int late}) read(
     StepState state,
     int reading,
-    DateTime now,
-  ) {
-    final next = _apply(state, reading, now);
+    DateTime now, {
+    DateTime? boot,
+  }) {
+    final next = _apply(state, reading, now, boot);
     final at = state.lastReadingAt;
     final yesterday = dateKey(now.subtract(lateGrace));
     final isLate =
@@ -63,7 +73,19 @@ class StepTracker {
     );
   }
 
-  StepState _apply(StepState state, int reading, DateTime now) {
+  /// Si el celular se reinició desde la última lectura: el sensor volvió a
+  /// cero. Se sabe porque la lectura bajó o porque el celular se prendió
+  /// después de la última lectura (la lectura puede haber vuelto a subir).
+  static bool rebooted(StepState state, int reading, DateTime? boot) {
+    final last = state.lastReading;
+    if (last != null && reading < last) return true;
+    final at = state.lastReadingAt;
+    return boot != null &&
+        at != null &&
+        at.isBefore(boot.subtract(rebootMargin));
+  }
+
+  StepState _apply(StepState state, int reading, DateTime now, DateTime? boot) {
     // El tope se calcula con el estado de antes de cambiar de día.
     final limit = maxStepsFor(state, now);
     final current = refreshDay(state, now).copyWith(lastReadingAt: now);
@@ -72,21 +94,19 @@ class StepTracker {
     final int delta;
     if (last == null) {
       delta = 0; // Primera lectura: solo es la base.
-    } else if (reading >= last) {
-      delta = reading - last;
+    } else if (rebooted(state, reading, boot)) {
+      delta = reading; // Desde el reinicio.
     } else {
-      delta = reading; // El celular se reinició: el sensor volvió a cero.
+      delta = reading - last;
     }
 
-    if (delta > limit) {
-      // Lectura absurda: no se suma, solo se toma como base nueva.
-      return current.copyWith(lastReading: reading);
-    }
-
+    // Más de lo que se puede caminar: se suma hasta el tope (no se pierde
+    // todo por una lectura rara).
+    final counted = min(delta, limit);
     return current.copyWith(
       lastReading: reading,
-      totalSteps: current.totalSteps + delta,
-      todaySteps: current.todaySteps + delta,
+      totalSteps: current.totalSteps + counted,
+      todaySteps: current.todaySteps + counted,
     );
   }
 

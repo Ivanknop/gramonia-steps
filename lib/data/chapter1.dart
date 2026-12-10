@@ -92,6 +92,10 @@ const chapter1 = Chapter(
     Character(id: 'cleo', name: t.cleo),
     Character(id: 'kiribiki', name: t.kiribiki),
     Character(id: 'jirafa', name: t.jirafa),
+    Character(id: 'robertita', name: t.robertita),
+    Character(id: 'abuelita', name: t.abuelita),
+    Character(id: 'oso', name: t.oso),
+    Character(id: 'alce', name: t.alce),
   ],
   items: [
     // Etapa 1.
@@ -136,6 +140,7 @@ const chapter1 = Chapter(
         MissionTemplate(
           id: 'mision_abuelita_lana',
           texto: t.misionAbuelitaLana,
+          character: 'abuelita',
         ),
         MissionTemplate(
           id: 'mision_hormigas_petalos',
@@ -155,6 +160,7 @@ const chapter1 = Chapter(
         MissionTemplate(
           id: 'mision_abuelita_regar',
           texto: t.misionAbuelitaRegar,
+          character: 'abuelita',
         ),
       ],
       mapPoint: _campoCaperucitas,
@@ -174,10 +180,12 @@ const chapter1 = Chapter(
         MissionTemplate(
           id: 'mision_abuelita_moras',
           texto: t.misionAbuelitaMoras,
+          character: 'abuelita',
         ),
         MissionTemplate(
           id: 'mision_abuelita_ovillo',
           texto: t.misionAbuelitaOvillo,
+          character: 'abuelita',
         ),
         MissionTemplate(
           id: 'mision_timoteo_caminar',
@@ -271,8 +279,16 @@ const chapter1 = Chapter(
           texto: t.misionHormigasCamino,
           character: 'hormigas',
         ),
-        MissionTemplate(id: 'mision_oso_nectar', texto: t.misionOsoNectar),
-        MissionTemplate(id: 'mision_alce_camino', texto: t.misionAlceCamino),
+        MissionTemplate(
+          id: 'mision_oso_nectar',
+          texto: t.misionOsoNectar,
+          character: 'oso',
+        ),
+        MissionTemplate(
+          id: 'mision_alce_camino',
+          texto: t.misionAlceCamino,
+          character: 'alce',
+        ),
         MissionTemplate(
           id: 'mision_jirafa_bufanda',
           texto: t.misionJirafaBufanda,
@@ -365,6 +381,7 @@ const chapter1 = Chapter(
         MissionTemplate(
           id: 'mision_robertita_piedra',
           texto: t.misionRobertitaPiedra,
+          character: 'robertita',
         ),
         MissionTemplate(
           id: 'mision_dragones_gemas',
@@ -374,6 +391,7 @@ const chapter1 = Chapter(
         MissionTemplate(
           id: 'mision_robertita_volar',
           texto: t.misionRobertitaVolar,
+          character: 'robertita',
         ),
         MissionTemplate(
           id: 'mision_dragones_lustrar',
@@ -434,7 +452,11 @@ const chapter1 = Chapter(
           texto: t.misionKiribikiQueso,
           character: 'kiribiki',
         ),
-        MissionTemplate(id: 'mision_oso_correo', texto: t.misionOsoCorreo),
+        MissionTemplate(
+          id: 'mision_oso_correo',
+          texto: t.misionOsoCorreo,
+          character: 'oso',
+        ),
       ],
       mapPoint: _ciudad,
       texto: t.casaPapa,

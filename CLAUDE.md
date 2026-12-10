@@ -30,7 +30,8 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 ## Pasos: trampas conocidas
 
 - Pedir el permiso ACTIVITY_RECOGNITION.
-- El sensor cuenta pasos desde el último reinicio del celular: guardar la última lectura y sumar la diferencia. Si la lectura nueva es menor (hubo reinicio), sumar la lectura nueva completa.
+- El sensor cuenta pasos desde el último reinicio del celular: guardar la última lectura y sumar la diferencia. Si hubo reinicio (la lectura bajó, o el celular se prendió después de la última lectura), sumar la lectura nueva completa.
+- Con el juego cerrado, Android lee el contador cada tanto (`LeerPasosWorker.kt`) y el juego aplica esas lecturas al abrir, cada una en su día (ver `docs/codigo.md`). Así no se corta la racha ni se pierde casi nada al reiniciar.
 - Sin GPS en segundo plano.
 - El ahorro de batería de Xiaomi y Samsung puede cortar la app en segundo plano.
 

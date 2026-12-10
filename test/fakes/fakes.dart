@@ -62,6 +62,22 @@ class FakeSensor implements StepSensor {
 
   @override
   Stream<int> readings() => controller.stream;
+
+  /// Cuándo se prendió el celular (null: no se sabe).
+  DateTime? boot;
+
+  /// Lo que guardó Android con el juego cerrado.
+  final background = <BackgroundReading>[];
+
+  @override
+  Future<DateTime?> bootTime() async => boot;
+
+  @override
+  Future<List<BackgroundReading>> backgroundReadings() async => [...background];
+
+  @override
+  Future<void> clearBackgroundReadings(DateTime upTo) async =>
+      background.removeWhere((r) => !r.at.isAfter(upTo));
 }
 
 class FakeMusicPlayer implements MusicPlayer {

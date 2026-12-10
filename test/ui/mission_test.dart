@@ -18,6 +18,7 @@ import 'package:rpg/ui/home_screen.dart';
 import 'package:rpg/ui/my_steps_screen.dart';
 import 'package:rpg/ui/notification_controller.dart';
 import 'package:rpg/services/step_history_storage.dart';
+import 'package:rpg/services/step_sensor.dart';
 import 'package:rpg/ui/step_controller.dart';
 
 import '../fakes/fake_random.dart';
@@ -367,6 +368,42 @@ void main() {
     expect(c.streak, 3);
   });
 
+  test('sin abrir el juego, con las lecturas de fondo de ayer: la racha '
+      'sigue', () async {
+    final yesterday = engine.missionFor('2026-12-02', 1, pool: pool);
+    walked(0, date: '2026-12-01');
+    storage.saved = storage.saved.copyWith(
+      steps: StepState(
+        lastReading: 1000,
+        lastReadingAt: DateTime(2026, 12, 1, 22),
+        totalSteps: 20000,
+        todaySteps: 0,
+        todayDate: '2026-12-01',
+      ),
+      mission: const MissionState(
+        today: DailyMission(
+          date: '2026-12-01',
+          steps: 3000,
+          coins: 45,
+          done: true,
+        ),
+        streak: 1,
+      ),
+    );
+    clock.time = DateTime(2026, 12, 3, 10);
+    // Android leyó el contador el 2 a la noche: ya estaba lo de ayer.
+    final sensor = FakeSensor()
+      ..background.add(
+        BackgroundReading(1000 + yesterday.steps, DateTime(2026, 12, 2, 21)),
+      );
+    final c = make(sensor: sensor);
+    await c.start();
+    addTearDown(c.dispose);
+    expect(c.history.days['2026-12-02'], yesterday.steps);
+    expect(c.streak, 2);
+    expect(c.coins, 100 + yesterday.coins);
+  });
+
   test('los pasos de ayer que llegan pasada la medianoche cuentan para la '
       'misión de ayer', () async {
     final need = todayMission.steps;
@@ -430,11 +467,9 @@ void main() {
     /// Una partida del capítulo 2 guardada antes del cambio, en la etapa
     /// [stage], con la misión de hoy [template] (sin cumplir) y racha 5.
     GameSave oldSave(int stage, String template) {
-      final json =
-          jsonDecode(
-                File('test/fixtures/partidas/v9_cap2.json').readAsStringSync(),
-              )
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        File('test/fixtures/partidas/v9_cap2.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
       final cap2 = json['chapters']['cap2'] as Map<String, dynamic>;
       cap2['stageIndex'] = stage;
       cap2['stepsInStage'] = 0;
@@ -505,9 +540,9 @@ void main() {
     });
 
     test('cada id renombrado lleva a una plantilla que existe', () {
-      for (final MapEntry(:key, :value) in capitulos
-          .chapters
-          .expand((ch) => ch.renamedMissions.entries)) {
+      for (final MapEntry(:key, :value) in capitulos.chapters.expand(
+        (ch) => ch.renamedMissions.entries,
+      )) {
         expect(catalog.all.map((t) => t.id), isNot(contains(key)));
         expect(catalog.template(key)?.id, value, reason: key);
       }

@@ -93,6 +93,11 @@ abstract final class Strings {
   static String stepsToNext(int steps) =>
       steps == 1 ? 'Falta 1 paso' : 'Faltan ${formatNumber(steps)} pasos';
   static const appearsRandomly = 'Aparece al azar';
+
+  /// Debajo de una práctica que espera: cuánto de lo que se compra a los
+  /// escarabajos hace falta ("Ánimo necesario: 2").
+  static String neededCount(String nombre, int count) =>
+      '$nombre necesario: $count';
   static const afterArriving = 'Aparece al llegar';
   static String exchangeProgress(
     String inputs,
@@ -249,6 +254,17 @@ abstract final class Strings {
       'deshacer.';
   static const resetCancel = 'No, seguir jugando';
   static const resetConfirm = 'Sí, borrar todo';
+
+  /// Solo en debug: cuántas lecturas guardó Android con el juego cerrado
+  /// desde que se abrió, y la hora de la última.
+  static String backgroundDebug(int count, DateTime? last) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    final when = last == null
+        ? ''
+        : ' (la última: ${two(last.day)}/${two(last.month)} '
+              '${two(last.hour)}:${two(last.minute)})';
+    return 'Lecturas con el juego cerrado: $count$when';
+  }
 
   // Mis pasos.
   static const historyTitle = 'Mis pasos';
@@ -688,6 +704,10 @@ const timoteo = 'Timoteo';
 const cleo = 'Cleo';
 const kiribiki = 'Kiribiki';
 const jirafa = 'Jirafa';
+const robertita = 'Robertita';
+const abuelita = 'La abuelita';
+const oso = 'El Oso';
+const alce = 'El Alce';
 
 // ── Etapa 1: Un paseo por el jardín ─────────────────────────────────────
 
@@ -1849,8 +1869,8 @@ const aprenderAVolar = TextoEtapa(
   lugar: 'Nido',
   articulo: 'el',
   tarjeta:
-      'Ayudemos a Mututu a volar: 8 prácticas, 6 alas limpias, sus 9 plumas '
-      'en su lugar y 3 ánimos.',
+      'Ayudemos a Mututu a volar: 7 prácticas, 6 alas limpias, sus 9 plumas '
+      'en su lugar y 7 ánimos. Los ánimos te los cambian los escarabajos.',
   alTerminar:
       '¡Mututu vuela! Da la vuelta a toda la isla y la tormenta se deshace '
       'en el aire.',
@@ -1865,42 +1885,47 @@ const dialogoVolar = [
   Linea(_mututu, 'Bueno… Paso a paso.'),
   Linea(_jugador, 'Primero, a limpiar la ceniza de las alas.'),
 ];
+const practicaMiedoVolar = TextoObjeto(
+  nombre: 'Subir a la roca',
+  conArticulo: 'la práctica de subir a la roca',
+  mensaje:
+      'Mututu se sube a una roca y mira para abajo. Tiembla un poco… pero '
+      'no se baja.',
+);
+const practicaMiedoVolarEspera =
+    'Mututu mira el cielo y se esconde en el nido. Necesita que la '
+    'ayudemos.';
 const practicaAbrirAlas = TextoObjeto(
   nombre: 'Abrir las alas',
   conArticulo: 'la práctica de abrir las alas',
   mensaje: 'Mututu abre las alas. ¡Son enormes! Tapan todo el cielo.',
 );
+const practicaAbrirAlasEspera =
+    'Mututu no se anima a abrir las alas. Necesita que la ayudemos.';
 const practicaAletear = TextoObjeto(
   nombre: 'Aletear',
   conArticulo: 'la práctica de aletear',
   mensaje: 'Fuuu, fuuu. Mututu aletea y levanta una nube de ceniza. ¡Achís!',
 );
-const practicaSaltito = TextoObjeto(
-  nombre: 'Un saltito',
-  conArticulo: 'la práctica del saltito',
-  mensaje: '¡Un saltito! Y un aterrizaje medio torcido. Todos nos reímos.',
-);
-const practicaSaltitoEspera =
-    'A Mututu le pesan las alas: tienen mucha ceniza. Primero, limpiemos dos.';
+const practicaAletearEspera =
+    '¿Y si aletea y no pasa nada? Mututu necesita que la ayudemos.';
 const practicaPlanear = TextoObjeto(
   nombre: 'Planear',
   conArticulo: 'la práctica de planear',
   mensaje:
       'Desde una roca, Mututu planea un ratito. ¡Plaf! Aterriza en la arena.',
 );
-const practicaDespegar = TextoObjeto(
-  nombre: 'Despegar',
-  conArticulo: 'la práctica de despegar',
-  mensaje: '¡Despegó! Unos segundos, pero despegó.',
-);
-const practicaDespegarEspera =
-    'Mututu no quiere intentarlo hoy. Tiene miedo de caerse. Le faltan '
-    'plumas en su lugar y un poco de ánimo.';
+const practicaPlanearEspera =
+    'A Mututu le pesan las alas: tienen mucha ceniza. Hay que limpiar dos. '
+    'Y necesita que la ayudemos.';
 const practicaViento = TextoObjeto(
   nombre: 'Volar con viento',
   conArticulo: 'la práctica de volar con viento',
   mensaje: 'El viento sopla fuerte. Mututu se tambalea… ¡y sigue!',
 );
+const practicaVientoEspera =
+    'Con este viento, Mututu tiene miedo de caerse. Le faltan plumas en su '
+    'lugar. Necesita que la ayudemos.';
 const practicaNoche = TextoObjeto(
   nombre: 'Volar de noche',
   conArticulo: 'la práctica de volar de noche',
@@ -1908,15 +1933,16 @@ const practicaNoche = TextoObjeto(
       'Mututu vuela bajo las estrellas. Bueno, bajo las plumas del Rocanón.',
 );
 const practicaNocheEspera =
-    'Mututu no quiere que la vean caerse en la oscuridad. Necesita más ánimo.';
+    'Mututu no quiere que la vean caerse en la oscuridad. Necesita que la '
+    'ayudemos.';
 const practicaVueltaIsla = TextoObjeto(
   nombre: 'La vuelta a la isla',
   conArticulo: 'la vuelta a la isla',
   mensaje: '¡Mututu vuela de verdad! Da la vuelta a toda la isla.',
 );
 const practicaVueltaIslaEspera =
-    'Todavía no. Primero, todo lo demás: alas limpias, plumas en su lugar y '
-    'mucho ánimo.';
+    'Todavía no. Primero, todo lo demás: alas limpias y plumas en su lugar. '
+    'Y necesita que la ayudemos.';
 const alaLimpia = TextoObjeto(
   nombre: 'Ala limpia',
   conArticulo: 'un ala limpia',
