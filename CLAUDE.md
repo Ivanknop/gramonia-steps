@@ -21,7 +21,7 @@ El diseño completo del Capítulo 1 está en `docs/diseno.md`. Ante una duda de 
 
 ## Reglas
 
-- Textos: como dice el canon (`canon/estilo/escritura.md`, skill `gramonia-textos`). Los cuentos también están en `arte/cuentos/`. Código, nombres de variables y comentarios técnicos pueden ir en inglés. Los textos de la historia también van en `textos.dart`, nunca en los `chapterN.dart`.
+- Textos: como dice el canon (`canon/estilo/escritura.md`, skill `gramonia-textos`). El texto completo de los cuentos está en `canon/cuentos/`. Código, nombres de variables y comentarios técnicos pueden ir en inglés. Los textos de la historia también van en `textos.dart`, nunca en los `chapterN.dart`.
 - Los capítulos están en `lib/data/capitulos.dart`, en orden (se suman al final, nunca en el medio). **Las cifras de cada capítulo van en su `chapterN.dart`; las comunes, en `juego.dart`** (monedas por tirada, bono del día, precios, música, debug). Las cifras nunca se repiten en la lógica.
 - Trabajar en partes chicas que se puedan probar en el celular.
 - Mantener siempre un botón de debug "+1.000 pasos" (solo en builds de debug) para probar sin caminar. Al lado está "+10.000 pasos", para llegar rápido a otro capítulo. También solo en debug: "Reiniciar el juego", en "Mis pasos".
