@@ -1,5 +1,6 @@
 import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/textos.dart' as t;
 import '../data/version.dart';
@@ -19,6 +20,7 @@ Future<void> showCredits(
   version: appVersion,
   background: background,
   logo: const GameLogo(text: t.creditosTitulo, small: true),
+  openLink: (link) => launchUrl(link, mode: LaunchMode.externalApplication),
   onOpen: music?.openCredits,
   onClose: music?.closeCredits,
 );
