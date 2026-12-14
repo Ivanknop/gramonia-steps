@@ -4,18 +4,20 @@
     python3 tool/caperuzas.py caperucita # solo algunos id
     python3 tool/caperuzas.py --muestra carpeta/  # además, una muestra PNG
 
-Toma los dibujos de arte/personajes/ (los de SOFIA), cambia el tono de los
-píxeles de la caperuza lila (conservando luces y sombras) y los convierte
-como canon/tool/convert_art.py a assets/personajes/<id>_<color>.webp. En los GIF,
-cuadro por cuadro.
+Toma los dibujos ya convertidos de Sofía (los de SOFIA, en
+canon/assets/personajes/), cambia el tono de los píxeles de la caperuza lila
+(conservando luces y sombras) y los guarda en
+assets/personajes/<id>_<color>.webp. Los animados, cuadro por cuadro. No usa
+arte/: los originales están en arte_general/, afuera del juego.
 
 - Solo cambian las manchas violetas grandes (la caperuza): las chiquitas,
   como la franja violeta de la remera, quedan igual.
 - Si un dibujo tiene otras cosas lilas que no deben cambiar, se pinta una
-  máscara: arte/personajes/<id>_mascara.png, del mismo tamaño que el dibujo,
-  blanca donde está la caperuza y negra en el resto.
-- Si hay un dibujo hecho a mano en arte/personajes/<id>_<color>.*, se usa
-  ese (lo convierte convert_art.py) y acá no se genera.
+  máscara: tool/mascaras/<id>.png, del mismo tamaño que el WebP convertido,
+  blanca donde está la caperuza y negra en el resto. (No va en assets/: la
+  carpeta de personajes entra entera al APK.)
+- Si un color de un dibujo se hizo a mano, va en HECHOS_A_MANO y acá no se
+  genera.
 
 Los id de los colores tienen que ser los de lib/data/juego.dart
 (caperuzaColors): lo revisa test/data/caperuzas_test.dart.
@@ -33,8 +35,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'canon/tool'))
 import convert_art  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-ART = ROOT / 'arte/personajes'
+SRC = ROOT / 'canon/assets/personajes'  # Sofía es del canon.
 OUT = ROOT / 'assets/personajes'
+MASKS = ROOT / 'tool/mascaras'
+
+# '<id>_<color>' hechos a mano (no se generan).
+HECHOS_A_MANO: set[str] = set()
 
 # Dibujos de Sofía con caperuza (sin caperuza, en el jardín, no cambia).
 SOFIA = [
@@ -116,16 +122,19 @@ def recolor(img: Image.Image, color: str, mask: Image.Image | None) -> Image.Ima
     )
 
 
-def source(sofia_id: str) -> Path | None:
-    for ext in ('gif', 'jpeg', 'jpg', 'png'):
-        path = ART / f'{sofia_id}.{ext}'
-        if path.exists():
-            return path
-    return None
+def frames(path: Path) -> list[tuple[Image.Image, int]]:
+    """Los cuadros de un WebP (uno solo si es quieto), en RGBA."""
+    return convert_art.frames(path)
 
 
-def handmade(sofia_id: str, color: str) -> bool:
-    return any(ART.glob(f'{sofia_id}_{color}.*'))
+def save(images: list[tuple[Image.Image, int]], dst: Path) -> None:
+    """Guarda como WebP, sin volver a recortar: ya viene convertido."""
+    if len(images) > 1:
+        convert_art.save_animation([f for f, _ in images],
+                                   [d for _, d in images], dst)
+    else:
+        convert_art.convert_image(images[0][0].copy(), dst,
+                                  images[0][0].width)
 
 
 def main() -> None:
@@ -141,25 +150,20 @@ def main() -> None:
     for sofia_id in SOFIA:
         if only and sofia_id not in only:
             continue
-        src = source(sofia_id)
-        if src is None:
-            print(f'falta arte/personajes/{sofia_id}: se saltea')
+        src = SRC / f'{sofia_id}.webp'
+        if not src.exists():
+            print(f'falta {src.relative_to(ROOT)}: se saltea')
             continue
-        mask_path = ART / f'{sofia_id}_mascara.png'
+        mask_path = MASKS / f'{sofia_id}.png'
         mask = Image.open(mask_path) if mask_path.exists() else None
         for color in COLORS:
             dst = OUT / f'{sofia_id}_{color}.webp'
-            if handmade(sofia_id, color):
-                print(f'{dst.relative_to(ROOT)}: hecho a mano (convert_art.py)')
+            if f'{sofia_id}_{color}' in HECHOS_A_MANO:
+                print(f'{dst.relative_to(ROOT)}: hecho a mano')
                 continue
-            if src.suffix == '.gif':
-                clips = [(recolor(f, color, mask), d)
-                         for f, d in convert_art.frames(src)]
-                convert_art.convert_animated_frames(clips, dst, 512)
-                first = clips[0][0]
-            else:
-                first = recolor(Image.open(src), color, mask)
-                convert_art.convert_image(first.copy(), dst, 512)
+            clips = [(recolor(f, color, mask), d) for f, d in frames(src)]
+            save(clips, dst)
+            first = clips[0][0]
             if sample_dir is not None:
                 first.thumbnail((360, 360))
                 first.convert('RGB').save(sample_dir / f'{sofia_id}_{color}.png')

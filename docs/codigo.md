@@ -78,7 +78,7 @@ Tiene que ser igual a la versión de `version:` en `pubspec.yaml` (lo que va ant
 
 ## Servicios y pantallas
 
-- `barco_navega` (`chapter2.dart`): Sofía en la proa del barco, en los tramos. Lleva el nombre de Sofía porque los diálogos la reconocen por el nombre de quien camina. Cambia con la caperuza de la tienda; la bandera no (`arte/personajes/barco_navega_mascara.png`).
+- `barco_navega` (`chapter2.dart`): Sofía en la proa del barco, en los tramos. Lleva el nombre de Sofía porque los diálogos la reconocen por el nombre de quien camina. Cambia con la caperuza de la tienda; la bandera no (`tool/mascaras/barco_navega.png`).
 - `CapeScope` (`widgets.dart`): está arriba de todas las pantallas (en `app.dart`) con el sufijo del color de la caperuza. `GameImage` cambia los dibujos de Sofía (`capeCharacters`) por `<id>_<sufijo>.webp`; si ese archivo no está, usa el de siempre.
 - Estética: `app.dart` arma el tema con el color base de la estética y pone `LookOverlay` encima de todo (nieve o murciélagos; no se puede tocar). Con la clásica no hay adorno: así los tests que esperan a que todo quede quieto (`pumpAndSettle`) siguen andando.
 - `MusicController`: si hay una canción de la tienda elegida (y su archivo está), suena en vez de "aventura". Las Islas Arcoíris usan tres de esas canciones como temas propios (`pasoValiente`, `campoDeFlores`, `marEnCalma`, en `assets/musica/`, de 40 a 60 segundos): la tienda no los reemplaza.
@@ -102,7 +102,7 @@ Tiene que ser igual a la versión de `version:` en `pubspec.yaml` (lo que va ant
 - **Versión de la partida:** lo que existe desde una versión se lee con `>=`, nunca con `== version`, y cada versión nueva suma su partida real a `test/fixtures/partidas/` (ver `game_save.dart`).
 - **Dibujos de Gemini:** a veces llegan con la extensión repetida (`.jpeg.jpeg`) o fuera de su carpeta. `check_art.dart` los marca.
 - **Dibujo quieto de un personaje animado** (como `sofia_frente`): conviene sacarlo del primer cuadro de la animación ya convertida (`assets/personajes/<animación>.webp`, o `canon/assets/personajes/` si es del canon), no del GIF crudo: los puntitos del fondo del GIF agrandan el recorte y el quieto sale más chico que el animado.
-- **Colores de caperuza:** si un dibujo de Sofía tiene otra cosa lila que no es la caperuza (la bandera del barco), va una máscara en `arte/personajes/<id>_mascara.png`. Revisar los seis colores a ojo después de `caperuzas.py`.
+- **Colores de caperuza:** si un dibujo de Sofía tiene otra cosa lila que no es la caperuza (la bandera del barco), va una máscara en `tool/mascaras/<id>.png`, del tamaño del WebP convertido (no en `assets/`: entraría al APK). Revisar los seis colores a ojo después de `caperuzas.py`.
 - **Filas tocables adentro de un `Panel`** (`ListTile`): envolverlas en `Material(type: MaterialType.transparency)`; si no, no se ve el efecto al tocar (y los tests avisan).
 - **Avisos con fundido** (`AnimatedSwitcher` de la pantalla del juego): en los tests, para ver que se cerraron, `pumpAndSettle()`; con `pump()` el aviso todavía está saliendo.
 - **Tarjetas que se abren solas** (la de la misión): en los tests de otras pantallas se crea el `StepController` con `missions: null`, para que no tapen lo que se prueba.

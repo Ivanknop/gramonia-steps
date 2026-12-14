@@ -5,17 +5,18 @@ personajes de otras islas, pero violetas, y el grupo de todos juntos.
     python3 tool/violetas.py enanos_violetas     # solo algunos id
     python3 tool/violetas.py --muestra carpeta/  # además, una muestra PNG
 
-Toma el dibujo de arte/personajes/ de cada personaje de VIOLETAS, pasa a
-violeta todos sus colores (conservando luces y sombras; los grises, blancos
-y negros quedan igual) y lo convierte como canon/tool/convert_art.py a
-assets/personajes/<id>.webp.
+Toma el dibujo ya convertido (assets/personajes/) de cada personaje de
+VIOLETAS, pasa a violeta todos sus colores (conservando luces y sombras; los
+grises, blancos y negros quedan igual) y lo guarda en
+assets/personajes/<id>.webp. No usa arte/: los originales están en
+arte_general/, afuera del juego.
 
 El grupo (secuaces_mututu) junta en un solo dibujo, con fondo transparente,
 los cuatro violetas ya convertidos (dos atrás y dos adelante).
 
-Si hay un dibujo hecho a mano en arte/personajes/<id>.*, se usa ese (lo
-convierte convert_art.py) y acá no se genera. El grupo usa los violetas
-que haya en assets/personajes/, generados o hechos a mano.
+Los violetas hechos a mano van en HECHOS_A_MANO y acá no se generan. El
+grupo usa los violetas que haya en assets/personajes/, generados o hechos a
+mano.
 Necesita lo mismo que convert_art.py.
 """
 
@@ -30,8 +31,10 @@ import caperuzas  # noqa: E402
 
 convert_art = caperuzas.convert_art
 ROOT = caperuzas.ROOT
-ART = caperuzas.ART
 OUT = caperuzas.OUT
+
+# Violetas dibujados a mano: su WebP ya está en assets/personajes/.
+HECHOS_A_MANO = {'capelobos_violetas', 'enanos_violetas', 'sirenhadas_violetas'}
 
 # id del violeta: id del dibujo de origen.
 VIOLETAS = {
@@ -92,9 +95,6 @@ def group(rows) -> Image.Image:
 
 def make_group(sample_dir: Path | None) -> None:
     dst = OUT / f'{GRUPO}.webp'
-    if caperuzas.source(GRUPO) is not None:
-        print(f'{dst.relative_to(ROOT)}: hecho a mano (convert_art.py)')
-        return
     paths = [[OUT / f'{i}.webp' for i in row] for row in FILAS]
     missing = [p for row in paths for p in row if not p.exists()]
     if missing:
@@ -124,15 +124,15 @@ def main() -> None:
         if only and new_id not in only:
             continue
         dst = OUT / f'{new_id}.webp'
-        if caperuzas.source(new_id) is not None:
-            print(f'{dst.relative_to(ROOT)}: hecho a mano (convert_art.py)')
+        if new_id in HECHOS_A_MANO:
+            print(f'{dst.relative_to(ROOT)}: hecho a mano')
             continue
-        src = caperuzas.source(from_id)
-        if src is None:
-            print(f'falta arte/personajes/{from_id}: se saltea')
+        src = OUT / f'{from_id}.webp'
+        if not src.exists():
+            print(f'falta {src.relative_to(ROOT)}: se saltea')
             continue
         img = violet(Image.open(src))
-        convert_art.convert_image(img.copy(), dst, 512)
+        convert_art.convert_image(img.copy(), dst, img.width)
         if sample_dir is not None:
             img.thumbnail((360, 360))
             img.convert('RGB').save(sample_dir / f'{new_id}.png')
