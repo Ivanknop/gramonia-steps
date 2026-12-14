@@ -27,3 +27,6 @@ __pycache__/
 
 # APKs armados con tool/build_apk.sh
 /apk/
+
+# Archivos sueltos de trabajo (fotos, pruebas): nunca van al repo
+/temp/
