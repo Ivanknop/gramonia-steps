@@ -1,13 +1,14 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:gramonia_core/logica.dart';
+
 import 'campaign.dart';
 import 'chapter_engine.dart';
 import 'chapter_progress.dart';
 import 'cosmetics.dart';
 import 'daily_mission.dart';
 import 'step_state.dart';
-import 'story.dart';
 import 'wallet.dart';
 
 /// Toda la partida guardada: pasos, progreso de cada capítulo y monedas. Si

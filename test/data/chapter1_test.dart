@@ -1,10 +1,10 @@
 import 'dart:io';
 
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:rpg/data/chapter1.dart';
 import 'package:rpg/data/juego.dart';
 import 'package:rpg/data/textos.dart' as t;
 import 'package:rpg/logic/chapter.dart';
-import 'package:rpg/logic/story.dart';
 import 'package:test/test.dart';
 
 void main() {

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:rpg/logic/clock.dart';
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:rpg/logic/game_save.dart';
 import 'package:rpg/logic/notification_summary.dart';
 import 'package:rpg/logic/step_state.dart';

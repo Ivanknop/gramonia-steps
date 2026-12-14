@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart' hide StepState;
 import 'package:rpg/data/chapter1.dart';
 import 'package:rpg/data/chapter2.dart';
@@ -14,7 +15,6 @@ import 'package:rpg/services/step_sensor.dart';
 import 'package:rpg/data/textos.dart';
 import 'package:rpg/ui/arrival.dart';
 import 'package:rpg/ui/bag.dart';
-import 'package:rpg/ui/credits_screen.dart';
 import 'package:rpg/ui/dialogue.dart';
 import 'package:rpg/ui/ending.dart';
 import 'package:rpg/ui/found_item.dart';

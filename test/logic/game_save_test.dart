@@ -1,7 +1,8 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:math';
 
+import 'package:gramonia_core/logica.dart';
+import 'package:gramonia_core/testing.dart';
 import 'package:rpg/data/capitulos.dart';
 import 'package:rpg/data/chapter1.dart';
 import 'package:rpg/data/juego.dart';
@@ -10,7 +11,6 @@ import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/game_save.dart';
 import 'package:rpg/logic/step_state.dart';
-import 'package:rpg/logic/story.dart';
 import 'package:rpg/logic/wallet.dart';
 import 'package:test/test.dart';
 
@@ -622,53 +622,17 @@ void main() {
     });
   });
 
-  // Partidas reales guardadas por cada versión, desde la 8. Al subir
-  // GameSave.version, sumar la nueva (vN.json, guardada por la app nueva):
-  // estos tests fallan hasta que esté.
-  group('partidas guardadas de cada versión (test/fixtures/partidas)', () {
-    final dir = Directory('test/fixtures/partidas');
-    final files = {
-      for (final f in dir.listSync().whereType<File>())
-        if (f.path.endsWith('.json'))
-          f.uri.pathSegments.last: f.readAsStringSync(),
-    };
+  // Partidas reales guardadas por cada versión, desde la 8 (los tests
+  // comunes son de gramonia_core). Al subir GameSave.version, sumar la nueva
+  // (vN.json, guardada por la app nueva): estos tests fallan hasta que esté.
+  final files = testPartidasGuardadas<GameSave>(
+    desde: 8,
+    versionActual: GameSave.version,
+    leer: decode,
+    guardar: (game) => game.encode(),
+  );
 
-    Map<String, dynamic> withVersion(String source, int version) =>
-        (jsonDecode(source) as Map<String, dynamic>)..['version'] = version;
-
-    test('hay una de cada versión desde la 8 hasta la actual', () {
-      final versions = {
-        for (final source in files.values)
-          (jsonDecode(source) as Map<String, dynamic>)['version'] as int,
-      };
-      expect(
-        versions,
-        containsAll([for (var v = 8; v <= GameSave.version; v++) v]),
-      );
-    });
-
-    for (final MapEntry(key: name, value: source) in files.entries) {
-      test('$name se abre igual con cualquier versión más nueva', () {
-        final read = decode(source);
-        final saved = (jsonDecode(source) as Map)['version'] as int;
-        for (final v in {
-          saved + 1,
-          GameSave.version,
-          GameSave.version + 1,
-          99,
-        }) {
-          if (v < saved) continue;
-          expect(
-            decode(jsonEncode(withVersion(source, v))),
-            read,
-            reason: 'v$v',
-          );
-        }
-        // Y guardada de nuevo, tampoco cambia.
-        expect(decode(read.encode()), read);
-      });
-    }
-
+  group('partidas guardadas: lo propio de cada versión', () {
     test('v8 en medio del capítulo 2: no pierde nada', () {
       final game = decode(files['v8_cap2.json']!);
       expect(game.chapterId, 'cap2');

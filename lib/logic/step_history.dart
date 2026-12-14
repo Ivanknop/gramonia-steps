@@ -1,4 +1,4 @@
-import 'clock.dart';
+import 'package:gramonia_core/logica.dart';
 
 /// Una barra del gráfico de "Mis pasos": desde qué día empieza y cuántos
 /// pasos suma.

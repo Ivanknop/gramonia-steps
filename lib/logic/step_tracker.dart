@@ -1,7 +1,8 @@
 import 'dart:math';
 
+import 'package:gramonia_core/logica.dart';
+
 import '../data/juego.dart' as data;
-import 'clock.dart';
 import 'step_state.dart';
 
 /// Reglas para convertir lecturas del sensor en pasos de hoy y total.

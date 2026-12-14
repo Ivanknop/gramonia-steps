@@ -248,7 +248,7 @@ class _BagScreenState extends State<BagScreen> {
           background: chapter.islandBackground,
           lines: chapter.texto.cierre,
           onBack: () => Navigator.of(context).pop(),
-          onCredits: () => CreditsScreen.show(
+          onCredits: () => showCredits(
             context,
             chapter.walkingBackground,
             music: widget.music,

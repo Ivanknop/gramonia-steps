@@ -362,17 +362,6 @@ const revisarPistaMensaje =
     'que tienen alas enormes y aman las cosas que brillan. Ellos pueden '
     'calmar el mar».';
 
-// ── Créditos (una sola pantalla) ────────────────────────────────────────
-
-/// Lo central de los créditos, en grande.
-const creditosHistoriaTitulo = 'Historia y personajes';
-const creditosHistoria = 'Iván y Regina Knopoff';
-
-/// Abajo, en chiquito.
-const creditosIA =
-    'Ilustraciones y música hechas con IA (Google Gemini), a partir de los '
-    'cuentos.';
-
 // ════ HISTORIA: presentación, introducción y diálogos ════
 // Cada línea es Linea(quién habla, 'qué dice'). {nombre} es el nombre de
 // quien juega. Quién puede hablar: ver docs/codigo.md.
@@ -659,15 +648,9 @@ const continuara = 'Continuará...';
 
 // ── Créditos ────────────────────────────────────────────────────────────
 
+// El resto de los créditos es igual en todos los juegos y viene de
+// gramonia_core (textos_creditos.dart).
 const creditosTitulo = 'Caminando por Gramonia';
-const creditosSubtitulo = 'Basado en los Cuentos de Gramonia';
-
-// Lo central (historia y personajes) y lo de la IA están en "REVISAR CON
-// REGI (1.2.1)", arriba. Las licencias de las tipografías siguen en "Ver las
-// licencias" (las licencias piden que viajen con la app).
-const creditosLicencias = 'Ver las licencias';
-const creditosBlog = 'https://cuentosdegramonia.substack.com/';
-const creditosBlogBoton = 'Leer los cuentos';
 
 // ════ CAPÍTULO 1: personajes, etapas, objetos y canjes ════
 // Los números están en chapter1.dart: si cambian, revisar que el texto diga

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/juego.dart';
@@ -27,7 +28,6 @@ import 'stage_done.dart';
 import 'stop.dart';
 import 'story_screens.dart';
 import 'step_controller.dart';
-import 'theme.dart';
 import 'widgets.dart';
 
 /// Pantalla única: pasos, etapa actual con lo que hay que juntar y el viaje.
@@ -538,7 +538,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     background: ended.islandBackground,
                     lines: ended.texto.cierre,
                     onBack: _next,
-                    onCredits: () => CreditsScreen.show(
+                    onCredits: () => showCredits(
                       context,
                       ended.walkingBackground,
                       music: widget.music,

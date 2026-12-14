@@ -1,12 +1,11 @@
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/textos.dart' show Strings;
 import '../logic/chapter.dart';
-import '../logic/story.dart';
 import 'dialogue.dart';
 import 'ending.dart';
 import 'step_controller.dart';
-import 'theme.dart';
 
 /// Introducción del capítulo actual, a pantalla completa. Se ve una sola
 /// vez (en el primero, Mututu despierta).

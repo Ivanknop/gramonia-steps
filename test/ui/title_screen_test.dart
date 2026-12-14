@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rpg/data/chapter1.dart';
 import 'package:rpg/data/chapter2.dart';
 import 'package:rpg/data/textos.dart';
 import 'package:rpg/logic/chapter.dart';
-import 'package:rpg/ui/theme.dart';
 import 'package:rpg/ui/title_screen.dart';
 
 void main() {

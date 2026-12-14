@@ -108,7 +108,7 @@ class _GameFlowState extends State<GameFlow> {
                   : null,
               chapter: chapter.cover == null ? null : chapter.texto,
               onStart: _start,
-              onCredits: () => CreditsScreen.show(
+              onCredits: () => showCredits(
                 context,
                 controller.engine.chapter.walkingBackground,
                 music: widget.music,

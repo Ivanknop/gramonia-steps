@@ -1,34 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:rpg/ui/theme.dart';
 
 void main() {
-  test('títulos en Luckiest Guy; textos, botones y números en Nunito', () {
-    final t = gameTheme().textTheme;
-    for (final s in [
-      t.displayLarge,
-      t.displayMedium,
-      t.displaySmall,
-      t.headlineLarge,
-      t.headlineMedium,
-      t.headlineSmall,
-    ]) {
-      expect(s!.fontFamily, titleFont);
-    }
-    for (final s in [
-      t.titleLarge,
-      t.titleMedium,
-      t.bodyLarge,
-      t.bodyMedium,
-      t.labelLarge,
-    ]) {
-      expect(s!.fontFamily, textFont);
-    }
-    expect(t.labelLarge!.fontWeight, FontWeight.w800); // Botones.
-  });
-
+  // El tema es el de gramonia_core (con sus tests). Acá, lo propio del
+  // juego: las tipografías están en la app y declaradas.
   test('las fuentes están en la app (sin internet) y declaradas', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     expect(pubspec, isNot(contains('google_fonts')));

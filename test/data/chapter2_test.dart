@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:rpg/data/chapter1.dart';
 import 'package:rpg/data/chapter2.dart';
 import 'package:rpg/data/juego.dart';
@@ -8,7 +9,6 @@ import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/shop.dart';
 import 'package:rpg/logic/chapter.dart';
 import 'package:rpg/logic/chapter_engine.dart';
-import 'package:rpg/logic/story.dart';
 import 'package:test/test.dart';
 
 import '../fakes/fake_random.dart';

@@ -1,3 +1,4 @@
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/juego.dart' show capeCharacters, musicVolume;
@@ -14,7 +15,6 @@ import 'ui/music_controller.dart';
 import 'ui/notification_controller.dart';
 import 'ui/step_controller.dart';
 import 'ui/look_overlay.dart';
-import 'ui/theme.dart';
 import 'ui/widgets.dart';
 
 class GramoniaApp extends StatefulWidget {

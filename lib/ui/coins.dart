@@ -1,13 +1,12 @@
 import 'dart:async';
 
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/textos.dart';
 import '../logic/chapter.dart';
 import '../logic/daily_mission.dart';
-import '../logic/story.dart';
 import '../logic/wallet.dart';
-import 'theme.dart';
 import 'widgets.dart';
 
 /// Color de las monedas.

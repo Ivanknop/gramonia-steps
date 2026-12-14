@@ -4,7 +4,7 @@ library;
 
 import 'dart:math';
 
-import 'clock.dart';
+import 'package:gramonia_core/logica.dart';
 
 /// Cifras de las misiones.
 class MissionRules {

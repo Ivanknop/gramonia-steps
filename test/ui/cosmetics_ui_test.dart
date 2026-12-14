@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart' hide StepState;
 import 'package:rpg/app.dart';
 import 'package:rpg/data/chapter1.dart';
@@ -9,7 +10,6 @@ import 'package:rpg/data/textos.dart' show Strings;
 import 'package:rpg/logic/chapter_progress.dart';
 import 'package:rpg/logic/cosmetics.dart';
 import 'package:rpg/logic/music.dart';
-import 'package:rpg/logic/story.dart';
 import 'package:rpg/logic/wallet.dart';
 import 'package:rpg/ui/look_overlay.dart';
 import 'package:rpg/ui/music_controller.dart';

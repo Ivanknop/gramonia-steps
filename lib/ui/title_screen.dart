@@ -1,10 +1,10 @@
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/textos.dart';
 import '../data/version.dart';
 import '../logic/chapter.dart';
 import 'map_marker.dart';
-import 'theme.dart';
 
 /// Portada: el mapa de la isla, el título y el botón para empezar.
 class TitleScreen extends StatelessWidget {

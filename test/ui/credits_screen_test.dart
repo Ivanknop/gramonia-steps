@@ -1,55 +1,48 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rpg/data/chapter1.dart';
 import 'package:rpg/data/textos.dart' as t;
 import 'package:rpg/ui/credits_screen.dart';
-import 'package:rpg/ui/theme.dart';
+import 'package:rpg/ui/title_screen.dart';
 
+// La pantalla es la de gramonia_core (con sus tests). Acá, lo propio del
+// juego: el logo, el fondo y que abre con los textos comunes.
 void main() {
-  testWidgets('título, autores y el botón que abre el blog', (tester) async {
-    final opened = <Uri>[];
+  testWidgets('abre los créditos comunes con el logo del juego', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: CreditsScreen(
-          background: chapter1.walkingBackground,
-          openLink: (link) async {
-            opened.add(link);
-            return true;
-          },
+        theme: gameTheme(),
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showCredits(context, chapter1.walkingBackground),
+            child: const Text('abrir'),
+          ),
         ),
       ),
     );
-    expect(find.text(t.creditosTitulo), findsWidgets);
-    expect(find.text(t.creditosSubtitulo), findsOneWidget);
-    // Todo entra en una sola pantalla: no hay nada para desplazar.
-    expect(find.byType(ListView), findsNothing);
-    expect(find.byType(SingleChildScrollView), findsNothing);
-    for (final texto in [
-      t.creditosHistoriaTitulo,
-      t.creditosHistoria,
-      t.creditosIA,
-      t.creditosBlog,
-      t.creditosLicencias,
-    ]) {
-      expect(find.text(texto), findsOneWidget, reason: texto);
-      final box = tester.getRect(find.text(texto));
-      expect(
-        tester.view.physicalSize / tester.view.devicePixelRatio,
-        isA<Size>().having((s) => s.height >= box.bottom, 'entra', isTrue),
-        reason: texto,
-      );
-    }
-    // Las tipografías ya no están en los créditos (siguen en las licencias).
-    expect(find.textContaining('Nunito'), findsNothing);
+    await tester.tap(find.text('abrir'));
+    await tester.pumpAndSettle();
 
-    await tester.tap(find.text(t.creditosBlogBoton));
-    expect(opened, [Uri.parse(t.creditosBlog)]);
+    expect(find.byType(CreditsScreen), findsOneWidget);
+    expect(find.byType(GameLogo), findsOneWidget);
+    expect(find.text(creditosHistoria), findsOneWidget);
+    expect(find.text(creditosBlogBoton), findsOneWidget);
+    final screen = tester.widget<CreditsScreen>(find.byType(CreditsScreen));
+    expect(screen.gameName, t.creditosTitulo);
+    expect(screen.background, chapter1.walkingBackground);
+    expect(screen.coautores, isNull);
   });
 
   testWidgets('las licencias de las tipografías están en la pantalla de '
       'licencias', (tester) async {
-    registerFontLicenses();
+    registerFontLicenses(
+      nunitoLicense: 'assets/fonts/Nunito/OFL.txt',
+      luckiestGuyLicense: 'assets/fonts/LuckiestGuy/LICENSE.txt',
+    );
     final names = <String>{};
     await for (final entry in LicenseRegistry.licenses) {
       names.addAll(entry.packages);

@@ -1,8 +1,8 @@
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/textos.dart';
 import '../logic/chapter.dart';
-import 'theme.dart';
 
 /// Pantalla de llegada: solo la imagen del lugar (animada, si hay), el
 /// título grande "Llegaste a …" y el botón "Entrar".

@@ -1,8 +1,8 @@
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/textos.dart' as t;
 import '../data/textos.dart' show Strings;
-import 'theme.dart';
 
 /// Cierre del capítulo: su dibujo, [lines] y "Continuará...". Si falta la
 /// imagen, un fondo oscuro de reemplazo.

@@ -1,3 +1,4 @@
+import 'package:gramonia_core/gramonia_core.dart';
 import 'package:material_ui/material_ui.dart' hide StepState;
 
 import 'dart:io';
@@ -14,12 +15,10 @@ import 'package:rpg/logic/chapter_engine.dart';
 import 'package:rpg/data/version.dart';
 import 'package:rpg/data/textos.dart';
 import 'package:rpg/logic/step_state.dart';
-import 'package:rpg/logic/story.dart';
 import 'package:rpg/ui/notification_controller.dart';
 import 'package:rpg/ui/step_controller.dart';
 import 'package:rpg/ui/story_screens.dart';
 import 'package:rpg/data/textos.dart' as t;
-import 'package:rpg/ui/credits_screen.dart';
 import 'package:rpg/ui/dialogue.dart';
 import 'package:rpg/ui/presentation_screen.dart';
 import 'package:rpg/ui/title_screen.dart';
