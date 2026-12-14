@@ -325,7 +325,10 @@ void main() {
     expect(find.text(Strings.youGot('Caperuza de aprendiz')), findsOneWidget);
     expect(find.text(chapter1.stages[1].completeMessage), findsOneWidget);
     expect(gameImage('assets/items/caperuza_aprendiz.webp'), findsWidgets);
-    expect(gameImage('assets/characters/caperucita.webp'), findsOneWidget);
+    expect(
+      gameImage('canon/assets/personajes/caperucita.webp'),
+      findsOneWidget,
+    );
     await tester.tap(find.text(Strings.continueButton));
     await tester.pump();
     await tester.pump(StageBackground.fadeDuration);
@@ -815,7 +818,7 @@ void main() {
     expect(find.text(Strings.countOf(7, 10)), findsOneWidget);
     // El personaje de la intro: Caperucita, todavía sin caperuza.
     expect(
-      gameImage('assets/characters/caperucita_sin_caperuza.webp'),
+      gameImage('canon/assets/personajes/caperucita_sin_caperuza.webp'),
       findsOneWidget,
     );
   });
@@ -834,7 +837,7 @@ void main() {
     expect(gameImage('assets/items/semilla_agua.webp'), findsOneWidget);
     expect(gameImage('assets/items/semilla_hielo.webp'), findsOneWidget);
     expect(find.text(Strings.countOf(4, 10)), findsOneWidget);
-    expect(gameImage('assets/characters/rocanon.webp'), findsOneWidget);
+    expect(gameImage('canon/assets/personajes/rocanon.webp'), findsOneWidget);
   });
 
   /// En el tramo de la etapa [stage], se ve [still] y se anima [animated].
@@ -861,8 +864,8 @@ void main() {
     await expectWalker(
       tester,
       5,
-      'assets/characters/caperucita_espalda.webp',
-      'assets/characters/sofia_caminando.webp',
+      'canon/assets/personajes/caperucita_espalda.webp',
+      'canon/assets/personajes/sofia_caminando.webp',
     );
   });
 
@@ -870,8 +873,8 @@ void main() {
     await expectWalker(
       tester,
       4,
-      'assets/characters/sofia_frente.webp',
-      'assets/characters/sofia_caminando_frente.webp',
+      'canon/assets/personajes/sofia_frente.webp',
+      'canon/assets/personajes/sofia_caminando_frente.webp',
     );
   });
 
@@ -882,14 +885,14 @@ void main() {
     storage.saved = saveAt(2, 3000, {'flor_lila': 15});
     await show(tester);
     final rocanon = tester.widget<GameImage>(
-      gameImage('assets/characters/rocanon.webp'),
+      gameImage('canon/assets/personajes/rocanon.webp'),
     );
-    expect(rocanon.animated, 'assets/characters/rocanon_animado.webp');
+    expect(rocanon.animated, 'canon/assets/personajes/rocanon_animado.webp');
     await tester.runAsync(() => Future<void>.delayed(Durations.long2));
     await tester.pump();
     expect(find.byKey(const ValueKey('animated-art')), findsOneWidget);
     // Cargó la animación: el dibujo quieto no hizo falta.
-    expect(assetImage('assets/characters/rocanon.webp'), findsNothing);
+    expect(assetImage('canon/assets/personajes/rocanon.webp'), findsNothing);
   });
 
   testWidgets('el objeto vuela a la bolsa y suma al número de nuevos', (
@@ -1095,7 +1098,7 @@ void main() {
     expect(find.text('Flor amarilla'), findsOneWidget);
     expect(find.text(Strings.stepsToNext(100)), findsOneWidget);
     expect(
-      gameImage('assets/characters/caperucita_sin_caperuza.webp'),
+      gameImage('canon/assets/personajes/caperucita_sin_caperuza.webp'),
       findsOneWidget,
     );
 
@@ -1105,7 +1108,10 @@ void main() {
     await letItemFly(tester);
     await tester.pump(StageBackground.fadeDuration);
     expect(find.byType(StageDoneOverlay), findsOneWidget);
-    expect(gameImage('assets/characters/hada_madrina.webp'), findsOneWidget);
+    expect(
+      gameImage('canon/assets/personajes/hada_madrina.webp'),
+      findsOneWidget,
+    );
     expect(find.text(chapter1.stages[0].completeMessage), findsOneWidget);
 
     await tester.tap(find.text(Strings.continueButton));

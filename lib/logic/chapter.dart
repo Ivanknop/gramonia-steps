@@ -217,6 +217,49 @@ class Reward {
   String get image => _image ?? 'assets/items/$id.webp';
 }
 
+/// Dibujos que salen del canon (`canon/assets/personajes/`), sin copia en el
+/// juego. Los propios (y las caperuzas de colores) están en `assets/characters/`.
+/// Cada uno se declara en el pubspec (test/data/canon_characters_test.dart).
+const canonCharacters = {
+  'barco_navega',
+  'caperucita',
+  'caperucita_animada',
+  'caperucita_espalda',
+  'caperucita_sin_caperuza',
+  'dragones',
+  'hada_madrina',
+  'hada_madrina_animada',
+  'hormigas',
+  'lobo',
+  'lobo_animado',
+  'papa',
+  'rocanon',
+  'rocanon_animado',
+  'sofia_caminando',
+  'sofia_caminando_frente',
+  'sofia_frente',
+  'sofia_preocupada',
+};
+
+const canonCharactersFolder = 'canon/assets/personajes/';
+const charactersFolder = 'assets/characters/';
+
+/// Ruta del dibujo [id]: del canon o del juego.
+String characterImage(String id) =>
+    '${canonCharacters.contains(id) ? canonCharactersFolder : charactersFolder}$id.webp';
+
+/// El id de un dibujo de personaje (del canon o del juego), o null si
+/// [asset] no es uno.
+String? characterIdOf(String asset) {
+  if (!asset.endsWith('.webp')) return null;
+  for (final folder in [canonCharactersFolder, charactersFolder]) {
+    if (asset.startsWith(folder)) {
+      return asset.substring(folder.length, asset.length - '.webp'.length);
+    }
+  }
+  return null;
+}
+
 /// Un personaje que aparece junto a los textos de la historia.
 class Character {
   const Character({
@@ -235,11 +278,11 @@ class Character {
   /// hay, se ve el dibujo quieto.
   final String? animation;
 
-  /// Dibujo (ruta del asset). Por defecto, `assets/characters/<id>.webp`.
-  String get image => _image ?? 'assets/characters/$id.webp';
+  /// Dibujo (ruta del asset). Por defecto, el de [characterImage].
+  String get image => _image ?? characterImage(id);
 
   String? get animatedImage =>
-      animation == null ? null : 'assets/characters/$animation.webp';
+      animation == null ? null : characterImage(animation!);
 }
 
 /// Cómo aparece un objeto mientras se camina: el primero que falte de la

@@ -40,8 +40,8 @@ void main() {
   testWidgets('las licencias de las tipografías están en la pantalla de '
       'licencias', (tester) async {
     registerFontLicenses(
-      nunitoLicense: 'assets/fonts/Nunito/OFL.txt',
-      luckiestGuyLicense: 'assets/fonts/LuckiestGuy/LICENSE.txt',
+      nunitoLicense: 'canon/assets/fuentes/Nunito/OFL.txt',
+      luckiestGuyLicense: 'canon/assets/fuentes/LuckiestGuy/LICENSE.txt',
     );
     final names = <String>{};
     await for (final entry in LicenseRegistry.licenses) {

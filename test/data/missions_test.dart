@@ -75,7 +75,7 @@ void main() {
     expect(c?.image, 'assets/items/mono_azul.webp');
     expect(
       catalog.character(catalog.template('mision_papa_viaje'))?.image,
-      'assets/characters/papa.webp',
+      'canon/assets/personajes/papa.webp',
     );
   });
 

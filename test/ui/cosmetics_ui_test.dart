@@ -322,8 +322,8 @@ void main() {
         .toList();
     expect(names, [
       'assets/characters/caperucita_animada_roja.webp',
-      'assets/characters/papa.webp',
-      'assets/characters/caperucita_sin_caperuza.webp',
+      'canon/assets/personajes/papa.webp',
+      'canon/assets/personajes/caperucita_sin_caperuza.webp',
     ]);
   });
 
@@ -345,7 +345,7 @@ void main() {
     final names = tester
         .widgetList<Image>(find.byType(Image))
         .map((i) => (i.image as AssetImage).assetName);
-    expect(names, contains('assets/characters/sofia_preocupada.webp'));
+    expect(names, contains('canon/assets/personajes/sofia_preocupada.webp'));
     expect(find.byKey(const ValueKey('missing-art')), findsNothing);
   });
 

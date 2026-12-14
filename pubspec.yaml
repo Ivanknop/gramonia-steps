@@ -76,7 +76,28 @@ flutter:
   assets:
     - assets/backgrounds/
     - assets/items/
+    # Personajes propios y caperuzas de colores. Los del canon, abajo.
     - assets/characters/
+    # Personajes del canon, uno por uno: solo los que usa el juego van al APK
+    # (canonCharacters, en lib/logic/chapter.dart).
+    - canon/assets/personajes/barco_navega.webp
+    - canon/assets/personajes/caperucita.webp
+    - canon/assets/personajes/caperucita_animada.webp
+    - canon/assets/personajes/caperucita_espalda.webp
+    - canon/assets/personajes/caperucita_sin_caperuza.webp
+    - canon/assets/personajes/dragones.webp
+    - canon/assets/personajes/hada_madrina.webp
+    - canon/assets/personajes/hada_madrina_animada.webp
+    - canon/assets/personajes/hormigas.webp
+    - canon/assets/personajes/lobo.webp
+    - canon/assets/personajes/lobo_animado.webp
+    - canon/assets/personajes/papa.webp
+    - canon/assets/personajes/rocanon.webp
+    - canon/assets/personajes/rocanon_animado.webp
+    - canon/assets/personajes/sofia_caminando.webp
+    - canon/assets/personajes/sofia_caminando_frente.webp
+    - canon/assets/personajes/sofia_frente.webp
+    - canon/assets/personajes/sofia_preocupada.webp
     # Pantallas de llegada (opcionales, pueden ser animadas): <id de etapa>.webp
     - assets/places/
     # Música en loop (tool/make_loops.py).
@@ -84,24 +105,24 @@ flutter:
     # Canciones de la tienda "Para Sofía" (lib/data/juego.dart, shopSongs).
     - assets/music/tienda/
     # Licencias de las tipografías (se ven en Créditos → Licencias).
-    - assets/fonts/Nunito/OFL.txt
-    - assets/fonts/LuckiestGuy/LICENSE.txt
+    - canon/assets/fuentes/Nunito/OFL.txt
+    - canon/assets/fuentes/LuckiestGuy/LICENSE.txt
 
-  # Tipografías, incluidas en la app (funcionan sin conexión).
+  # Tipografías del canon (canon/assets/fuentes/), incluidas en la app (funcionan sin conexión).
   # - Luckiest Guy: títulos, logo, lugares y "Continuará...".
   # - Nunito (400, 700 y 800): textos, diálogos, botones y números.
   fonts:
     - family: LuckiestGuy
       fonts:
-        - asset: assets/fonts/LuckiestGuy/LuckiestGuy-Regular.ttf
+        - asset: canon/assets/fuentes/LuckiestGuy/LuckiestGuy-Regular.ttf
     - family: Nunito
       fonts:
-        - asset: assets/fonts/Nunito/static/Nunito-Regular.ttf
-        - asset: assets/fonts/Nunito/static/Nunito-Italic.ttf
+        - asset: canon/assets/fuentes/Nunito/static/Nunito-Regular.ttf
+        - asset: canon/assets/fuentes/Nunito/static/Nunito-Italic.ttf
           style: italic
-        - asset: assets/fonts/Nunito/static/Nunito-Bold.ttf
+        - asset: canon/assets/fuentes/Nunito/static/Nunito-Bold.ttf
           weight: 700
-        - asset: assets/fonts/Nunito/static/Nunito-ExtraBold.ttf
+        - asset: canon/assets/fuentes/Nunito/static/Nunito-ExtraBold.ttf
           weight: 800
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -101,7 +101,7 @@ Tiene que ser igual a la versión de `version:` en `pubspec.yaml` (lo que va ant
 
 - **Versión de la partida:** lo que existe desde una versión se lee con `>=`, nunca con `== version`, y cada versión nueva suma su partida real a `test/fixtures/partidas/` (ver `game_save.dart`).
 - **Dibujos de Gemini:** a veces llegan con la extensión repetida (`.jpeg.jpeg`) o fuera de su carpeta. `check_art.dart` los marca.
-- **Dibujo quieto de un personaje animado** (como `sofia_frente`): conviene sacarlo del primer cuadro de la animación ya convertida (`assets/characters/<animación>.webp`), no del GIF crudo: los puntitos del fondo del GIF agrandan el recorte y el quieto sale más chico que el animado.
+- **Dibujo quieto de un personaje animado** (como `sofia_frente`): conviene sacarlo del primer cuadro de la animación ya convertida (`assets/characters/<animación>.webp`, o `canon/assets/personajes/` si es del canon), no del GIF crudo: los puntitos del fondo del GIF agrandan el recorte y el quieto sale más chico que el animado.
 - **Colores de caperuza:** si un dibujo de Sofía tiene otra cosa lila que no es la caperuza (la bandera del barco), va una máscara en `arte/personajes/<id>_mascara.png`. Revisar los seis colores a ojo después de `caperuzas.py`.
 - **Filas tocables adentro de un `Panel`** (`ListTile`): envolverlas en `Material(type: MaterialType.transparency)`; si no, no se ve el efecto al tocar (y los tests avisan).
 - **Avisos con fundido** (`AnimatedSwitcher` de la pantalla del juego): en los tests, para ver que se cerraron, `pumpAndSettle()`; con `pump()` el aviso todavía está saliendo.

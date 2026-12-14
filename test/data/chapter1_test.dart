@@ -239,7 +239,7 @@ void main() {
       expect(stage.reward.image, startsWith('assets/items/'), reason: stage.id);
     }
     for (final c in chapter1.characters) {
-      expect(c.image, startsWith('assets/characters/'), reason: c.id);
+      expect(characterIdOf(c.image), isNotNull, reason: c.id);
     }
     final pubspec = File('pubspec.yaml').readAsStringSync();
     expect(pubspec, contains('- assets/items/'));

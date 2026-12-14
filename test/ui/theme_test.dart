@@ -9,13 +9,13 @@ void main() {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     expect(pubspec, isNot(contains('google_fonts')));
     for (final path in [
-      'assets/fonts/LuckiestGuy/LuckiestGuy-Regular.ttf',
-      'assets/fonts/LuckiestGuy/LICENSE.txt',
-      'assets/fonts/Nunito/static/Nunito-Regular.ttf',
-      'assets/fonts/Nunito/static/Nunito-Italic.ttf',
-      'assets/fonts/Nunito/static/Nunito-Bold.ttf',
-      'assets/fonts/Nunito/static/Nunito-ExtraBold.ttf',
-      'assets/fonts/Nunito/OFL.txt',
+      'canon/assets/fuentes/LuckiestGuy/LuckiestGuy-Regular.ttf',
+      'canon/assets/fuentes/LuckiestGuy/LICENSE.txt',
+      'canon/assets/fuentes/Nunito/static/Nunito-Regular.ttf',
+      'canon/assets/fuentes/Nunito/static/Nunito-Italic.ttf',
+      'canon/assets/fuentes/Nunito/static/Nunito-Bold.ttf',
+      'canon/assets/fuentes/Nunito/static/Nunito-ExtraBold.ttf',
+      'canon/assets/fuentes/Nunito/OFL.txt',
     ]) {
       expect(File(path).existsSync(), isTrue, reason: path);
       expect(pubspec, contains(path), reason: path);

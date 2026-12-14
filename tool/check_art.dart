@@ -74,6 +74,7 @@ void main() {
     for (final dir in [
       'assets/items',
       'assets/characters',
+      'canon/assets/personajes',
       'assets/places',
       'assets/backgrounds',
     ])
@@ -88,6 +89,8 @@ void main() {
       present
           .where((p) => !wanted.containsKey(p) && !optional.containsKey(p))
           .where((p) => !p.split('/').last.startsWith('.'))
+          // Del canon sobran los que usan otros juegos.
+          .where((p) => !p.startsWith('canon/'))
           .toList()
         ..sort();
   final optionalMissing =

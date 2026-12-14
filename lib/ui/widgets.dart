@@ -64,17 +64,14 @@ class CapeScope extends InheritedWidget {
   /// Dibujos (por id) que tienen una versión por color.
   final Set<String> characters;
 
-  static const _folder = 'assets/characters/';
-
   /// La versión de [asset] con el color de la caperuza, o [asset] si no
   /// corresponde (otros personajes, o la lila).
   static String resolve(BuildContext context, String asset) {
     final scope = context.dependOnInheritedWidgetOfExactType<CapeScope>();
     if (scope == null || scope.suffix.isEmpty) return asset;
-    if (!asset.startsWith(_folder) || !asset.endsWith('.webp')) return asset;
-    final id = asset.substring(_folder.length, asset.length - '.webp'.length);
-    if (!scope.characters.contains(id)) return asset;
-    return '$_folder${id}_${scope.suffix}.webp';
+    final id = characterIdOf(asset);
+    if (id == null || !scope.characters.contains(id)) return asset;
+    return '$charactersFolder${id}_${scope.suffix}.webp';
   }
 
   @override
