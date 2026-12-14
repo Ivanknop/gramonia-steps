@@ -47,7 +47,7 @@ void main() {
   // Sofía con cada color de caperuza (tool/caperuzas.py).
   for (final id in capeCharacters) {
     for (final c in capeColors.where((c) => c.suffix.isNotEmpty)) {
-      wanted['assets/characters/${id}_${c.suffix}.webp'] =
+      wanted['assets/personajes/${id}_${c.suffix}.webp'] =
           'caperuza ${c.suffix}: $id (python3 tool/caperuzas.py)';
     }
   }
@@ -65,18 +65,18 @@ void main() {
     } else if (catalog.character(t) case final c?) {
       wanted[c.image] ??= 'misión ${t.id}';
     } else {
-      wanted['assets/characters/${t.character}.webp'] =
+      wanted['assets/personajes/${t.character}.webp'] =
           'misión ${t.id} (no hay personaje ni objeto ${t.character})';
     }
   }
 
   final present = <String>{
     for (final dir in [
-      'assets/items',
-      'assets/characters',
+      'assets/objetos',
+      'assets/personajes',
       'canon/assets/personajes',
-      'assets/places',
-      'assets/backgrounds',
+      'assets/lugares',
+      'assets/fondos',
     ])
       if (Directory(dir).existsSync())
         for (final f in Directory(dir).listSync().whereType<File>())

@@ -46,16 +46,16 @@ const chapter1 = Chapter(
     ),
   ],
   texto: t.capitulo1,
-  walkingBackground: 'assets/backgrounds/walking.webp',
+  walkingBackground: 'assets/fondos/walking.webp',
   // Ancho / alto del dibujo del mapa (768 × 1376).
   mapAspectRatio: 768 / 1376,
   // La Isla Negra (el barco frente a la isla de Mututu).
-  islandBackground: 'assets/backgrounds/isla_negra.webp',
+  islandBackground: 'assets/fondos/isla_negra.webp',
   walkingCharacter: 'caperucita_espalda',
   // Atiende la Tienda del Lobo.
   shopkeeper: 'lobo',
-  currencyImage: 'assets/items/piedrita.webp',
-  shopBackground: 'assets/backgrounds/tienda.webp',
+  currencyImage: 'assets/objetos/piedrita.webp',
+  shopBackground: 'assets/fondos/tienda.webp',
   coinsPerMiss: missCoins,
   characters: [
     Character(id: 'caperucita_sin_caperuza', name: t.sofia),
@@ -167,7 +167,7 @@ const chapter1 = Chapter(
       texto: t.jardin,
       introCharacter: 'caperucita_sin_caperuza',
       completeCharacter: 'hada_madrina',
-      background: 'assets/backgrounds/stage_1.webp',
+      background: 'assets/fondos/stage_1.webp',
       requirements: [Requirement('flor_amarilla', 15)],
       spawns: [
         FixedSpawn(items: ['flor_amarilla'], every: 100),
@@ -208,7 +208,7 @@ const chapter1 = Chapter(
       dialogue: t.dialogoHada,
       introCharacter: 'caperucita_sin_caperuza',
       completeCharacter: 'caperucita',
-      background: 'assets/backgrounds/stage_1.webp',
+      background: 'assets/fondos/stage_1.webp',
       requirements: [Requirement('flor_lila', 10)],
       spawns: [
         RandomSpawn(items: ['flor_lila'], every: 50, oneIn: 10),
@@ -250,7 +250,7 @@ const chapter1 = Chapter(
       dialogue: t.dialogoRocanon,
       introCharacter: 'rocanon',
       completeCharacter: 'rocanon',
-      background: 'assets/backgrounds/stage_2.webp',
+      background: 'assets/fondos/stage_2.webp',
       travelSteps: 3000,
       requirements: [Requirement('semilla_fuego', 3)],
       spawns: [
@@ -305,7 +305,7 @@ const chapter1 = Chapter(
       dialogue: t.dialogoLaberinto,
       introCharacter: 'hormigas',
       completeCharacter: 'hormigas',
-      background: 'assets/backgrounds/stage_3.webp',
+      background: 'assets/fondos/stage_3.webp',
       travelSteps: 2000,
       requirements: [
         Requirement('pieza_hoja'),
@@ -362,7 +362,7 @@ const chapter1 = Chapter(
       music: MusicTrack.tension,
       introCharacter: 'sofia_preocupada',
       completeCharacter: 'caperucita',
-      background: 'assets/backgrounds/stage_4.webp',
+      background: 'assets/fondos/stage_4.webp',
       travelSteps: 10000,
       requirements: [Requirement('pista')],
       spawns: [
@@ -372,7 +372,7 @@ const chapter1 = Chapter(
         id: 'pista_dragones',
         name: t.recompensaPuerto,
         // Mismo dibujo que la pista del marinero.
-        image: 'assets/items/pista.webp',
+        image: 'assets/objetos/pista.webp',
       ),
     ),
     Stage(
@@ -405,7 +405,7 @@ const chapter1 = Chapter(
       music: MusicTrack.tension,
       introCharacter: 'dragones',
       completeCharacter: 'dragones',
-      background: 'assets/backgrounds/stage_5.webp',
+      background: 'assets/fondos/stage_5.webp',
       travelSteps: 15000,
       requirements: [
         Requirement('piedra_fuego'),
@@ -463,7 +463,7 @@ const chapter1 = Chapter(
       dialogue: t.dialogoPapa,
       introCharacter: 'papa',
       completeCharacter: 'papa',
-      background: 'assets/backgrounds/stage_6.webp',
+      background: 'assets/fondos/stage_6.webp',
       travelSteps: 5000,
       requirements: [
         Requirement('farol_luciernagas'),
@@ -510,7 +510,7 @@ const chapter1 = Chapter(
       dialogue: t.dialogoBarco,
       introCharacter: 'caperucita',
       completeCharacter: 'hada_madrina',
-      background: 'assets/backgrounds/stage_7.webp',
+      background: 'assets/fondos/stage_7.webp',
       travelSteps: 5000,
       requirements: [
         Requirement('madera'),

@@ -89,7 +89,7 @@ void main() {
     for (final track in MusicTrack.values) {
       final path = musicAssets[track]!;
       expect(File(path).existsSync(), isTrue, reason: path);
-      expect(pubspec, contains('- assets/music/'));
+      expect(pubspec, contains('- assets/musica/'));
     }
   });
 

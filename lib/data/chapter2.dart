@@ -69,20 +69,20 @@ const chapter2 = Chapter(
     'mision_sirenahadas_conchas': 'mision_capelobos_violetas_conchas',
     'mision_sirenahadas_cancion': 'mision_esqueletos_violetas_cancion',
   },
-  walkingBackground: 'assets/backgrounds/mapa_cap2.webp',
+  walkingBackground: 'assets/fondos/mapa_cap2.webp',
   // Ancho / alto del dibujo del mapa (como el del capítulo 1).
   mapAspectRatio: 756 / 1344,
   startPoint: _muelle,
   // El barco en el mar, con la Isla Negra a lo lejos (intro y cierre).
-  islandBackground: 'assets/backgrounds/cap2_isla_negra.webp',
+  islandBackground: 'assets/fondos/cap2_isla_negra.webp',
   // Portada del capítulo (la del juego y la del título).
-  cover: 'assets/backgrounds/portada_cap2.webp',
+  cover: 'assets/fondos/portada_cap2.webp',
   // En los tramos, el barco navegando (los pasos lo empujan).
   walkingCharacter: 'barco_navega',
   // El Lobo-Caballito de Mar atiende la tienda en el mar.
   shopkeeper: 'lobo_caballito',
-  currencyImage: 'assets/items/caracola.webp',
-  shopBackground: 'assets/backgrounds/tienda_mar.webp',
+  currencyImage: 'assets/objetos/caracola.webp',
+  shopBackground: 'assets/fondos/tienda_mar.webp',
   coinsPerMiss: missCoins,
   // Después de ayudarlo, el delfín acompaña al barco. En los tramos junta
   // peces (1 en 4 cada 100 pasos); con 20, "Alimentar" adelanta 1.000 pasos
@@ -109,7 +109,7 @@ const chapter2 = Chapter(
     Character(
       id: 'mapa_islas',
       name: t.recompensaMapa,
-      image: 'assets/items/mapa_islas.webp',
+      image: 'assets/objetos/mapa_islas.webp',
     ),
     Character(id: 'capelobos', name: t.capelobos),
     Character(id: 'enanos_naranjas', name: t.enanosNaranjas),
@@ -186,7 +186,7 @@ const chapter2 = Chapter(
       music: MusicTrack.pasoValiente,
       introCharacter: 'delfin',
       completeCharacter: 'delfin',
-      background: 'assets/backgrounds/cap2_stage_1.webp',
+      background: 'assets/fondos/cap2_stage_1.webp',
       // Del Muelle a la Isla Roja (todavía sin el delfín).
       travelSteps: 3000,
       requirements: [Requirement('pez', 20)],
@@ -227,7 +227,7 @@ const chapter2 = Chapter(
       music: MusicTrack.campoDeFlores,
       introCharacter: 'capelobos',
       completeCharacter: 'capelobos',
-      background: 'assets/backgrounds/cap2_stage_2.webp',
+      background: 'assets/fondos/cap2_stage_2.webp',
       requirements: [
         Requirement('regalo_capelobos', 3),
         Requirement('rincon_playa'),
@@ -272,7 +272,7 @@ const chapter2 = Chapter(
       music: MusicTrack.marEnCalma,
       introCharacter: 'enanos_naranjas',
       completeCharacter: 'enanos_naranjas',
-      background: 'assets/backgrounds/cap2_stage_3.webp',
+      background: 'assets/fondos/cap2_stage_3.webp',
       travelSteps: 10000,
       requirements: [Requirement('hongo_luminoso', 3)],
       spawns: [
@@ -310,7 +310,7 @@ const chapter2 = Chapter(
       music: MusicTrack.pasoValiente,
       introCharacter: 'esqueletos_amarillos',
       completeCharacter: 'esqueletos_amarillos',
-      background: 'assets/backgrounds/cap2_stage_4.webp',
+      background: 'assets/fondos/cap2_stage_4.webp',
       travelSteps: 14000,
       requirements: [Requirement('huesito', 3)],
       spawns: [
@@ -353,7 +353,7 @@ const chapter2 = Chapter(
       music: MusicTrack.campoDeFlores,
       introCharacter: 'sirenhadas',
       completeCharacter: 'sirenhadas',
-      background: 'assets/backgrounds/cap2_stage_5.webp',
+      background: 'assets/fondos/cap2_stage_5.webp',
       // Amarilla → Verde (20.000) y Verde → Celeste (20.000).
       travelSteps: 40000,
       stops: [
@@ -405,7 +405,7 @@ const chapter2 = Chapter(
       music: MusicTrack.marEnCalma,
       introCharacter: 'caperucita',
       completeCharacter: 'caperucita',
-      background: 'assets/backgrounds/cap2_stage_6.webp',
+      background: 'assets/fondos/cap2_stage_6.webp',
       travelSteps: 10000,
       requirements: [
         Requirement('mono_azul'),
@@ -448,7 +448,7 @@ const chapter2 = Chapter(
       music: MusicTrack.tension,
       introCharacter: 'secuaces_mututu',
       completeCharacter: 'capeloba_violeta',
-      background: 'assets/backgrounds/cap2_stage_7.webp',
+      background: 'assets/fondos/cap2_stage_7.webp',
       travelSteps: 14000,
       requirements: [Requirement('perla_calma', 3)],
       spawns: [
@@ -495,7 +495,7 @@ const chapter2 = Chapter(
       music: MusicTrack.tension,
       introCharacter: 'sofia_preocupada',
       completeCharacter: 'caperucita',
-      background: 'assets/backgrounds/cap2_stage_8.webp',
+      background: 'assets/fondos/cap2_stage_8.webp',
       travelSteps: 4000,
       // En la tormenta no se puede ir a la tienda: las olas, caminando.
       shopClosed: t.loboCaballitoTormenta,

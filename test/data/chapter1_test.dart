@@ -233,17 +233,17 @@ void main() {
 
   test('los dibujos están en las carpetas declaradas', () {
     for (final item in chapter1.items) {
-      expect(item.image, startsWith('assets/items/'), reason: item.id);
+      expect(item.image, startsWith('assets/objetos/'), reason: item.id);
     }
     for (final stage in chapter1.stages) {
-      expect(stage.reward.image, startsWith('assets/items/'), reason: stage.id);
+      expect(stage.reward.image, startsWith('assets/objetos/'), reason: stage.id);
     }
     for (final c in chapter1.characters) {
       expect(characterIdOf(c.image), isNotNull, reason: c.id);
     }
     final pubspec = File('pubspec.yaml').readAsStringSync();
-    expect(pubspec, contains('- assets/items/'));
-    expect(pubspec, contains('- assets/characters/'));
+    expect(pubspec, contains('- assets/objetos/'));
+    expect(pubspec, contains('- assets/personajes/'));
   });
 
   test('los personajes que usan las etapas existen', () {

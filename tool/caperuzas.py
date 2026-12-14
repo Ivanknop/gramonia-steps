@@ -6,7 +6,7 @@
 
 Toma los dibujos de arte/personajes/ (los de SOFIA), cambia el tono de los
 píxeles de la caperuza lila (conservando luces y sombras) y los convierte
-como canon/tool/convert_art.py a assets/characters/<id>_<color>.webp. En los GIF,
+como canon/tool/convert_art.py a assets/personajes/<id>_<color>.webp. En los GIF,
 cuadro por cuadro.
 
 - Solo cambian las manchas violetas grandes (la caperuza): las chiquitas,
@@ -34,7 +34,7 @@ import convert_art  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / 'arte/personajes'
-OUT = ROOT / 'assets/characters'
+OUT = ROOT / 'assets/personajes'
 
 # Dibujos de Sofía con caperuza (sin caperuza, en el jardín, no cambia).
 SOFIA = [

@@ -5,7 +5,7 @@ import 'package:rpg/logic/chapter.dart';
 import 'package:test/test.dart';
 
 /// Los personajes del canon salen de `canon/assets/personajes/` (sin copia en
-/// `assets/characters/`) y se declaran uno por uno en el pubspec, para que el
+/// `assets/personajes/`) y se declaran uno por uno en el pubspec, para que el
 /// APK lleve solo los que usa el juego.
 void main() {
   final usados = {
@@ -31,7 +31,7 @@ void main() {
     expect(declarados.difference(usados), isEmpty);
   });
 
-  test('ningún personaje del canon tiene copia en assets/characters/', () {
+  test('ningún personaje del canon tiene copia en assets/personajes/', () {
     for (final id in canonCharacters) {
       expect(
         File('$charactersFolder$id.webp').existsSync(),

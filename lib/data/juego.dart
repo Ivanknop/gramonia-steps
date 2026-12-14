@@ -25,13 +25,13 @@ const lateStepsGrace = Duration(minutes: 30);
 
 /// Archivo de cada tema (loops de tool/make_loops.py).
 const musicAssets = {
-  MusicTrack.intro: 'assets/music/intro.ogg',
-  MusicTrack.aventura: 'assets/music/aventura.ogg',
-  MusicTrack.tension: 'assets/music/tension.ogg',
-  MusicTrack.pasoValiente: 'assets/music/paso_valiente.ogg',
-  MusicTrack.campoDeFlores: 'assets/music/campo_de_flores.ogg',
-  MusicTrack.marEnCalma: 'assets/music/mar_en_calma.ogg',
-  MusicTrack.finale: 'assets/music/final.ogg',
+  MusicTrack.intro: 'assets/musica/intro.ogg',
+  MusicTrack.aventura: 'assets/musica/aventura.ogg',
+  MusicTrack.tension: 'assets/musica/tension.ogg',
+  MusicTrack.pasoValiente: 'assets/musica/paso_valiente.ogg',
+  MusicTrack.campoDeFlores: 'assets/musica/campo_de_flores.ogg',
+  MusicTrack.marEnCalma: 'assets/musica/mar_en_calma.ogg',
+  MusicTrack.finale: 'assets/musica/final.ogg',
 };
 
 /// Volumen de la música (1 = el volumen multimedia del celular).
@@ -144,38 +144,38 @@ const capeColors = [
 ];
 
 /// Canciones para las etapas tranquilas (en vez de "aventura"), en
-/// assets/music/tienda/. Si el archivo no está, no se ofrece. Cómo sumar
-/// una: assets/music/tienda/LEEME.txt.
+/// assets/musica/tienda/. Si el archivo no está, no se ofrece. Cómo sumar
+/// una: assets/musica/tienda/LEEME.txt.
 const shopSongs = <ShopSong>[
   ShopSong(
     id: 'cancion_campo_de_flores',
     name: t.cancionCampoDeFlores,
     price: songPrice,
-    asset: 'assets/music/tienda/campo_de_flores.ogg',
+    asset: 'assets/musica/tienda/campo_de_flores.ogg',
   ),
   ShopSong(
     id: 'cancion_mar_en_calma',
     name: t.cancionMarEnCalma,
     price: songPrice,
-    asset: 'assets/music/tienda/mar_en_calma.ogg',
+    asset: 'assets/musica/tienda/mar_en_calma.ogg',
   ),
   ShopSong(
     id: 'cancion_nana_de_las_estrellas',
     name: t.cancionNanaDeLasEstrellas,
     price: songPrice,
-    asset: 'assets/music/tienda/nana_de_las_estrellas.ogg',
+    asset: 'assets/musica/tienda/nana_de_las_estrellas.ogg',
   ),
   ShopSong(
     id: 'cancion_paso_valiente',
     name: t.cancionPasoValiente,
     price: songPrice,
-    asset: 'assets/music/tienda/paso_valiente.ogg',
+    asset: 'assets/musica/tienda/paso_valiente.ogg',
   ),
   ShopSong(
     id: 'cancion_atardecer_en_el_muelle',
     name: t.cancionAtardecerEnElMuelle,
     price: songPrice,
-    asset: 'assets/music/tienda/atardecer_en_el_muelle.ogg',
+    asset: 'assets/musica/tienda/atardecer_en_el_muelle.ogg',
   ),
 ];
 

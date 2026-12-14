@@ -74,10 +74,10 @@ flutter:
 
   # Fondos de las etapas (WebP, convertidos desde arte/, que no va a git).
   assets:
-    - assets/backgrounds/
-    - assets/items/
+    - assets/fondos/
+    - assets/objetos/
     # Personajes propios y caperuzas de colores. Los del canon, abajo.
-    - assets/characters/
+    - assets/personajes/
     # Personajes del canon, uno por uno: solo los que usa el juego van al APK
     # (canonCharacters, en lib/logic/chapter.dart).
     - canon/assets/personajes/barco_navega.webp
@@ -99,11 +99,11 @@ flutter:
     - canon/assets/personajes/sofia_frente.webp
     - canon/assets/personajes/sofia_preocupada.webp
     # Pantallas de llegada (opcionales, pueden ser animadas): <id de etapa>.webp
-    - assets/places/
+    - assets/lugares/
     # Música en loop (tool/make_loops.py).
-    - assets/music/
+    - assets/musica/
     # Canciones de la tienda "Para Sofía" (lib/data/juego.dart, shopSongs).
-    - assets/music/tienda/
+    - assets/musica/tienda/
     # Licencias de las tipografías (se ven en Créditos → Licencias).
     - canon/assets/fuentes/Nunito/OFL.txt
     - canon/assets/fuentes/LuckiestGuy/LICENSE.txt

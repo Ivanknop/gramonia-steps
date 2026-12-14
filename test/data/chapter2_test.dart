@@ -20,14 +20,14 @@ void main() {
     expect(chapter1.texto.moneda.plural, 'piedritas');
     expect(chapter2.texto.moneda.plural, 'caracolas');
     expect(chapter2.texto.moneda.titulo, 'Caracolas');
-    expect(chapter1.currencyImage, 'assets/items/piedrita.webp');
-    expect(chapter2.currencyImage, 'assets/items/caracola.webp');
+    expect(chapter1.currencyImage, 'assets/objetos/piedrita.webp');
+    expect(chapter2.currencyImage, 'assets/objetos/caracola.webp');
     expect(t.Strings.coins(t.caracolas, 1), '1 caracola');
     expect(t.Strings.coins(t.piedritas, 1500), '1.500 piedritas');
   });
 
   test('el capítulo 2 tiene portada propia; el 1, el mapa', () {
-    expect(chapter2.cover, 'assets/backgrounds/portada_cap2.webp');
+    expect(chapter2.cover, 'assets/fondos/portada_cap2.webp');
     expect(chapter1.cover, isNull);
   });
 

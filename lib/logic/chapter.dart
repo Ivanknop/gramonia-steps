@@ -171,7 +171,7 @@ class Stop {
   final MapPoint? mapPoint;
 
   /// Dibujo del lugar.
-  String get image => 'assets/places/$id.webp';
+  String get image => 'assets/lugares/$id.webp';
 }
 
 /// Un tipo de objeto que se puede tener en el inventario.
@@ -194,8 +194,8 @@ class ItemType {
 
   final String? _image;
 
-  /// Dibujo (ruta del asset). Por defecto, `assets/items/<id>.webp`.
-  String get image => _image ?? 'assets/items/$id.webp';
+  /// Dibujo (ruta del asset). Por defecto, `assets/objetos/<id>.webp`.
+  String get image => _image ?? 'assets/objetos/$id.webp';
 
   /// Texto del aviso al conseguirlo.
   String get message => texto.mensaje;
@@ -213,12 +213,12 @@ class Reward {
   final String name;
   final String? _image;
 
-  /// Dibujo (ruta del asset). Por defecto, `assets/items/<id>.webp`.
-  String get image => _image ?? 'assets/items/$id.webp';
+  /// Dibujo (ruta del asset). Por defecto, `assets/objetos/<id>.webp`.
+  String get image => _image ?? 'assets/objetos/$id.webp';
 }
 
 /// Dibujos que salen del canon (`canon/assets/personajes/`), sin copia en el
-/// juego. Los propios (y las caperuzas de colores) están en `assets/characters/`.
+/// juego. Los propios (y las caperuzas de colores) están en `assets/personajes/`.
 /// Cada uno se declara en el pubspec (test/data/canon_characters_test.dart).
 const canonCharacters = {
   'barco_navega',
@@ -242,7 +242,7 @@ const canonCharacters = {
 };
 
 const canonCharactersFolder = 'canon/assets/personajes/';
-const charactersFolder = 'assets/characters/';
+const charactersFolder = 'assets/personajes/';
 
 /// Ruta del dibujo [id]: del canon o del juego.
 String characterImage(String id) =>
@@ -652,7 +652,7 @@ class Stage {
 
   /// Imagen de la pantalla de llegada (puede ser animada). Si no existe, se
   /// usa [background].
-  String get arrivalImage => 'assets/places/$id.webp';
+  String get arrivalImage => 'assets/lugares/$id.webp';
 
   /// Diálogo al entrar a la etapa (después de llegar). Puede no haber.
   final List<Linea> dialogue;

@@ -99,7 +99,7 @@ class ShopSong extends Cosmetic {
     required this.asset,
   });
 
-  /// Archivo (en assets/music/tienda/). Si no está en la app, no se ofrece.
+  /// Archivo (en assets/musica/tienda/). Si no está en la app, no se ofrece.
   final String asset;
 }
 

@@ -13,7 +13,7 @@ void main() {
     id: 'cancion_prueba',
     name: 'Prueba',
     price: songPrice,
-    asset: 'assets/music/tienda/prueba.ogg',
+    asset: 'assets/musica/tienda/prueba.ogg',
   );
   const withSong = CosmeticShop([...cosmeticCatalog, song], capitulos);
 

@@ -29,7 +29,7 @@ void main() {
     id: 'cancion_prueba',
     name: 'Canción de prueba',
     price: songPrice,
-    asset: 'assets/music/tienda/prueba.ogg',
+    asset: 'assets/musica/tienda/prueba.ogg',
   );
 
   Future<void> tapBuy(WidgetTester tester, String id, int price) async {
@@ -251,7 +251,7 @@ void main() {
       id: 'cancion_prueba_2',
       name: 'Otra canción de prueba',
       price: songPrice,
-      asset: 'assets/music/tienda/prueba.ogg',
+      asset: 'assets/musica/tienda/prueba.ogg',
     );
     final c = await make(catalog: [...cosmeticCatalog, song, song2]);
     addTearDown(c.dispose);
@@ -321,7 +321,7 @@ void main() {
         .map((i) => (i.image as AssetImage).assetName)
         .toList();
     expect(names, [
-      'assets/characters/caperucita_animada_roja.webp',
+      'assets/personajes/caperucita_animada_roja.webp',
       'canon/assets/personajes/papa.webp',
       'canon/assets/personajes/caperucita_sin_caperuza.webp',
     ]);

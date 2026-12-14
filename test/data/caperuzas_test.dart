@@ -28,7 +28,7 @@ void main() {
   test('están los dibujos de Sofía de cada color', () {
     for (final id in capeCharacters) {
       for (final c in capeColors.where((c) => c.suffix.isNotEmpty)) {
-        final path = 'assets/characters/${id}_${c.suffix}.webp';
+        final path = 'assets/personajes/${id}_${c.suffix}.webp';
         expect(File(path).existsSync(), isTrue, reason: path);
       }
     }
@@ -40,7 +40,7 @@ void main() {
     final ids = cosmeticCatalog.map((c) => c.id).toList();
     expect(ids.toSet(), hasLength(ids.length));
     for (final song in shopSongs) {
-      expect(song.asset, startsWith('assets/music/tienda/'));
+      expect(song.asset, startsWith('assets/musica/tienda/'));
       expect(File(song.asset).existsSync(), isTrue, reason: song.asset);
     }
   });

@@ -324,7 +324,7 @@ void main() {
     expect(find.byType(StageDoneOverlay), findsOneWidget);
     expect(find.text(Strings.youGot('Caperuza de aprendiz')), findsOneWidget);
     expect(find.text(chapter1.stages[1].completeMessage), findsOneWidget);
-    expect(gameImage('assets/items/caperuza_aprendiz.webp'), findsWidgets);
+    expect(gameImage('assets/objetos/caperuza_aprendiz.webp'), findsWidgets);
     expect(
       gameImage('canon/assets/personajes/caperucita.webp'),
       findsOneWidget,
@@ -762,7 +762,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: EndingScreen(
-          background: 'assets/backgrounds/no_existe.webp',
+          background: 'assets/fondos/no_existe.webp',
           lines: chapter1.texto.cierre,
           onBack: () {},
         ),
@@ -814,7 +814,7 @@ void main() {
   ) async {
     storage.saved = saveAt(1, 0, {'flor_lila': 7});
     await show(tester);
-    expect(isDimmed(tester, 'assets/items/flor_lila.webp'), isFalse);
+    expect(isDimmed(tester, 'assets/objetos/flor_lila.webp'), isFalse);
     expect(find.text(Strings.countOf(7, 10)), findsOneWidget);
     // El personaje de la intro: Caperucita, todavía sin caperuza.
     expect(
@@ -828,14 +828,14 @@ void main() {
   ) async {
     storage.saved = saveAt(1, 0, const {}); // Las flores lilas.
     await show(tester);
-    expect(isDimmed(tester, 'assets/items/flor_lila.webp'), isTrue);
+    expect(isDimmed(tester, 'assets/objetos/flor_lila.webp'), isTrue);
   });
 
   testWidgets('canje: el contador va junto a los dibujos', (tester) async {
     storage.saved = saveAt(2, 3300, {'flor_lila': 15, 'semilla_agua': 4});
     await show(tester);
-    expect(gameImage('assets/items/semilla_agua.webp'), findsOneWidget);
-    expect(gameImage('assets/items/semilla_hielo.webp'), findsOneWidget);
+    expect(gameImage('assets/objetos/semilla_agua.webp'), findsOneWidget);
+    expect(gameImage('assets/objetos/semilla_hielo.webp'), findsOneWidget);
     expect(find.text(Strings.countOf(4, 10)), findsOneWidget);
     expect(gameImage('canon/assets/personajes/rocanon.webp'), findsOneWidget);
   });
@@ -1068,7 +1068,7 @@ void main() {
   testWidgets('si falta un dibujo, se ve un ícono genérico', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: GameImage('assets/items/no_existe.webp', size: 80),
+        home: GameImage('assets/objetos/no_existe.webp', size: 80),
       ),
     );
     await tester.runAsync(() => Future<void>.delayed(Durations.long2));
@@ -1082,7 +1082,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: GameImage.character('assets/characters/no_existe.webp', size: 80),
+        home: GameImage.character('assets/personajes/no_existe.webp', size: 80),
       ),
     );
     await tester.runAsync(() => Future<void>.delayed(Durations.long2));

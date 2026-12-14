@@ -72,7 +72,7 @@ void main() {
   test('si no hay personaje, el dibujo sale de un objeto', () {
     final t = catalog.template('mision_monos_bananas');
     final c = catalog.character(t);
-    expect(c?.image, 'assets/items/mono_azul.webp');
+    expect(c?.image, 'assets/objetos/mono_azul.webp');
     expect(
       catalog.character(catalog.template('mision_papa_viaje'))?.image,
       'canon/assets/personajes/papa.webp',

@@ -62,14 +62,14 @@ const _animos = 7;
 const chapter3 = Chapter(
   id: 'cap3',
   texto: t.capitulo3,
-  walkingBackground: 'assets/backgrounds/mapa_isla_negra.webp',
+  walkingBackground: 'assets/fondos/mapa_isla_negra.webp',
   mapAspectRatio: 756 / 1344,
   startPoint: _mar,
   // La Isla Negra con la tormenta encima (intro y cierre).
-  islandBackground: 'assets/backgrounds/cap3_isla_negra.webp',
-  cover: 'assets/backgrounds/portada_cap3.webp',
+  islandBackground: 'assets/fondos/cap3_isla_negra.webp',
+  cover: 'assets/fondos/portada_cap3.webp',
   walkingCharacter: 'caperucita_espalda',
-  currencyImage: 'assets/items/caracola.webp',
+  currencyImage: 'assets/objetos/caracola.webp',
   coinsPerMiss: missCoins,
   // Sin tienda del Lobo: en la Isla Negra no hay. Los escarabajos cambian
   // cosas por ramitas y hojas (trueques al azar desde la etapa 3).
@@ -90,55 +90,55 @@ const chapter3 = Chapter(
     Clue(
       id: 'pista_pluma_dibujo',
       item: 'dibujo_pluma',
-      image: 'assets/items/dibujo_pluma.webp',
+      image: 'assets/objetos/dibujo_pluma.webp',
       before: t.pistaPlumaDibujoAntes,
       after: t.pistaPlumaDibujoDespues,
     ),
     Clue(
       id: 'pista_pluma_negra',
       stage: 'muelle_sin_barcos',
-      image: 'assets/items/pluma_negra.webp',
+      image: 'assets/objetos/pluma_negra.webp',
       before: t.pistaPlumaNegraAntes,
       after: t.pistaPlumaNegraDespues,
     ),
     Clue(
       id: 'pista_huellas',
       stage: 'bosque_piedra',
-      image: 'assets/items/cuaderno_huellas.webp',
+      image: 'assets/objetos/cuaderno_huellas.webp',
       before: t.pistaHuellasAntes,
       after: t.pistaHuellasDespues,
     ),
     Clue(
       id: 'pista_cartel',
       item: 'dibujo_cartel_isla_verde',
-      image: 'assets/items/dibujo_cartel_isla_verde.webp',
+      image: 'assets/objetos/dibujo_cartel_isla_verde.webp',
       before: t.pistaCartelAntes,
       after: t.pistaCartelDespues,
     ),
     Clue(
       id: 'pista_barco',
       item: 'dibujo_barco',
-      image: 'assets/items/dibujo_barco.webp',
+      image: 'assets/objetos/dibujo_barco.webp',
       before: t.pistaBarcoAntes,
       after: t.pistaBarcoDespues,
     ),
     Clue(
       id: 'pista_murales',
       stage: 'cuevas_murales',
-      image: 'assets/items/murales.webp',
+      image: 'assets/objetos/murales.webp',
       before: t.pistaMuralesAntes,
       after: t.pistaMuralesDespues,
     ),
     Clue(
       id: 'pista_quien_es',
       stage: 'nido',
-      image: 'assets/characters/mututu.webp',
+      image: 'assets/personajes/mututu.webp',
       after: t.pistaQuienEs,
     ),
     Clue(
       id: 'pista_por_que_sola',
       stage: 'volver_juntas',
-      image: 'assets/items/provisiones.webp',
+      image: 'assets/objetos/provisiones.webp',
       after: t.pistaPorQueSola,
     ),
   ],
@@ -187,7 +187,7 @@ const chapter3 = Chapter(
     ItemType(
       id: 'pluma_negra_gigante',
       texto: t.plumaNegraGigante,
-      image: 'assets/items/pluma_negra.webp',
+      image: 'assets/objetos/pluma_negra.webp',
     ),
     ItemType(id: 'dibujo_pluma', texto: t.dibujoPluma),
     // Etapa 3.
@@ -255,7 +255,7 @@ const chapter3 = Chapter(
       mapPoint: _playa,
       introCharacter: 'delfin',
       completeCharacter: 'caperucita',
-      background: 'assets/backgrounds/cap3_stage_1.webp',
+      background: 'assets/fondos/cap3_stage_1.webp',
       // El delfín los empuja hasta la orilla.
       travelSteps: 2000,
       walkingCharacter: 'delfin',
@@ -297,7 +297,7 @@ const chapter3 = Chapter(
       mapPoint: _muelle,
       introCharacter: 'caperucita',
       completeCharacter: 'caperucita',
-      background: 'assets/backgrounds/cap3_stage_2.webp',
+      background: 'assets/fondos/cap3_stage_2.webp',
       requirements: [
         Requirement('rincon_faro'),
         Requirement('rincon_grua'),
@@ -346,7 +346,7 @@ const chapter3 = Chapter(
       mapPoint: _bosque,
       introCharacter: 'escarabajo',
       completeCharacter: 'caperucita',
-      background: 'assets/backgrounds/cap3_stage_3.webp',
+      background: 'assets/fondos/cap3_stage_3.webp',
       requirements: [
         Requirement('huella_gigante', 8),
         Requirement('dibujo_escarabajo', 3),
@@ -390,7 +390,7 @@ const chapter3 = Chapter(
       mapPoint: _cuevas,
       introCharacter: 'escarabajo',
       completeCharacter: 'caperucita',
-      background: 'assets/backgrounds/cap3_stage_4.webp',
+      background: 'assets/fondos/cap3_stage_4.webp',
       travelSteps: 3000,
       requirements: [
         Requirement('antorcha', 4),
@@ -480,7 +480,7 @@ const chapter3 = Chapter(
       mapPoint: _volcan,
       introCharacter: 'sofia_preocupada',
       completeCharacter: 'caperucita',
-      background: 'assets/backgrounds/cap3_stage_5.webp',
+      background: 'assets/fondos/cap3_stage_5.webp',
       travelSteps: 4000,
       requirements: [Requirement('repisa', 12), Requirement('refugio', 4)],
       spawns: [
@@ -528,7 +528,7 @@ const chapter3 = Chapter(
       // En el tramo todavía no se sabe quién es.
       introCharacter: 'caperucita',
       completeCharacter: 'mututu',
-      background: 'assets/backgrounds/cap3_stage_6.webp',
+      background: 'assets/fondos/cap3_stage_6.webp',
       travelSteps: 2000,
       // Las plumas viejas no se entregan: vuelven a su lugar en la etapa 8.
       requirements: [Requirement('pluma_vieja', 9)],
@@ -575,7 +575,7 @@ const chapter3 = Chapter(
       mapPoint: _nido,
       introCharacter: 'mututu',
       completeCharacter: 'mututu',
-      background: 'assets/backgrounds/cap3_stage_7.webp',
+      background: 'assets/fondos/cap3_stage_7.webp',
       requirements: [
         Requirement('semilla_fuego', 8),
         Requirement('coco_agua', 5),
@@ -625,7 +625,7 @@ const chapter3 = Chapter(
       mapPoint: _nido,
       introCharacter: 'mututu',
       completeCharacter: 'mututu_volando',
-      background: 'assets/backgrounds/cap3_stage_8.webp',
+      background: 'assets/fondos/cap3_stage_8.webp',
       requirements: [
         Requirement('practica_miedo_volar'),
         Requirement('practica_abrir_alas'),

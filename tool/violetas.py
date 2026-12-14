@@ -8,14 +8,14 @@ personajes de otras islas, pero violetas, y el grupo de todos juntos.
 Toma el dibujo de arte/personajes/ de cada personaje de VIOLETAS, pasa a
 violeta todos sus colores (conservando luces y sombras; los grises, blancos
 y negros quedan igual) y lo convierte como canon/tool/convert_art.py a
-assets/characters/<id>.webp.
+assets/personajes/<id>.webp.
 
 El grupo (secuaces_mututu) junta en un solo dibujo, con fondo transparente,
 los cuatro violetas ya convertidos (dos atrás y dos adelante).
 
 Si hay un dibujo hecho a mano en arte/personajes/<id>.*, se usa ese (lo
 convierte convert_art.py) y acá no se genera. El grupo usa los violetas
-que haya en assets/characters/, generados o hechos a mano.
+que haya en assets/personajes/, generados o hechos a mano.
 Necesita lo mismo que convert_art.py.
 """
 
